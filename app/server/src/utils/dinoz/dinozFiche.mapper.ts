@@ -3,6 +3,7 @@ import { defaultConditionKeyMaps } from '@dinorpg/core/models/conditions/default
 import { DinozFiche, DinozFicheLite, DinozPublicFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { DinozRestInfos } from '@dinorpg/core/models/dinoz/dinozRest.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { DinozCurrentMission } from '@dinorpg/core/models/missions/missionCurrent.js';
@@ -77,7 +78,7 @@ export const toDinozFiche = (
 	},
 	activeDinoz: number,
 	restInfos?: DinozRestInfos | null,
-	currentTournament?: { id: string; levelLimit: number } | null,
+	currentTournament?: { id: string; levelLimit: number; phase?: TournamentPhase } | null,
 	completedClanActionKeys: string[] = []
 ): DinozFiche => {
 	const userForCondition = structuredClone(user);
@@ -145,7 +146,9 @@ export const toDinozFiche = (
 		//missions: dinoz.missions,
 		//concentration: dinoz.concentration,
 		tournament:
-			currentTournament && dinoz.TournamentTeam?.find(team => team.tournamentId === currentTournament.id)
+			currentTournament &&
+			currentTournament.phase !== TournamentPhase.ENDED &&
+			dinoz.TournamentTeam?.find(team => team.tournamentId === currentTournament.id)
 				? { id: currentTournament.id, levelLimit: currentTournament.levelLimit }
 				: null
 		//build: dinoz.build ?? undefined
@@ -225,6 +228,9 @@ export const canLevelUp = (
 	config: Config
 ) => {
 	const maxExperience = getMaxXp(dinoz);
+	if (dinoz.tournament && dinoz.level >= dinoz.tournament.levelLimit) {
+		return false;
+	}
 	return maxExperience > 0 && dinoz.experience >= maxExperience && !isMaxLevel(dinoz, config);
 };
 

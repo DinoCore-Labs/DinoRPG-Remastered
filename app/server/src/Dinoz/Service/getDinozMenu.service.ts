@@ -7,6 +7,7 @@ import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActi
 import { finishReadyClinicOperations, getActiveClinicStatuses } from '../../Clinic/Service/clinicActivity.service.js';
 import { prisma } from '../../prisma.js';
 import { toDinozFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
+import TournamentManager from '../../utils/tournamentManager.js';
 import { getDinozMenuRequest } from '../Controller/getDinozMenu.controller.js';
 import { applyRestIfNeeded } from '../Controller/getRestDinoz.controller.js';
 import { applyUnfreezeIfNeeded } from '../Controller/getUnfreezeDinoz.controller.js';
@@ -77,17 +78,18 @@ export async function getDinozMenu(req: FastifyRequest, reply: FastifyReply) {
 		nbrUpAir: dinoz.nbrUpAir
 	}));
 	const completedClanActionKeys = await getCompletedClanActionKeys(prisma, authedId);
+	const currentTournament = await TournamentManager.getCurrentTournamentState(prisma);
 	const dinozList: DinozFiche[] = [];
 	for (const dinoz of playerData.dinoz) {
 		const fiche = toDinozFiche(
 			playerData,
 			dinoz.id,
 			restInfosByDinozId.get(dinoz.id) ?? null,
-			null,
+			currentTournament,
 			completedClanActionKeys
 		);
 		fiche.actions = await getAvailableActions(
-			dinoz,
+			{ ...dinoz, tournament: fiche.tournament },
 			playerData,
 			{},
 			{

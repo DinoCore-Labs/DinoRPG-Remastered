@@ -1182,6 +1182,9 @@ export default defineComponent({
 			this.$router.push({ name: 'DinozPage', params: { id: dinozId } });
 		},
 		canLevelUp(dinoz: DinozFiche): boolean {
+			if (dinoz.tournament && dinoz.level >= dinoz.tournament.levelLimit) {
+				return false;
+			}
 			return Boolean(dinoz.experience >= dinoz.maxExperience && dinoz.maxExperience > 0);
 		},
 		getBarPercent(actual?: number, max?: number): number {
