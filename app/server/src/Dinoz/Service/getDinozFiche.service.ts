@@ -89,7 +89,7 @@ export async function getDinozFiche(req: FastifyRequest<{ Params: Params }>, rep
 	// Create the answer that will be sent back
 	const completedClanActionKeys = await getCompletedClanActionKeys(prisma, authedId);
 	const ret = toDinozFiche(playerData, dinozId, ficheRest, currentTournament, completedClanActionKeys);
-	ret.actions = await getAvailableActions(myDinoz, playerData);
+	ret.actions = await getAvailableActions({ ...myDinoz, tournament: ret.tournament }, playerData);
 	// Les actions de chantier ne doivent pas être proposées à l'intérieur d'un donjon
 	// ni pendant une concentration (dont la liste d'actions est exclusive).
 	const inExclusiveActivity = ret.actions.some(

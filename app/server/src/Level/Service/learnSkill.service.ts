@@ -1,4 +1,5 @@
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
+import { TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
 import type { LearnSkillData } from '@dinorpg/core/models/skills/learnSkillData.js';
@@ -62,7 +63,11 @@ export async function learnSkillUnlocked(req: LearnSkillReq, _reply: FastifyRepl
 	let canLevelUp = false;
 	const tournament = await TournamentManager.getCurrentTournamentState(prisma);
 	const dinozTournament =
-		tournament && dinozSkills.TournamentTeam?.find(team => team.tournamentId === tournament.id) ? tournament : null;
+		tournament &&
+		tournament.phase !== TournamentPhase.ENDED &&
+		dinozSkills.TournamentTeam?.some(team => team.tournamentId === tournament.id)
+			? tournament
+			: null;
 	canLevelUp = dinozSkills.level < gameConfig.dinoz.maxLevel;
 	if (dinozTournament && dinozSkills.level >= dinozTournament.levelLimit) {
 		throw new ExpectedError('tournamentMaxLevelLimitReached');

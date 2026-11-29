@@ -199,6 +199,7 @@ export async function getAvailableActions(
 		skills: Pick<DinozSkills, 'skillId' | 'state'>[];
 		missions: DinozMissionState[];
 		items: { itemId: number }[];
+		tournament?: { levelLimit: number } | null;
 	},
 	user: UserForConditionCheck,
 	conditionOptions: BuildConditionContextOptions = {},

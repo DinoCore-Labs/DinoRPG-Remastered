@@ -1,8 +1,11 @@
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
+import { TournamentPhase } from '@dinorpg/core/models/dojo/tournament.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
 import gameConfig from '../../config/game.config.js';
+import { prisma } from '../../prisma.js';
+import TournamentManager from '../../utils/tournamentManager.js';
 import { getDinozForLevelUp } from '../Controller/getDinozForLevelUp.controller.js';
 import { getDinozLearnableSkills } from './getDinozLearnableSkills.service.js';
 
@@ -37,12 +40,19 @@ export async function getLearnableAndUnlockableSkills(
 		throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
 	}
 
-	//const tournament = await TournamentManager.getCurrentTournamentState(prisma);
-	//const dinozTournament = await isDinozInTournament(dinozId);
+	const tournament = await TournamentManager.getCurrentTournamentState(prisma);
+	const dinozTournament =
+		tournament &&
+		tournament.phase !== TournamentPhase.ENDED &&
+		dinozSkills.TournamentTeam?.some(team => team.tournamentId === tournament.id)
+			? tournament
+			: null;
 
-	const canLevelUp =
-		/*!tournament || !dinozTournament ||*/ dinozSkills.level <
-		gameConfig.dinoz.maxLevel; /*+ 1 <= tournament.levelLimit*/
+	if (dinozTournament && dinozSkills.level >= dinozTournament.levelLimit) {
+		throw new ExpectedError('tournamentMaxLevelLimitReached');
+	}
+
+	const canLevelUp = dinozSkills.level < gameConfig.dinoz.maxLevel;
 	if (!canLevelUp) {
 		throw new ExpectedError('dinozCannotLvlUp', { params: { id: dinozId } });
 	}
