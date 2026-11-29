@@ -15,7 +15,6 @@
 import { Challenge, parseChallenge } from '@dinorpg/core/models/dojo/challenge.js';
 import {
 	DOJO_FIGHT_COST,
-	DOJO_MAX_DAILY_CHALLENGE,
 	DOJO_OPPONENT_IN_SERIE,
 	DOJO_REPUTATION_CHALLENGE,
 	DOJO_REPUTATION_WIN
@@ -287,20 +286,12 @@ export async function fightChallenge(req: FastifyRequest, reply: FastifyReply) {
 		});
 	});
 
-	// TODO
-
 	// Grant the rewards only once the fight has been paid and recorded
 	const promises = [];
-
-	//TODO
 
 	if (fightArchive.result && user.dojo.DojoOpponents.filter(o => o.achieved).length + 1 === DOJO_OPPONENT_IN_SERIE) {
 		promises.push(addTreasureTicket(userId, 1));
 		promises.push(decrementDailyReset(user.dojo.id));
-	}
-
-	if (challengeWon && user.dojo.DojoChallengeHistory.filter(c => c.achieved).length < DOJO_MAX_DAILY_CHALLENGE) {
-		promises.push(addTreasureTicket(userId, 1));
 	}
 
 	await Promise.all(promises);
