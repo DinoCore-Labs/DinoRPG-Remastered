@@ -11,19 +11,50 @@ import { incrementUserStat } from '../Stats/stats.service.js';
 
 type TournamentPrize = {
 	gold: number;
-	items: number[];
+	items: Array<{ itemId: number; quantity: number }>;
 };
 
 // Keep the same rank thresholds and rewards as the original tournament rules.
 export function getTournamentPrize(rank: number, cashPrice: number): TournamentPrize {
-	if (rank === 1) return { gold: Math.floor(cashPrice * 0.15), items: [Item.TOUFUFU_BABY_RARE, Item.BOX_LEGENDARY] };
-	if (rank === 2) return { gold: Math.floor(cashPrice * 0.1), items: [Item.TOUFUFU_BABY, Item.BOX_LEGENDARY] };
-	if (rank <= 4) return { gold: Math.floor(cashPrice * 0.075), items: [Item.TOUFUFU_BABY, Item.BOX_EPIC] };
-	if (rank <= 8) return { gold: Math.floor(cashPrice * 0.04), items: [Item.BOX_RARE] };
-	if (rank <= 16) return { gold: Math.floor(cashPrice * 0.02), items: [Item.BOX_RARE] };
-	if (rank <= 32) return { gold: Math.floor(cashPrice * 0.01), items: [] };
-	if (rank <= 48) return { gold: Math.floor(cashPrice * 0.0075), items: [] };
-	return { gold: Math.floor(cashPrice * 0.00625), items: [] };
+	if (rank === 1)
+		return {
+			gold: Math.floor(cashPrice * 0.15),
+			items: [
+				{ itemId: Item.TOUFUFU_BABY, quantity: 1 },
+				{ itemId: Item.TOUFUFU_BABY_RARE, quantity: 1 },
+				{ itemId: Item.BOX_LEGENDARY, quantity: 1 },
+				{ itemId: Item.GOLDEN_NAPODINO, quantity: 2 }
+			]
+		};
+	if (rank === 2)
+		return {
+			gold: Math.floor(cashPrice * 0.1),
+			items: [
+				{ itemId: Item.TOUFUFU_BABY, quantity: 1 },
+				{ itemId: Item.TOUFUFU_BABY_RARE, quantity: 1 },
+				{ itemId: Item.GOLDEN_NAPODINO, quantity: 1 }
+			]
+		};
+	if (rank <= 4)
+		return {
+			gold: Math.floor(cashPrice * 0.075),
+			items: [
+				{ itemId: Item.TOUFUFU_BABY, quantity: 1 },
+				{ itemId: Item.GOLDEN_NAPODINO, quantity: 1 }
+			]
+		};
+	if (rank <= 8)
+		return {
+			gold: Math.floor(cashPrice * 0.04),
+			items: [
+				{ itemId: Item.TOUFUFU_BABY, quantity: 1 },
+				{ itemId: Item.GOLDEN_NAPODINO, quantity: 1 }
+			]
+		};
+	if (rank <= 16) return { gold: Math.floor(cashPrice * 0.02), items: [{ itemId: Item.TOUFUFU_BABY, quantity: 1 }] };
+	if (rank <= 32) return { gold: Math.floor(cashPrice * 0.01), items: [{ itemId: Item.TOUFUFU_BABY, quantity: 1 }] };
+	if (rank <= 48) return { gold: Math.floor(cashPrice * 0.0075), items: [{ itemId: Item.TOUFUFU_BABY, quantity: 1 }] };
+	return { gold: Math.floor(cashPrice * 0.00625), items: [{ itemId: Item.TOUFUFU_BABY, quantity: 1 }] };
 }
 
 type GrantTournamentPrizeInput = {
@@ -69,13 +100,13 @@ export async function grantTournamentPrize(
 
 		notificationRewards.push({ rewardType: RewardEnum.GOLD, value: prize.gold });
 
-		for (const itemId of prize.items) {
+		for (const { itemId, quantity } of prize.items) {
 			await tx.userItems.upsert({
 				where: { itemId_userId: { userId, itemId } },
-				create: { userId, itemId, quantity: 1 },
-				update: { quantity: { increment: 1 } }
+				create: { userId, itemId, quantity },
+				update: { quantity: { increment: quantity } }
 			});
-			notificationRewards.push({ rewardType: RewardEnum.ITEM, value: itemId, quantity: 1 });
+			notificationRewards.push({ rewardType: RewardEnum.ITEM, value: itemId, quantity });
 		}
 
 		if (prize.gold !== 0) {
