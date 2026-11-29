@@ -46,7 +46,7 @@ import { removeItemFromDinoz } from '../Inventory/Controller/removeItemFromDinoz
 import { newsService } from '../News/Service/news.service.js';
 import { newNotif } from '../Notification/Service/notification.service.js';
 import { prisma } from '../prisma.js';
-import { addMoney } from '../User/Controller/money.controller.js';
+import { addMoney, addTreasureTicket } from '../User/Controller/money.controller.js';
 import type { FightRules } from '../utils/fight/fight.mapper.js';
 import { grantTournamentPrize } from './tournamentRewards.js';
 
@@ -247,26 +247,26 @@ export class TournamentManager {
 		const PHASE_TOLERANCE_MS = 60_000;
 
 		let phase: TournamentPhase = TournamentPhase.STARTING;
-		if (currentDate >= qualificationStart && currentDate < new Date(qualificationEnd.getTime()))
-			phase = TournamentPhase.QUALIFICATION;
+		if (currentDate >= qualificationStart && currentDate < qualificationEnd) phase = TournamentPhase.QUALIFICATION;
 		else if (currentDate >= new Date(qualificationEnd.getTime() - PHASE_TOLERANCE_MS) && currentDate < finalsStart)
 			phase = TournamentPhase.POOLS;
 		else if (currentDate >= finalsStart && currentDate < finalsEnd) phase = TournamentPhase.FINALS;
 		else if (currentDate >= finalsEnd) phase = TournamentPhase.ENDED;
 
-		const hasFinalBracket =
-			(await prismaClient.tournamentTeam.count({
-				where: { tournamentId: tournament.id, finalSeed: { not: null } }
-			})) > 0;
-		if (hasFinalBracket) {
-			phase = TournamentPhase.FINALS;
-		} else {
-			const hasPools =
+		if (phase !== TournamentPhase.ENDED) {
+			const hasFinalBracket =
 				(await prismaClient.tournamentTeam.count({
-					where: { tournamentId: tournament.id, poolNumber: { not: null } }
+					where: { tournamentId: tournament.id, finalSeed: { not: null } }
 				})) > 0;
-			if (hasPools) {
-				phase = TournamentPhase.POOLS;
+
+			if (hasFinalBracket) {
+				phase = TournamentPhase.FINALS;
+			} else if (phase !== TournamentPhase.FINALS) {
+				const hasPools =
+					(await prismaClient.tournamentTeam.count({
+						where: { tournamentId: tournament.id, poolNumber: { not: null } }
+					})) > 0;
+				if (hasPools) phase = TournamentPhase.POOLS;
 			}
 		}
 
@@ -1324,7 +1324,7 @@ export class TournamentManager {
 		const rankings = await prisma.ranking.findMany({
 			where: {
 				dojo: {
-					gt: 500
+					gt: 1
 				}
 			},
 			select: {
@@ -1348,41 +1348,23 @@ export class TournamentManager {
 			const notifRewards: Array<{ rewardType: RewardEnum; value: unknown; quantity?: number }> = [];
 
 			let totalGold = 0;
+			let treasureTickets = Math.floor(score / 25);
 
-			if (score >= 500) {
-				totalGold += 25000;
+			if (score >= 1000) {
+				totalGold += 50000;
+			}
+			if (score >= 2000) {
+				totalGold += 75000;
 				promises.push(addItemToInventory(userId, Item.BOX_EPIC, 1));
 				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.BOX_EPIC, quantity: 1 });
 			}
-			if (score >= 750) {
-				totalGold += 50000;
-				promises.push(addItemToInventory(userId, Item.VOID_SPHERE, 1));
-				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.VOID_SPHERE, quantity: 1 });
-			}
-			if (score >= 1000) {
-				promises.push(addItemToInventory(userId, Item.TOUFUFU_BABY, 1));
-				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.TOUFUFU_BABY, quantity: 1 });
-			}
-			if (score >= 1200) {
-				totalGold += 75000;
-				promises.push(addItemToInventory(userId, Item.BOX_LEGENDARY, 1));
-				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.BOX_LEGENDARY, quantity: 1 });
-			}
-			if (score >= 1300) {
+			if (score >= 2500) {
+				totalGold += 100000;
 				promises.push(addItemToInventory(userId, Item.GOLDEN_NAPODINO, 1));
-				promises.push(addItemToInventory(userId, Item.TOUFUFU_BABY_RARE, 1));
 				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.GOLDEN_NAPODINO, quantity: 1 });
-				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.TOUFUFU_BABY_RARE, quantity: 1 });
 			}
-			if (score >= 1400) {
-				totalGold += 150000;
-				promises.push(addItemToInventory(userId, Item.GOLDEN_NAPODINO, 1));
-				promises.push(addItemToInventory(userId, Item.TOUFUFU_BABY_RARE, 1));
-				promises.push(addItemToInventory(userId, Item.BOX_LEGENDARY, 1));
-				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.GOLDEN_NAPODINO, quantity: 1 });
-				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.TOUFUFU_BABY_RARE, quantity: 1 });
-				notifRewards.push({ rewardType: RewardEnum.ITEM, value: Item.BOX_LEGENDARY, quantity: 1 });
-			}
+			promises.push(addTreasureTicket(userId, treasureTickets));
+			notifRewards.unshift({ rewardType: RewardEnum.TREASURE_TICKET, value: treasureTickets });
 			promises.push(addMoney(userId, totalGold));
 			notifRewards.unshift({ rewardType: RewardEnum.GOLD, value: totalGold });
 
