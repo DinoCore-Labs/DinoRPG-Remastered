@@ -97,7 +97,8 @@ export async function getDinozMenuRequest(userId: string) {
 							gather: true,
 							name: true
 						}
-					}
+					},
+					TournamentTeam: { select: { tournamentId: true } }
 				}
 			}
 		}
