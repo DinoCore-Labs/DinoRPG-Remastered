@@ -125,6 +125,16 @@ export const elementalMasterMissions: MissionDefinition[] = [
 			},
 			{ type: 'AT', place: PlaceEnum.MARAIS_COLLANT, hidden: false },
 			{
+				type: 'KILL',
+				kill: {
+					place: PlaceEnum.MARAIS_COLLANT,
+					monsterKeys: ['anguil'],
+					count: 3,
+					force: true,
+					displayNameKey: 'missions.elMaster.elmalightning.killeeloz'
+				}
+			},
+			{
 				type: 'ACTION',
 				actionKey: 'study_eeloz',
 				place: PlaceEnum.MARAIS_COLLANT,
