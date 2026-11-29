@@ -37,20 +37,20 @@ async function tidWins(userId: string): Promise<number> {
 describe('Tournament payouts', () => {
 	it('keeps all original prize amounts and rank thresholds', () => {
 		const prizes = [
-			[1, 1500, 2],
-			[2, 1000, 2],
+			[1, 1500, 4],
+			[2, 1000, 3],
 			[3, 750, 2],
 			[4, 750, 2],
-			[5, 400, 1],
-			[8, 400, 1],
+			[5, 400, 2],
+			[8, 400, 2],
 			[9, 200, 1],
 			[16, 200, 1],
-			[17, 100, 0],
-			[32, 100, 0],
-			[33, 75, 0],
-			[48, 75, 0],
-			[49, 62, 0],
-			[64, 62, 0]
+			[17, 100, 1],
+			[32, 100, 1],
+			[33, 75, 1],
+			[48, 75, 1],
+			[49, 62, 1],
+			[64, 62, 1]
 		] as const;
 		for (const [rank, gold, items] of prizes) {
 			expect(getTournamentPrize(rank, 10_000)).toMatchObject({ gold });
@@ -87,6 +87,20 @@ describe('Tournament payouts', () => {
 				})
 			).quantity
 		).toBe(1);
+		expect(
+			(
+				await prisma.userItems.findUniqueOrThrow({
+					where: { itemId_userId: { userId: user.id, itemId: Item.TOUFUFU_BABY } }
+				})
+			).quantity
+		).toBe(1);
+		expect(
+			(
+				await prisma.userItems.findUniqueOrThrow({
+					where: { itemId_userId: { userId: user.id, itemId: Item.GOLDEN_NAPODINO } }
+				})
+			).quantity
+		).toBe(2);
 		const notifs = await prisma.notification.findMany({ where: { userId: user.id } });
 		expect(notifs).toHaveLength(1);
 		const rewards = JSON.parse(notifs[0].content as string) as Array<{ rewardType: RewardEnum }>;
