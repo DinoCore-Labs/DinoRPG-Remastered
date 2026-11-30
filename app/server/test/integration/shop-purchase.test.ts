@@ -4,7 +4,7 @@ import { Item, itemList } from '@dinorpg/core/models/items/itemList.js';
 import { MAGNETITE_SCENARIO_KEY, MagnetiteProgression } from '@dinorpg/core/models/scenarios/data/magnetiteScenario.js';
 import { shopListV2 } from '@dinorpg/core/models/shop/shopListV2.js';
 import type { FastifyInstance } from 'fastify';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { GameLogType } from '../../../prisma/index.js';
 import { prisma } from '../../src/prisma.js';
@@ -1552,4 +1552,195 @@ describe('conditional shop access', () => {
 			expect(inventoryItem.quantity).toBe(1);
 		}
 	);
+});
+
+describe('itinerant merchant sales', () => {
+	const shop = shopListV2.ITINERANT_MERCHANT_MONDAY;
+	const firstIngredient = shop.listItemsSold[0];
+	const secondIngredient = shop.listItemsSold[1];
+	beforeEach(() => {
+		// Freeze the date on a Monday.
+		vi.useFakeTimers({ toFake: ['Date'] });
+		vi.setSystemTime(new Date(2026, 10, 30, 12, 0, 0));
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+	async function createSeller() {
+		const user = await createTestUser({
+			name: 'ItinerantSeller'
+		});
+		const dinoz = await createTestDinoz({
+			userId: user.id,
+			placeId: PlaceEnum.DINOVILLE
+		});
+		await prisma.secret.upsert({
+			where: {
+				key: 'itinerant'
+			},
+			create: {
+				key: 'itinerant',
+				value: String(PlaceEnum.DINOVILLE)
+			},
+			update: {
+				value: String(PlaceEnum.DINOVILLE)
+			}
+		});
+		await prisma.userIngredients.createMany({
+			data: [
+				{
+					userId: user.id,
+					ingredientId: firstIngredient.id,
+					quantity: 18
+				},
+				{
+					userId: user.id,
+					ingredientId: secondIngredient.id,
+					quantity: 2
+				}
+			]
+		});
+		const wallet = await prisma.userWallet.findUniqueOrThrow({
+			where: {
+				userId_type: {
+					userId: user.id,
+					type: 'GOLD'
+				}
+			}
+		});
+		const cookie = createAuthCookie(server, user);
+		const sell = (
+			ingredients: Array<{
+				itemId: number;
+				quantity: number;
+			}>
+		) =>
+			server.inject({
+				method: 'PUT',
+				url: `/api/shop/sellingredient/${dinoz.id}`,
+				headers: { cookie },
+				payload: { ingredients }
+			});
+		const getStock = async (ingredientId: number) => {
+			const ingredient = await prisma.userIngredients.findUniqueOrThrow({
+				where: {
+					ingredientId_userId: {
+						userId: user.id,
+						ingredientId
+					}
+				}
+			});
+			return ingredient.quantity;
+		};
+		const getGold = async () => {
+			const currentWallet = await prisma.userWallet.findUniqueOrThrow({
+				where: {
+					userId_type: {
+						userId: user.id,
+						type: 'GOLD'
+					}
+				}
+			});
+			return currentWallet.amount;
+		};
+		return {
+			user,
+			initialGold: wallet.amount,
+			sell,
+			getStock,
+			getGold
+		};
+	}
+
+	it('sells multiple ingredients and returns the actual earned gold', async () => {
+		const seller = await createSeller();
+		const expectedGold = firstIngredient.price + secondIngredient.price * 2;
+		const response = await seller.sell([
+			{
+				itemId: firstIngredient.id,
+				quantity: 1
+			},
+			{
+				itemId: secondIngredient.id,
+				quantity: 2
+			}
+		]);
+		expect(response.statusCode).toBe(200);
+		expect(response.json()).toEqual({
+			gold: seller.initialGold + expectedGold,
+			soldGold: expectedGold
+		});
+		expect(await seller.getStock(firstIngredient.id)).toBe(17);
+		expect(await seller.getStock(secondIngredient.id)).toBe(0);
+		expect(await seller.getGold()).toBe(seller.initialGold + expectedGold);
+	});
+
+	it('rejects the entire sale when one ingredient exceeds the available stock', async () => {
+		const seller = await createSeller();
+		const response = await seller.sell([
+			{
+				itemId: firstIngredient.id,
+				quantity: 1
+			},
+			{
+				itemId: secondIngredient.id,
+				quantity: 2000
+			}
+		]);
+		expect(response.statusCode).toBe(400);
+		expect(response.json()).toMatchObject({
+			code: 'notEnoughIngredients'
+		});
+		expect(await seller.getStock(firstIngredient.id)).toBe(18);
+		expect(await seller.getStock(secondIngredient.id)).toBe(2);
+		expect(await seller.getGold()).toBe(seller.initialGold);
+	});
+
+	it('rejects duplicate ingredient entries exceeding the available stock', async () => {
+		const seller = await createSeller();
+		const response = await seller.sell([
+			{
+				itemId: secondIngredient.id,
+				quantity: 2
+			},
+			{
+				itemId: secondIngredient.id,
+				quantity: 1
+			}
+		]);
+		expect(response.statusCode).toBe(400);
+		expect(response.json()).toMatchObject({
+			code: 'notEnoughIngredients'
+		});
+		expect(await seller.getStock(secondIngredient.id)).toBe(2);
+		expect(await seller.getGold()).toBe(seller.initialGold);
+	});
+
+	it('prevents concurrent sales from selling the same ingredients twice', async () => {
+		const seller = await createSeller();
+		const ingredients = [
+			{
+				itemId: secondIngredient.id,
+				quantity: 2
+			}
+		];
+		const responses = await Promise.all([seller.sell(ingredients), seller.sell(ingredients)]);
+		expect(responses.filter(response => response.statusCode === 200)).toHaveLength(1);
+		expect(responses.filter(response => response.statusCode === 400)).toHaveLength(1);
+		expect(await seller.getStock(secondIngredient.id)).toBe(0);
+		expect(await seller.getGold()).toBe(seller.initialGold + secondIngredient.price * 2);
+	});
+
+	it.each([0, -1, 1.5])('rejects invalid ingredient quantity %s', async quantity => {
+		const seller = await createSeller();
+		const response = await seller.sell([
+			{
+				itemId: secondIngredient.id,
+				quantity
+			}
+		]);
+		expect(response.statusCode).toBe(400);
+		expect(await seller.getStock(secondIngredient.id)).toBe(2);
+		expect(await seller.getGold()).toBe(seller.initialGold);
+	});
 });

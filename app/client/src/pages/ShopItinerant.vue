@@ -66,13 +66,13 @@
 							<DZInput
 								type="number"
 								min="0"
-								:max="ingredient.quantity"
+								step="1"
+								:max="ingredient.quantity ?? 0"
 								v-model="inputValuesById[ingredient.ingredientId]"
-								@input="liveGold()"
-								:disabled="(ingredient.quantity ?? 0) === 0"
+								:aria-invalid="isInvalidQuantity(ingredient)"
+								:disabled="isSelling || (ingredient.quantity ?? 0) === 0"
 							/>
 						</td>
-
 						<template #content>
 							<h1 v-html="formatContent($t(`ingredients.name.${ingredientNameList[ingredient.ingredientId]}`))" />
 							<p v-html="formatContent($t(`ingredients.description.${ingredientNameList[ingredient.ingredientId]}`))" />
@@ -86,16 +86,26 @@
 			</table>
 		</div>
 		<div v-if="ingredientList.length !== 0" class="sell">
-			<DZButton :disabled="!hasIngredientsInStock" @click="toggleSelectAll()">
+			<DZButton :disabled="isSelling || !hasIngredientsInStock" @click="toggleSelectAll()">
 				{{ isAllSelected ? $t('common.deselectAll') : $t('common.selectAll') }}
 			</DZButton>
-			<DZButton
-				:disabled="totalSell === 0"
-				v-html="
-					formatContent(totalSell > 0 ? $t('shop.item.sell', { sell: totalSell, gold: totalSell }) : $t('common.sell'))
-				"
-				@click="sellIngredientPopinConfirmChoice()"
-			/>
+			<DZButton :disabled="!canSell" @click="sellIngredientPopinConfirmChoice()">
+				<span
+					v-html="
+						formatContent(
+							totalSell > 0
+								? $t('shop.item.sell', {
+										sell: totalSell,
+										gold: totalSell
+									})
+								: $t('common.sell')
+						)
+					"
+				/>
+			</DZButton>
+			<p v-if="hasInvalidQuantities" class="sellError" role="alert">
+				{{ $t('toast.wrongQuantity') }}
+			</p>
 		</div>
 	</div>
 </template>
@@ -128,98 +138,135 @@ export default defineComponent({
 			itinerantShopNameList: itinerantShopNameList,
 			ingredientNameList: ingredientNameList,
 			ingredientList: [] as Array<IngredientFiche>,
-			inputValuesById: {} as Record<number, number>,
+			inputValuesById: {} as Record<number, number | string | null>,
 			itinerantId: undefined as number | undefined,
-			totalSell: 0 as number
+			isSelling: false
 		};
 	},
 	methods: {
+		isInvalidQuantity(ingredient: IngredientFiche): boolean {
+			const quantity = this.inputValuesById[ingredient.ingredientId] ?? 0;
+			const stock = ingredient.quantity ?? 0;
+			return typeof quantity !== 'number' || !Number.isSafeInteger(quantity) || quantity < 0 || quantity > stock;
+		},
 		async sellIngredientPopinConfirmChoice(): Promise<void> {
-			const res = await this.$confirm({
-				message: this.$t('popup.confirm'),
-				header: this.$t('popup.attention'),
-				acceptLabel: this.$t('popup.accept'),
-				rejectLabel: this.$t('popup.reject'),
-				icon: 'pi pi-trash'
-			});
-			const currentDinozId = this.dinozStore.currentDinozId;
-			if (typeof currentDinozId !== 'number') {
-				this.$toast.open({
-					message: this.$t(`toast.missingData`),
-					type: 'error'
+			if (!this.canSell) return;
+			this.isSelling = true;
+			try {
+				const res = await this.$confirm({
+					message: this.$t('popup.confirm'),
+					header: this.$t('popup.attention'),
+					acceptLabel: this.$t('popup.accept'),
+					rejectLabel: this.$t('popup.reject'),
+					icon: 'pi pi-trash'
 				});
-				return;
-			}
-			const sellingItems = this.ingredientList
-				.map(ing => ({ itemId: ing.ingredientId, quantity: this.inputValuesById[ing.ingredientId] ?? 0 }))
-				.filter(i => i.quantity > 0)
-				.filter(i => (this.ingredientList.find(a => a.ingredientId === i.itemId)?.quantity ?? 0) >= i.quantity);
-			if (sellingItems.length < 1) {
-				this.$toast.open({
-					message: this.$t(`toast.needIngredientToSell`),
-					type: 'error'
-				});
-				return;
-			}
-			if (res) {
-				try {
-					const gold = await ShopService.sellIngredient(currentDinozId, sellingItems);
-					this.ingredientList = await ShopService.getIngredientsFromIngredientsShop(currentDinozId);
-					this.inputValuesById = Object.fromEntries(this.ingredientList.map(i => [i.ingredientId, 0]));
-					const message = this.$t(`toast.ingredientSold`, { value: this.totalSell });
+				if (!res) return;
+				const currentDinozId = this.dinozStore.currentDinozId;
+				if (typeof currentDinozId !== 'number') {
 					this.$toast.open({
-						message: formatText(message),
-						type: 'info'
+						message: this.$t('toast.missingData'),
+						type: 'error'
 					});
-					this.playerStore.setGold(gold.gold);
-					this.totalSell = 0;
-				} catch (err) {
-					errorHandler.handle(err, this.$toast);
 					return;
 				}
+				// Validate the entire selection again after confirmation.
+				if (this.hasInvalidQuantities) {
+					this.$toast.open({
+						message: this.$t('toast.wrongQuantity'),
+						type: 'error'
+					});
+					return;
+				}
+				const sellingItems = this.sellingItems;
+				if (sellingItems.length === 0) {
+					this.$toast.open({
+						message: this.$t('toast.needIngredientToSell'),
+						type: 'error'
+					});
+					return;
+				}
+				const result = await ShopService.sellIngredient(currentDinozId, sellingItems);
+				this.playerStore.setGold(result.gold);
+				// Use the amount actually credited by the server.
+				this.$toast.open({
+					message: formatText(
+						this.$t('toast.ingredientSold', {
+							value: result.soldGold
+						})
+					),
+					type: 'info'
+				});
+				// Update the local inventory immediately.
+				for (const sold of sellingItems) {
+					const ingredient = this.ingredientList.find(ing => ing.ingredientId === sold.itemId);
+
+					if (ingredient) {
+						ingredient.quantity = Math.max(0, (ingredient.quantity ?? 0) - sold.quantity);
+					}
+				}
+				this.inputValuesById = Object.fromEntries(this.ingredientList.map(i => [i.ingredientId, 0]));
+				// Synchronize with the server inventory.
+				this.ingredientList = await ShopService.getIngredientsFromIngredientsShop(currentDinozId);
+				this.inputValuesById = Object.fromEntries(this.ingredientList.map(i => [i.ingredientId, 0]));
+			} catch (err) {
+				errorHandler.handle(err, this.$toast);
+			} finally {
+				this.isSelling = false;
 			}
-		},
-		liveGold() {
-			this.totalSell = this.ingredientList.reduce((sum, ing) => {
-				const qty = Number(this.inputValuesById[ing.ingredientId] ?? 0);
-				return sum + (ing.price ?? 0) * qty;
-			}, 0);
 		},
 		toggleIngredient(ingredient: IngredientFiche): void {
+			if (this.isSelling) return;
 			const stock = ingredient.quantity ?? 0;
 			if (stock <= 0) return;
-			const current = Number(this.inputValuesById[ingredient.ingredientId] ?? 0);
-			if (current === stock) {
-				this.inputValuesById[ingredient.ingredientId] = 0;
-			} else {
-				this.inputValuesById[ingredient.ingredientId] = stock;
-			}
-			this.liveGold();
+			const current = this.inputValuesById[ingredient.ingredientId] ?? 0;
+			this.inputValuesById[ingredient.ingredientId] = current === stock ? 0 : stock;
 		},
 		toggleSelectAll(): void {
-			if (this.isAllSelected) {
-				for (const ing of this.ingredientList) {
-					this.inputValuesById[ing.ingredientId] = 0;
-				}
-			} else {
-				for (const ing of this.ingredientList) {
-					this.inputValuesById[ing.ingredientId] = ing.quantity ?? 0;
-				}
+			if (this.isSelling) return;
+			const deselect = this.isAllSelected;
+			for (const ingredient of this.ingredientList) {
+				this.inputValuesById[ingredient.ingredientId] = deselect ? 0 : (ingredient.quantity ?? 0);
 			}
-			this.liveGold();
 		}
 	},
 	computed: {
+		hasInvalidQuantities(): boolean {
+			return this.ingredientList.some(ingredient => this.isInvalidQuantity(ingredient));
+		},
+		sellingItems(): Array<{ itemId: number; quantity: number }> {
+			// Reject the entire selection if one quantity is invalid.
+			if (this.hasInvalidQuantities) return [];
+
+			return this.ingredientList
+				.map(ingredient => ({
+					itemId: ingredient.ingredientId,
+					quantity: Number(this.inputValuesById[ingredient.ingredientId] ?? 0)
+				}))
+				.filter(ingredient => ingredient.quantity > 0);
+		},
+		totalSell(): number {
+			if (this.hasInvalidQuantities) return 0;
+
+			return this.ingredientList.reduce((sum, ingredient) => {
+				const quantity = Number(this.inputValuesById[ingredient.ingredientId] ?? 0);
+
+				return sum + ingredient.price * quantity;
+			}, 0);
+		},
+		canSell(): boolean {
+			return !this.isSelling && !this.hasInvalidQuantities && this.sellingItems.length > 0 && this.totalSell > 0;
+		},
 		hasIngredientsInStock(): boolean {
 			return this.availableIngredients.length > 0;
 		},
 		availableIngredients(): IngredientFiche[] {
-			return this.ingredientList.filter(ing => (ing.quantity ?? 0) > 0);
+			return this.ingredientList.filter(ingredient => (ingredient.quantity ?? 0) > 0);
 		},
 		isAllSelected(): boolean {
 			if (this.availableIngredients.length === 0) return false;
+
 			return this.availableIngredients.every(
-				ing => Number(this.inputValuesById[ing.ingredientId] ?? 0) === (ing.quantity ?? 0)
+				ingredient => this.inputValuesById[ingredient.ingredientId] === (ingredient.quantity ?? 0)
 			);
 		}
 	},
@@ -384,6 +431,19 @@ export default defineComponent({
 		margin-top: 20px;
 		gap: 10px;
 		flex-wrap: wrap;
+	}
+	.sellError {
+		flex-basis: 100%;
+		margin: 0;
+		text-align: center;
+		color: #9a4029;
+		font-weight: bold;
+		font-size: 10pt;
+	}
+	:deep(input[aria-invalid='true']) {
+		outline: 2px solid #b3261e;
+		outline-offset: 1px;
+		color: #fff;
 	}
 }
 </style>

@@ -24,8 +24,8 @@ export const ShopService = {
 	getIngredientsFromIngredientsShop(dinozId: number): Promise<IngredientFiche[]> {
 		return api.get<IngredientFiche[]>(`/shop/getitinerantshop/${dinozId}`);
 	},
-	sellIngredient(dinozId: number, ingredients: ShopDTO[]): Promise<{ gold: number }> {
-		return api.put<{ gold: number }>(`/shop/sellingredient/${dinozId}`, {
+	sellIngredient(dinozId: number, ingredients: ShopDTO[]): Promise<{ gold: number; soldGold: number }> {
+		return api.put<{ gold: number; soldGold: number }>(`/shop/sellingredient/${dinozId}`, {
 			ingredients
 		});
 	}

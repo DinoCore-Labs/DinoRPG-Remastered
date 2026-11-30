@@ -61,7 +61,7 @@ export async function getIngredientsFromItinerantShop(
 		return {
 			name: ingredientReference.name,
 			ingredientId: ingredientReference.ingredientId,
-			price: ingredientReference.price,
+			price: ingBuy.price,
 			quantity: ingredientPlayer ? ingredientPlayer.quantity : 0,
 			maxQuantity: ingredientReference.maxQuantity
 		};
