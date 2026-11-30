@@ -97,13 +97,11 @@ export enum Item {
 	ROCKY_EGG = 72,
 	ROCKY_EGG_RARE = 73,
 	PTEROZ_EGG = 74,
-	PTEROZ_EGG_RARE = 75,
 	NUAGOZ_EGG = 76,
 	NUAGOZ_EGG_RARE = 77,
 	SIRAIN_EGG = 78,
 	SIRAIN_EGG_RARE = 79,
 	HIPPOCLAMP_EGG = 80,
-	HIPPOCLAMP_EGG_RARE = 81,
 	GORILLOZ_EGG = 82,
 	GORILLOZ_EGG_RARE = 83,
 	WANWAN_EGG = 84,
@@ -119,7 +117,6 @@ export enum Item {
 	MAHAMUTI_EGG = 94,
 	RARE_MAHAMUTI_EGG = 95,
 	SOUFFLET_EGG = 96,
-	SOUFFLET_EGG_RARE = 97,
 	TOUFUFU_BABY = 98,
 	TOUFUFU_BABY_RARE = 99,
 	QUETZU_EGG = 100,
@@ -129,7 +126,6 @@ export enum Item {
 	SMOG_EGG_CHRISTMAS_BLUE = 104,
 	SMOG_EGG_CHRISTMAS_GREEN = 105,
 	TRICERAGNON_BABY = 106,
-	TRICERAGNON_EGG_BABY = 107,
 	AMNESIC_RICE = 108,
 	TIK_BRACELET = 109,
 	MAGIC_STAR = 110,
@@ -255,13 +251,11 @@ export const itemNames = [
 	'ROCKY_EGG',
 	'ROCKY_EGG_RARE',
 	'PTEROZ_EGG',
-	'PTEROZ_EGG_RARE',
 	'NUAGOZ_EGG',
 	'NUAGOZ_EGG_RARE',
 	'SIRAIN_EGG',
 	'SIRAIN_EGG_RARE',
 	'HIPPOCLAMP_EGG',
-	'HIPPOCLAMP_EGG_RARE',
 	'GORILLOZ_EGG',
 	'GORILLOZ_EGG_RARE',
 	'WANWAN_EGG',
@@ -277,7 +271,6 @@ export const itemNames = [
 	'MAHAMUTI_EGG',
 	'RARE_MAHAMUTI_EGG',
 	'SOUFFLET_EGG',
-	'SOUFFLET_EGG_RARE',
 	'TOUFUFU_BABY',
 	'TOUFUFU_BABY_RARE',
 	'QUETZU_EGG',
@@ -288,7 +281,6 @@ export const itemNames = [
 	'SMOG_EGG_CHRISTMAS_BLUE',
 	'SMOG_EGG_CHRISTMAS_GREEN',
 	'TRICERAGNON_BABY',
-	'TRICERAGNON_EGG_BABY',
 	'AMNESIC_RICE',
 	'TIK_BRACELET',
 	'MAGIC_STAR',
@@ -1549,23 +1541,6 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		price: 16000,
 		display: 'ptero'
 	},
-	// Rare Pteroz Egg
-	[Item.PTEROZ_EGG_RARE]: {
-		itemId: 75,
-		name: 'pteroz_egg_rare',
-		canBeEquipped: false,
-		canBeUsedNow: true,
-		itemType: ItemType.CLASSIC,
-		isRare: true,
-		effect: {
-			category: ItemEffect.EGG,
-			race: RaceEnum.PTEROZ
-		},
-		sellable: true,
-		maxQuantity: 10,
-		price: 30000,
-		display: 'ptero2'
-	},
 	// Nuagoz Egg
 	[Item.NUAGOZ_EGG]: {
 		itemId: 76,
@@ -1650,23 +1625,6 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		maxQuantity: 10,
 		price: 22000,
 		display: 'hippo'
-	},
-	// Rare Hippoclamp Egg
-	[Item.HIPPOCLAMP_EGG_RARE]: {
-		itemId: 81,
-		name: 'hippoclamp_egg_rare',
-		canBeEquipped: false,
-		canBeUsedNow: true,
-		itemType: ItemType.CLASSIC,
-		isRare: true,
-		effect: {
-			category: ItemEffect.EGG,
-			race: RaceEnum.HIPPOCLAMP
-		},
-		sellable: true,
-		maxQuantity: 10, // TODO double check
-		price: 30000, // TODO double check
-		display: 'hippo2'
 	},
 	// Gorilloz Egg
 	[Item.GORILLOZ_EGG]: {
@@ -1923,23 +1881,6 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		price: 30000,
 		display: 'soufle'
 	},
-	// Rare Soufflet Egg
-	[Item.SOUFFLET_EGG_RARE]: {
-		itemId: 97,
-		name: 'soufflet_egg_rare',
-		canBeEquipped: false,
-		canBeUsedNow: true,
-		itemType: ItemType.CLASSIC,
-		isRare: true,
-		effect: {
-			category: ItemEffect.EGG,
-			race: RaceEnum.SOUFFLET
-		},
-		sellable: true,
-		maxQuantity: 10,
-		price: 30000, // TODO double check
-		display: 'soufle2'
-	},
 	// Toufufu Baby
 	[Item.TOUFUFU_BABY]: {
 		itemId: 98,
@@ -2109,23 +2050,6 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		maxQuantity: 10,
 		price: 30000,
 		display: 'triceg'
-	},
-	// Rare Triceragnon Baby
-	[Item.TRICERAGNON_EGG_BABY]: {
-		itemId: 107,
-		name: 'triceragnon_baby_rare',
-		canBeEquipped: false,
-		canBeUsedNow: true,
-		itemType: ItemType.CLASSIC,
-		isRare: true,
-		effect: {
-			category: ItemEffect.EGG,
-			race: RaceEnum.TRICERAGNON
-		},
-		sellable: true,
-		maxQuantity: 10, // TODO double check
-		price: 30000, // TODO double check
-		display: 'triceg2'
 	},
 	// Amnesic Rice
 	[Item.AMNESIC_RICE]: {

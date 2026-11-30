@@ -277,17 +277,11 @@ async function hatchEgg(item: ItemFiche, authed: Pick<User, 'id'>) {
 		case itemList[Item.ROCKY_EGG_RARE].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '1', '0', '0');
 			break;
-		case itemList[Item.PTEROZ_EGG_RARE].itemId:
-			randomDisplay = generateDinozDisplay(raceList[race], '1', '1', '0');
-			break;
 		case itemList[Item.NUAGOZ_EGG_RARE].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '1', '0', '0');
 			break;
 		case itemList[Item.SIRAIN_EGG_RARE].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], getRandomNumber(0, 5) === 0 ? '1' : '0', '1', '0');
-			break;
-		case itemList[Item.HIPPOCLAMP_EGG_RARE].itemId:
-			randomDisplay = generateDinozDisplay(raceList[race], '1', '1', '0');
 			break;
 		case itemList[Item.GORILLOZ_EGG_RARE].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '1', '1', '0');
@@ -313,7 +307,7 @@ async function hatchEgg(item: ItemFiche, authed: Pick<User, 'id'>) {
 		case itemList[Item.RARE_MAHAMUTI_EGG].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '1', '1', '0');
 			break;
-		case itemList[Item.SOUFFLET_EGG_RARE].itemId:
+		case itemList[Item.SOUFFLET_EGG].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '1', '1', '0');
 			break;
 		case itemList[Item.TOUFUFU_BABY_RARE].itemId:
@@ -337,7 +331,7 @@ async function hatchEgg(item: ItemFiche, authed: Pick<User, 'id'>) {
 		case itemList[Item.SMOG_EGG_CHRISTMAS_GREEN].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '1', '3', '0');
 			break;
-		case itemList[Item.TRICERAGNON_EGG_BABY].itemId:
+		case itemList[Item.TRICERAGNON_BABY].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '1', '1', '0');
 			break;
 		case itemList[Item.CHRISTMAS_EGG].itemId:
