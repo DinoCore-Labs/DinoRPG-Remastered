@@ -87,13 +87,11 @@ export const itemNameList: Record<number, string> = {
 	72: 'rocky_egg',
 	73: 'rocky_egg_rare', // x
 	74: 'pteroz_egg',
-	75: 'pteroz_egg_rare',
 	76: 'nuagoz_egg',
 	77: 'nuagoz_egg_rare', // x
 	78: 'sirain_egg',
 	79: 'sirain_egg_rare', // x
 	80: 'hippoclamp_egg',
-	81: 'hippoclamp_egg_rare',
 	82: 'gorilloz_egg',
 	83: 'gorilloz_egg_rare', // x
 	84: 'wanwan_egg',
@@ -109,7 +107,6 @@ export const itemNameList: Record<number, string> = {
 	94: 'mahamuti_egg', // x
 	95: 'mahamuti_egg_rare', // x
 	96: 'souffet_egg', // x
-	97: 'soufflet_egg_rare', // x
 	98: 'toufufu_baby', // x
 	99: 'toufufu_baby_rare', // x
 	100: 'quetzu_egg', // x
@@ -119,7 +116,6 @@ export const itemNameList: Record<number, string> = {
 	104: 'smog_egg_christmas_blue', // x
 	105: 'smog_egg_christmas_green', // x
 	106: 'triceragnon_baby', // x
-	107: 'triceragnon_baby_rare', // x
 	108: 'amnesic_rice', // x
 	109: 'tik_bracelet', // x
 	110: 'magic_star', // x
