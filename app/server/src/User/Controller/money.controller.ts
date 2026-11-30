@@ -32,8 +32,8 @@ export async function addMoney(userId: string, money: number) {
 	return wallet;
 }
 
-export async function addTreasureTicket(userId: string, money: number) {
-	return prisma.userWallet.upsert({
+export async function addTreasureTicketTx(tx: Prisma.TransactionClient, userId: string, money: number) {
+	return tx.userWallet.upsert({
 		where: {
 			userId_type: {
 				userId,
@@ -51,6 +51,10 @@ export async function addTreasureTicket(userId: string, money: number) {
 			amount: money
 		}
 	});
+}
+
+export async function addTreasureTicket(userId: string, money: number) {
+	return addTreasureTicketTx(prisma, userId, money);
 }
 
 export async function removeMoneyTx(tx: Prisma.TransactionClient, userId: string, money: number) {

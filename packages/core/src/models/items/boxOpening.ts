@@ -11,6 +11,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { RewardEnum } from '../enums/Parser.js';
 import { ItemFiche } from './itemFiche.js';
 
 export interface BoxOpening {
@@ -18,11 +19,17 @@ export interface BoxOpening {
 	items: ItemProbability[];
 }
 
-export interface ItemProbability {
-	item: ItemFiche;
+export type ItemProbability = {
 	odds: number;
 	quantity: number;
-}
+} & (
+	| {
+			item: ItemFiche;
+	  }
+	| {
+			rewardType: RewardEnum.TREASURE_TICKET;
+	  }
+);
 
 export enum BoxType {
 	COMMON = 'box_common',
