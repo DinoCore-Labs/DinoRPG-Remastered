@@ -4,13 +4,11 @@ import { shopListV2 } from '@dinorpg/core/models/shop/shopListV2.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyRequest } from 'fastify';
 
-import { GameLogType } from '../../../../prisma/index.js';
+import { GameLogType, MoneyType } from '../../../../prisma/index.js';
 import { getDinozFromItinerantShop } from '../../Dinoz/Controller/getDinozFromItinerantShop.controller.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
-import { decreaseIngredientQuantity } from '../../Inventory/Controller/addIngredient.controller.js';
-import { getUserIngredientDataRequest } from '../../Inventory/Controller/getUserIngredient.controller.js';
 import { getSpecificSecret } from '../../jobs/controller/getSpecificSecret.js';
-import { addMoney } from '../../User/Controller/money.controller.js';
+import { prisma } from '../../prisma.js';
 import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
 import { checkCondition } from '../../utils/conditions/checkCondition.js';
 
@@ -29,8 +27,8 @@ const normalizeIngredientsToSell = (ingredients: SellIngredientBody['ingredients
 	const quantitiesByItemId = new Map<number, number>();
 	for (const ingredient of ingredients) {
 		if (
-			!Number.isInteger(ingredient.itemId) ||
-			!Number.isInteger(ingredient.quantity) ||
+			!Number.isSafeInteger(ingredient.itemId) ||
+			!Number.isSafeInteger(ingredient.quantity) ||
 			ingredient.itemId <= 0 ||
 			ingredient.quantity <= 0
 		) {
@@ -50,92 +48,129 @@ const normalizeIngredientsToSell = (ingredients: SellIngredientBody['ingredients
 };
 
 export async function sellIngredient(
-	req: FastifyRequest<{ Params: DinozParams; Body: SellIngredientBody }>
-): Promise<{ gold: number }> {
+	req: FastifyRequest<{
+		Params: DinozParams;
+		Body: SellIngredientBody;
+	}>
+): Promise<{ gold: number; soldGold: number }> {
 	const authed = req.user;
-
 	const dinozId = Number(req.params.dinozId);
 	const ingredients = normalizeIngredientsToSell(req.body.ingredients);
-
-	const playerIngredients = await getUserIngredientDataRequest(authed.id);
-	if (!playerIngredients) {
-		throw new ExpectedError(`Player ${authed.id} doesn't exist.`);
+	if (ingredients.length === 0) {
+		throw new ExpectedError('needIngredientToSell');
 	}
-
-	// Lock negative / zero quantities
-	if (ingredients.some(i => i.quantity <= 0)) {
-		throw new ExpectedError('wrongQuantity');
-	}
-
 	const player = await getDinozFromItinerantShop(dinozId, authed.id);
 	if (!player) {
 		throw new ExpectedError(`Player ${authed.id} doesn't exist`);
 	}
-
 	const itinerant = await getSpecificSecret('itinerant');
-	if (!itinerant) throw new ExpectedError(`No itinerant merchant place found.`);
-
+	if (!itinerant) {
+		throw new ExpectedError('No itinerant merchant place found.');
+	}
 	const conditionContext = buildConditionContext(player, dinozId, defaultConditionKeyMaps);
-
 	const itinerantShop = Object.values(shopListV2)
 		.filter(shop => shop.type === ShopType.ITINERANT)
 		.find(shop => checkCondition(shop.condition, conditionContext));
-
-	if (!itinerantShop || !player.dinoz.some(d => d.placeId === Number(itinerant.value))) {
-		throw new ExpectedError(`This dinoz cannot access itinerant shop`);
+	if (!itinerantShop || !player.dinoz.some(dinoz => dinoz.placeId === Number(itinerant.value))) {
+		throw new ExpectedError('This dinoz cannot access itinerant shop');
 	}
-
 	if (itinerantShop.type !== ShopType.ITINERANT) {
-		throw new ExpectedError(`Wrong shop returned`);
+		throw new ExpectedError('Wrong shop returned');
 	}
-
-	// Validate all ingredients + map
-	const mappedIngredient = ingredients.map(i => {
-		const playerQuantity = player.ingredients.find(ing => ing.ingredientId === i.itemId);
-		const itemToMap = itinerantShop.listItemsSold.find(a => a.id === i.itemId);
-
-		if (!playerQuantity || !itemToMap) {
-			throw new ExpectedError(`Player doesn't have this item in stock.`);
+	/*
+	 * Validate every ingredient before modifying
+	 * the inventory or the player's wallet.
+	 */
+	const soldIngredients = ingredients.map(ingredient => {
+		const playerIngredient = player.ingredients.find(ing => ing.ingredientId === ingredient.itemId);
+		const shopIngredient = itinerantShop.listItemsSold.find(ing => ing.id === ingredient.itemId);
+		if (!shopIngredient) {
+			throw new ExpectedError('wrongQuantity');
 		}
-
+		if (!playerIngredient || playerIngredient.quantity < ingredient.quantity) {
+			throw new ExpectedError('notEnoughIngredients');
+		}
+		if (!Number.isSafeInteger(shopIngredient.price) || shopIngredient.price <= 0) {
+			throw new ExpectedError('wrongQuantity');
+		}
+		const totalGold = shopIngredient.price * ingredient.quantity;
+		if (!Number.isSafeInteger(totalGold)) {
+			throw new ExpectedError('wrongQuantity');
+		}
 		return {
-			...itemToMap,
-			quantity: i.quantity,
-			playerQuantity: playerQuantity.quantity
+			ingredientId: ingredient.itemId,
+			quantity: ingredient.quantity,
+			unitPrice: shopIngredient.price,
+			totalGold
 		};
 	});
-
-	let gold = 0;
-
-	const soldIngredients: Array<{
-		ingredientId: number;
-		quantity: number;
-		unitPrice: number;
-		totalGold: number;
-	}> = [];
-
-	for (const ingre of mappedIngredient) {
-		if (!ingre.id || !ingre.price) throw new ExpectedError(`Undefined ingredient`);
-		if (ingre.playerQuantity - ingre.quantity < 0) {
-			throw new ExpectedError(`You cannot have less than 0 of this item.`);
-		}
-
-		const totalGold = ingre.price * ingre.quantity;
-
-		gold += totalGold;
-
-		soldIngredients.push({
-			ingredientId: ingre.id,
-			quantity: ingre.quantity,
-			unitPrice: ingre.price,
-			totalGold
-		});
-
-		await decreaseIngredientQuantity(authed.id, ingre.id, ingre.quantity);
+	/*
+	 * Use a consistent update order to reduce
+	 * the risk of concurrent transaction deadlocks.
+	 */
+	soldIngredients.sort((a, b) => a.ingredientId - b.ingredientId);
+	const gold = soldIngredients.reduce((sum, ingredient) => sum + ingredient.totalGold, 0);
+	if (!Number.isSafeInteger(gold) || gold <= 0) {
+		throw new ExpectedError('wrongQuantity');
 	}
-
-	const updated = await addMoney(authed.id, gold);
-
+	/*
+	 * Atomic sale:
+	 * - Remove every ingredient.
+	 * - Credit the player's gold wallet.
+	 * - Roll back everything if one operation fails.
+	 */
+	const updatedWallet = await prisma.$transaction(async tx => {
+		for (const ingredient of soldIngredients) {
+			const updatedIngredient = await tx.userIngredients.updateMany({
+				where: {
+					userId: authed.id,
+					ingredientId: ingredient.ingredientId,
+					quantity: {
+						gte: ingredient.quantity
+					}
+				},
+				data: {
+					quantity: {
+						decrement: ingredient.quantity
+					}
+				}
+			});
+			if (updatedIngredient.count !== 1) {
+				throw new ExpectedError('notEnoughIngredients');
+			}
+		}
+		return tx.userWallet.update({
+			where: {
+				userId_type: {
+					userId: authed.id,
+					type: MoneyType.GOLD
+				}
+			},
+			data: {
+				amount: {
+					increment: gold
+				}
+			}
+		});
+	});
+	/*
+	 * Game logs must only be generated after
+	 * the transaction has successfully committed.
+	 */
+	safeCreateGameLog(
+		{
+			type: GameLogType.GoldWon,
+			userId: authed.id,
+			values: [String(gold)],
+			metadata: {
+				amount: gold,
+				wallet: MoneyType.GOLD,
+				previousAmount: updatedWallet.amount - gold,
+				newAmount: updatedWallet.amount
+			}
+		},
+		req.log
+	);
 	for (const sold of soldIngredients) {
 		safeCreateGameLog(
 			{
@@ -155,7 +190,6 @@ export async function sellIngredient(
 			req.log
 		);
 	}
-
 	req.log.info(
 		{
 			category: 'economy',
@@ -169,5 +203,8 @@ export async function sellIngredient(
 		},
 		'Ingredients sold to itinerant merchant'
 	);
-	return { gold: updated.amount };
+	return {
+		gold: updatedWallet.amount,
+		soldGold: gold
+	};
 }
