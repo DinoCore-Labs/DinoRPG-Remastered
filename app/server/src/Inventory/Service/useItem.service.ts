@@ -316,9 +316,6 @@ async function hatchEgg(item: ItemFiche, authed: Pick<User, 'id'>) {
 		case itemList[Item.SMOG_EGG].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], getRandomNumber(0, 2) === 0 ? '1' : '0', '0', '0');
 			break;
-		case itemList[Item.SMOG_EGG_RARE].itemId:
-			randomDisplay = generateDinozDisplay(raceList[race], '0', '2', '0');
-			break;
 		case itemList[Item.SMOG_EGG_ANNIVERSARY].itemId:
 			randomDisplay = generateDinozDisplay(raceList[race], '0', '2', '0');
 			break;
