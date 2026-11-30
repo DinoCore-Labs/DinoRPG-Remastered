@@ -948,6 +948,10 @@ export async function generateMonsterList(
 	}
 	const missionKillMonsterKeys = new Set(missionKillGoal?.kill.monsterKeys ?? []);
 	const missionKillForce = Boolean(missionKillGoal?.kill.force);
+	// A forced mission may override a monster's natural spawn zone
+	// only when the mission explicitly defines a location.
+	const missionKillAllowsOutsideZone =
+		missionKillForce && (missionKillGoal?.kill.place != null || missionKillGoal?.kill.zone != null);
 	const MISSION_MONSTER_ODDS_MULTIPLIER = 1.5;
 	function isLeaderMissionMonster(monster: MonsterFiche): boolean {
 		const monsterKey = getMonsterKeyById(monster.id);
@@ -956,19 +960,26 @@ export async function generateMonsterList(
 	const activeEventNames = new Set(activeEvents.map(event => event.event));
 	const availableMonsters = Object.values(monsterList).filter(monster => {
 		// MT dungeons have their own canonical XML monster roster.
-		if (dungeonRoster !== null) return dungeonRoster.has(getMonsterKeyById(monster.id) ?? '');
+		if (dungeonRoster !== null) {
+			return dungeonRoster.has(getMonsterKeyById(monster.id) ?? '');
+		}
 		// Febrez is inserted once per encounter using the original 30% event chance.
-		if (monster.id === Monster.FEBREZA) return false;
+		if (monster.id === Monster.FEBREZA) {
+			return false;
+		}
 		if (monster.places && !monster.places.includes(place.placeId)) {
 			return false;
 		}
 		if (monster.events && monster.events.length > 0 && !monster.events.some(event => activeEventNames.has(event))) {
 			return false;
 		}
-		// MT : certaines missions forcent des monstres hors de leur zone habituelle
-		// (ex. Coqdur en zone 6 pour la clinique). Seule une mission active,
-		// admissible sur cette carte et marquée force=true peut déroger à la zone.
-		return monster.zones.includes(place.map) || (missionKillForce && isLeaderMissionMonster(monster));
+		// Natural monster spawn zone.
+		if (monster.zones.includes(place.map)) {
+			return true;
+		}
+		// Only geographically restricted missions may override
+		// the natural spawn zone of their targeted monsters.
+		return missionKillAllowsOutsideZone && isLeaderMissionMonster(monster);
 	});
 	const availableMonsterHuntMonsters =
 		dungeonRoster !== null
