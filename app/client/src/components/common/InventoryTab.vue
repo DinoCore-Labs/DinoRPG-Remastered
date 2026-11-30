@@ -117,6 +117,7 @@ import { formatText } from '../../utils/formatText.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { useTutorialStore } from '../../store/tutorialStore.js';
+import { refreshTreasureTicket } from '../../utils/refreshGold.ts';
 
 export default defineComponent({
 	name: 'InventoryTab',
@@ -185,6 +186,11 @@ export default defineComponent({
 				if (categories.includes(ItemEffect.GOLD)) {
 					await this.$refreshGold();
 				}
+				if (
+					result.effects.some(effect => effect.category === ItemEffect.SPECIAL && effect.effect === 'treasure_ticket')
+				) {
+					await refreshTreasureTicket();
+				}
 				if (categories.includes(ItemEffect.HEAL)) {
 					try {
 						await this.tutorialStore.load();
@@ -215,10 +221,16 @@ export default defineComponent({
 					let message: string;
 					switch (effect.category) {
 						case ItemEffect.SPECIAL:
-							message = this.$t(`toast.special.${effect.value}`, {
-								value: this.$t(`items.name.${effect.effect}`),
-								qty: effect.quantity
-							});
+							if (effect.effect === 'treasure_ticket') {
+								message = this.$t('toast.special.box_treasure_ticket', {
+									qty: effect.quantity
+								});
+							} else {
+								message = this.$t(`toast.special.${effect.value}`, {
+									value: this.$t(`items.name.${effect.effect}`),
+									qty: effect.quantity
+								});
+							}
 							break;
 						case ItemEffect.SPHERE:
 							message = this.$t(`toast.sphere`, {

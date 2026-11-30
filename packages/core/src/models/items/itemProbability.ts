@@ -11,6 +11,7 @@
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
+import { RewardEnum } from '../enums/Parser.js';
 import { BoxOpening, BoxType } from './boxOpening.js';
 import { Item, itemList } from './itemList.js';
 
@@ -259,7 +260,7 @@ export const boxProbabilities: BoxOpening[] = [
 				odds: 1
 			},
 			{
-				item: itemList[Item.COUPONS_TREASURE_HANDLER],
+				rewardType: RewardEnum.TREASURE_TICKET,
 				quantity: 100,
 				odds: 1
 			}

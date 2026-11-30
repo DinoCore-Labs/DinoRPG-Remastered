@@ -42,7 +42,7 @@ import { updatePoints } from '../../Ranking/Controller/updatePoints.js';
 import { advanceStarScenarioWithRewardTx } from '../../Scenario/Controller/starScenario.controller.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { refreshTutorialProgress } from '../../Tutorial/Controller/tutorial.controller.js';
-import { addMoney } from '../../User/Controller/money.controller.js';
+import { addMoney, addTreasureTicketTx } from '../../User/Controller/money.controller.js';
 import { withUserGameplayLock } from '../../utils/database/userGameplayLock.js';
 import { toDinozFiche, UserForDinozFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { generateDinozDisplay, getLetter, getRandomLetter, getRandomNumber } from '../../utils/dinoz/displayDinoz.js';
@@ -207,7 +207,10 @@ export async function useItemUnlocked(
 		default:
 			throw new ExpectedError('Unsupported item effect', { statusCode: 400 });
 	}
-	await removeItem(dinoz.user.id, itemData.itemId, 1);
+	// Boxes are already consumed within their reward transaction.
+	if (item.effect?.category !== ItemEffect.SPECIAL || item.effect.value !== 'box') {
+		await removeItem(dinoz.user.id, itemData.itemId, 1);
+	}
 	await incrementUserStat(StatTracking.ITEM_USED, dinoz.user.id, 1);
 	/*
 	 * Un soin effectif peut valider l'objectif "burger".
@@ -485,20 +488,71 @@ async function useSpecialItem(
 			};
 		}
 		case 'box': {
-			if (!item.name) {
-				throw new ExpectedError(`Special item with ${item.effect.value} value is not implemented`);
-			}
-			const boxOpened = boxOpening(item);
-			await addItemToInventory(dinoz.user.id, boxOpened.item.itemId, boxOpened.quantity);
-			const wonItem = itemList[boxOpened.item.itemId as Item];
-			return {
-				specialEffect: {
-					category: ItemEffect.SPECIAL,
-					value: item.name.toLowerCase(),
-					effect: wonItem.name.toLowerCase(),
-					quantity: boxOpened.quantity
+			const userId = dinoz.user.id;
+			const reward = boxOpening(item);
+			return prisma.$transaction(async tx => {
+				// Consume the box only if it is still available.
+				const consumed = await tx.userItems.updateMany({
+					where: {
+						userId,
+						itemId: item.itemId,
+						quantity: {
+							gte: 1
+						}
+					},
+					data: {
+						quantity: {
+							decrement: 1
+						}
+					}
+				});
+				if (consumed.count !== 1) {
+					throw new ExpectedError('notEnoughItems');
 				}
-			};
+				// Remove empty inventory entries.
+				await tx.userItems.deleteMany({
+					where: {
+						userId,
+						itemId: item.itemId,
+						quantity: 0
+					}
+				});
+				let rewardName: string;
+				if ('item' in reward) {
+					// Standard inventory reward.
+					await tx.userItems.upsert({
+						where: {
+							itemId_userId: {
+								userId,
+								itemId: reward.item.itemId
+							}
+						},
+						create: {
+							userId,
+							itemId: reward.item.itemId,
+							quantity: reward.quantity
+						},
+						update: {
+							quantity: {
+								increment: reward.quantity
+							}
+						}
+					});
+					rewardName = reward.item.name.toLowerCase();
+				} else {
+					// Treasure tickets go directly to the wallet.
+					await addTreasureTicketTx(tx, userId, reward.quantity);
+					rewardName = 'treasure_ticket';
+				}
+				return {
+					specialEffect: {
+						category: ItemEffect.SPECIAL,
+						value: item.name.toLowerCase(),
+						effect: rewardName,
+						quantity: reward.quantity
+					}
+				};
+			});
 		}
 		case 'urma_egg': {
 			const rewardItem = drawUrmaEggReward();
