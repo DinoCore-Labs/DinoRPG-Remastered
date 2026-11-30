@@ -162,7 +162,6 @@ export enum Item {
 	ICE_SHRED = 141,
 	BATTERY = 142,
 	VOID_SPHERE = 143,
-	SMOG_EGG_RARE = 144,
 	SCALE_DISCHARGED = 145,
 	BOX_HANDLER = 992,
 	BOX_COMMON = 993,
@@ -276,7 +275,6 @@ export const itemNames = [
 	'QUETZU_EGG',
 	'QUETZU_EGG_RARE',
 	'SMOG_EGG',
-	'SMOG_EGG_RARE',
 	'SMOG_EGG_ANNIVERSARY',
 	'SMOG_EGG_CHRISTMAS_BLUE',
 	'SMOG_EGG_CHRISTMAS_GREEN',
@@ -1965,23 +1963,6 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		maxQuantity: 10,
 		price: 30000,
 		display: 'smegg2'
-	},
-	// Smog Rare Egg
-	[Item.SMOG_EGG_RARE]: {
-		itemId: 144,
-		name: 'smog_egg_rare',
-		canBeEquipped: false,
-		canBeUsedNow: true,
-		itemType: ItemType.CLASSIC,
-		isRare: true,
-		effect: {
-			category: ItemEffect.EGG,
-			race: RaceEnum.SMOG
-		},
-		sellable: true,
-		maxQuantity: 10,
-		price: 30000,
-		display: 'smegg3'
 	},
 	// Anniversary Smog Egg
 	[Item.SMOG_EGG_ANNIVERSARY]: {
