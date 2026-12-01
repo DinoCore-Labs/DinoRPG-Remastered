@@ -493,6 +493,8 @@
 		"build": "Build my Dojo",
 		"group": "Group {group}",
 		"seeFinal": "See the final",
+		"remainingSeries": "Remaining series: {qty}",
+		"dailyResetTooltip": "You have {qty} series remaining.&&During the qualifiers, 5 challenge series are added every day at midnight, and unused series carry over.&&For each completed series, you earn a :ticket:.",
 		"dailyReset": "You are at the challenge wave {qty}.&&For each wave finished, you win a :ticket:.&&//You can finish up to {max} waves per day maximum.//",
 		"soon": "Soon",
 		"seeFight": "Watch the fight between {playerA} and {playerB}",
@@ -501,6 +503,7 @@
 		"on": "Enabled",
 		"off": "Disabled",
 		"timer": {
+			"starting": "The tournament is starting soon! The qualifiers will begin in {day} day(s), {hours} hour(s) and {minutes} minute(s).",
 			"qualification": ":chrono: Qualifications will finish in {day} days, {hours} hours and {minutes} minutes.",
 			"pools": ":chrono:: Next group stage fight will happen in {day} days, {hours} hours and {minutes} minutes.",
 			"finals": ":chrono:: Next final stage fight will happen in {day} days, {hours} hours and {minutes} minutes.",
@@ -567,6 +570,12 @@
 			"validate": "Validate selection",
 			"edit": "Modify my selection",
 			"launch": "Start the fight",
+			"abandon": "Abandon series",
+			"confirmAbandon": "Are you sure you want to abandon the current series? This series will count towards your available series, and your team will be reset, allowing you to build a new one.",
+			"abandonSuccess": "The series has been abandoned. You can now build a new team.",
+			"noSeriesLeftDisclaimer": "**No series available**&&You have used all your available battle series. Come back tomorrow to receive 5 new series!",
+			"noActiveSeries": "No series is currently in progress.",
+			"noSeriesLeft": "You have no remaining series.",
 			"challenge": {
 				"kill": "Achieve victory by destroying your opponent before time runs out, don't give them a chance!",
 				"takeAttack": "Achieve victory by taking a maximum of {goal} attacks from your opponent.",
@@ -607,8 +616,14 @@
 	"news": {
 		"tournament": {
 			"start": {
-				"title": "New Inter Dojo Tournament",
-				"content": "## Tournaments\n\nThe qualifying rounds will take place until {endDate}. The team creation rules are:\n\n* Teams consist of {teamSize} members with at least {raceMinimum} different races.\n* The races allowed to participate are {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* The maximum level limit is set to {levelLimit}.\n\n### Rewards\n\nThe rewards will be as follows:\n\n* For 1st place, a rare Toufufu egg, a legendary box, and 15% of the cash prize.\n* For 2nd place, a Toufufu egg, a legendary box, and 10% of the cash prize.\n* For 3rd and 4th place, a Toufufu egg, an epic box, and 7.5% of the cash prize each.\n* For 5th to 8th place, a rare box and 4% of the cash prize each.\n* For 9th to 16th place, a rare box and 2% of the cash prize each.\n* For 17th to 32nd place, 1% of the cash prize each.\n* For 33rd to 48th place, 0.75% of the cash prize each.\n* For 49th to 64th place, 0.625% of the cash prize each.\n\n### Qualification Rewards\n\nDon't forget that there are rewards for players who reach the 500, 750, 1000, 1200, 1300, and 1400 point milestones at the end of the qualifying rounds!\n\nGood luck to everyone in the tournament!"
+				"title": "New Inter-Dojo Tournament",
+				"excerpt": "A new Inter-Dojo Tournament is starting! Prepare your teams and fight for glory!",
+				"content": "## Tournaments\n\nThe qualifying rounds will take place from {startDate} to {endDate}. The team composition rules are as follows:\n\n* Teams consist of {teamSize} members, with at least {raceMinimum} different races.\n* The races allowed to participate are {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* The maximum level limit is set to {levelLimit}.\n\n### Rewards\n\nThe rewards are as follows:\n\n* 1st place: a Toufufu egg, a rare Toufufu egg, a legendary box, 2 gold Napodinos and 15% of the prize pool.\n* 2nd place: a Toufufu egg, a rare Toufufu egg, 1 gold Napodino and 10% of the prize pool.\n* 3rd and 4th places: a Toufufu egg, a gold Napodino and 7.5% of the prize pool each.\n* 5th to 8th places: a Toufufu egg, a gold Napodino and 4% of the prize pool each.\n* 9th to 16th places: a Toufufu egg and 2% of the prize pool each.\n* 17th to 32nd places: a Toufufu egg and 1% of the prize pool each.\n* 33rd to 48th places: a Toufufu egg and 0.75% of the prize pool each.\n* 49th to 64th places: a Toufufu egg and 0.625% of the prize pool each.\n\n### Qualifying Rewards\n\nDon't forget that there are also rewards for the qualifying rounds. Do your best and you will be rewarded with treasure vouchers, along with other exciting surprises for reaching the 1,000, 2,000 and 2,500 point milestones!\n\nGood luck to everyone in the tournament!"
+			},
+			"end": {
+				"title": "The Inter-Dojo Tournament is over!",
+				"excerpt": "The Inter-Dojo Tournament is over! Congratulations to our champions!",
+				"content": "## End of the Inter-Dojo Tournament\n\n**T**he Inter-Dojo Tournament has now come to an end!\n\n**C**ongratulations to {winner}, who takes home the Zen Medal along with some wonderful rewards! Congratulations also to their worthy opponent, {runnerUp}, who put up a great fight. What an amazing battle!\n\n**Y**ou can watch and rewatch the final battle, as well as the entire tournament, from your dojo to study the strategies of other players. One day, you too may lead your team to the top of the rankings and claim the prestigious Zen Medal for yourself!\n\n**T**hank you all for participating! The rewards have been distributed. See you at the next tournament!"
 			},
 			"poison": {
 				"enabled": "Poison is enabled.",
@@ -1698,7 +1713,9 @@
 			"Stinger": "Dard",
 			"PoisonedPicks": "Poisoned Spikes",
 			"Contamination": "Contamination",
-			"WormCall": "Call"
+			"WormCall": "Call",
+			"Invisibility": "Invisibility",
+			"Yakuzi": "Yakuzi!!!"
 		},
 		"description": {
 			"GriffesEnflammees": "Increase the strength of all Fire **assaults** by 7",
@@ -2614,7 +2631,9 @@
 			"fake": "???",
 			"fake2": "????",
 			"gotow": "Enter the Dark Tower",
-			"rechut": "Go back to the surface"
+			"rechut": "Go back to the surface",
+			"itlost": "Pursue Igor",
+			"itotem": "Totem Island"
 		},
 		"description": {
 			"port": "Created by monks many years ago, Frish Port has flourished in recent years thanks to increased trade with the Atlanteid Islands. Unfortunately for you, the fish are so plentiful and easy to catch that there are no boats to take you to the nearby islands. The only ways to reach them are by learning to swim or finding a buoy.",
@@ -2712,7 +2731,9 @@
 			"dktows": "The last dungeon in the dark tower, the entrance to which has just appeared, the dark world is constantly evolving...",
 			"fake": "A deserted island, commonly known as the Isle of Damnation, where anguished souls come to die. It's particularly dark here...",
 			"fake2": "A desert island, commonly known as the Isle o' Will-o-the-wisp, these spirits spread hopelessness and death. It's particularly dark over here...",
-			"rechut": "Thanks to the piece of the piece of the Dark Orb you have in your possession, you can return to the surface. The overwhelming brightness blinds you for a few minutes, spending too much time in the Dark World doesn't seem to be a great idea."
+			"rechut": "Thanks to the piece of the piece of the Dark Orb you have in your possession, you can return to the surface. The overwhelming brightness blinds you for a few minutes, spending too much time in the Dark World doesn't seem to be a great idea.",
+			"itlost": "Thanks to Yakuzi's Aura, you can return to Coral Mines. Hurry, be quick! You must go to Totem Island this time!",
+			"itotem": "Totem Island is home to a surviving group of Kabukis. They were saved by a strange man during the Huge Cataclysm. Their saviour has put an enormous Totem pole in the center of the island, which prevents people who do not possess a Kabuki Aura to enter..."
 		},
 		"hint": {
 			"marais": {
@@ -3461,7 +3482,15 @@
 			"pirao3": "Pirhan-os",
 			"garou2": "Werezore",
 			"amanp3": "Amenpenne",
-			"mimic3": "Mimic"
+			"mimic3": "Mimic",
+			"yakuzi": "Yakuzi",
+			"???": "???",
+			"Ninjutsu": "Ninjutsu",
+			"Kage": "Kage",
+			"igor": "Pr.Igor",
+			"Barbara": "Irina",
+			"Choupette": "Elena",
+			"Poupoule": "Tanya"
 		},
 		"status": {
 			"asleep": "Asleep",
