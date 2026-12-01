@@ -55,7 +55,7 @@
 				<dt v-if="profile.clan">
 					{{ $t(`accountPage.clan`) }}
 				</dt>
-				<dd v-if="profile.clan">
+				<dd v-if="profile.clan" class="clanName">
 					<a @click="goToClan(profile.clan.id)">{{ profile.clan.name }}</a>
 				</dd>
 				<dt>
@@ -141,13 +141,9 @@
 <script lang="ts">
 import { defineComponent, defineAsyncComponent, type PropType } from 'vue';
 import { userStore } from '../../store/userStore.js';
-//import eventBus from '../../events/index.js';
 import { errorHandler } from '../../utils/errorHandler.js';
 import { RankingService } from '../../services/ranking.service.js';
-//import { goTo } from '../../utils/goTo.js';
-//import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import DZButton from '../utils/DZButton.vue';
-//import { formatText } from '../../utils/formatText.js';
 import { formatDate } from '../../utils/formatDate.js';
 import { type UserProfile } from '@dinorpg/core/models/user/userProfile.js';
 import ChangePasswordModal from '../modal/ChangePasswordModal.vue';
@@ -165,8 +161,6 @@ export default defineComponent({
 			userPoints: null as number | null,
 			userDinozCount: null as number | null,
 			option: false as boolean,
-			//localStore: localStore(),
-			//dinozStore: dinozStore()
 			passwordModalOpen: false,
 			passwordLoading: false,
 			passwordError: null as string | null,
@@ -440,6 +434,9 @@ export default defineComponent({
 				text-decoration: underline;
 				cursor: pointer;
 			}
+		}
+		.clanName {
+			white-space: wrap;
 		}
 	}
 }
