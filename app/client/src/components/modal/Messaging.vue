@@ -70,8 +70,8 @@
 						</p>
 						<div>
 							<span>
-								<b class="creator">{{ thread.createdBy?.name ?? $t('modal.messagerie.system') }}</b
-								>, {{ thread.participants.length }} {{ $t('modal.messagerie.participants') }},
+								<b class="creator">{{ thread.createdBy?.name ?? $t('modal.messagerie.system') }}</b>,
+								{{ thread.participants.length }} {{ $t('modal.messagerie.participants') }},
 							</span>
 							<span class="date">{{ formatDate(thread.updatedAt) }}</span>
 						</div>
