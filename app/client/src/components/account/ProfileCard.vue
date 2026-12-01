@@ -13,8 +13,16 @@
 				</div>
 				<label class="avatar-button">
 					{{ $t('accountPage.changeAvatar') }}
-					<input type="file" accept="image/*" @change="onAvatarSelect" />
+					<input
+						type="file"
+						accept=".gif,.png,.jpg,.jpeg,.webp,image/gif,image/png,image/jpeg,image/webp"
+						:disabled="uploadingAvatar"
+						@change="onAvatarSelect"
+					/>
 				</label>
+				<p class="avatar-hint">{{ $t('accountPage.avatarHint') }}</p>
+				<p v-if="uploadingAvatar" class="avatar-hint" role="status">{{ $t('accountPage.avatarUploading') }}</p>
+				<p v-if="avatarError" class="avatar-error" role="alert">{{ $t(avatarError) }}</p>
 			</div>
 			<!-- Form -->
 			<div class="edit-form">
@@ -34,10 +42,10 @@
 			</div>
 			<!-- Buttons -->
 			<div class="buttons-edit">
-				<button class="btn save" @click="saveProfile">
+				<button class="btn save" :disabled="uploadingAvatar" @click="saveProfile">
 					{{ $t('accountPage.save') }}
 				</button>
-				<button class="btn cancel" @click="cancelEdit">
+				<button class="btn cancel" :disabled="uploadingAvatar" @click="cancelEdit">
 					{{ $t('accountPage.cancel') }}
 				</button>
 			</div>
@@ -79,8 +87,9 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, type PropType, ref, watch } from 'vue';
-import type { UserProfile } from '@dinorpg/core/models/user/userProfile.js';
+import { defineComponent, onBeforeUnmount, type PropType, ref, watch } from 'vue';
+import { AVATAR_MAX_UPLOAD_BYTES, type UserProfile } from '@dinorpg/core/models/user/userProfile.js';
+import { isAxiosError } from 'axios';
 import { UserService } from '../../services';
 import { applyLanguage } from '../../i18n';
 
@@ -100,6 +109,13 @@ export default defineComponent({
 			age: props.profile.age ?? null
 		});
 		const previewAvatar = ref<string | null>(null);
+		const uploadingAvatar = ref(false);
+		const avatarError = ref<string | null>(null);
+		function clearPreview() {
+			if (previewAvatar.value) URL.revokeObjectURL(previewAvatar.value);
+			previewAvatar.value = null;
+		}
+		onBeforeUnmount(clearPreview);
 		// Sync when profile changes
 		watch(
 			() => props.profile,
@@ -110,16 +126,47 @@ export default defineComponent({
 					gender: p.gender ?? '',
 					age: p.age ?? null
 				};
-				previewAvatar.value = null;
+				clearPreview();
+				avatarError.value = null;
 				editing.value = false;
 			}
 		);
 		async function onAvatarSelect(event: Event) {
-			const file = (event.target as HTMLInputElement).files?.[0];
-			if (!file) return;
-			previewAvatar.value = URL.createObjectURL(file);
-			const updated = await UserService.uploadAvatar(file);
-			emit('updated', updated);
+			const input = event.target as HTMLInputElement;
+			const file = input.files?.[0];
+			input.value = '';
+			if (!file || uploadingAvatar.value) return;
+			avatarError.value = null;
+			if (!/\.(gif|png|jpe?g|webp)$/i.test(file.name)) {
+				avatarError.value = 'accountPage.avatarInvalidFormat';
+				return;
+			}
+			if (file.size > AVATAR_MAX_UPLOAD_BYTES) {
+				avatarError.value = 'accountPage.avatarTooLarge';
+				return;
+			}
+			uploadingAvatar.value = true;
+			clearPreview();
+			try {
+				previewAvatar.value = URL.createObjectURL(file);
+				await UserService.uploadAvatar(file);
+				emit('updated');
+			} catch (error) {
+				clearPreview();
+				const code = isAxiosError<{ code?: string }>(error) ? error.response?.data?.code : undefined;
+				const status = isAxiosError(error) ? error.response?.status : undefined;
+				if (status === 413 || code === 'avatar.tooLarge') {
+					avatarError.value = 'accountPage.avatarTooLarge';
+				} else if (status === 415 || code === 'avatar.invalidFormat') {
+					avatarError.value = 'accountPage.avatarInvalidFormat';
+				} else if (code === 'avatar.tooComplex' || code === 'avatar.outputTooLarge') {
+					avatarError.value = 'accountPage.avatarTooComplex';
+				} else {
+					avatarError.value = 'accountPage.avatarUploadFailed';
+				}
+			} finally {
+				uploadingAvatar.value = false;
+			}
 		}
 		async function saveProfile() {
 			const payload: Partial<UserProfile> = {};
@@ -146,7 +193,8 @@ export default defineComponent({
 		}
 		function cancelEdit() {
 			editing.value = false;
-			previewAvatar.value = null;
+			clearPreview();
+			avatarError.value = null;
 			form.value = {
 				description: props.profile.description ?? '',
 				language: props.profile.language ?? '',
@@ -158,6 +206,8 @@ export default defineComponent({
 			form,
 			editing,
 			previewAvatar,
+			uploadingAvatar,
+			avatarError,
 			onAvatarSelect,
 			saveProfile,
 			cancelEdit
@@ -237,6 +287,15 @@ export default defineComponent({
 		height: 0;
 		position: absolute;
 	}
+}
+.avatar-hint,
+.avatar-error {
+	margin: 0;
+	font-size: 12px;
+	text-align: center;
+}
+.avatar-error {
+	color: #ff9a9a;
 }
 // Form => Edit-mode
 .edit-form {

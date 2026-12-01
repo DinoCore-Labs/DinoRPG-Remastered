@@ -5,6 +5,9 @@ import { Reward } from '../rewards/rewardList.js';
 import { Gender } from './userGender.js';
 import { UserStats } from './userStats.js';
 
+/** Maximum size of an uploaded profile image (5 MiB). */
+export const AVATAR_MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
+
 export interface UserProfile {
 	id: string;
 	name: string;

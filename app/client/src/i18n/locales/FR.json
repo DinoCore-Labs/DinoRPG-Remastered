@@ -1239,6 +1239,12 @@
 			"deleteDescription": "ATTENTION : Êtes-vous absolument sûr de vouloir supprimer votre compte ? Cette action effacera DÉFINITIVEMENT votre progression, vos dinoz, votre inventaire et votre profil. CETTE ACTION EST IRRÉVERSIBLE."
 		},
 		"changeAvatar": "Changer l'avatar",
+		"avatarHint": "GIF, PNG, JPG, WEBP — 5 Mio maximum.",
+		"avatarUploading": "Envoi de l’image…",
+		"avatarInvalidFormat": "Format non accepté. Choisissez un GIF, PNG, JPG ou WEBP.",
+		"avatarTooLarge": "L’image dépasse la limite de 5 Mio.",
+		"avatarTooComplex": "L’image ou l’animation est trop complexe. Choisissez une image plus petite ou une animation plus courte.",
+		"avatarUploadFailed": "Impossible d’envoyer cette image. Vérifiez le fichier et réessayez.",
 		"save": "Sauvegarder le profil",
 		"cancel": "Annuler les changements",
 		"gender_male": "♂ Homme",

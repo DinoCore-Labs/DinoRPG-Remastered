@@ -1,7 +1,9 @@
+import { AVATAR_MAX_UPLOAD_BYTES } from '@dinorpg/core/models/user/userProfile.js';
+import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import sharp from 'sharp';
 
 import { updateUserProfileSchema } from '../Schema/user.schema.js';
+import { processAvatarImage } from '../Service/avatarImage.service.js';
 import {
 	getOwnProfileService,
 	getUserProfileService,
@@ -33,17 +35,48 @@ export async function updateProfileController(req: FastifyRequest, reply: Fastif
 }
 
 export async function uploadAvatarController(req: FastifyRequest, reply: FastifyReply) {
-	const file = await req.file();
-	if (!file) return reply.code(400).send({ message: 'No file uploaded' });
-	const input = await file.toBuffer();
-	// Compression WebP
-	let quality = 70;
-	let output = await sharp(input).resize(300, 300, { fit: 'cover' }).webp({ quality }).toBuffer();
-	// Limite 150 KB
-	while (output.length > 150 * 1024 && quality > 20) {
-		quality -= 10;
-		output = await sharp(input).resize(300, 300, { fit: 'cover' }).webp({ quality }).toBuffer();
+	if (!req.isMultipart()) {
+		throw new ExpectedError('avatar.invalidUpload');
 	}
+
+	let input: Buffer | undefined;
+	try {
+		for await (const part of req.parts({
+			limits: {
+				fileSize: AVATAR_MAX_UPLOAD_BYTES + 1,
+				files: 1,
+				fields: 1,
+				parts: 2,
+				fieldSize: 1024,
+				headerPairs: 100
+			},
+			throwFileSizeLimit: true
+		})) {
+			if (part.type !== 'file') {
+				throw new ExpectedError('avatar.invalidUpload');
+			}
+			const buffer = await part.toBuffer();
+			if (part.file.truncated || buffer.length > AVATAR_MAX_UPLOAD_BYTES) {
+				throw new ExpectedError('avatar.tooLarge', { statusCode: 413 });
+			}
+			if (part.fieldname !== 'avatar' || input) {
+				throw new ExpectedError('avatar.invalidUpload');
+			}
+			input = buffer;
+		}
+	} catch (error) {
+		if (error instanceof ExpectedError) throw error;
+		if ((error as { code?: string })?.code === 'FST_REQ_FILE_TOO_LARGE') {
+			throw new ExpectedError('avatar.tooLarge', { statusCode: 413 });
+		}
+		throw new ExpectedError('avatar.invalidUpload');
+	}
+
+	if (!input) {
+		throw new ExpectedError('avatar.invalidUpload');
+	}
+
+	const output = await processAvatarImage(input);
 	await updateAvatarService(req.user.id, output);
-	reply.send({ success: true });
+	return reply.send({ success: true });
 }
