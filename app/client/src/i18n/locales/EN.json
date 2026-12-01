@@ -1224,6 +1224,12 @@
 			"deleteDescription": "WARNING: Are you absolutely sure you want to delete your account? This action will PERMANENTLY erase your progress, Dinoz, inventory, and profile. THIS ACTION CANNOT BE UNDONE."
 		},
 		"changeAvatar": "Change avatar",
+		"avatarHint": "GIF, PNG, JPG, WEBP — up to 5 MiB.",
+		"avatarUploading": "Uploading image…",
+		"avatarInvalidFormat": "Unsupported format. Choose a GIF, PNG, JPG or WEBP.",
+		"avatarTooLarge": "The image exceeds the 5 MiB limit.",
+		"avatarTooComplex": "The image or animation is too complex. Choose a smaller image or shorter animation.",
+		"avatarUploadFailed": "Unable to upload this image. Check the file and try again.",
 		"save": "Save Profile",
 		"cancel": "Discard changes",
 		"gender_male": "♂️ Man",

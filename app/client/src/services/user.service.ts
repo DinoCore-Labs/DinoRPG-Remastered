@@ -56,10 +56,10 @@ export const UserService = {
 		if (data.age !== undefined) payload.age = data.age;
 		return api.put<UserProfile>('/users/me/profile', payload);
 	},
-	uploadAvatar(file: File): Promise<UserProfile> {
+	uploadAvatar(file: File): Promise<{ success: true }> {
 		const form = new FormData();
 		form.append('avatar', file);
-		return api.post<UserProfile>('/users/me/avatar', form);
+		return api.post<{ success: true }>('/users/me/avatar', form, { timeout: 30000 });
 	},
 	changePassword(oldPassword: string, newPassword: string, confirmPassword: string): Promise<void> {
 		return api.patch<void>('/users/me/password', {
