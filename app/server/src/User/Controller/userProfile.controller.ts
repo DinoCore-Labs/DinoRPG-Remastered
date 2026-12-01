@@ -49,8 +49,7 @@ export async function uploadAvatarController(req: FastifyRequest, reply: Fastify
 				parts: 2,
 				fieldSize: 1024,
 				headerPairs: 100
-			},
-			throwFileSizeLimit: true
+			}
 		})) {
 			if (part.type !== 'file') {
 				throw new ExpectedError('avatar.invalidUpload');
