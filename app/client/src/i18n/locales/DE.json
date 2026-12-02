@@ -4577,10 +4577,10 @@
 		"merguez": {
 			"name": "Vendeur de Merguez",
 			"dialog": {
-				"begin": "Ola ola ola ! Elles sont bien graisseuses, mes merguez ! ....... Comment ? Quelle idée de venir vendre des merguez dans un endroit aussi lugubre ? Mais ces Ruines sont magnifiques !! Je suis certain qu'un jour ce sont des millions de touristes qui viendront les visiter !",
-				"ah": "Oui, tout à fait ! C'est un peu comme l'acre-aux-pôles : mon cousin y a fait une fortune en vendant des porte-clés en forme de temple. Alors ici, c'est décidé, je serai le premier ! Même si je dois attendre plusieurs années que le commerce se lance, pas question de laisser passer cette opportunité en or !",
-				"ok": "Tiens, ton Dinoz m'a l'air bien maigre... Prends ces merguez ! C'est gratuit à condition que tu ailles parler des Superbes Ruines Ashpouk à tes amis. Ok, tu n'oublieras pas alors ?",
-				"thanks": "De rien, de rien, c'est bon pour le business !",
+				"begin": "Holler, holler, holler! Schön fettig, meine Würstchen, schön fettig! ...... Wie? Was für eine Idee an so einem finsterem Ort Würstchen zu verkaufen? Aber diese Ruinen sind doch wunderbar!! Ich bin mir sicher, dass eines Tages Millionen Touristen herkommen werden, um sie zu besuchen!",
+				"ah": "Ja, in der Tat! Es ist ein wenig wie das Koloss-E.ON: Mein Cousin hat ein Vermögen durch den Verkauf gebrandeter, tempelförmiger Schlüsselanhänger gemacht. Und hier, das ist beschlossene Sache, werde ich der Erste sein! Auch wenn ich mehrere Jahre warten muss, bis das Geschäft richtig läuft. Es ist ausgeschlossen, dass ich mir diese goldene Gelegenheit entgehen lasse!",
+				"ok": "Na sieh mal einer an! Dein Dinoz sieht ja wirklich dünn aus...Hier, nimm diese Würstchen! Sie sind für dich umsonst, unter der Bedingung, dass du allen deinen Freunden von den Fantastischen Aschpuckruinen erzählst. Du wirst es also nicht vergessen, ok?",
+				"thanks": "Gern geschehen, gern geschehen, ist ja schließlich gut fürs Geschäft!",
 				"ok_card": "Ah, un fidèle client ! Avec ta carte merguez, je peux directement t'en donner 100. Régale-toi !",
 				"thanks_card": "Avec ça, tu as de quoi transformer le champ de bataille en barbecue en géant.",
 				"begin_merguez": "Je te lance un défi : utilise mes merguez en combat. Si tu prouves ta fidélité, tu auras une carte très spéciale.",
@@ -4591,8 +4591,8 @@
 			},
 			"choice": {
 				"ah": "Ah....",
-				"ok": "Effectivement...",
-				"thanks": "Merci",
+				"ok": "Ja, in der Tat...",
+				"thanks": "Danke.",
 				"thanks_card": "Parfait !",
 				"begin_merguez": "Commencer le défi merguez",
 				"merguez_step_1": "Le défi merguez ?",
