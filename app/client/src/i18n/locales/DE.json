@@ -4933,6 +4933,34 @@
 				}
 			}
 		},
+		"urma": {
+			"name": "Urma",
+			"dialog": {
+				"begin": "Sei gegrüßt, Dinoz-Meister.\nDu kennst sicher den Namen meiner Schwester Irma, aber ich würde dich bitten, mich nicht mit ihr zu verwechseln!\nIch bin viel mächtiger als sie, und ich werde es dir beweisen!",
+				"suivant": "So verlockend die Idee auch ist, ich muss zuerst meinen Vorrat an Eiern loswerden...",
+				"irma": "Humpff, ich wusste es. Diese alte Zicke muss mir immer die Schau stehlen ...\nImmer muss sie die erste Geige spielen.\nDabei stellt sie nur einen einfachen Trank her. Ich hingegen habe etwas viel Interessanteres geschaffen!",
+				"popo": "Ich habe dir doch gesagt, dass ich nicht IRMA bin!\nWillst du wirklich kein Ei von mir kaufen?",
+				"oeuf": "Ein ganz besonderes Ei!\nEin Ei von Urma kann jeden Gegenstand aus Dinoland enthalten!\nDu kannst ein warmes Brot, einen monochromatischen Trank oder sogar einen Dinoz mit einer besonderen Farbe darin finden!\nNur mit etwas Glück findest du den Gegenstand deiner Träume. Sei also vernünftig und denk daran, dass in deinem Inventar Platz sein muss, sonst geht dein Gegenstand verloren!\nDieses Ei kostet dich nur 1000 Goldstücke!",
+				"oui": "Vielen Dank, Dinoz-Meister. Ich hoffe, du findest in diesem Ei, wonach du suchst.\nBesuche mich wieder, wann immer du möchtest. Ich werde noch eine Weile hier sein.",
+				"oui3": "Vielen Dank, Dinoz-Meister. Ich hoffe, du findest in diesen Eiern, wonach du suchst.\nBesuche mich wieder, wann immer du möchtest. Ich werde noch eine Weile hier sein.",
+				"bye": "Du gehst wieder deiner Wege. Die alte Urma reibt sich ihre Hände. Wirst du mit deinem Ei Glück haben?",
+				"bof": "Du gehst wieder deiner Wege. Die alte Urma wirkt etwas enttäuscht. Vielleicht hätte sie wie ihre Schwester Tränke verkaufen sollen...",
+				"soldOut": "Sei gegrüßt, Dinoz-Meister.\nEs tut mir leid, ich habe keine Eier mehr, die ich dir verkaufen könnte. Du hast bereits den gesamten Vorrat aufgebraucht, den ich für dich vorgesehen hatte.\nIch hoffe, du hattest Glück und hast Gegenstände gefunden, die dir auf deiner Reise nützlich sein werden."
+			},
+			"choice": {
+				"suivant": "Was wirst du tun? Mich in einen Dämonen-Wanwan verwandeln?",
+				"irma": "Du bist Irma, nicht wahr? Du stellst all diese Tränke her?",
+				"non": "Nein danke.",
+				"popo": "Kannst du mir Tränke geben?",
+				"bof": "Nein danke, ich bevorzuge Tränke.",
+				"oeuf": "Eier?",
+				"oui": "Ich nehme eines für 1000 Goldstücke!",
+				"oui2": "Ich möchte dir ein Ei von Madame Urma für 1000 Goldstücke abkaufen!",
+				"oui3": "Ich möchte dir 10 Eier von Madame Urma für 10000 Goldstücke abkaufen!",
+				"bye": "Bis zum nächsten Mal!",
+				"soldOut": "..."
+			}
+		},
 		"dialog": {
 			"exit": "À bientôt.",
 			"leave": "Quitter"
