@@ -4101,10 +4101,10 @@
 		"papyJoe": {
 			"name": "Papy Joe",
 			"dialog": {
-				"begin": "Salut p'tit gars, je t'attendais..."
+				"begin": "Hallo mein Junge, ich habe auf dich gewartet. Ich habe ein paar Missionen für dich. Sagt dir das zu? Hier die Liste."
 			},
 			"choice": {
-				"missions": "Consulter la liste des missions"
+				"missions": "Auf der Missionsliste nachsehen."
 			}
 		},
 		"shamanMou": {
