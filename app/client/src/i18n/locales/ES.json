@@ -7425,6 +7425,5 @@
 		"actionUnavailable": "Todavía hay una acción no disponible. Comprueba los Dinoz del grupo.",
 		"irmaUsedOne": "Has usado {count} poción de Irma para tu grupo de Dinoz.",
 		"irmaUsedMany": "Has usado {count} pociones de Irma para tu grupo de Dinoz."
-	},
-	"errors": {}
+	}
 }
