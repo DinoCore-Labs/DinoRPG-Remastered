@@ -5544,232 +5544,232 @@
 		},
 		"shaman": {
 			"init1": {
-				"name": "La mise à l'épreuve",
-				"begin": "Yo... Alors, pour le Guide de stratégie, y faut aller l'traduire... aux ruines Ashpouk. Tu devrais en être capable.",
+				"name": "La puesta a prueba",
+				"begin": "Esto... sobre la Guía de Estrategia... tiene' que ir a traducirla... a las ruina' Ashpuk. Seguro que eres capaz..",
 				"inspect": {
-					"name": "Examiner les inscriptions",
-					"text": "Heu... t'y comprends quelque chose toi ? Moi j'pige que dalle... Si on avait un dictionnaire, on y arrivera sûrement..."
+					"name": "Examinar las inscripciones",
+					"text": "Eh... ¿y tú entiende' a'go? Yo no pillo nada... Si tuviéramo' un diccionario..."
 				},
 				"dictionary": {
 					"title": "Trouver le dictionnaire",
-					"name": "Dictionnaire Ashpoukien",
-					"text": "Vous trouvez un vieux dictionnaire verdi de moisissure dans les rayons de la bibliothèque. Il porte le titre \"Ashpouk-Dinozien, des Editions Petit Lamousse\"."
+					"name": "Diccionario Ashpukiano",
+					"text": "Encuentras un viejo diccionario lleno de verdina y hongos en un estante de la biblioteca. Lleva el título \"Ashpuk-Dinociano, Ediciones Lamousse\"."
 				},
 				"decipher": {
-					"name": "Déchiffrer les inscriptions",
-					"text": "Vous entreprenez de déchiffrer les mystérieuses inscriptions Ashpouk. Au terme de plusieurs heures de travail acharné, vous parvenez à en comprendre la quasi totalité : ça ressemble à s'y méprendre à une recette de cuisine..."
+					"name": "Descifrar las inscripciones",
+					"text": "Consigues descifrar las misteriosas inscripciones Ashpuk. Tras varias horas de trabajo intenso, logras comprenderlo casi totalmente: parece una receta de cocina..."
 				},
-				"end": "Mmmm... On dirait une recette... celle des légendaires Merguez d'Archelion. Cool... J'vais m'en préparer tout de suite, ça me donnera p't'être la pêche... En tout cas, t'as réussi à traduire ce truc... T'es vachement doué."
+				"end": "Mmmm... yo diría que es una receta... de las legendarias Salchichas de Arquelión. Genial... voy a prepararme enseguida, esto me va a dar la ene'gia que necesito... De todos modos, está claro que has conseguido traducir e'to... Eres un tipo muy intelige'te."
 			},
 			"init2": {
-				"name": "L'épouvantarchelion",
-				"begin": "Ha, ces merguez d'Archelion m'ont donné la pêche ! Bon, je vois que tu es quelqu'un de capable ! Rends-moi un dernier petit service et je te laisserai mon Guide de Stratégie. La région du Grand Tout-Chaud est un habitat idéal pour les Archelions de toutes tailles... Sauvage, pas humide pour un sou et en perpetuelle éruption ! Mais il faut les tenir éloignés de nous si on ne veut pas leur servir de déjeuner... Je veux que tu me fabriques une sorte d'épouvantail à Archelions ! Il me faut donc des Griffes Taillées.",
+				"name": "El espanta-arqueliano",
+				"begin": "Ja, ¡esta' salchichas de Arquelión me han dado energía! ¡Veo que ere' alguien con talent'! Por favor, hazme un último favor y te daré mi Guía de Estrategia. La región del Gran Señor-Todo-Quema es un hábitat ideal para los arquelianos de todos los tamaños y colores... ¡Salvaje, seco y en perpetua erupción! Pero hay que saber mantener alejados a los Arquelianos si no queremos ser su cena... ¡Quiero que me fabrique' un espanta-arquelianos! Necesitaré las Garras Talladas.",
 				"kill": {
 					"barche": "Bébé Archélion",
 					"wave": "monstres"
 				},
 				"claws": {
-					"name": "Ramasser les griffes",
-					"text": "Vous récupérez deux grosses griffes de bébé Archelion. Il faut maintenant les tailler correctement."
+					"name": "Coger las garras",
+					"text": "Has cogido unas garras bien grandes de un cachorro arqueliano. Ahora hay que tallarlas bien."
 				},
 				"blacksmith": {
-					"name": "Forgeron",
-					"text": "Tailler des griffes d'Archelion ? Vous savez que c'est dangereux de se promener avec ce genre de choses ?! Même si ça les effraie un peu, ça attire TOUS les autres monstres !! Ah vraiment bravo ! En voilà déjà qui arrivent..."
+					"name": "Forjar",
+					"text": "¿Quieres tallar las Garras de Arquelión? ¿Sabes que es muy peligroso pasearse con eso encima? Esa cosa de ahí atrae a TODO TIPO de monstruos. ¡Ala, lo que faltaba! ¡Ahí vienen!..."
 				},
 				"forgeGuard": {
-					"name": "Garde des forges",
-					"text": "C'est vous le responsable de tout ce bazar ?! On ne vous félicite pas hein ! Comment ça, c'est ce filou de Shaman qui vous envoie ? Il veut un Epouvantarchelion ? C'est facile, il suffit de... OH ! Attention en voilà d'autres !!",
-					"text2": "Bon donnez-moi ces Griffes que je nous en débarrasse ! Pour ce qui est des Archélions, pour les éloigner, voici une pommade odorante à appliquer chaque matin. Je vous préviens, ça sent fort..."
+					"name": "Guardia de las Fraguas",
+					"text": "¿Eres tú el culpable de este desastre? ¡Gracias por nada, eh! ¿Es el chamán ese tan lacio, el que te envía? ¿Quiere un espanta-arquelianos? Eso es fácil, sólo tienes que ... ¡OH! ¡Cuidado que llegan más!",
+					"text2": "Anda dame esas Garras, ¡ya me encargo yo! Sobre los arquelianos, te doy una pomada olorosa a aplicar cada mañana para mantenerlos alejados. Te aviso, huele muy mal..."
 				},
-				"end": "Ah ? Je ne savais pas pour les griffes ! Ben... Au temps pour moi... J'espère que le Garde des Forges ne vous a pas trop fait d'histoires. Merci pour la pommade, j'imagine que ça fera bien l'affaire ! Tenez voilà le Guide de Stratégie que j'ai en ma possession pour vous remercier."
+				"end": "¿Ah? No sabía nada sobre esa historia de las Garras... bueno, mejor saberlo ahora que nunca. Espero que el Guardia de las Fraguas no haya sido desagradable contigo. Gracias por la pomada, ¡me imagino que me vale como compensación! Ten la Guía de Estrategia, gracias por todo."
 			},
 			"burn": {
-				"name": "Au feu !",
-				"begin": "Comme tu as dû le remarquer, la région est peuplée d'un nombre invraisemblable de Flammèches... Même si leur présence est nécessaire au grand équilibre cosmique, leur nombre progresse bien trop vite et doit être contrôlé ! Il faut réagir vite, rends-toi au Tunnel sous la Branche en longeant le cratère, leur présence là-bas est devenue critique !",
+				"name": "¡Fuego!",
+				"begin": "Como ya te habrás dado cuenta, la región está llena de Flamachas... Incluso si su presencia es necesaria para el equilibrio cósmico, ¡esto empieza a descontrolarse! Hay que actuar rápido: anda a lo largo del cráter para llegar al Túnel situado bajo la Rama. ¡Allí sí que hay!",
 				"kill": {
 					"flam": "Flammèche"
 				},
 				"inspectAshes": {
-					"name": "Examiner le tas de cendres",
-					"text": "Les cendres laissées par ces flammèches ont une odeur étrange... Ca ressemble fort à une odeur de friture ! Il faudrait enquêter à ce sujet..."
+					"name": "Examinar las cenizas",
+					"text": "Las cenizas dejadas por las Flamachas huelen raro.... ¡Huele a fritura en aceite viejo! Esto hay que investigarlo..."
 				},
 				"artisan": {
-					"name": "Artisan des Forges",
-					"text": "Des flammèches qui sentent la friture vous dites ? Aucune idée. Mais il m'semble qu'il y a un genre d'odeur comme vous dites vers l'ouest..."
+					"name": "Artesano de las Fraguas",
+					"text": "¿Que las Flamachas huelen a aceite viejo? Pues no tenía ni idea. Aunque ahora que lo pienso, me parece que hacia el oeste hay un olor de ese estilo..."
 				},
 				"sniff": {
-					"name": "Renifler",
-					"text": "Snif, snif... Pas de doute ! L'odeur de friture ici est la même que celle des cendres de Flammèches que vous avez combattues ! Pas de temps à perdre, il va falloir se battre pour faire le ménage..."
+					"name": "Olfatear",
+					"text": "Snif, snif... ¡ja! ¡no hay duda! El olor de aquí es el mismo que el de fritura de aceite viejo proveniente de las cenizas de Flamachas que combatiste. No hay tiempo que perder, hay que luchar para limpiar todo esto..."
 				},
 				"search": {
-					"name": "Fouiller les environs",
-					"text": "De toutes évidences, ces flammèches sortent du Barbecue même du vendeur de Merguez... Il faut signaler ce problème au Shaman Mou !"
+					"name": "Investigar los alrededores",
+					"text": "Parece ser que estas Flamachas vienen de la Barbacoa del vendedor de salchichas... ¡Hay que decírselo al Chamán Lacio!"
 				},
-				"end": "Tes actions ont partiellement rétabli l'équilibre dans la région, c'est un bon début ! Mais il va falloir faire quelque chose pour cette histoire de Barbecue... En attendant, voilà de quoi te récompenser."
+				"end": "Tus valientes actos han permitido reestablecer el equilibrio en la región, ¡es un buen comienzo! Pero tendrás que hacer algo con este lío de la Barbacoa... Mientras tanto, aquí tienes tu recompensa."
 			},
 			"barbec": {
-				"name": "Le barbecue déjanté",
-				"begin": "Ce vendeur de Merguez aux ruines Ashpouk utilise un combustible spécial qui provoque l'apparition de nombreuses flammèches dans la région... Il faut faire quelque chose ! Toutefois, pas question d'empêcher ce pauvre vendeur de faire son travail, on va trouver une solution plus subtile. Commence par me récupérer quelques ingrédients: une branche séchée, une écaille de Dorogon et un morceau de basalte jaune. Broie et mélange bien le tout, et jette ça dans le barbecue !",
+				"name": "La barbacoa desmontada",
+				"begin": "Este vendedor de salchichas en las ruinas Ashpuk utiliza un combustible especial que provoca la aparición de numerosas Flamachas en la región... ¡Hay que hacer algo! Aunque tampoco queremos arruinar el lucrativo negocio de este humilde vendedor. Tenemos que encontrar una solución. Empieza por recuperar algunos ingredientes: una rama seca, una escama de Dorogón y un trozo de basalto amarillo. Tritúralo, mézclalo todo, ¡y échalo en la barbacoa!",
 				"branch": {
-					"name": "Ramasser une branche",
-					"text": "Vous trouvez le premier ingrédient par terre: une branche d'arbre séchée (voire calcinée)."
+					"name": "Recoger una rama",
+					"text": "Encuentras el primer ingrediente en el suelo: una rama de árbol (más bien calcinada)."
 				},
 				"stealScale": {
-					"name": "Voler une écaille au Vénérable",
-					"text": "Vous vous approchez du grand dorogon, mais celui-ci vous jette un regard noir et glacé qui ne laisse aucun doute: mieux vaut trouver un autre moyen !"
+					"name": "Robar una escama al Venerable",
+					"text": "Te acercas al gran dorogón. Éste te echa una oscura mirada... más vale encontrar otro modo de conseguir una escama de dorogón."
 				},
 				"searchBrokenScales": {
-					"name": "Chercher par terre",
-					"text": "Vous fouillez le repaire, mais vous ne trouvez que des écailles brisées ou séchées..."
+					"name": "Buscar por el suelo",
+					"text": "Exploras la guarida, pero las únicas escamas que encuentras están secas o rotas..."
 				},
 				"inspectEntrance": {
-					"name": "Examiner l'entrée du repaire",
-					"text": "En sortant de la caverne du Vénérable vous apercevez une belle écaille brillante sous un tas de cailloux ! Voilà qui évitera bien des complications..."
+					"name": "Examinar la entrada de la guarida",
+					"text": "Al salir de la caverna del Venerable encuentras una bella y brillante escama bajo un montón de piedras. ¡Estupendo! Esto evitará complicaciones innecesarias..."
 				},
 				"basalt": {
-					"name": "Chercher du basalte",
-					"text": "Vous cherchez pendant plusieurs minutes un morceau de basalte jaune. Vous finissez par en trouver un en contrebas des pentes."
+					"name": "Buscar basalto",
+					"text": "Buscas durante varios minutos un trozo de basalto amarillo. Terminas por encontrar uno un poco más abajo de las pendientes."
 				},
 				"grind": {
-					"name": "Broyer les ingrédients",
-					"text": "Vous broyez les différents ingrédients à grands coups de marteau: ça devrait faire l'affaire..."
+					"name": "Triturar los ingredientes",
+					"text": "Trituras los diferentes ingredientes a base de golpes con un martillo; supones que funcionará..."
 				},
 				"mix": {
-					"name": "Utiliser le mélange",
-					"text": "Sitôt le mélange jeté dans les flammes, de grands éclairs multicolores jaillissent de partout et crépitent tout autour du barbecue. Aussi rapidement qu'ils sont venus, les éclairs cessent et tout redevient normal..."
+					"name": "Utilizar la mezcla",
+					"text": "Nada más echar la mezcla en las llamas un sinfín de chispas de múltiples colores surgen de todas partes y crujen sin parar. De repente, las chispas cesan y todo se vuelve normal..."
 				},
-				"end": "Bien joué ! Le mélange devrait réduire l'effet du combustible magique utilisé dans ce barbecue sans pour autant trop altérer le goût des délicieuses Merguez ! Tiens voilà une petite Flammèche apprivoisée pour te remercier."
+				"end": "¡Bien hecho! La mezcla reducirá el efecto del combustible mágico utilizado en esta barbacoa sin alterar demasiado las deliciosas salchichas. Toma, una Flamacha para ti. Muchas gracias."
 			},
 			"joke": {
-				"name": "Querelles",
-				"begin": "Le professeur Eugène de l'Université et moi-même entretenons depuis des années une vieille querelle... Nous n'arrivons jamais à tomber d'accord sur quelque sujet que ce soit ! Aide-moi à lui jouer un petit tour, à ce vieux grincheux. Il faut tout d'abord trouver des choses qui sentent suffisamment fort ! Le Port de Prêche est idéal pour ça...",
+				"name": "Disputas",
+				"begin": "El profesor Eugenio de la Universidad y yo mismo tenemos desde hace años una vieja disputa... Nunca nos ponemos de acuerdo sobre la temperatura ideal para la cocción de alubias. Ayúdame a darle una lección a ese viejo cascarrabias. ¡Primero tienes que encontrar cosas que huelan muy mal! El Puerto de Santa Moría es ideal para eso...",
 				"fish": {
-					"name": "Prendre des restes de poisson",
-					"text": "Vous récupérez les pires morceaux de poisson parmi les invendus, notamment un terrifiant Poisson-Fétide !"
+					"name": "Coger restos de pescado",
+					"text": "Coges los trozos más desagradables de los restos de la venta de pescado. ¡Destaca especialmente un asqueroso Pescado-Fétido!"
 				},
 				"trap": {
-					"name": "Piéger le bureau du professeur",
-					"text": "Vous disposez les restes malodorants du Poisson-Fétide dans les tiroirs du bureau du professeur Eugène... Hi hi hi !"
+					"name": "Llenar el escritorio del profesor",
+					"text": "Pones los restos del Pescado-Fétido en los cajones del profesor Eugenio... ¡ji, ji, ji!"
 				},
-				"end": "Ah ah ! C'est parfait ! Jamais je n'aurais imaginé que tu irais jusqu'à lui cacher un poisson Fétide dans son bureau... C'est machiavélique !"
+				"end": "¡Ah, ah! ¡Perfecto! Nunca pensé que serías capaz de poner un Pescado-Fétido en su escritorio... ¡es maquiavélico!"
 			},
 			"defend": {
-				"name": "La défense des Forges !",
-				"begin": "J'ai aperçu ce matin des cohortes de créatures avancer dans les montagnes en contrebas... Je parierais mon grigri qu'ils se dirigeaient tout droit vers les Forges du Grand Tout Chaud ! Porte-leur assistance sans plus tarder !",
+				"name": "¡En defensa de las Fraguas!",
+				"begin": "Esta mañana me he dado cuenta de la llegada de una cohorte de criaturas un poco más abajo de las montañas... Apostaría mi amuleto a que se dirigen a las Fraguas Gran Señor-Todo-Quema. ¡Ayúdales, rápido!",
 				"forgeGuard": {
-					"name": "Garde des Forges",
-					"text": "Au rapport soldat ! Va falloir tenir le choc ! Tenez vos positions !! Là-bas, voilà des monstres !",
-					"text2": "Merci pour l'aide, soldat ! J'ai vu plusieurs de ces monstres se réfugier dans les Pentes, il faut les poursuivre et les éliminer une bonne fois pour toutes !",
-					"text3": "Beau travail, soldat ! La victoire est à nous, et c'est grâce à votre intervention héroïque. Transmettez cette lettre de recommandation au Shaman Mou, il saura vous récompenser. ROMPEZ !!"
+					"name": "Guardia de las Fraguas",
+					"text": "¡En guardia soldados! ¡Hay que ser fuertes! ¡¡Mantened vuestras posiciones!! ¡Allí, allí tenéis los monstruos!",
+					"text2": "¡Gracias por la ayuda, soldado! He visto varios de estos monstruos refugiarse en las Pendientes, ¡hay que perseguirlos y eliminarlos de una vez por todas!",
+					"text3": "¡Buen trabajo, soldado! La victoria es nuestra gracias a tu intervención heroica. Dale esta carta de recomendación al Chamán Lacio, él sabrá recompensarte. ¡¡ROMPED FILAS!!"
 				},
 				"kill": "monstres",
 				"scout": {
-					"name": "Eclaireur des Forges",
-					"text": "Ils se cachent dans les cavernes qui bordent les Pentes de Basalte m'sieur. Vous allez devoir les débusquer un à un !"
+					"name": "Explorador de las Fraguas",
+					"text": "Se esconden en las cavernas que rodean las Pendientes de Basalto, señor. ¡Va a tener que ir a por ellos uno a uno!"
 				},
 				"banner": {
-					"name": "Ramasser leur bannière",
-					"text": "Vous trouvez la bannière de guerre portée par le chef de ces monstres ! Cela devrait faire plaisir au Garde des Forges..."
+					"name": "Cogerles el cartel",
+					"text": "Encuentras un cartel de guerra que llevaba el jefe de estos monstruos. ¡Seguro que le encanta al Guardia de las Fraguas!"
 				},
-				"end": "La lettre est élogieuse à ton sujet. Tu as bien mérité ta récompense pour cet acte de bravoure ! Et puisque tu as trouvé la Bannière de Guerre des monstres, je t'ajoute un petit quelque chose en bonus."
+				"end": "La carta es un auténtico elogio sobre ti. ¡Mereces una recompensa por este acto de valentía! Y además, como me has traído el cartel de guerra de los monstruos, te doy algo más de lo que tenía previsto."
 			},
 			"shipmt": {
-				"name": "Le colis disparu",
-				"begin": "Il y a quelques temps, j'ai commandé à Papy Joe une nouvelle réserve de poudres pour mes rituels, mais mon colis n'est toujours pas arrivé ! Peut être qu'avec l'attaque récente des Forges, il a été perdu quelque part ? Peux-tu me le retrouver ? C'est très urgent !",
+				"name": "El paquete desaparecido",
+				"begin": "Hace tiempo le encargué a Papy Jose una nueva reserva de polvos para mis rituales, pero el paquete nunca llegó. ¿Quizás se perdiera con el ataque reciente de las Fraguas? ¿Podrías buscármelo? ¡Es muy urgente!",
 				"courier": {
-					"name": "Convoyeur de Dinoville",
-					"text": "Au secours !! Je devais livrer un important colis en haut de ce volcan, mais un groupe de Gobelins hargneux m'est tombé dessus ! Ils m'ont volé mon paquet et depuis je ne sais plus quoi faire... Bouhouhou ! On va me renvoyer si je ne trouve pas une solution...",
-					"text2": "Merci mille fois, vous m'avez sauvé la vie ! Hé je crois que c'est mon colis là-bas !",
-					"text3": "J'ai vu plusieurs d'entre eux filer vers le nord... Retrouvez-les puis rejoignez-moi à Fosselave quand vous aurez trouvé la marchandise !",
-					"text4": "Ah vous avez retrouvé la précieuse marchandise ! Génial ! Je ne sais comment vous remercier... Je parlerai de vous en bien au Shaman !"
+					"name": "Escolta de Dinovilla",
+					"text": "¡¡Socorro!! Tenía que llevar un importante paquete allí arriba en el volcán, ¡pero un grupo de goblins furiosos me ha asaltado! Me han robado el paquete y ahora no sé qué hacer... ¡Buuuuaaaa! Me van a despedir si no encuentro una solución...",
+					"text2": "Mil gracias, ¡me has salvado la vida! Jo, jo, ¡creo que eso de ahí es el paquete!",
+					"text3": "Vi a algunos dirigirse al norte... encuéntralos, ¡nos veremos en Fosalava cuando encuentres la mercancía!",
+					"text4": "Ah, ¡encontraste la valiosa mercancía! ¡Genial! No sé cómo agradecértelo... ¡Hablaré muy bien de ti al Chamán!"
 				},
 				"kill": "Gobelins",
 				"package": {
-					"name": "Ramasser le colis",
-					"text": "Vous trouvez le colis près d'un gobelin... Malheureusement celui-ci est vide ! Il faut trouver où ils ont emmené son contenu..."
+					"name": "Coger el paquete",
+					"text": "Encuentras el paquete junto a un goblin... ¡Desafortunadamente está vacío! Habrá que ver dónde ha acabado su contenido..."
 				},
 				"noises": {
-					"name": "Des bruits suspects...",
-					"text": "Vous entendez des ricanements venant des ombres de la caverne. Certainement la bande de gobelins que vous recherchez !"
+					"name": "Ruidos sospechosos...",
+					"text": "Oyes unas risas burlonas provenientes de las sombras de la caverna. ¡Seguro que se trata de la banda de goblins que buscabas!"
 				},
 				"goods": {
-					"name": "Récupérer la marchandise",
-					"text": "Vous ramassez des gourdes remplies de poudres multicolores, ce sont très certainement les produits commandés par le Shaman Mou."
+					"name": "Recuperar la mercancía",
+					"text": "Te llevas unas cuantas cantimploras llenas de polvo multicolor. Seguro que es lo que el Chamán Lacio había encargado."
 				},
-				"end": "Mon livreur vient juste de m'apporter ma commande. Il m'a expliqué toute l'aide précieuse que tu avais pu lui apporter et je t'en remercie ! Tiens voilà une potion et un petit pourboire en gage de ma gratitude !"
+				"end": "Mi repartidor acaba de darme el paquete. Me ha explicado lo mucho que le has ayudado, ¡muchas gracias! Ten, aquí tienes una poción y una pequeña propina en muestra de mi gratitud."
 			},
 			"sales": {
-				"name": "Commerce (peu) équitable",
-				"begin": "Pour me permettre de manger à ma faim, je vends de temps à autre des petites babioles sur le Marché de Dinoville. Comme je suis très pris en ce moment, pourrais-tu y aller à ma place ? Je te donnerai un généreux pourcentage des ventes ! Tu verras, ça se vend bien.",
+				"name": "Comercio (poco) justo",
+				"begin": "Vendo de vez en cuando algunas baratijas para ganarme la vida en el Mercado de Dinovilla. Últimamente estoy muy ocupado, ¿podrías ir tú en mi lugar? ¡Te daré un buen porcentaje por las ventas! Verás qué bien.",
 				"collect": {
-					"name": "Ramasser des babioles",
-					"text": "Vous récupérez quelques objets \"typiques\" (des pièges à touristes) traînant dans les ruines pour les revendre au Marché de Dinoville."
+					"name": "Coger las baratijas",
+					"text": "Coges algunos objetos \"típicos\" (trampas para turistas) para venderlos en el Mercado de Dinovilla."
 				},
 				"sell": {
-					"name": "Marché de Dinoville",
-					"text": "Vous passez l'heure qui suit à revendre au plus offrant les babioles sans valeur ramassées dans les ruines... Tout le monde se les arrache au prix fort ! Le shaman avait raison, vous écoulez votre stock sans difficulté."
+					"name": "Mercado de Dinovilla",
+					"text": "Te dispones a vender las baratijas sin valor de las ruinas... ¡todos se las llevan a un precio muy bueno para ti! El chamán llevaba razón, te desprendes de ellas sin ninguna dificultad."
 				},
-				"end": "Merci bien, voilà ta part des ventes !"
+				"end": "Gracias, ¡aquí tienes mi parte de las ventas!"
 			},
 			"ritual": {
-				"name": "Rituel ridicule",
-				"begin": "La congrégation shamanique au sein de laquelle j'ai fait mes études me réclame chaque année un rituel en gage de cette formation. Evidemment, j'ai autre chose à faire que m'occuper de ces âneries ! Pourrais-tu t'en charger à ma place ? Les instructions sont arrivées dans ma boîte aux lettres, fais comme chez toi.",
+				"name": "Ritual ridículo",
+				"begin": "La congregación chamánica donde hice mis estudios me reclama cada año para hacerles un ritual. Sin embargo, ¡tengo mejores cosas que hacer! ¿Podrías ir en mi lugar? Las instrucciones están en mi buzón, haz como en casa.",
 				"instructions": {
-					"name": "Prendre les instructions",
-					"text": "Vous récupérez la lettre de la Congrégation. Les instructions indiquent qu'il faut commencer par vaincre un Gobelin en combat singulier..."
+					"name": "Coger las instrucciones",
+					"text": "Has cogido la carta de la Congregación. Las instrucciones indican que hay que empezar por vencer un goblin en un combate un poco particular..."
 				},
 				"kill": "Gobelins",
 				"read": {
-					"name": "Lire la suite des instructions",
-					"text": "La lettre indique qu'il faut crier (fort): \"SHAMANA MANA !\""
+					"name": "Seguir leyendo las instrucciones",
+					"text": "La carta indica que hay que gritar (bien fuerte): \"¡CHAMANA MANÁ!\""
 				},
 				"shamana": {
-					"name": "Crier shamana mana...",
-					"text": "SHAMANA MANA ! ... Oui bon passons à la suite..."
+					"name": "Gritar chamana maná...",
+					"text": "¡CHAMANA MANÁ! ... Bueno muy bien, pasemos a otra cosa..."
 				},
 				"donga": {
-					"name": "Crier donga donga...",
-					"text": "DONGA ! DONGAAA ! ... Voilà, il ne reste qu'à finaliser le rituel sur le versant ouest du volcan."
+					"name": "Gritar donga donga...",
+					"text": "¡DONGA! ¡DONGAAA! ... Eah, ya lo único que queda es terminar el ritual en el lado oeste del volcán."
 				},
 				"waaah": {
-					"name": "Crier waaah...",
-					"text": "WAAAAAAAAH ! ..."
+					"name": "Gritar waaah...",
+					"text": "¡WAAAAAAAAH! ..."
 				},
 				"crater": {
-					"name": "Jeter un caillou dans le cratère",
-					"text": "Vous jetez un caillou dans le grand cratère pour compléter le Rituel Ridicule."
+					"name": "Echar una piedra al cráter",
+					"text": "Tiras una piedra en el gran cráter para completar el Ritual ridículo."
 				},
-				"end": "A en juger par ta mine dépitée, tu dois maintenant comprendre pourquoi je n'avais aucune envie de m'occuper de ce rituel idiot... Enfin, merci pour le service, voilà de quoi couvrir le dérangement."
+				"end": "A juzgar por tu cara de disgusto, me imagino que entenderás ahora por qué no tenía ningunas ganas de realizar este ritual tan ridículo... En fin, gracias por el favor. Aquí tienes con qué compensar las molestias."
 			},
 			"hiero": {
-				"name": "Hiéroglyphes",
-				"begin": "J'ai entendu dire qu'il y avait dans les cavernes à l'ouest, celles qui mènent dans la Jungle de Grumhel, des hiéroglyphes de la plus haute importance pour mes recherches mystiques ! Vas-y et recopie-les pour moi. Attention, pour pénétrer dans ces cavernes, il te faudra un moyen de retrouver ton chemin dans l'obscurité !",
+				"name": "Jeroglíficos",
+				"begin": "He oído decir que en las cavernas del oeste, las que te llevan a la Jungla de Grumhel, hay jeroglíficos muy valiosos para mis investigaciones místicas. Anda, ¡ve y cópiamelas! Cuidado, ¡para penetrar en las cavernas necesitas un medio para no perder tu camino en la oscuridad!",
 				"copy": {
-					"name": "Copier les hiéroglyphes",
-					"text": "Vous recopiez tant bien que mal les hiéroglyphes sur le parchemin donné par le Shaman."
+					"name": "Copiar los jeroglíficos",
+					"text": "Copias como puedes los jeroglíficos en el pergamino que te ha dado el Chamán."
 				},
-				"end": "Hmmm... Très très intéressant... Hmmm... Voilà qui pourrait bien clouer le bec à ce vieux guignol de l'Université ! Merci en tous cas pour le petit service !"
+				"end": "Hmmm... Esto es muy pero que muy interesante... Hmmm... Aquí tengo lo que podrá cerrarle el pico a ese charlatán de la Universidad. ¡Gracias por el favor!"
 			},
 			"pigeon": {
-				"name": "Pigeon voyageur",
-				"begin": "Les découvertes récentes dans les cavernes sont une occasion inespérée de prouver mes théories à ce vieux farfelu de l'Université, le professeur Eugène ! Imaginez ça, des écritures anciennes qui parlent de notre époque ACTUELLE !! Il ne faut pas perdre un instant ! Apporte lui cette lettre !",
+				"name": "Paloma mensajera",
+				"begin": "Recientes descubrimientos que hice en las cavernas gracias a ti son una ocasión única para probar mis teoría a ese profesor Eugenio. Imagínatelo, ¡unas antiguas escrituras que hablan de nuestra época actual! ¡No hay que perder un instante! ¡Llévale esta carta!",
 				"eugene": {
-					"name": "Eugène (donner la lettre)",
-					"text": "Je vois que ce magicien de pacotille a encore trouvé quelque chose à me coller sous la moustache. Hmm... Hmm... OH ! Ca par exemple ! Il faut que j'en ai le coeur net... Montrez cette lettre à ma bonne amie le docteur Yolande de l'île de Waïkiki !"
+					"name": "Eugenio (darle la carta)",
+					"text": "Veo que este mago de pacotilla ha encontrado algo que pegarme debajo del bigote. ¡Hmm... Hmm... ¡OH! Necesito verlo con claridad... ¡Muéstrale esta carta a mi buena amiga la doctora Yolanda de la Isla Waïkiki!"
 				},
 				"yolande": {
-					"name": "Docteur Yolande",
-					"text": "Oh ben ça ! Et ça vient des cavernes des Gorges Profondes, vous dites ? Ca alors, c'est vraiment incroyable ! Et vous l'avez montré à monsieur Pelletée, l'archéologue à Forcebrut ?"
+					"name": "Doctora Yolanda",
+					"text": "Anda, ¿y eso? ¿Dices que proviene de las Gargantas Profundas? Bueno, esto es increíble. ¿Se lo has enseñado al señor Peleté, el arqueólogo de Fuerzabruta?"
 				},
 				"findPelletee": {
-					"name": "Trouver l'archéologue",
-					"text": "L'archéologue Pelletée ne semble pas être ici. Vous apprenez rapidement qu'il travaille en ce moment sur un chantier dans les Gorges Profondes..."
+					"name": "Encontrar el arqueólogo",
+					"text": "El arqueólogo Peleté no parece ser de por aquí. Pronto descubres que en este momento trabaja en un proyecto situado en las Gargantas Profundas..."
 				},
 				"pelletee": {
-					"name": "Archéologue Pelletée",
-					"text": "Oh... C'est amusant, on dirait à s'y méprendre les notes que j'ai laissé sur les parois des cavernes. Comment ? Et ce Shaman a pris ça pour des textes anciens ? Oh, mais non ! Ce sont justes des notes personnelles ! Je les ai écrites moi-même..."
+					"name": "Arqueólogo Peleté",
+					"text": "Oh... qué gracioso, se diría que ahora a la gente le da por copiar las notas que dejé en las cavernas. ¿Pero cómo? ¿que este Chamán ha tomado eso por unos textos antiguos? Qué me dices... ¡Solo son notas personales!"
 				},
-				"end": "J'aurais parié un de mes grigris qu'on tenait là une découverte fondamentale ! Dommage... En tous cas, merci pour la course et désolé pour le dérangement !"
+				"end": "Apostaría uno de mis amuletos a que estábamos a punto de hacer un descubrimiento fundamental. Qué lástima... Bueno, en todo caso, gracias y lamento las molestias."
 			}
 		},
 		"rodeur": {
