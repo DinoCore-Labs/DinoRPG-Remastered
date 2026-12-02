@@ -4139,24 +4139,24 @@
 			"dialog": {
 				"intro": {
 					"begin": ".........",
-					"go": "Ouf ! Il vaut mieux faire attention en rencontrant des étrangers...",
-					"talk": "Uh ?!??? Quoi ?? Vous pouvez me VOIR ?!? ..... Grrrrr....",
-					"yes": "Uhm... bien... je vois... on m'avait pourtant certifié que cette cape rendait invisible ! Est-ce que tu peux regarder l'indicateur dans le dos, il y a marqué quelque chose ?",
-					"read": "Quoi ?!? \"L'EAU BATTE-RIZ\" ? Uhm... le vendeur parlait effectivement de recharger quelque chose... il va donc falloir que j'utilise du... riz !?! Mais où vais-je pouvoir trouver cela ?!?",
-					"talk2": "Vite ! J'ai BESOIN de ce Riz !"
+					"go": "¡Uf! Más vale prestar atención a estos encuentros con los extranjeros...",
+					"talk": "¿Uh? ¿Qué? ¿Puedes verme? ..... Grrrrr....",
+					"yes": "Uhm... bien... ya veo... ¡me habían garantizado que esta capa te hace invisible! ¿Puedes mirarme la etiqueta en la espalda, a ver qué dice?",
+					"read": "¡¿Qué?! ¿\"LAVAR CON AGUA DE ARROZ\"? Uhm... el vendedor habló de recargar algo... voy a tener que usar... ¿arroz? ¿Pero dónde puedo yo encontrar eso?",
+					"talk2": "¡Rápido! ¡Necesito Arroz!"
 				},
 				"tech": {
-					"begin": "Ma cape est à nouveau en panne... je commence à en avoir un peu marre...",
-					"qual": "QUOI ?!? Comment oses-tu parler ainsi de la grande technologie Caushemeshenne ! Sais-tu simplement combien d'années recherches il a fallu à nos scientifiques pour maîtriser l'Ether ?!?",
-					"qual2": "Au lieu de dire des conneries, tu ferrais mieux d'essayer de remplir ta mission...",
-					"caush": "Oui ! Tout à fait, la grande civilisation des Montagnes de Caushemesh, bien au delà des Steppes Magnétiques. Nous sommes bien plus développés que les barbares de Dinoville...",
-					"ether": "Aprés des centaines d'années de recherche, les Caushemeshens ont maîtrisés la puissance de l'Ether, un savant mélange des éléments Air et Vide. Celà nous donne une puissance technologique hors du commun, et les ingénieurs de Caushemesh sont les meilleurs de tout Dinoland !",
-					"next": "Vos Dinoz sont bien faibles comparés à ceux de Caushemesh, ils ne font pas le poids ahahahah ah ! Entraîne bien tes Dinoz, jeune maître, car un jour viendra où tu devras affronter des dangers bien plus grands !",
-					"more": "Mais j'en ai déjà trop dit... Pour te convaincre de la technologie de Caushemesh, que dirais-tu d'une petite mission ?"
+					"begin": "Mi capa va de nuevo a estropearse... empiezo a estar un poco cansado...",
+					"qual": "¿QUÉ? ¿Cómo osas hablar así de la gran tecnología de Caushemesh? ¿Sabes cuántos años de búsqueda les ha hecho falta a nuestros científicos para controlar el Éter?",
+					"qual2": "En vez de decir tonterías, podrías ir terminando tu misión...",
+					"caush": "¡Sí! Por supuesto, la gran civilización de las Montañas de Caushemesh, más allá de las Estepas Magnéticas. Estamos más desarrollados que los bárbaros de Dinovilla...",
+					"ether": "Tras centenas de años de búsqueda, los Caushemeshianos han conseguido controlar la potencia del Éter, una sabiduría que mezcla elementos del Aire y del Vacío. Esto nos da una potencia tecnológica fuera de lo normal. ¡Los ingenieros de Caushemesh son los mejores de todo Dinoland!",
+					"next": "Tus Dinoz son muy poquita cosa comparados con los de Caushemesh, no pesan lo suficiente. ¡Ja, ja, ja! Entrena bien a tus Dinoz, joven maestro, ¡pues un día tendrás que afrontar peligros aún mayores!",
+					"more": "Bueno, ya he contado demasiado... Para convencerte sobre la tecnología de Cauhsmes, ¿te apetece una pequeña misión?"
 				},
 				"reward": {
-					"begin": "Pour ton information, les Dinoz Sombres que tu as rencontré jusqu'à présent n'étaient que des débutants que nous venons faire entraîner dans cette partie de Dinoland... La puissance des Dinoz de Caushemesh va bien au delà, et même votre Vénérable ne ferait pas le poids contre nos meilleurs maîtres Dinoz !",
-					"next2": "Enfin bon, je tiens ma promesse. Voici une récompense pour te convaincre de la supériorité de la  technologie de Caushemesh. Je n'en ai qu'un exemplaire, alors fais-en bon usage... Il s'agit d'un Bracelet en Tik, que tu pourras équiper sur le Dinoz de ton choix..."
+					"begin": "Para tu información, los Dinoz Sombra que encontraste no eran más que principiantes que acabamos de entrenar en esta parte de Dinoland... La potencia de los Dinoz de Caushemesh va más allá, ¡e incluso el Venerable no sería lo suficientemente poderoso contra nuestros mejores Dinoz!",
+					"next2": "Bueno, bueno, yo cumplo con mis promesas. Aquí tienes una recompensa para convencerte de la superioridad de la tecnología de Caushemesh. Solo tengo un ejemplar, así que haz buen uso de él... Se trata de un Brazalete de Tik que podrás equipar en tu Dinoz."
 				},
 				"magnet2": {
 					"begin": "......... uhmm, aurais-je été repéré ??? .....",
@@ -4169,20 +4169,20 @@
 					"end": "Le Rôdeur a mystérieusement disparu... Il semblait très en colère contre vous..."
 				},
 				"afterSpy": {
-					"begin": "Maintenant libéré de sa mission d'espionnage, le rôdeur s'est installé tranquillement non loin de dinoplaza. Les doigts de pied en éventail, il se détend au soleil... Mieux vaut le voir ici qu'en train de manigancer quelque chose de louche..."
+					"begin": "Habiendo terminado su misión de espía, el merodeador se instala en un lugar tranquilo no muy lejos de Dinoplaza. Estirando los dedos de los pies, se recuesta a tomar sol... Es mejor que se quede así, en vez de estar tramando fechorías..."
 				}
 			},
 			"choice": {
-				"go": "Ce personnage a l'air dangereux... s'éloigner !",
-				"talk": "Lui parler",
-				"talk2": "Lui parler",
-				"yes": "Euh... Oui",
-				"read": "Lire l'indicateur",
-				"help": "Aider le Rôdeur",
+				"go": "Este personaje parece peligroso... ¡irse de aquí!",
+				"talk": "Hablar con él",
+				"talk2": "Hablar con él",
+				"yes": "Esto... pues sí.",
+				"read": "Leer la etiqueta.",
+				"help": "Ayudar al merodeador",
 				"qual": "Sûrement de la mauvaise qualité...",
 				"qual2": "Sûrement de la mauvaise qualité...",
-				"caush": "Caushemesh ?",
-				"ether": "L'Ether ?",
+				"caush": "¿Caushemesh?",
+				"ether": "¿El éter?",
 				"next": "Et...",
 				"next2": "(...)",
 				"more": "...",
