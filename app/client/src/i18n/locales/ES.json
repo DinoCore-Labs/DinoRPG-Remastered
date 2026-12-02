@@ -647,6 +647,20 @@
 					"content": "La grande chasse aux Piglous est officiellement terminée !\n\nGrâce à vos efforts conjoints, la menace des Piglous a été repoussée (du moins pour l'instant...). Les récompenses individuelles et de clan ont été distribuées automatiquement et ajoutées dans vos inventaires. Vous devriez avoir reçu une notification détaillant vos gains lors de votre connexion.\n\n### :conts1: Top 3 Joueurs\n{topPlayers}\n\n### :cup1: Top 3 Clans\n{topClans}\n\nFélicitations à tous les participants, et merci pour votre incroyable engouement !\n\nÀ très bientôt pour de prochaines aventures !"
 				}
 			},
+			"easter": {
+				"start": {
+					"title": "¡Felices Pascuas!",
+					"excerpt": "¡La Bruja Lula ha vuelto a Dinovilla!",
+					"content": "PARA LAS FIESTAS DE PASCUA,\n\n¡PRUEBA UN HUEVO DE LA BRUJA LULA!\n\nUna vez más, el Rey le ha concedido permiso para vender sus huevos durante el fin de semana y hasta el lunes a medianoche por las calles de Dinovilla. ¡Seguro que encontrarás una sorpresa en su interior!\n\n¡Felices fiestas a todos los maestros Dinoz! ¡Que tiemblen los chocolates a vuestro paso!"
+				}
+			},
+			"birthday": {
+				"start": {
+					"title": "¡Feliz aniversario, DinoRPG!",
+					"excerpt": "Del 1 al 11 de julio, conéctate cada día para recibir un Ticket de Aniversario y probar suerte en el Puerto de Santa Moría.",
+					"content": "¡El **4 de julio**, DinoRPG celebra su aniversario!\n\nPara celebrar este acontecimiento, ¡una sorpresa espera a todos los criadores de Dinoland!\n\n## ¡Un regalo cada día!\n\nDel **1 al 7 de julio**, cada día que te conectes recibirás **1 Ticket de Aniversario** directamente en tu inventario.\n\n## ¡Rumbo al Puerto de Santa Moría!\n\nUsa tus tickets para participar en una **cuadrícula de rasca especial de aniversario** e intentar ganar muchos tesoros y recompensas exclusivas.\n\nCada ticket te permitirá **rascar 3 casillas**.\n\n¡No olvides conectarte a diario para multiplicar tus posibilidades!\n\nTodo el equipo de DinoRPG Remastered te agradece que mantengas viva esta aventura. ¡Feliz aniversario, DinoRPG!"
+				}
+			},
 			"bastille_day": {
 				"start": {
 					"title": "¡Feliz fiesta del 14 de julio!",
