@@ -483,6 +483,8 @@
 		"build": "Construir mi dojo",
 		"group": "Grupo {group}",
 		"seeFinal": "Ver la final",
+		"remainingSeries": "Series restantes: {qty}",
+		"dailyResetTooltip": "Te quedan {qty} series.&&Durante las clasificaciones, se añaden 5 series de desafíos cada día a medianoche y se conservan si no las utilizas.&&Por cada serie completada, obtienes un :ticket:.",
 		"dailyReset": "Estás en la oleada {qty} de desafíos.&&Por cada oleada completada, ganas un :ticket:.&&//Puedes completar un máximo de {max} oleadas por día.//",
 		"soon": "Pronto",
 		"seeFight": "Ver el combate entre {playerA} y {playerB}",
@@ -491,12 +493,13 @@
 		"on": "Activé",
 		"off": "Désactivé",
 		"timer": {
+			"starting": "¡El torneo está a punto de comenzar! Las clasificaciones comenzarán en {day} día(s), {hours} hora(s) y {minutes} minuto(s).",
 			"qualification": ":chrono: Aún quedan {day} días, {hours} horas y {minutes} minutos antes del fin de las clasificatorias.",
 			"pools": ":chrono: El siguiente combate de la fase de grupos tendrá lugar en {day} días, {hours} horas y {minutes} minutos.",
 			"finals": ":chrono: El siguiente combate de las fases finales tendrá lugar en {day} días, {hours} horas y {minutes} minutos.",
+			"over": "¡El torneo ha terminado! Gracias por participar y ¡hasta el próximo torneo!",
 			"cashPrice": "¡¡:gold: El premio en oro para este torneo es de {cashPrice} :gold:!!",
-			"noTeam": "No has inscrito un equipo para este torneo.",
-			"nextQualif": ":chrono: Las próximas fases clasificatorias comenzarán en {day} días, {hours} horas y {minutes} minutos."
+			"noTeam": "No has inscrito un equipo para este torneo."
 		},
 		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por **{team} Dinos** con un **nivel máximo de {level}**. Las razas de Dinos disponibles son **{races}**. Estas razas ya están filtradas para tu selección.",
 		"qualification": "Tienes hasta el **{qualificationEnd}** para estar entre los 64 primeros en el ranking de Dojos, y así clasificarte para la fase de grupos. La fase de grupos comenzará el **{poolsStart}**, ¡prepárate!&&El premio en oro es actualmente de **{cashPrice}** :gold:.",
@@ -514,6 +517,7 @@
 			"myDinoz": "Mis combatientes",
 			"ennemis": "Adversarios",
 			"seeFight": "Ver el combate",
+			"seeTournament": "Ver el torneo",
 			"link": "Link",
 			"copyLink": "Copiar el link",
 			"tournamentType": "Tipo de torneo",
@@ -556,6 +560,12 @@
 			"validate": "Validar mi selección",
 			"edit": "Modificar mi selección",
 			"launch": "Comenzar el combate",
+			"abandon": "Abandonar la serie",
+			"confirmAbandon": "¿Seguro que quieres abandonar la serie en curso? Esta serie se descontará y tu equipo se reiniciará para que puedas formar uno nuevo.",
+			"abandonSuccess": "Has abandonado la serie. Ahora puedes formar un nuevo equipo.",
+			"noSeriesLeftDisclaimer": "**No hay series disponibles**&&Has utilizado todas tus series de combates disponibles. ¡Vuelve mañana para obtener 5 nuevas series!",
+			"noActiveSeries": "Actualmente no hay ninguna serie en curso.",
+			"noSeriesLeft": "No te quedan series disponibles.",
 			"challenge": {
 				"kill": "Vence a tu adversario y mátalo antes de que se acabe el tiempo, ¡no le des ni una oportunidad!",
 				"takeAttack": "Gana este combate sufriendo como máximo {goal} ataques de tu adversario.",
@@ -597,7 +607,13 @@
 		"tournament": {
 			"start": {
 				"title": "Nuevo Torneo Inter-Dojo",
-				"content": "## Tournois \n\nLes phases qualificatives auront lieux jusqu'au {endDate}. Les règles de créations d'équipes sont:\n\n* Les équipes sont constituées de {teamSize} membres avec au moins {raceMinimum} races différentes.\n* Les races autorisées à participer sont {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* La limite de niveau maximum est fixé à {levelLimit}.\n\n### Récompenses\n\nLes récompenses seront les suivantes:\n\n* Pour le premier, un oeuf de Toufufu rare, une boîte légendaire et 15% du cash price.\n* Pour les deuxième, un oeuf de toufufu, une boite légendaire et 10% du cash price.\n* Pour le troisième et quatrième, un oeuf de Toufufu, une boîte épique et 7,5% du cash price chacun.\n* Pour les 5 à 8ème, une boîte rare et 4% du cash price chacun.\n* Pour les 9 à 16ème, une boîte rare et 2% du cash price chacun.\n* Pour les 17 à 32ème, 1% du cash price chacun.\n* Pour les 33 à 48ème, 0,75% du cash price chacun.\n* Pour les 49 à 64ème, 0,625% du cash price chacun.\n\n### Récompenses de qualifications\n\nN'oubliez pas qu'il y a des récompenses pour les personnes atteignant les paliers de 500, 750, 1000, 1200, 1300 et 1400 points à la fin des qualifications!\n\nBon tournois à tous !"
+				"excerpt": "¡Comienza un nuevo Torneo Inter-Dojo! ¡Prepara tus equipos y lucha por la gloria!",
+				"content": "## Torneos\n\nLas fases clasificatorias tendrán lugar del {startDate} al {endDate}. Las reglas para formar los equipos son:\n\n* Los equipos están formados por {teamSize} miembros de al menos {raceMinimum} razas diferentes.\n* Las razas autorizadas a participar son {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* El nivel máximo permitido es {levelLimit}.\n\n### Recompensas\n\nLas recompensas serán las siguientes:\n\n* Primer puesto: un huevo de Toufufu, un huevo raro de Toufufu, una caja legendaria, 2 Napodinos de oro y el 15% del bote de premios.\n* Segundo puesto: un huevo de Toufufu, un huevo raro de Toufufu, 1 Napodino de oro y el 10% del bote de premios.\n* Puestos 3.º y 4.º: un huevo de Toufufu, un Napodino de oro y el 7,5% del bote de premios cada uno.\n* Puestos 5.º a 8.º: un huevo de Toufufu, un Napodino de oro y el 4% del bote de premios cada uno.\n* Puestos 9.º a 16.º: un huevo de Toufufu y el 2% del bote de premios cada uno.\n* Puestos 17.º a 32.º: un huevo de Toufufu y el 1% del bote de premios cada uno.\n* Puestos 33.º a 48.º: un huevo de Toufufu y el 0,75% del bote de premios cada uno.\n* Puestos 49.º a 64.º: un huevo de Toufufu y el 0,625% del bote de premios cada uno.\n\n### Recompensas de las clasificaciones\n\n¡Recuerda que hay recompensas por las clasificaciones! Da lo mejor de ti y recibirás bonos del tesoro, además de otras sorpresas al alcanzar los 1000, 2000 y 2500 puntos.\n\n¡Buen torneo a todos!"
+			},
+			"end": {
+				"title": "¡Fin del Torneo Inter-Dojo!",
+				"excerpt": "¡El Torneo Inter-Dojo ha terminado! ¡Enhorabuena a nuestros grandes campeones!",
+				"content": "## Fin del Torneo Inter-Dojo\n\n**¡E**l Torneo Inter-Dojo ha terminado!\n\n**E**nhorabuena a {winner}, que se lleva la medalla Zen y magníficas recompensas. Felicidades también a su valiente rival, {runnerUp}, que ha luchado muy bien. ¡Ha sido un gran combate!\n\n**P**uedes ver y volver a ver el combate final y todo el torneo desde tu dojo para estudiar las técnicas de los demás jugadores y, algún día, llevar a tu equipo a lo más alto de la clasificación y quizás ganar la prestigiosa medalla Zen.\n\n**G**racias a todos por participar. Las recompensas se han distribuido. ¡Nos vemos en el próximo torneo!"
 			},
 			"poison": {
 				"enabled": "Le poison est activé",
@@ -967,6 +983,20 @@
 		"errorFetchingRankings": "Se produjo un error al obtener la clasificación.",
 		"maxDinozSelected": "Ya has seleccionado el máximo número de Dinos",
 		"noDinozSelected": "Ningún Dino seleccionado",
+		"notEnoughDinozSelected": "Debes seleccionar al menos {min} Dinoz (has seleccionado {count}).",
+		"dojo": {
+			"tournament": {
+				"qualificationOver": "Las clasificaciones del Torneo Inter-Dojo han terminado.",
+				"wrongNumberOfDinoz": "Tu equipo debe tener exactamente {expected} Dinoz (has seleccionado {count}).",
+				"dojoNotFound": "Debes tener un Dojo para inscribir un equipo en el torneo.",
+				"teamAlreadyRegistered": "Ya has inscrito un equipo en este torneo.",
+				"dinozNotFound": "Uno o varios de los Dinoz seleccionados no existen, no están disponibles o no te pertenecen.",
+				"wrongRaceSelected": "Uno o varios de los Dinoz seleccionados no pertenecen a las razas permitidas en este torneo.",
+				"dinozTooHighLevel": "Todos los Dinoz de tu equipo deben tener un nivel igual o inferior a {maxLevel}.",
+				"notEnoughDiversity": "Tu equipo debe estar formado por al menos {required} razas diferentes (actualmente {count}).",
+				"noTeamToDelete": "No tienes ningún equipo inscrito que puedas eliminar."
+			}
+		},
 		"basicError": "Se ha producido un error",
 		"special": {
 			"box_common": "¡La caja común contenía {qty} {value}!",
