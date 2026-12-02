@@ -3930,33 +3930,33 @@
 			}
 		},
 		"hydargol": {
-			"name": "Maître Hydargol",
+			"name": "Maestro Hydargol",
 			"dialog": {
 				"begin": "Les Chutes Mutantes sont l'un des Grands Lieux de méditation des moines Zenzen. C'est pour cette raison qu'on en trouve souvent dans le coin. En s'installant sur de grandes feuilles de nénuphars, ils essaient de méditer le plus longtemps... sans pour autant se faire entraîner par le courant ! <br> De nombreux moines s'étant un peu assoupis se sont offert une descente des chutes : en tout cas, personne ne les a jamais revus.",
-				"talk": ".........bon.jour......",
-				"help": "....Ah ? Euh... oui... peux-tu... m'apporter...Zzzz... zzz...",
-				"get": "...Ah ? Euh... oui... m'apporter... une feuille... de nénuphar...",
-				"where": "...trouve... mon... apprenti padamoine... Zzz... zzz...",
-				"give": "...merci.... je vais pouvoir.... enfin... méditer sur... les Chutes !!!! Je t'offre cette Perle en récompense... elle rejoindra ta Collection d'objets !",
-				"act": "Youhouhhh !!! C'est génial ! Regarde... je flotte !",
-				"gant": "Oooh !!! C'est un Gant des Zors que tu as là ? GENIAL !!!",
-				"why": "Je vais t'expliquer... Le Gant des Zors a le pouvoir d'annuler le courant des Chutes, autour de toi. Ainsi, à l'aide d'une feuille de nénuphar, on peut contourner les Chutes et accéder à la Forêt de Grumhel qui se trouve au-delà.",
-				"super": "Bon, si tu me promets de me laisser utiliser ton Gant de temps en temps, je te prête les feuilles de nénuphar qui te permettront de passer les Chutes... marché conclu ?",
-				"ok": "Voilà, tu as les feuilles de nénuphar... Tu vas désormais pouvoir passer les Chutes, bon courage pour la suite de ton aventure ! Et fait attention, la Forêt au delà est très dangereuse !"
+				"talk": ".........ho.la......",
+				"help": "....¿Ah? Eh... sí... podrías... traerme...Zzzz... zzz...",
+				"get": "...¿Ah? Eh... sí... traerme... una hoja... de nenúfar...",
+				"where": "...encuentra... mi... aprendiz padamonje... Zzz... zzz...",
+				"give": "...gracias.... voy a poder.... al fin... meditar sobre... ¡¡¡las Caídas!!!! Te ofrezco esta Perla como recompensa... ¡se añadirá a tu Colección de objetos!",
+				"act": "¡¡Yuju!! ¡genial! Mira... ¡floto!",
+				"gant": "¡Oh! ¿Eso que tienes ahí es un Guante de Zors? ¡¡GENIAL!!",
+				"why": "Verás, te explico: el Guante de Zors tiene el poder de anular las corrientes de las Caídas. De este modo, con una hoja de nenúfar, puedes pasar junto a las Caídas y acceder sin riesgos a la Jungla de Grumhel.",
+				"super": "Bueno, si me prometes dejarme usar tu Guante de vez en cuando, te presto las hojas de nenúfar para que puedas pasar por las Caídas Mutantes... ¿te vale?",
+				"ok": "¡Venga! aquí tienes las hojas de nenúfar... ya puedes pasar junto a las Caídas Mutantes sin arriesgar tu vida. Ten cuidado porque la Jungla que vas a encontrar después es muy peligrosa."
 			},
 			"choice": {
 				"talk": "Parler au Maître Hydargol",
-				"hello": "Bonjour !",
-				"help": "Puis-je vous être utile ?",
+				"hello": "¡Hola!",
+				"help": "¿Te puedo ayudar en algo?",
 				"give": "Donner les feuilles de nénuphars",
-				"act": "Alors quoi de neuf ?",
-				"get": "Vous apporter... ?",
-				"where": "Et où je vais trouver cela ?",
-				"gant": "Montrer le Gant des Zors",
-				"why": "Ah ? Pourquoi ?",
-				"super": "Super !",
+				"act": "¿Qué hay de nuevo?",
+				"get": "¿Traerte... ?",
+				"where": "¿Y dónde encuentro eso?",
+				"gant": "Enseñar el Guante de Zors",
+				"why": "¿Ah? ¿Por qué?",
+				"super": "¡Bien!",
 				"ok": "Ok",
-				"no": "Pas question"
+				"no": "Ni en sueños."
 			}
 		},
 		"padamoine": {
