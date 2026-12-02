@@ -507,7 +507,7 @@
 			"qualification": ":chrono: Qualifications will finish in {day} days, {hours} hours and {minutes} minutes.",
 			"pools": ":chrono:: Next group stage fight will happen in {day} days, {hours} hours and {minutes} minutes.",
 			"finals": ":chrono:: Next final stage fight will happen in {day} days, {hours} hours and {minutes} minutes.",
-			"nextQualif": ":chrono:: Next qualifications will start in {day} days, {hours} hours and {minutes} minutes.",
+			"over": "The tournament is over! Thank you for taking part, and see you at the next tournament!",
 			"cashPrice": ":gold: The cash prize for this tournament is {cashPrice} :gold:!!",
 			"noTeam": "You have not registered a team for this tournament."
 		},
