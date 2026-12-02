@@ -4933,6 +4933,34 @@
 				}
 			}
 		},
+		"urma": {
+			"name": "Lula",
+			"dialog": {
+				"begin": "Hola Maestro Dinoz.\nSeguramente conoces a mi hermana Lola, ¡pero por favor no me confundas con ella! Yo soy mucho más bella y poderosa ¡y te lo voy a probar!",
+				"suivant": "¡No me tientes! Primero tengo que vender todos estos huevos...",
+				"irma": "Pffff, lo sabía, esta loca me roba siempre el espectáculo...\nSiempre quiere ser la estrella. Ella ha creado una simple poción, ¡pero yo he creado un objeto mucho más interesante!",
+				"popo": "¡Que yo no soy LOLAAA! De verdad, ¿no prefieres que te venda huevos?",
+				"oeuf": "¡Un huevo muy especial!\n¡El huevo de Lula contiene cualquier objeto de Dinoland!\nPuedes encontrar un pan caliente, un monocromático, ¡o incluso un Dinoz de color especial!\nLa suerte será el único medio de obtener el objeto de tus sueños. Sé razonable y asegúrate de tener espacio en tu inventario, ¡si no perderás tu objeto!\n¡Este huevo te costará solo 1000 monedas de oro!",
+				"oui": "Muchas gracias Maestro Dinoz, espero que encuentres lo que buscas en este huevo. Vuelve a verme cuando quieras, estaré por aquí un tiempo más.",
+				"oui3": "Muchas gracias Maestro Dinoz, espero que encuentres lo que buscas en estos huevos. Vuelve a verme cuando quieras, estaré por aquí un tiempo más.",
+				"bye": "Te alejas, la vieja Lula se frota las manos, ¿tendrá éxito con su negocio?",
+				"bof": "Te alejas, la vieja Lula parece decepcionada. ¿Quizás hubiera sido mejor vender pociones como su hermana?",
+				"soldOut": "Hola Maestro Dinoz.\nLo siento, ya no me quedan huevos para vender, ya has comprado todos los que tenía disponibles para ti.\nEspero que hayas encontrado objetos útiles para tu aventura."
+			},
+			"choice": {
+				"suivant": "¿Qué vas a hacer, transformarme en un Wanwan demoníaco?",
+				"irma": "¿Tú eres Lola, la que hace las pociones?",
+				"non": "No, gracias.",
+				"popo": "¿Puedes darme pociones?",
+				"bof": "No, gracias, yo prefiero las pociones.",
+				"oeuf": "¿Huevos?",
+				"oui": "¡Vale, me llevo uno por 1000 monedas de oro!",
+				"oui2": "¡Quisiera comprarle un huevo de Lula por 1000 monedas de oro!",
+				"oui3": "¡Quisiera comprarle 10 huevos de Lula por 10000 monedas de oro!",
+				"bye": "¡Hasta la próxima!",
+				"soldOut": "..."
+			}
+		},
 		"dialog": {
 			"exit": "À bientôt.",
 			"leave": "Quitter"
