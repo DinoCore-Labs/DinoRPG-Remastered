@@ -6261,26 +6261,26 @@
 		},
 		"skully": {
 			"skul1": {
-				"name": "Informations Préliminaires",
-				"begin": "Mouldeur a été touché par ma bonnédiction, alors que l'on faisait de vieux os ensemble, il m'a tout à coup oubliée et s'en est allé loin d'ici, le ruffian ! Il a sûrement dû donner des nouvelles à son neveu le ptit'Joe... Va le voir et tiens moi au courant !",
+				"name": "Vorabinformationen",
+				"begin": "Moulder wurde von meinem positiven Fluch getroffen, als wir gerade dabei waren, zusammen alt zu werden. Er hat mich mit einem Schlag vergessen und ist weit weg gezogen, dieser Abenteurer! Sein Neffe, der kleine Joe, hat bestimmt Neuigkeiten von ihm... Besuch ihn mal und halt mich auf dem Laufenden!",
 				"papyJoe": {
-					"name": "Papy 'Ptit' Joe",
-					"text": "Oncle Mouldeur ? Ohlala ca fait des années que je n'ai pas entendu parler de lui... Si tu veux en savoir plus, ramène-moi trois merguez du Grand Tout Chaud !",
-					"text2": "Merci ! (crounch crounch) tout ce que je sais, c'est qu'oncle Mouldeur aimait beaucoup sa femme et a laissé un message pour elle gravé sur la Fontaine de Jouvence."
+					"name": "'Kleiner' Papy Joe",
+					"text": "Onkel Moulder? Ach du meine Güte, das ist schon Jahre her, dass ich nichts mehr von ihm gehört habe... Wenn du mehr darüber wissen willst, dann bringe mir drei Würstchen von der Großen Dauerhitze!",
+					"text2": "Danke!... (mampf, mampf)... Alles was ich weiß ist, dass Onkel Moulder seine Frau sehr liebte. Und dass er eine in den Jungbrunnen eingravierte Nachricht für sie hinterlassen hat."
 				},
 				"giveMerguez": "Donner 3 Merguez",
 				"message": {
-					"name": "Lire le message",
-					"description": "Dans une des nombreuses gravures de la Fontaine de Jouvence, on peut lire le message suivant : \"Je t'attendrai sur le lieu de notre rencontre\""
+					"name": "Die Nachricht lesen",
+					"description": "In einer der zahlreichen Gravuren des Jungbrunnens kann man folgende Nachricht lesen: \"Ich warte an dem Ort auf dich, wo wir uns das erste Mal begegnet sind.\""
 				},
-				"end": "Merci, ce sont de précieuses informations que tu m'as rapporté là ! Mon Mouldeur chéri ne doit pas être très loin, nous serons bientôt réunis !"
+				"end": "Danke, das sind wertvolle Informationen, die du mir da gebracht hast! Mein geliebter Moulder kann nicht sehr weit weg sein. Bald werden wir wieder vereint sein!"
 			},
 			"skul2": {
-				"name": "Sur les traces de Mouldeur",
-				"begin": "\"Je t'attendrai sur le lieu de notre rencontre\" Oh oh oh oh ! Comme c'est roooomantique mon Mouldeur chéri ! J'espère en tout cas qu'il m'attend encore là-bas ! Vite, rends toi dans ce magnifique lieu aux douces odeurs de nénuphars où nous nous sommes rencontrés, et ramène-moi mon amour !",
+				"name": "Auf Moulders Spuren",
+				"begin": "\"Ich warte an dem Ort auf dich, wo wir uns das erste Mal begegnet sind\". Oh oh oh oh! Wie romantisch er doch ist, mein geliebter Moulder! Ich hoffe, dass er dort noch immer auf mich wartet! Schnell, begib dich an diesen wunderbaren Ort, der süßlich nach Seerosen duftet, an dem wir uns das erste Mal getroffen haben, und bring mir meine Liebe wieder zurück!",
 				"stuckTourist": {
-					"name": "Un Touriste Enlisé",
-					"text": "J'en ai RAZ LE BOL de ce Marais de M...... !!!!! Ca fait trois fois que notre Camping-Car s'enlise, quelle idée à la c... de venir passer des VACANCES DANS UN MARAIS !!! Quoi ? Si j'ai vu un dénommé Mouldeur ? Ah ! oui, il est parti assister à une réunion de l'Amicale des Anguilloz Anonymes ! Fait attention si tu vas là-bas car elles sont du genre susceptible..."
+					"name": "Ein steckengebliebener Tourist",
+					"text": "Ich habe die NASE GESTRICHEN VOLL von diesem Sch.... Sumpf!!!! Das ist jetzt schon das dritte Mal, dass unser Campingwagen steckenbleibt. Was für eine besch..... Idee, seinen URLAUB IN EINEM SUMPF zu verbringen!!! Was?! Ob ich jemanden gesehen habe, der Moulder heißt? Ah! Ja, der ist losgezogen, um an einer Sitzung des Freundeskreises der Anonymen Aalos teilzunehmen! Pass auf dich auf, wenn du dorthin gehen solltest, denn sie sind etwas empfindlich..."
 				},
 				"aaa": {
 					"name": "Réunion des A.A.A.",
@@ -6288,9 +6288,9 @@
 					"win": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest..."
 				},
 				"fisherman": {
-					"name": "Pêcheur",
+					"name": "Fischer",
 					"text": "Ça mord bien dans l'coin : les poissons viennent voir les moines qui lévitent... Un gars qui s'appelle Mouldeur ? J'le connais bien : il est parti pêcher dans la baie aux Piranhoz. Fais gaffe mon gars, ça mordille ces saletés...",
-					"text2": "Mouldeur ? Il a dit qu'il retournait attendre sa femme au Marais... Pauv'gars, ça fait des années qu'il ne l'a pas revu... Remarquez à sa place je serais plutôt content..."
+					"text2": "Moulder? Er hat gesagt, dass er zum Sumpf zurück wolle, um auf seine Frau zu warten...Armer Schlucker, er hat sie schon seit Jahren nicht mehr gesehen...Ich an seiner Stelle wäre eher froh..."
 				},
 				"piranhozBay": {
 					"name": "Baie aux Piranhoz",
@@ -6298,38 +6298,38 @@
 					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
 				},
 				"swampSign": {
-					"name": "Panneau Indicateur",
-					"description": "Un panneau semble avoir été récemment dressé près d'un parterre de nénuphars. On peut y lire le message suivant : \"Marre des moustiques, rejoins moi là où je t'ai déclaré ma flamme. Mouldeur.\""
+					"name": "Hinweisschild",
+					"description": "Ein Hinweisschild scheint vor kurzem in der Nähe eines Seerosenbeetes aufgestellt worden zu sein. Folgendes ist darauf zu lesen: \"Habe die Schnauze voll von den Moskitos. Treff mich dort, wo ich dir meine Liebeserklärung gemacht habe. Moulder.\""
 				},
-				"end": "Ooohh oh oh oh oh ! Mouldeur chéri ! Je te sens plus proche de moi que jamais !"
+				"end": "Ooohh oh oh oh oh! Moulder, mein Liebling! Ich fühl mich dir so nah wie nie zuvor!"
 			},
 			"skul3": {
 				"name": "Mademoiselle Bao",
-				"begin": "Oh oh oh ! J'ai pensé à quelque chose de... problématique. Même si je retrouve Mouldeur, il va oublier à nouveau nos retrouvailles et repartir m'attendre quelque part. Il faut absolument que tu trouves une solution à ce problème avant d'aller voir Mouldeur. Va trouver cette chère Mademoiselle Bao, elle aura certainement une solution !",
+				"begin": "Oh oh oh! Mir ist gerade etwas durch den Kopf gegangen... etwas Problematisches. Selbst wenn ich Moulder finde wird er unsere Begegnung wieder vergessen und erneut weggehen, um irgendwo auf mich zu warten. Du musst unbedingt eine Lösung für dieses Problem finden, bevor du Moulder aufsuchst. Besuche mal dieses liebe Fräulein Bao. Sie hat bestimmt eine Lösung!",
 				"baoBob": {
 					"name": "Mademoiselle Bao ???",
 					"text": "Quoi ??? Mademoiselle Bao ?? Non mais... tu me prends pour qui au juste ? .......... Si tu cherches ma soeur, et bien elle se trouve en ce moment auprès du petit fils de l'ArchiDorogon : \"le Vénérable\" comme il aime se faire appeler maintenant... D'ailleurs si un jour son père l'apprend, il va passer un sale quart-d'heure..."
 				},
 				"baoBabe": {
 					"name": "Mademoiselle Bao",
-					"text": "Quoi ??? Mademoiselle Bao ?? Mais voyons.... celà fait une éternité que l'on ne m'a pas appellée comme celà. Je t'en prie, jeune homme, utilise mon prénom, appelle-moi Babe..."
+					"text": "Wie bitte?!! Fräulein Bao?? Na gut... das ist jetzt schon eine Ewigkeit, dass man mich nicht mehr so genannt hat. Ich bitte dich, junger Mann, nenn mich doch einfach beim Vornamen: \"Babe\"..."
 				},
 				"baoBabe2": {
 					"name": "Bao Babe",
-					"text": "Tu cherches mon conseil ? Ecoute, je dois d'abord finir ma partie de dames avec le petit-fils de l'ArchiDorogon. Son grand-père m'a fait promettre de venir lui tenir compagnie de temps-en-temps... Que dirais-tu d'aller chasser quelques gobelins en attendant que je finisse ?",
-					"text2": "Voilà ! J'ai fini ! Je l'ai battu à plate couture hi hi hi ! J'adooore le mettre en colère, il est tellement mignon quand ses narines commencent à souffler de la vapeur d'eau ! Mais tu voulais me demander un conseil ?",
-					"text3": ".......... Oh ? Vraiment ? ..... La solution à ce genre de bonnédiction est très simple : il suffit que quelqu'un garde une partie de Skully toujours avec lui pour ne rien oublier... A bientôt, jeune homme !"
+					"text": "Du suchst also meinen Rat? Hör zu, ich muss zuerst meine Damenpartie mit dem Enkel des Erzdorogon zu Ende bringen. Ich musste seinem Großvater versprechen, ihm ab und zu Gesellschaft zu leisten... Was hältst du davon, ein paar Goblins zu jagen, bis ich hier fertig bin?",
+					"text2": "Nun denn! Ich bin fertig! Ich habe ihn vernichtend geschlagen hi hi hi! Ich liiiebe es, wenn er sich aufregt! Er ist so süß, wenn seine Nasenflügel vom Wasserdampf zu beben beginnen! Aber du wolltest mich doch um Rat fragen?",
+					"text3": "..........Ach? Wirklich? ..... Die Lösung für diese Art von Fluch ist ganz einfach: Es genügt, dass jemand immer etwas von Skully bei sich trägt, um sie nicht zu vergessen... Bis bald, junger Mann!"
 				},
 				"goblinKill": "Gobelins",
-				"end": "Oh oh oh oh oh ! En voilà une bonne solution pour ma bonnédiction ! Tiens, prends ça, de cette façon tu n'oublieras plus ni le chemin du Cimetière, ni ta chère Skully oh oh oh !"
+				"end": "Oh oh oh oh oh! Das ist ja mal eine gute Lösung für meinen positiven Fluch! Hier, nimm das. So wirst du weder den Weg zum Friedhof noch deine geliebte Skully vergessen oh oh oh!"
 			},
 			"skul4": {
-				"name": "Les touristes gênants",
-				"begin": "\"Rejoins moi là où je t'ai déclaré ma flamme\" Oh oh oh oh ! Mon Mouldeur a vraiment un coeur en oooor ! Je n'oublierai jamais ce lieu délicieux où il nous avait emmenés, alors que nos os étaient encore tous jeunes... Et ce moment où il m'a tendu une merguez bien grillée et m'a demandé de l'épouser !",
+				"name": "Die störenden Touristen",
+				"begin": "\"Triff mich dort, wo ich dir meine Liebeserklärung gemacht habe.\" Oh oh oh oh! Mein Moulder hat ein richtiges Herz aus Gold! Ich werde diesen köstlichen Ort, an den er uns geführt hat, als wir noch jung waren, nie vergessen... Und diesen Moment, als er mir eine gut gegrillte Bratwurst hingehalten und um meine Hand angehalten hat!",
 				"merguezSeller": {
-					"name": "Vendeur de Merguez",
-					"text": "Un client bizarre ? Oui, j'ai bien vu un type maigrichon qui est venu manger en lançant de grands soupirs... Il est parti se promener dans les ruines. Faites attention, on a des touristes d'un genre un peu particulier en ce moment...",
-					"text2": "Vous avez sauvé Jean-Claude ? Ah !! Merci beaucoup. Ces bandits des steppes génaient vraiment l'émergence du tourisme de masse dans ces ruines. Je ne sais pas comment vous remercier ! .... Mouldeur ? Il a promis de revenir si je lui préparais des crevettes au Napalm, mais je ne connais pas la recette..."
+					"name": "Würstchenverkäufer",
+					"text": "Ein seltsamer Kunde? Ja, ich habe einen ziemlich dürren Typen gesehen, der zum Essen hierher gekommen ist und dabei die ganze Zeit vor sich hingeseufzt hat... Er ist in die Ruinen gegangen, um dort spazieren zu gehen. Sei vorsichtig, wir haben etwas spezielle Touristen zur Zeit...",
+					"text2": "Du hast Jean-Claude gerettet? Ah! Vielen Dank. Diese Banditen aus der Steppe haben den Touristenaufschwung in den Ruinen wirklich gestört. Ich weiß nicht, wie ich Ihnen danken soll!...Moulder? Er hat mir versprochen zurückzukehren, wenn ich ihm ein paar Napalm-Garnelen zubereite, aber ich kenne das Rezept nicht..."
 				},
 				"visitRuins": {
 					"name": "Visiter les Ruines",
@@ -6337,8 +6337,8 @@
 					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
 				},
 				"suspiciousBoat": {
-					"name": "Chercher un Bateau louche",
-					"description": "Après quelques recherches, vous trouvez un Bateau définitivement bizarre sur les quais."
+					"name": "Ein Verdächtiges Boot suchen",
+					"description": "Nach einigem Suchen findest du ein Boot am Kai, das definitiv komisch aussieht."
 				},
 				"enterBoat": {
 					"name": "Entrer dans le Bateau",
@@ -6346,29 +6346,29 @@
 					"win": "Après avoir vaincu les Bandits, vous libérez un homme ligoté dans le bateau..."
 				},
 				"freedMan": {
-					"name": "Homme Libéré",
-					"text": "Mmmerr mmerrciii !! Jejejej'ai eu trtrtrès pepeupeur vous sasavez ! Mouldeur ?? Nonon, je m'apeppelle Jean-Claude... Jeje susuis un ami du vendeur dede merguez ! Mermerci en tout cas de vovotre aide !"
+					"name": "Befreiter Mann",
+					"text": "Daaa Daaaanke!! Ich ich ich, ich hatte se-se-sehr große A-a-angst, wissen Sie! Moulder?? Nein, nein, ich heiße Jean-Claude...Ich ich bin ein Freund des Wü-Wü-Würstchenverkäufers! Da-danke jedenfalls für ih-ih-ihre Hilfe!"
 				},
-				"end": "Oh oh oh ! Mouldeur n'est pas très loin, merci beaucoup de ton aide mon jeune ami !"
+				"end": "Oh oh oh! Moulder ist nicht weit weg. Vielen Dank für deine Hilfe, mein junger Freund!"
 			},
 			"skul5": {
-				"name": "Des crevettes au Napalm",
-				"begin": "Des \"Crevettes au Napalm\" ? Oh oh oh oh ! Quel doux souvenir que ce plat délicieux ! Bien, il va falloir que tu me rapportes un certain nombre d'ingrédients pour que je puisse préparer tout cela...",
+				"name": "Napalm-Garnelen",
+				"begin": "Napalm-Garnelen? Oh oh oh oh! Was für eine angenehme Erinnerung ich an dieses köstliche Gericht habe! Also gut, du musst mir eine bestimmte Anzahl an Zutaten bringen, damit ich das zubereiten kann...",
 				"skully": {
-					"text": "Bien, tout d'abord, il me faut bien entendu de bonnes crevettes. Tu pourras en trouver au Marché du Dôme Soulaflotte ! Fais-vite !",
-					"text2": "Oh oh oh ! Ma-gni-fi-que ! Ces crevettes sont d'une fraicheur incomparable ! Bon, passons à la suite. Deuxième ingrédient indispensable : du Napalm. Pour en fabriquer il nous faut de la lave de bonne qualité...",
-					"text3": "Oh ! oh oh oh ! Quel superbe Napalm ! Mais la recette ne peut être complète sans que l'on y rajoute un ingrédient ab-so-lu-ment nécessaire... Les poils d'un Korgon bien gras ! Normalement, il devrait y en avoir du coté du Grand Tout Chaud, mais fait attention à ne pas voler le repas de quelqu'un d'autre ou tu pourrais bien le regretter !",
-					"text4": "Oh oh oh oh ! Je touille je touille !!! Et voilà ! Un magnifique plat de Crevettes au Napalm !"
+					"text": "Also, zunächst brauche ich selbstverständlich gute Garnelen. Du findest welche auf dem Markt im Unterwasserdom! Beeil dich!",
+					"text2": "Oh oh oh! Wun-der-bar! Diese Garnelen sind unglaublich frisch! Nun denn, machen wir weiter. Zweite unverzichtbare Zutat: Napalm. Um welches herzustellen brauchen wir richtig gute Lava.",
+					"text3": "Oh! Oh oh oh! Was für ein hervorragendes Napalm! Aber das Rezept ist erst dann vollständig, wenn man noch eine ab-so-lut notwendige Zutat hinzufügt... Die Haare von einem gut genährten Korgonen! Normalerweise müssten sich die bei der Großen Dauerhitze finden lassen. Aber pass auf, dass du nicht jemandem das Essen stiehlst. Du könntest es ansonsten bereuen!",
+					"text4": "Oh oh oh oh! Ich rühre und rühre!!! Und voila! Eine köstliche Portion Napalm-Garnelen!"
 				},
 				"shrimpMerchant": {
-					"name": "Marchand de Crevettes",
-					"text": "Je suis désolé mais suite à des fraudes je n'accepte aucune pièce d'or en paiement de mes crevettes. Il va falloir me ramener 3 Bons du Trésor...",
-					"text2": "Merci, voici vos crevettes ! Bon appétit !"
+					"name": "Garnelenhändler",
+					"text": "Es tut mir Leid, aber aufgrund mehrerer Betrügereien nehme ich keine Goldmünzen für meine Garnelen mehr an. Sie müssen mir 3 Schatzgutscheine bringen...",
+					"text2": "Dankeschön. Hier sind Ihre Garnelen! Guten Appetit!"
 				},
 				"giveTreasureTickets": "Donner 3 Bons du Trésor",
 				"shamanMou": {
-					"text": "Du Napalm ? Uhmm... Pour cela, il va te falloir faire un mélange moitié Lave - moitié Flammèches. On ne manque pas de Lave par ici, alors apporte-moi 5 Boites de Flammèche pour que je te prépare le mélange...",
-					"text2": "A glou ! A glou ! A gadagagou glou ! Et voilà, du Napalm à faible densité tout chaud pour toi...."
+					"text": "Napalm? Hhmm... Dafür brauchst du eine Mischung halb Lava, halb Flamme. An Lava mangelt es hier nicht, darum bring mir 5 Dosen Flammen, damit ich die Mischung für dich herstellen kann...",
+					"text2": "A glu! A glu! A gadagagu glu! Hier hast du es, noch ganz warmes und nicht zu dickflüssiges Napalm für dich..."
 				},
 				"giveFlames": "Donner 5 Flammèches",
 				"korgonSearch": {
@@ -6376,14 +6376,14 @@
 					"begin": "Kwwiiiiiiik !",
 					"win": "Vous avez capturé un Korgon bien gras... en espérant qu'il n'était pas destiné au diner de quelqu'un !"
 				},
-				"end": "Merci pour ton aide ! oh oh oh ! Bientôt mes retrouvailles avec mon tendre Mouldeur !"
+				"end": "Danke für deine Hilfe! Oh oh oh! Bald werde ich meinen zärtlichen Moulder wiedersehen!"
 			},
 			"skuend": {
-				"name": "Les retrouvaillages",
-				"begin": "Ta mission touche à sa fin... Apporte ce plat de crevettes au Napalm auprès de mon cher Mouldeur. Il reconnaitra ma cuisine et reviendra à moi ! Oh oh oh !",
-				"merguezSeller": "Ooooohh !! Il s'agit donc des fameuses crevettes au Napalm ?!? Voyons voir.... uhmm.... cela manque un peu de graisse mais c'est succulent. Nul doute que Mouldeur devrait bientôt se montrer... Mais regarde qui voilà !",
+				"name": "Das Stelldichein",
+				"begin": "Deine Mission nähert sich ihrem Ende... Bring dieses Napalm Garnelen-Gericht meinem lieben Moulder. Er wird meine Kochkunst wiedererkennen und zu mir zurückkommen! Oh oh oh!",
+				"merguezSeller": "Ooooohh!! Das sind also die berühmten Napalm-Garnelen?!? Lass mal kosten... hhmm... da fehlt etwas Fett, aber es ist sehr köstlich Keine Frage, Moulder wird bald hier aufkreuzen... Na, da ist er ja schon!",
 				"lock": "Discuter avec Mouldeur",
-				"end": "OOooooooh ! oh ! oh oh oh ! Mouldeur est revenu !!! Merci beaucoup !!"
+				"end": "Ooooooooh! Oh! Oh oh oh! Moulder ist zurückgekehrt!!! Vielen Dank!!"
 			}
 		},
 		"madameX": {
