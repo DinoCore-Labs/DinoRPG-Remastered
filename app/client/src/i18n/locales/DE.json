@@ -5774,23 +5774,23 @@
 		},
 		"rodeur": {
 			"rodriz": {
-				"name": "Le Riz Amnésique",
-				"begin": "J'ai besoin de Riz pour recharger ma cape magique. On en trouve paraît-il dans le Marais Collant des Iles Atlantéinées. Peux-tu m'en rapporter suffisamment pour que je puisse à nouveau devenir invisible ? Vite, c'est urgent !",
+				"name": "Der Amnesische Reis",
+				"begin": "Ich brauche Reis, um meinen magischen Umhang aufzuladen. Es gibt scheinbar welchen im Klebrigen Sumpf auf den Atlantinischen Inseln. Kannst du mir genügend davon bringen, damit ich mich wieder unsichtbar machen kann? Schnell, es ist dringend!",
 				"search": {
-					"name": "Chercher du Riz",
-					"text": "Aprés quelques recherches, vous trouvez un coin du Marais où pousse du Riz Amnésique, une variété trés rare de Riz aux propriétés étonnantes. Le seul problème c'est que des dizaines de Pirhanoz protègent l'accés. Il va falloir d'abord nettoyer le chemin !"
+					"name": "Reis suchen",
+					"text": "Nach einigem Suchen findest du einen kleinen Fleck im Sumpf, in dem der Amnesischer Reis wächst, eine sehr seltene Art mit erstaunlichen Eigenschaften. Das einzige Problem ist, dass dutzende Piranhoz den Zugang überwachen. Du musst sie zuerst aus dem Weg räumen müssen!"
 				},
 				"kill": "Piranhoz",
 				"pick": {
-					"name": "Ramasser le Riz",
-					"text": "Félicitations ! Vous obtenez du Riz Amnésique !"
+					"name": "Den Reis mitnehmen",
+					"text": "Herzlichen Glückwunsch! Du hast soeben den Amnesischen Reis erhalten!"
 				},
-				"end": "Ah ! Uhm euh... En fait, j'avais mal compris. Un petit peu d'énergie foudre était seulement nécessaire pour recharger ma cape... Tiens, voilà pour toi, et tu peux garder le riz, je n'en ai pas besoin."
+				"end": "Ah! Äh.. hmm, wie soll ich sagen... Ich glaube, ich habe das falsch verstanden. Es war nur ein kleines bisschen Blitzenergie nötig, um meinen Umhang wieder aufzuladen... Hier, das ist für dich, und du kannst den Reis behalten, den brauche ich nicht."
 			},
 			"rodlif": {
-				"name": "Les Dinoz Sombres",
-				"begin": "Trois Dinoz Sombres de Caushemesh t'attendent aux Chutes Mutantes. Va les vaincre et reviens me voir pour obtenir ta récompense... Je te conseille de ne pas tenter de les battre tout seul, car tu pourrais y laisser la vie de ton Dinoz !",
-				"end": "Pas mal pour un Dinoz faible de Dinoville... Tiens, voilà pour toi !"
+				"name": "Die Finsteren Dinoz",
+				"begin": "Drei Finstere Dinoz aus Caushemesh warten bei den Mutierenden Sturzfluten auf dich. Geh sie besiegen und komm danach wieder zu mir zurück, um dir deine Belohung abzuholen... Ich rate dir, deinen Dinoz nicht allein angreifen zu lassen, er könnte dabei sterben!",
+				"end": "Nicht schlecht für so einen schwachen Dinoz aus Dinoville...Hier, das ist für dich!"
 			}
 		},
 		"baoBob": {
