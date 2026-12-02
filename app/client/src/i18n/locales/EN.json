@@ -834,10 +834,10 @@
 		"name": "Confirm !",
 		"shop": "Shop",
 		"search": "Search",
-		"cancel": "Annuler",
-		"continue": "Continuer",
-		"create": "Créer",
-		"send": "Envoyer",
+		"cancel": "Cancel",
+		"continue": "Continue",
+		"create": "Create",
+		"send": "Send",
 		"noResults": "No result",
 		"sortDinoz": "Manage my Dinoz",
 		"unavailable": "Unavailable"
@@ -1710,7 +1710,7 @@
 			"Elemental": "Elemental",
 			"Steal": "Steal",
 			"Flee": "Flee",
-			"Stinger": "Dard",
+			"Stinger": "Stinger",
 			"PoisonedPicks": "Poisoned Spikes",
 			"Contamination": "Contamination",
 			"WormCall": "Call",
@@ -3676,7 +3676,7 @@
 			"itemGain": "Win: **{gold}** :gold: — Total: **{total}** :gold:",
 			"unlockAt": "Available on {date}",
 			"claim": "Recover",
-			"maxDeposit": "Dépôt maximum : {gold} :gold:"
+			"maxDeposit": "Maximum deposit: {gold} :gold:"
 		}
 	},
 	"npc": {
