@@ -3893,22 +3893,22 @@
 			}
 		},
 		"atlanteGuard": {
-			"name": "Garde Atlante",
+			"name": "Guardia Atlanteido",
 			"dialog": {
-				"begin": "L'accès au Dôme Soulaflotte n'est possible qu'en utilisant un Rascaphandre.",
-				"rasca": "Un Rascaphandre est un gros poisson avec des arêtes creuses. Il est capable de stocker une grande quantité d'oxygène et ainsi d'emmener son maître jusqu'aux profondeurs où se situe le Dôme Soulaflotte, sans que celui-ci ne meure asphyxié.",
-				"where": "Les Rascaphandres sont nombreux dans les eaux des alentours, il faut juste savoir les appeler.",
-				"call": "(soupir)... En fait, il faut un objet particulier : un appeau à Rascaphandre. C'est une petite flûte que l'on plonge dans l'eau et qui imite les ondes du grand requin noir maléfique des abysses pestilentielles, le repas préféré des Rascaphandres. Ils se précipitent alors et vous pouvez en utiliser un pour vous rendre au Dôme.",
-				"appeau": "Oui. L'appeau à Rascaphandre est fabriqué avec des arêtes de vieux Rascaphandre. Mais plus ils sont vieux, plus ils ont mauvais caractère et ils deviennent alors très dangereux...",
-				"old": "J'ai un ami pêcheur au Port de Prêche, si vous n'avez pas peur du danger, je peux lui demander de vous emmener chasser le vieux Rascaphandre géant... Allez le voir de ma part, il s'appelle Jovébozé.",
-				"thanks": "Je vous souhaite un bon séjour sur les Iles Atlantéinées."
+				"begin": "El acceso al Estadio de Sulaflota solo es posible si usas un Rascafandro.",
+				"rasca": "Un Rascafandro es un pescado muy grande que tiene muchas espinas. Es capaz de almacenar una gran cantidad de oxígeno y así llevar a su maestro hasta las profundidades en las que se sitúa el Estadio de Sulaflota.",
+				"where": "Los Rascafandros son muy numerosos en las aguas que nos rodean. Solo hay que saber llamarlos.",
+				"call": "(suspiro)... Necesitas un objeto en particular: un reclamo de Rascafandro. Es una pequeña flauta que se mete en el agua y que imita las ondas del gran tiburón maléfico de los abismos pestilentes, el plato preferido de los Rascafandros. Se precipitarán sobre ti y entonces podrás aprovechar para colarte en uno de ellos.",
+				"appeau": "Sí. La flauta de Rascafandro se fabrica con espinas de viejos Rascafandros. Pero cuanto más viejos son, peor carácter tienen y entonces más peligrosos son...",
+				"old": "Tengo un amigo pescador en el Puerto de Santa Moría. Si no temes el peligro, le puedo pedir que te lleve a cazar al viejo Rascafandro gigante... Ve a verlo de mi parte. Se llama Jovebozé.",
+				"thanks": "Te deseo una buena estancia en las Islas Atlanteidas."
 			},
 			"choice": {
-				"rasca": "Un quoi ?!?",
-				"thanks": "Ok, merci !",
-				"where": "Vous savez où je peux en trouver un ?",
-				"call": "Super !... Heu... vous avez leur numéro ?",
-				"appeau": "Un Appeau...",
+				"rasca": "¡¿Un qué?!",
+				"thanks": "¡Ok, gracias!",
+				"where": "¿Sabes dónde me puedo conseguir uno?",
+				"call": "¡Estupendo!... Hmm... ¿tienes su número?",
+				"appeau": "Una flauta...",
 				"old": "Uhm..."
 			}
 		},
