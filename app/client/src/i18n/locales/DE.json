@@ -6388,29 +6388,29 @@
 		},
 		"madameX": {
 			"mmex1": {
-				"name": "La Mallette Noire",
-				"begin": "Un bateau est arrivé la nuit dernière au Port de Prêche, il a déposé une petite malette noire pour moi. Peux-tu me la ramener ? Surtout ne l'ouvre pas !",
+				"name": "Der Schwarze Aktenkoffer",
+				"begin": "Ein Boot ist gestern Nacht im Predigerhafen angekommen und hat für mich einen kleinen schwarzen Aktenkoffer abgegeben. Kannst du mir den herbringen? Du darfst ihn aber auf keinen Fall öffnen!",
 				"take": {
-					"name": "Prendre la Malette Noire",
-					"text": "Vous avez obtenu la Malette Noire auprès d'un homme avec un long imperméable. Cette mission semble plutôt facile !"
+					"name": "Den Schwarzen Aktenkoffer nehmen",
+					"text": "Du hast den Schwarzen Aktenkoffer von einem Mann mit langem Regenmantel erhalten. Diese Mission ist wirklich einfach!"
 				},
 				"madameX": {
 					"name": "Madame X",
-					"text": "C'est étrange... Cette malette... ELLE A ETE PIEGEE !"
+					"text": "Das ist komisch...Dieser Koffer hier...IST MIT EINER FALLE VERSEHEN WORDEN!"
 				},
 				"trap": {
 					"name": "Piège !",
 					"begin": "Un Gluon avait été glissé dans la malette, sans doute dans le but d'attaquer Madame X !",
 					"win": "Madame X est ravie que vous ayez déminé la malette a sa place !"
 				},
-				"end": "Merci pour ta précieuse aide, voici ta récompense !"
+				"end": "Danke für deine wertvolle Hilfe. Hier ist deine Belohnung!"
 			},
 			"mmex2": {
-				"name": "Le Marchand Traître",
-				"begin": "Il semblerait qu'il y ait un traître à la cour du Roi. Il fait passer ses informations grâce à un marchand qui se présente de temps en temps à Dinoville. Arrête ce marchand et amène-le moi pour que je puisse l'interroger !",
+				"name": "Der Verräterische Händler",
+				"begin": "Es sieht so aus, als ob es einen Verräter am Hofe des Königs gäbe. Er schmuggelt seine Informationen mittels eines Händlers heraus, der von Zeit zu Zeit in Dinoville auftaucht. Halte diesen Händler auf und bringe ihn mir, damit ich ihn befragen kann!",
 				"search1": {
-					"name": "Chercher le Marchand",
-					"text": "Vous avez trouvé un marchand particulièrement louche qui semble correspondre à la description..."
+					"name": "Den Händler suchen",
+					"text": "Du hast einen äußerst zwielichtigen Händler gefunden, der auf die Beschreibung zu passen scheint..."
 				},
 				"attack1": {
 					"name": "A l'Attaaaaque !",
@@ -6418,22 +6418,22 @@
 					"win": "Après vérification, ce Marchand était innocent ! Le pauvre..."
 				},
 				"search2": {
-					"name": "Chercher le Marchand",
-					"text": "Vous avez trouvé LE marchand qui correspond exactement à la description... Il ne peut pas y avoir d'erreur cette fois ! (a priori)"
+					"name": "Den Händler suchen",
+					"text": "Du hast genau DEN Händler gefunden, der exakt auf die Beschreibung passt...Daran kann es diesmal keinen Zweifel geben! (auf den ersten Blick)"
 				},
 				"attack2": {
 					"name": "A l'Attaaaaque !",
 					"begin": "Aarrrgg !!!",
 					"win": "Vous avez capturé le marchand ! Il va falloir le ramener à Madame X"
 				},
-				"end": "Merci d'avoir ramené ce traître au Royaume ! Ne t'inquiete pas je sais comment je vais le faire avouer !! J'espère par contre que tu ne t'es pas trompé de personne..."
+				"end": "Danke, dass du mir diesen Landesverräter gebracht hast! Mach dir keine Gedanken, ich weiß schon, wie ich ihn zum sprechen bringen werde! Ich hoffe jedoch, dass du dich nicht in der Person getäuscht hast..."
 			},
 			"mmex3": {
-				"name": "La Course-Poursuite",
-				"begin": "J'ai reçu un rapport de police comme quoi un Dinoz avait attaqué des marchands à Dinoville récemment. Pourrais-tu enquêter sur cette étrange affaire ?",
+				"name": "Die Verfolgungsjagd",
+				"begin": "Ich habe einen Polizeibericht erhalten, in dem es heißt, dass ein Dinoz vor kurzem ein paar Händler in Dinoville angegriffen hätte. Könntest Du in dieser seltsamen Angelegenheit ermitteln?",
 				"portrait": {
-					"name": "Portrait-Robot",
-					"text": "Le Portrait-Robot du Dinoz accusé d'avoir attaqué les marchands ressemble étrangement à votre Dinoz. Simple coïncidence ou complot ?"
+					"name": "Phantombild",
+					"text": "Das Phantombild des beschuldigten Dinoz sieht seltsamerweise deinem Dinoz ähnlich. Ist das reiner Zufall oder eine Verschwörung?"
 				},
 				"investigate": {
 					"name": "Enquêter",
@@ -6445,25 +6445,25 @@
 					"text": ".... (vous expliquez toute l'histoire) ... Quoi ! Alors c'était vraiment ton Dinoz qu'ils recherchaient ?!? hmm... je comprends. Il va me falloir du temps pour faire enterrer cette affaire. En attendant, va te planquer aux Collines Escarpées !"
 				},
 				"wait": {
-					"name": "Attendre",
-					"text": "Vous attendez que Madame X vous contacte..."
+					"name": "Warten",
+					"text": "Du wartest bist Madame X Kontakt zu dir aufnimmt..."
 				},
 				"messagemx": {
-					"name": "Message MX",
-					"text": "Un message signé \"MX\" vous attend, il précise juste \"Retourne à Dinoville au plus vite\""
+					"name": "Nachricht  MX",
+					"text": "Eine mit \"MX\" unterschriebene Nachricht wartet auf dich. Darin steht lediglich: \"Kehre so schnell wie möglich nach Dinoville zurück.\""
 				},
 				"merchant": {
 					"name": "Händler",
-					"text": "Oh ! Alors c'est vous qui êtes le maître du fameux jumeau ?!? Ah ah ah ! C'est vrai que votre Dinoz ressemble beaucoup à celui qu'on a attrapé hier ! Mais ne vous inquiétez pas, le vrai coupable a été capturé par la Police d'Elite Royale, donc vous ne craignez plus rien !"
+					"text": "Oh, dann sind Sie also der Meister des berühmten Zwillings?!? Ha ha ha! In der Tat, dein Dinoz sieht dem Dinoz, der gestern gefangen wurde, verblüffend ähnlich! Aber machen Sie sich keine Sorgen, der wahre Schuldige wurde gestern von der Königlichen Elitepolizei gefangen genommen und hingerichtet. Sie haben also nichts mehr zu befürchten!"
 				},
-				"end": "J'ai réussi à te couvrir pour cette fois, grâce à mes relations. Mais si jamais tu fais une seule fois une telle faute dans une mission, je serais obligée de te lâcher, et tu n'auras alors jamais travaillé pour moi. Capito ?"
+				"end": "Dieses Mal habe ich es dank meiner Beziehungen geschafft, dich zu decken. Aber wenn du so einen Fehler auch nur ein einziges Mal in einer Mission begehst, dann werde ich gezwungen sein, dich fallen zu lassen und du wirst nie für mich gearbeitet haben. Capito?"
 			},
 			"mmex4": {
-				"name": "Les Iles c'est Kool",
-				"begin": "Nous avons isolé un groupe d'individu qui cultive des herbes illégales dans le Marais Collant et les exporte ensuite vers la capitale. Nous devons envoyer un agent sur place. Il faut bien entendu que ton Dinoz soit capable de se déplacer aux Iles Atlantéinées.",
+				"name": "Die Inseln sind Kool",
+				"begin": "Wir haben eine Gruppe von Individuen ausfindig gemacht, die im Klebrigen Sumpf illegale Kräuter anbaut und diese dann in die Hauptstadt exportiert. Wir brauchen einen Agenten vor Ort. Dein Dinoz muss selbstverständlich in der Lage sein auf die Atlantinischen Inseln gehen zu können.",
 				"investigate": {
-					"name": "Enquêter",
-					"text": "L'odeur assez forte et les sons du Djembé qu'on entend depuis très loin vous permettent de facilement localiser une bande de délinquants aux cheveux longs et gras."
+					"name": "Untersuchung durchführen",
+					"text": "Ein ziemlich starker Geruch und die Klänge der Djembe, die man schon von weitem hört, machen es dir leicht, eine kriminelle Bande mit langen, fettigen Haaren ausfindig zu machen."
 				},
 				"fight": {
 					"name": "Les Neutraliser",
@@ -6472,97 +6472,97 @@
 				},
 				"jeanH1": {
 					"name": "Jean-Hubert",
-					"text": "Yo mec ! Je comprends que tu kiff trop pas ce qu'on fait ici, mais c'est trop kool, alors abuse pas mec !"
+					"text": "Hey Alter! Ich verstehe voll, dass dir das, was wir hier machen, nicht gefällt, aber es ist zu cool. Also bleib mal locker, Alter!"
 				},
 				"charlesE": {
-					"name": "Charles-Edouard",
-					"text": "Eh mon pote ! Tu t'es battu à donf là ! Trop kool ! Mais nous dénonce pas, les keufs me gavent, et la beach c'est trop kool !"
+					"name": "Karl-Edward",
+					"text": "He Kumpel! Du hast dich ja richtig fett geschlagen! Echt lässig! Zeig uns nicht an, die Bullen gehen mir auf'n Sack und der Strand hier is' zu cool!"
 				},
 				"louisS1": {
-					"name": "Louis-Stanislas",
-					"text": "Mes deux associés voulaient exprimer leur gratitude à votre encontre, et vous demander humblement si un arrangement n'était pas possible pour que nous puissions éviter les affres de la prison qui nous feraient gâcher ce que tous les grand poêtes ont surnommé \"nos plus belles années\". Merci de votre compréhension."
+					"name": "Ludwig-Stanislaw",
+					"text": "Meine beiden Partner wollten nur ihre Dankbarkeit zum Ausdruck bringen und Sie demütig fragen, ob wir nicht eine Abmachung treffen könnten, um einer Gefängnisstrafe zu entgehen. Wir möchten das, was alle großen Dichter gemeinhin \"die besten Lebensjahre\" nennen, nicht sinnlos vergeuden. Vielen Dank für ihr Verständnis."
 				},
 				"madameX1": {
 					"name": "Madame X",
-					"text": "QUOI ? Tu as sympathisé avec des hors-la-loi ? ... Je ne suis pas certain que tu fasses un très bon agent après-tout... Enfin bref : ils ont enfreint la loi, et même s'ils sont très gentils ils n'en sont pas moins coupables !"
+					"text": "Was? Du hast mit diesen Gesetzesbrechern sympathisiert?...Ich bin mir nicht sicher, ob du einen guten Agenten abgibst... Sie haben gegen Gesetze verstoßen und selbst wenn sie sehr freundlich sind, heißt das noch lange nicht, dass wir sie deswegen freisprechen können!"
 				},
 				"madameX2": {
 					"name": "Madame X",
-					"text": "Puisque tu insistes, je vais m'arranger pour que les circonstances atténuantes leurs soient accordées, mais ils devront quand même faire des travaux d'intêret public, comme le rangement de la bibliothèque de l'Université ! Et tu vas les aider, puisque tu les aimes bien !"
+					"text": "Da du darauf bestehst, werde ich es einrichten, dass ihnen mildernde Umstände zugebilligt werden. Nichstdestotrotz werden sie gemeinnützige Arbeit verrichten müssen. Sie könnten zum Beispiel die Universitätsbibliothek aufräumen! Und da du sie so gern hast, wirst du ihnen dabei helfen!"
 				},
 				"louisS2": {
-					"name": "Louis-Stanislas",
-					"text": "Je vous remercie de nous avoir aidé à éviter le pire. Nous serons ravis de ranger la bibliothèque de l'Université, surtout si vous êtes avec nous pour nous soutenir le moral pendant ces longues heures de labeur !"
+					"name": "Ludwig-Stanislaw",
+					"text": "Ich danke Ihnen, dass Sie uns geholfen haben, das Schlimmste zu verhindern. Wir freuen uns darauf, die Universitätsbibliothek aufzuräumen, vor allem wenn Sie dabei sind. Sie könnten uns doch während dieser schweren Arbeit bei Laune zu halten!"
 				},
 				"organize": {
-					"name": "Ranger la Bibliothèque",
-					"text": "Votre Dinoz aide Jean-Hubert, Charles-Edouard et Louis-Stanislas à ranger la grande bibliothèque de l'Université..."
+					"name": "Die Bibliothek aufräumen",
+					"text": "Dein Dinoz hilft Jean-Hubert, Karl-Edward und Ludwig-Stanislaw die große Universitätsbibliothek aufzuräumen..."
 				},
 				"jeanH2": {
 					"name": "Jean-Hubert",
-					"text": "Trop kool mec ! Nous on retourne aux Iles, car c'est trop kool ! Mais promis on déconnera plus ! Tchaw !!"
+					"text": "Echt lässig Mann! Wir gehen wieder auf die Inseln zurück, da ist es zu cool! Aber wir bauen keinen Scheiß mehr - versprochen! Tschau, Mann!"
 				},
-				"end": "La loi est la loi, et toute infraction mérite sanction."
+				"end": "Gesetz ist Gesetz und jedes Verbrechen verlangt eine Strafe."
 			},
 			"mmex5": {
-				"name": "Le Complot Ashpouk",
-				"begin": "Un trafic de fausses reliques de la civilisation Ashpouk semble avoir lieu, et il se pourrait que des notables y soient mêlés. Nous devons envoyer un agent sur place pour enquêter. Il faut bien entendu que ton Dinoz soit capable de se déplacer jusqu'au Grand-Tout-Chaud.",
+				"name": "Die Aschpuck-Verschwörung",
+				"begin": "Es sieht ganz danach aus, als ob es einen Handel mit falschen Reliquien der Aschpuck-Zivilisation geben würde, und es könnte sein, dass ranghohe Persönlichkeiten darin verwickelt sind. Wir müssen einen Agenten vor Ort schicken, um eine Untersuchung einzuleiten. Dein Dinoz muss selbstverständlich in der Lage sein auf die Große Dauerhitze zu steigen.",
 				"informer": {
-					"name": "L'Indic",
-					"text": "Je suis le responsable de la collecte de renseignements pour Madame X dans ce quartier. On nous a signalé que des choses étranges se passaient la nuit du côté des Ruines Ashpouk..."
+					"name": "Der Spitzel",
+					"text": "Ich bin der Kontaktmann von Madame X und zuständig für die Informationsbeschaffung in diesem Viertel. Man hat uns gemeldet, dass sich nachts seltsame Dinge in den Aschpuck-Ruinen abspielen würden..."
 				},
 				"hide1": {
 					"name": "Se Planquer",
 					"text": "Votre Dinoz prend la planque, et se prépare à prendre en filature les suspects qui viennent trafiquer dans le coin."
 				},
 				"suspects1": {
-					"name": "Suspects !",
-					"text": "Votre Dinoz a repéré des suspects, qui semblent rassembler de la terre prise dans les Ruines pour la stocker dans de grands sacs... Pour quelle raison ? Vous décidez de les suivre."
+					"name": "Verdächtige!",
+					"text": "Dein Dinoz hat einige Verdächtige entdeckt, die, wie es scheint, Erde aus den Ruinen abtragen, um sie in große Säcke zu füllen...Aus was für einem Grund? Du beschließt ihnen zu folgen."
 				},
 				"stalking1": {
-					"name": "Filature",
-					"text": "Les suspects s'éloignent en direction du Nord"
+					"name": "Observation",
+					"text": "Die Verdächtigen entfernen sich in Richtung Norden."
 				},
 				"stalking2": {
-					"name": "Filature",
-					"text": "Apparemment les suspects se sont doutés de quelque chose car ils ont accéléré et se sont évanouis dans la nature..."
+					"name": "Observation",
+					"text": "Offensichtlich sind die Verdächtigen misstrauisch geworden, denn sie haben ihr Schritttempo erhöht und ihre Spur hat sich im Freien verloren..."
 				},
 				"suspects2": {
-					"name": "Suspects !",
-					"text": "Vous reconnaissez l'un des suspects dans une rue de Fosselave !"
+					"name": "Verdächtige!",
+					"text": "Du erkennst einen der Verdächtigen auf einer Straße in Lavaloch wieder!"
 				},
 				"challenge": {
 					"name": "Lui foncer dessus !"
 				},
 				"search": {
-					"name": "Fouiller",
-					"text": "Après avoir vaincu le suspect, vous trouvez sur lui plusieurs sachets de terre en provenance des ruines ainsi qu'une carte de visite au nom de \"El Signor Don Fuego\". Il est temps de faire votre rapport a Madame X !"
+					"name": "Durchsuchen",
+					"text": "Nachdem du den Verdächtigen besiegt hast, findest du mehrere mit Erde gefüllte Beutel bei ihm, die aus den Ruinen stammen. Zudem findest du eine Visitenkarte mit dem Namen \"El Señor Don Fuego\". Es ist höchste Zeit, Madame X Bericht zu erstatten!"
 				},
 				"madameX": {
 					"name": "Madame X",
-					"text": "El Signor Don Fuego ? Tiens c'est une drôle de coïncidence... c'est l'un des marchands les plus en vue à Fosselave, et il dispose de nombreux soutiens à la Cour. Pour le faire tomber, il faudrait trouver des preuves qui l'impliquent directement !"
+					"text": "El Señor Don Fuego, sagst du? Das kann ja wohl nicht wahr sein! Don Fuego ist einer der bekanntesten Händler in Lavaloch. Er verfügt über exzellente Kontakte zum Hofe. Wenn du den auffliegen lassen möchtest, brauchst du Beweise, die seine Beteiligung an diesem Handel eindeutig belegen!"
 				},
 				"hide2": {
 					"name": "Se Planquer",
-					"text": "\"Les planques c'est toujours la partie la moins drôle du métier...\" C'est toujours ce que vous avait raconté votre Grand Père Der'hik. Maintenant vous comprenez ce qu'il voulait dire..."
+					"text": "\"Das Auflauern ist immer der langweiligste Teil dieses Berufs...\". Das pflegte Großvater Derrick immer zu sagen. Jetzt weißt du, was er damit meinte..."
 				},
 				"suspects3": {
-					"name": "Suspects !",
-					"text": "Des hommes ressemblant étrangement aux suspects arrivent, discutent avec le vendeur de Merguez, avant de repartir..."
+					"name": "Verdächtige!",
+					"text": "Ein paar Männer, die seltsamerweise den Verdächtigen ähneln, tauchen auf. Sie reden mit dem Würstchenverkäufer und gehen dann wieder..."
 				},
 				"merguezSeller": {
-					"name": "Vendeur de Merguez",
-					"text": "Ce que me voulaient ces touristes ? Ils voulaient juste pouvoir utiliser mon nouveau Four-à-Pain avec lequel je compte fabriquer prochainement mes Sandwichs de Gobelin... Apparemment, ils y ont fait cuire des poteries. Ils sont retournés à Fosselave pour les amener à leur patron."
+					"name": "Würstchenverkäufer",
+					"text": "Was diese Touristen von mir wollten? Sie wollten nur meinen neuen Backofen benutzen, mit dem ich in Kürze hoffentlich meine Goblin-Sandwichs herstellen kann... Offensichtlich haben sie darin Tongefäße gebrannt. Sie sind nach Lavaloch zurückgegangen, um sie ihrem Chef zu bringen."
 				},
 				"suspects4": {
-					"name": "Suspects !",
-					"text": "Vous reconnaissez les trois suspects dans une rue de Fosselave !"
+					"name": "Verdächtige!",
+					"text": "Du erkennst die drei Verdächtigen auf einer Straße in Lavaloch wieder!"
 				},
 				"challenge2": {
 					"name": "Leur foncer dessus !",
 					"win": "Après avoir vaincu les suspects, ils vous avouent fabriquer des fausses reliques à l'aide de la terre des Ruines Ashpouk ! Il vaut mieux les amener à Madame X..."
 				},
-				"end": "Super, des pigeons ! Je vais m'arranger pour qu'ils témoignent contre Don Fuego. Cela tombe bien, il commencait justement à devenir beaucoup trop riche, et il était trop populaire à la Cour pour qu'on se débarrasse de lui par les moyens classiques... Merci pour le coup de main !"
+				"end": "Super, ein paar Komplizen! Ich werde dafür sorgen, dass sie gegen Don Fuego aussagen. Das trifft sich gut. Der hat in letzter Zeit viel zu viel Geld verdient und durch seine Popularität am Hofe hätten wir uns seiner durch klassische Methoden nicht entledigen können...Danke für deine Hilfe!"
 			}
 		},
 		"elMaster": {
