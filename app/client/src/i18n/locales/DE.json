@@ -3861,20 +3861,20 @@
 		"coralMiner": {
 			"name": "Mineur Coralien",
 			"dialog": {
-				"begin": "Pinc ! Pinc ! Pinc ! Pffff ce corail est plus dur que de la pierre tu savais ça toi ?",
-				"yes": "Ah bon tu étais au courant ? Tiens, je te prête une vielle pelle pour que toi aussi tu puisses creuser. Elle est en très mauvais état donc à la première utilisation elle va se casser, mais c'est ma pelle porte-chance, avec elle tu pourras trouver les plus grands trésors de Dinoland ! Alors, on dit quoi ?",
-				"nothing": "Alors elle te plaît ma pelle ? On dit quoi ?",
+				"begin": "Pling! Pling! Pling! Ufff, diese Korallen sind härter als Stein. Wusstest du das?",
+				"yes": "Ach echt? Das wusstest du schon? Hier, ich leihe dir eine alte Schaufel, damit du auch graben kannst. Sie ist in einem sehr schlechten Zustand, weswegen sie bei erstem Gebrauch kaputt gehen wird. Aber es ist meine Glücksbringerschaufel! Mit ihr wirst du die größten Schätze im Dinoland finden! Na, wie sagt man?",
+				"nothing": "Und gefällt sie dir, meine Schaufel? Was sagt man?",
 				"repair": "Ah c'est toi ? Alors comme ça tu as cassé ma pelle ? Bouge pas... voilà je te l'ai réparée !... Hep ! Tu n'oublies pas quelque chose ?",
-				"nothing2": "Alors elle te plaît ma pelle avec le manche ergonomique ? On dit quoi ?",
+				"nothing2": "Und? Wie gefällt dir meine Schaufel mit diesem ergonomischen Stiel gegen Sehnenzerrungen? Darfst dich ruhig bedanken!",
 				"repair2": "Ah c'est toi ? Alors comme ça tu as cassé ma pelle ? Bouge pas... voilà je te l'ai réparée !... Hep ! Tu n'oublies pas quelque chose ?",
-				"thanks": "T'es sympa ! Reviens ici quand ta pelle sera cassée, je la réparerai.",
-				"no": "Pfff, oui c'est très très dur à creuser, c'est pour celà qu'il faut des gars costauds comme moi pour faire ce métier.",
-				"next": "Oui, tout à fait ! Regarde-moi ces muscles ! Je suis nominé aux Corail Awards, catégorie \"Mineur Gros-bras\" cette année.",
-				"next2": "Oui, puisque j'te le dis ! Va falloir que je bosse encore beaucoup si je veux un jour ressembler à mon idole...",
-				"next3": "Et alors ?!!? Tu me demandes même pô qui c'est mon idole ?",
-				"qui": "Mais voyons ! Sylverter Staline bien sûr ! Trois fois gagnant des Corail Awards, dans les catégories \"Muscles Ultimes\" et \"Replique qui tue\". Il est vraiment trop coool, et il a toujours réussi a éliminer tous ses opposants !",
-				"ok": "Oui c'est le plus fort ! Alàlà, le bon vieux temps, je pourrais en parler pendant des heures... Mais bon je te laisse j'ai du boulot ! Pinc ! Pinc ! Pinc !",
-				"give": "Ah ! Je vois que toi aussi tu aime bien ce Corail dûr comme la pierre ! Tiens, j'te donne cet enchantillon, je l'ai cassé tout à l'heure !"
+				"thanks": "Du bist sympathisch! Schau wieder vorbei, wenn deine Schaufel wieder kaputt geht. Ich werde sie dir reparieren.",
+				"no": "Pfff, ja, das Graben ist sehr, sehr anstrengend. Deswegen brauchst du für diesen Job auch kräftige Jungs wie mich.",
+				"next": "Ja, tatsächlich! Schau dir mal diese Muskeln an! Ich bin für den Korallen-Award nominiert. Dieses Jahr für die Kategorie \"Starkarmiger Minenarbeiter\".",
+				"next2": "Ja, wenn ich es dir doch sage! Ich muss noch viel arbeiten, wenn ich eines Tages wie mein Idol aussehen will....",
+				"next3": "Was los?!!? Fragst mich nich mal wer mein Idol ist?",
+				"qui": "Jetzt schlägt's aber Neune! Sylverter Stalin natürlich! Dreimaliger Gewinner des Korallen-Awards in den Kategorien \"Grenzwertige Muskeln\" und \"Schlagfertiges Antworten\". Er ist wirklich zuuu geil, und er hat es immer geschafft seine Gegner zu besiegen!",
+				"ok": "Ja, er ist der Stärkste! Oh Mann, die guten alten Zeiten...ich könnte stundenlang davon erzählen....Aber gut, jetzt lass mich mal in Ruhe, ich muss arbeiten! Pling! Pling! Pling!",
+				"give": "Ah! Wie ich sehe, liebst du auch dieses steinharte Korallenmaterial! Hier, ich gebe dir eine Probe. Das habe ich gerade eben herausgehauen!"
 			},
 			"choice": {
 				"yes": "Ja",
@@ -3882,14 +3882,14 @@
 				"repair": "Ja",
 				"nothing2": "Ja",
 				"repair2": "Ja",
-				"give": "Génial !",
+				"give": "Das ist genial!",
 				"no": "Nein",
-				"thanks": "Merci !",
+				"thanks": "Danke!",
 				"next": "Ah bon...",
 				"next2": "Vraiment...",
 				"next3": "...",
-				"qui": "Euh... et qui est votre idole ?",
-				"ok": "Il a l'air fort !"
+				"qui": "Äh... und wer ist ihr Idol?",
+				"ok": "Der macht einen starken Eindruck!"
 			}
 		},
 		"atlanteGuard": {
