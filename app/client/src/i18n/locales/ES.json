@@ -4016,30 +4016,30 @@
 			}
 		},
 		"speleleologue": {
-			"name": "Spélélélologue",
+			"name": "Pelele-ólogo",
 			"dialog": {
-				"begin": "Un récent tremblement de terre semble avoir créé une fissure dans la paroi. Un air glacé s'en échappe et vous apercevez un homme bizarre qui inspecte les alentours.",
-				"talk": "Pfiiooooouuu !! Tu as vu cette fissure ? elle s'ouvre sur une gigantesque caverne dans laquelle règne un froid glacial ! Attention ! Si ton Dinoz y rentre, il sera entièrement congelé !",
-				"gla": "Tu vois !! Ça pèle dans le coin hein.... D'après mes études thermodynamiques, les courants de magma chaud du Grand Tout Chaud absorbent la chaleur des roches supraconductrices et créent donc dans le sous-sol un refroidissement par convection. Un véritable Frigo naturel en fait !",
-				"ok": "N'est-ce pas !? Je suis un grand explorateur des cavernes et autres souterrains étranges, c'est mon métier, je suis spélélélologue ! J'ai obtenu mon diplôme en Spélélologie à l'Université de Dinoville, option naturalgorithmie !",
-				"ok2": "N'est-ce pas !? J'ai couru ici dés que j'ai entendu parler du tremblement de terre, et du coup j'ai été le premier à découvrir cette grotte ! Je lui ai déjà trouvé un nom : La Grotte du Zéro Relatif ! Ça te plaît ?",
-				"ok3": "N'est-ce pas !? Bon, tu m'es sympatique et je vais donc te donner une ASTUCE ! Si tu mets ton Dinoz dans la Grotte du Zéro Relatif, il sera congelé...",
-				"congel": "Oui ! Con-ge-lé ! Mais la température est tellement basse qu'il ne mourra pas ! Tu ne pourras plus te servir de ce Dinoz, mais du coup il ne comptera plus dans ta LIMITE de nombre de Dinoz, ce qui te permettra d'obtenir PLUS de Dinoz ! Il faudra par contre faire attention aux effets secondaires...",
-				"congel2": "Oui, à partir du moment où ton Dinoz est congelé, il ne compte plus dans ta LIMITE, mais tu ne peux le décongeler que si tu es à nouveau en dessous de la LIMITE, cela veut dire qu'il faudra congeler un autre Dinoz pour le remplacer... Et puis, ton Dinoz mettra de toute façon un jour entier à décongeler, il faudra donc un peu de patience... Tu as compris ?",
-				"thanks": "De rien ! N'hésite pas a faire appel à moi si un jour tu as besoin de mon aide pour explorer un souterrain mystérieux !",
-				"bye": "Tchaw ! Et surtout fais attention à ne pas t'approcher de cette fissure !"
+				"begin": "Hace poco un terremoto creó una fisura en un muro de las Gargantas. De ella se escapa un aire glacial. Ves que hay un hombre raro inspeccionando los alrededores.",
+				"talk": "¡¡¡Ffiiuuu!!! ¿Has visto esa fisura? ¡Da paso a una gigantesca caverna en la cual reina un frío glacial! ¡Cuidado! Si tu Dinoz entra allí, ¡será congelado!",
+				"gla": "¡¡Que sí!! Hace un frío que pela.... según mis estudios termodinámicos, las corrientes de magma caliente del Gran Señor-Todo-Quema absorben el calor de las rocas altamente conductoras y crean en el subsuelo un enfriamiento por convección. ¡Un auténtico frigorífico natural!",
+				"ok": "¡¿A que sí?! Soy un gran explorador de las cavernas y otros subterráneos extraños. Es mi profesión, ¡soy Pelele-ólogo! Obtuve mi diploma en la Universidad de Dinovilla, ¡rama naturalgoritmia!",
+				"ok2": "¡Te lo digo yo! He corrido hasta aquí en cuanto supe lo del terremoto, y encima he sido el primero en descubrir esta gruta. Le he puesto un nombre: La Gruta del Cero Relativo. ¿Te gusta?",
+				"ok3": "¡Claro que sí! Bueno, como eres simpático, te voy a dar una PISTA. Si metes a tu Dinoz en la Gruta del Cero Relativo, será congelado...",
+				"congel": "¡Sí! ¡Con-ge-la-do! ¡Lo bueno es que la temperatura es tan baja que no morirá! No podrás usar más este Dinoz, pero no contará más en el límite de posesión de Dinoz, lo que te permitirá tener MÁS Dinoz. Aunque tendrás que tener en cuenta sus efectos secundarios...",
+				"congel2": "Sí, en el momento en que tu Dinoz es congelado, ya no cuenta en el LÍMITE, pero no puedes descongelarlo hasta que estés de nuevo bajo el LÍMITE, lo que quiere decir que tendrás que congelar a otro Dinoz para reemplazarlo... Y además, congelar un Dinoz lleva todo un día, por lo que hace falta un poco de paciencia... ¿Lo entiendes?",
+				"thanks": "¡De nada! ¡No dudes en llamarme un día si necesitas ayuda par explorar un subterráneo misterioso!",
+				"bye": "¡Chao! ¡No te acerques demasiado a la fisura!"
 			},
 			"choice": {
 				"talk": "Lui parler",
-				"gla": "Glaglagla !",
-				"bye": "Dire au revoir",
-				"ok": "C'est... passionnant",
-				"ok2": "C'est... génial",
-				"ok3": "C'est... magnifique",
-				"congel": "Congelé ?",
-				"congel2": "Des effets secondaires ???",
-				"again": "Non, rien du tout !",
-				"thanks": "Oui, merci beaucoup !"
+				"gla": "Ya, ya, ya...",
+				"bye": "Despedirse.",
+				"ok": "Es... apasionante.",
+				"ok2": "Es... genial.",
+				"ok3": "Mmm sí, es... magnífico.",
+				"congel": "¿Congelado?",
+				"congel2": "¿¿¿Efectos secundarios???",
+				"again": "No, ¡no entiendo nada!",
+				"thanks": "Sí, ¡gracias!"
 			}
 		},
 		"speleleologueIce": {
