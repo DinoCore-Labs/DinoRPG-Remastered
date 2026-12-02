@@ -3962,13 +3962,13 @@
 		"padamoine": {
 			"name": "Apprenti padamoine",
 			"dialog": {
-				"begin": "Bonjour, heu... je suis Bémol, le padamoine de Maître Hydargol. Et heu... je dois lui amener ces feuilles de nénuphar. Le problème c'est que, heu... je viens de me rendre compte que j'avais le mal de mer... pourtant je dois me rendre sur les Iles Altantéinées ! Qu'est-ce que je vais bien pouvoir faire ???",
-				"help": "C'est vrai, vous acceptez de m'aider ?? Merci beaucoup !",
-				"get": "Vous avez l'air digne de confiance. Tenez, je vous confie ces feuilles de nénuphar, et que la Sainte Force soit avec vous !"
+				"begin": "Guten Tag, ich bin...äh...Bemol, der Pada-one von Meister Hydargol. Und äh...ich muss ihm diese Seerosenblätter bringen. Das Problem ist, äh...dass ich soeben festgestellt habe, dass ich seekrank bin...aber ich muss dennoch irgendwie auf die Atlantinischen Inseln kommen! Was soll ich da bloß machen???",
+				"help": "Ist das wahr? Du würdest mir helfen?? Vielen Dank!",
+				"get": "Du siehst vertrauenswürdig aus. Hier, ich gebe dir diese Seerosenblätter. Und dass die Heilige Macht mit dir sei!"
 			},
 			"choice": {
-				"help": "Je dois justement y aller aussi. Je peux lui app...",
-				"get": "Heu... De rien"
+				"help": "Da muss ich auch gerade hin. Ich kann ihm das bring...",
+				"get": "Äh... nichts zu danken."
 			}
 		},
 		"archisage": {
