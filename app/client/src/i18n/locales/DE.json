@@ -669,6 +669,18 @@
 					"content": "Anlässlich des **Nationalfeiertags** erstrahlt Dinoville in tausend Lichtern!\n\nVom **14. bis 28. Juli** lädt der König von Dinoland alle Dinoz-Meister ein, an den großen Feuerwerksfeierlichkeiten teilzunehmen!\n\n## Jeden Tag Magische Knallkörper!\n\n* **Erster Tag beim Einloggen:** Erhaltet ein Startpaket von **6 :fire_cracker: Magischen Knallkörpern**!\n* **Folgende Tage:** Loggt euch täglich ein, um **2 weitere :fire_cracker: Magische Knallkörper** zu erhalten.\n\n## Auf nach Dinoville zum Feuerwerk!\n\nReist mit euren Dinoz nach **Dinoville**, um eure Knallkörper zu zünden. Jeder gezündete magische Knallkörper ermöglicht es, unglaubliche Belohnungen zu gewinnen: seltene Dinoz-Eier, Kampfausrüstung, Elementarenergien, Gold und vieles mehr!\n\nDas Event endet am **{eventEndDate} um 23:59 Uhr**."
 				}
 			}
+		},
+		"monsterHunt": {
+			"start": {
+				"title": "Die Jagd ist eröffnet! Auf die dunklen Monster!",
+				"excerpt": "Das Tor zur dunklen Welt hat sich geöffnet und mächtige Monster fallen in Dinoland ein!",
+				"content": "Das Tor zur dunklen Welt hat sich geöffnet!\n\nOffenbar haben sich zahlreiche Dinoz-Meister mithilfe einer seltsamen Gestalt in diese alptraumhafte Welt geschlichen. Weil so viele von ihnen eingedrungen sind, konnten mächtige Monster entkommen und in Dinoland einfallen!\n\nBereite dich auf die Invasion der furchterregenden dunklen Monster vor! Diese Monster können gelegentlich einen Gegenstand hinterlassen, der dem Dinoz-Meister, der ihn erhält, eine bestimmte Anzahl an Punkten einbringt. Sammle diese Gegenstände, um in der Rangliste der Monsterjagd aufzusteigen.\n\n## Ranglistenbelohnungen\n\n* **1. Platz**: 1 Mahamuti-Ei + 1 Toufufu-Ei + die Auszeichnung Ultimativer Jäger\n* **2. bis 5. Platz**: 1 Toufufu-Ei\n* **6. bis 10. Platz**: 1 Kabuki-Ei\n* **11. bis 20. Platz**: 5 Taque-Tickets\n* **21. bis 50. Platz**: 50 Schatzgutscheine\n* **51. bis 100. Platz**: 25 Schatzgutscheine\n\n## Persönliche Belohnungen\n\nDer König vergibt außerdem Belohnungen, sobald du eine Punkteschwelle erreichst:\n\n* **500 Punkte**: 5 Irma-Tränke\n* **1000 Punkte**: 2 warme Brote\n* **1500 Punkte**: 2 warme Brote + 3 Engelstränke + 10 Irma-Tränke\n* **2000 Punkte**: 1 Set Nimbao-Gegenstände\n* **3000 Punkte**: 1 Taque-Ticket + 1 Weihnachtsticket\n* **4000 Punkte**: 200 Dämonentickets\n* **5000 Punkte**: 1 Napodinoz\n\nDie Jagd endet am **{endDate}**.\n\n[Rangliste der Monsterjagd ansehen]({rankingUrl})"
+			},
+			"end": {
+				"title": "Die Monsterjagd ist beendet!",
+				"excerpt": "Die dunklen Monster wurden zurückgeschlagen! Entdecke die drei besten Jäger dieser Ausgabe.",
+				"content": "Die Monsterjagd ist offiziell beendet!\n\nDank der Bemühungen der Dinoz-Meister wurde die Invasion der dunklen Monster zurückgeschlagen. Die abschließenden Ranglistenbelohnungen wurden an die betreffenden Spieler verteilt.\n\n### Die 3 besten Jäger\n\n**Platz — Meister — Punkte — Gegenstände**\n\n{topPlayers}\n\nHerzlichen Glückwunsch an alle Teilnehmer und vielen Dank, dass ihr Dinoland verteidigt habt!\n\n[Vollständige Rangliste ansehen]({rankingUrl})"
+			}
 		}
 	},
 	"newsPage": {
@@ -1164,12 +1176,19 @@
 		"serverTime": "Server-Zeit"
 	},
 	"ranking": {
+		"event": {
+			"edition": "Ausgabe",
+			"archiveDisclaimer": "Die Ranglisten früherer Ausgaben bleiben erhalten.",
+			"viewEdition": "Rangliste der Ausgabe {edition} ansehen",
+			"archiveOnly": "Derzeit läuft kein Event mit Rangliste. Du siehst das Archiv früherer Ausgaben."
+		},
 		"tabs": {
 			"players": "Joueurs",
 			"average": "Moyenne",
 			"event": "Événement - Noël",
 			"eventPlayers": "Événement de Noël - Joueurs",
-			"eventClans": "Événement de Noël - Clans"
+			"eventClans": "Événement de Noël - Clans",
+			"monsterHunt": "Monsterjagd"
 		},
 		"th": {
 			"pos": "Platz",
@@ -1193,6 +1212,19 @@
 		"placeholder": {
 			"searchUser": "Rechercher un joueur",
 			"searchClan": "Klansuche"
+		},
+		"monsterHunt": {
+			"edition": "Ausgabe:",
+			"objects": "Gegenstände",
+			"lootDetails": "Gefundene Gegenstände",
+			"lootPoints": "{points} erzielte Punkte",
+			"noLoot": "Keine Gegenstände gefunden",
+			"archive": "Diese Ausgabe der Monsterjagd ist beendet. Du siehst ihre archivierte Rangliste.",
+			"period": "Vom {start} bis zum {end}",
+			"myRank": "Dein Rang:",
+			"myRankValue": "{position}. — {points} Punkte — {objects} Gegenstände",
+			"empty": "Noch kein Dinoz-Meister hat an dieser Jagd teilgenommen.",
+			"noEdition": "Keine Ausgabe der Monsterjagd verfügbar."
 		}
 	},
 	"accountPage": {
@@ -3445,6 +3477,13 @@
 			"gropi": "Gropignon",
 			"mimic": "Mimic",
 			"earth2": "Elémental jambes",
+			"marca2": "Wildes Snoar",
+			"megou2": "Dunkler Megapilz",
+			"megaw2": "Megawolf",
+			"pirao3": "Pirhan-hos",
+			"garou2": "Werezore",
+			"amanp3": "Amenpenne",
+			"mimic3": "Mimic",
 			"yakuzi": "Yakuzi",
 			"???": "???",
 			"Ninjutsu": "Ninjutsu",
@@ -3508,6 +3547,9 @@
 		},
 		"event": {
 			"christmas_ticket": "Il semblerait que ce monstre possédait un ticket de Noël sur lui. Quelle aubaine !"
+		},
+		"monsterHunt": {
+			"points": "+{points} Jagdpunkte"
 		},
 		"vs": "VS"
 	},
@@ -7281,6 +7323,23 @@
 			"reward": {
 				"title": "Récompenses de Noël",
 				"content": "Félicitations pour votre participation à l'événement de Noël ! En guise de remerciement pour vos exploits face aux Piglous, vous avez reçu vos récompenses directement dans votre inventaire.\n\n{items}\n\nMerci de votre participation, le Père Joël."
+			}
+		},
+		"monsterHunt": {
+			"name": "Monsterjagd",
+			"edition": {
+				"darkWorldInvasion": {
+					"name": "Die Invasion der dunklen Welt"
+				}
+			},
+			"loot": {
+				"darkBoarTusk": "Geschwärzter Hauer",
+				"darkSpore": "Dunkle Spore",
+				"megaWolfFang": "Megawolf-Fangzahn",
+				"pirhanosTooth": "Pirhan-hos-Zahn",
+				"werezoreClaw": "Werezore-Klaue",
+				"amenpenneFeather": "Amenpenne-Feder",
+				"cursedMimicFragment": "Verfluchter Mimic-Splitter"
 			}
 		}
 	},
