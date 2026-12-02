@@ -4909,12 +4909,12 @@
 			}
 		},
 		"requestOffice": {
-			"name": "Bureau des requêtes",
+			"name": "Oficina de servicios",
 			"dialog": {
-				"begin": "Les commerçants du désert ont pour habitude de se rendre ici, au Bureau des requêtes, pour y déposer des offres d'emploi en tous genres destinées aux maîtres Dinoz de passage. Si vous êtes suffisamment courageux(se), prenez un ticket et embarquez pour une mission à hauts risques."
+				"begin": "Los comerciantes del desierto tienen la costumbre de venir aquí, a la Oficina de servicios, para publicar ofertas de empleo de todo tipo destinadas a los Maestros Dinoz que vengan de paso. Si eres lo suficientemente valiente, coge un ticket y lánzate a una misión de alto riesgo."
 			},
 			"choice": {
-				"missions": "Consulter les annonces"
+				"missions": "Consultar los anuncios"
 			}
 		},
 		"guideMichel": {
