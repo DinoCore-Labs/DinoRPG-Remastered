@@ -4101,7 +4101,7 @@
 		"papyJoe": {
 			"name": "Papy Joe",
 			"dialog": {
-				"begin": "Salut p'tit gars, je t'attendais..."
+				"begin": "Hola chico, te esperaba. Tengo algunas misiones para ti. Ten, aquí tienes la lista."
 			},
 			"choice": {
 				"missions": "Consulter la liste des missions"
