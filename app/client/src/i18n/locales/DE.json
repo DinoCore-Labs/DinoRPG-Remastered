@@ -509,8 +509,7 @@
 			"finals": ":chrono: Le prochain match des finales aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
 			"over": "Das Turnier ist beendet! Vielen Dank für deine Teilnahme und bis zum nächsten Turnier!",
 			"cashPrice": ":gold: La cagnotte pour ce tournoi est de {cashPrice} :gold: !!",
-			"noTeam": "Vous n'avez pas inscrit d'équipe pour ce tournoi.",
-			"nextQualif": ":chrono: Les prochaines qualifications commenceront dans {day} jours, {hours} heures et {minutes} minutes."
+			"noTeam": "Vous n'avez pas inscrit d'équipe pour ce tournoi."
 		},
 		"createTournamentTeam": "Vous n'avez pas d'équipe pour le prochain tournoi. L'équipe doit être constituée de **{team} Dinoz** étant au maximum **niveau {level}**. Les races de Dinoz acceptées sont **{races}**. Elles sont déjà filtrées pour vous.",
 		"qualification": "Vous avez jusqu'au **{qualificationEnd}** pour être dans les 64 premiers au classement des dojos afin d'être qualifié pour les phases de poules. La phase de poules commencera le **{poolsStart}**, soyez prêt !&&Le cash prize est actuellement à **{cashPrice}** :gold:.",
@@ -4977,8 +4976,7 @@
 					"gloups": "L'aventure arrive toujours au moment où on l'attend le moins !\n...\n_(CLassssH KABOUMmmmm, FOUIIiiiicshhhhhhHHHH, VRacccc...)_",
 					"explo": "Oh, ça ?\nC'est juste la brêche des chutes mutantes qui a sauté...\nHa, mais au fait, c'est moi qui suis sensé surveiller cette brêche !\nMême pas le temps de boire un petit coup, c'est bien triste, je retiens mon maître, lui et son cadeau empoisonné...",
 					"fightWin": "Voilà qui est facheux, les monstres sombres ne sont pas supposés être si puissant...\nJ'espère qu'un des anciens n'a pas décidé de mettre le nez dans notre monde, ce serait gravissime...",
-					"fin": "En avant, je vais te conduire aux îles atlantéinées, tu verras comment on botte les fesses des monstres par ici !",
-					"fight": ""
+					"fin": "En avant, je vais te conduire aux îles atlantéinées, tu verras comment on botte les fesses des monstres par ici !"
 				},
 				"choice": {
 					"poivrot": "Je veux devenir le plus puissant maître dinoz !",
@@ -5008,8 +5006,7 @@
 					"pop": "Vers l'ouest, en passant par le marail collant !\nAttention, voilà un autre dinoz sombre !",
 					"fightWin": "Bien joué, tu me rappelles ma prime jeunesse...\nEnfin, je ne suis pas encore aussi vieux que Papy joe...Tu le connais ?",
 					"papy": "C'est un ancien champion de surf sur Anguilloz et grand séducteur de ces dames, il ne conserve plus que ses lunettes en mémoire de ce glorieux passé.\nIl a fait la promesse de ne plus jamais se raser il y a 40 ans, décision forcée puisque d'après la légende, il aurait perdu le pari d'être capable de s'arracher un poil de nez sans pleurer.\nIl reste néanmoins un personnage important de Dinoville et il te sera utile de le consulter régulièrement.",
-					"papy2": "Continuons notre périple, nous sommes bientôt arrivés !",
-					"fight": ""
+					"papy2": "Continuons notre périple, nous sommes bientôt arrivés !"
 				},
 				"choice": {
 					"pop": "Par où doit-on passer ?",
@@ -5025,8 +5022,7 @@
 					"battle": "Maintenant que tu as compris, essaie de battre le dinoz sombre derrière toi...",
 					"fightWin": "Haha, heureusement que je suis là !\nA ton retour à Dinoville, je te conseille d'aller voir Maître Zenith.",
 					"zenith": "Personnage au style vestimentaire encore plus étrange que son affreuse habitude à boire des breuvages à base de feuilles infusées..\nIl hérita de sa mère une technique martiale certes douloureuse mais *unique*, la *capilotraction* !\nIl essaie de promouvoir l'art et la rigueur de l'entrainement au combat aux maîtres Dinoz, il t'aidera à te créer ton Dojo.",
-					"zenith2": "Continuons notre chemin.",
-					"fight": ""
+					"zenith2": "Continuons notre chemin."
 				},
 				"choice": {
 					"baston": "Mon dinoz ne frappe pas toujours avec la même force !",
@@ -5056,8 +5052,7 @@
 					"vade": "Laisse moi faire, celui-là, il est coriace !",
 					"fightWin": "Keuf... Groumph...\nNe pense pas t'être débarassé du grand Taurus, le moueffe infernal, je reviendrais... et à ce moment là...\nVotre monde sera plongé dans un cauchemar permanent.\nJe me retire pour le moment...",
 					"ouf": "Bon débarras !...\nIl te reste encore bien du chemin à parcourir, mais un jour, je n'en doute pas, tu seras plus fort que moi,\net à ce moment, ce seras toi qui sauvera le monde de Dinoland, en attendant, deviens plus fort !",
-					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé...",
-					"fight": ""
+					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé..."
 				},
 				"choice": {
 					"taurus": "Je ne peux pas bouger, sa force est trop écrasante !",
@@ -7430,6 +7425,5 @@
 		"actionUnavailable": "Eine Aktion ist weiterhin nicht verfügbar. Überprüfe die Dinoz deiner Gruppe.",
 		"irmaUsedOne": "Du hast {count} Irma-Trank für deine Dinoz-Gruppe verwendet.",
 		"irmaUsedMany": "Du hast {count} Irma-Tränke für deine Dinoz-Gruppe verwendet."
-	},
-	"errors": {}
+	}
 }
