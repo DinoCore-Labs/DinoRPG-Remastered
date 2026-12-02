@@ -648,6 +648,20 @@
 					"content": "La grande chasse aux Piglous est officiellement terminée !\n\nGrâce à vos efforts conjoints, la menace des Piglous a été repoussée (du moins pour l'instant...). Les récompenses individuelles et de clan ont été distribuées automatiquement et ajoutées dans vos inventaires. Vous devriez avoir reçu une notification détaillant vos gains lors de votre connexion.\n\n### :conts1: Top 3 Joueurs\n{topPlayers}\n\n### :cup1: Top 3 Clans\n{topClans}\n\nFélicitations à tous les participants, et merci pour votre incroyable engouement !\n\nÀ très bientôt pour de prochaines aventures !"
 				}
 			},
+			"easter": {
+				"start": {
+					"title": "Frohe Ostern!",
+					"excerpt": "Madame Urma ist zurück in Dinoville!",
+					"content": "ZUM OSTERFEST,\n\nPROBIERE EIN EI VON MADAME URMA!\n\nDer König hat ihr erneut erlaubt, am Wochenende und sogar bis Montag um Mitternacht ihren Eierbestand auf den Straßen von Dinoville zu verkaufen. Darin findest du bestimmt eine Überraschung!\n\nFrohe Ostern an alle Dinoz-Meister! Lasst die Schokolade auf eurem Weg erzittern!"
+				}
+			},
+			"birthday": {
+				"start": {
+					"title": "Alles Gute zum Geburtstag, DinoRPG!",
+					"excerpt": "Melde dich vom 1. bis zum 11. Juli täglich an, um ein Geburtstagsticket zu erhalten und dein Glück im Hafen von Prêche zu versuchen!",
+					"content": "Am **4. Juli** feiert DinoRPG Geburtstag!\n\nZu diesem Anlass wartet eine Überraschung auf alle Züchter in Dinoland!\n\n## Jeden Tag ein Geschenk!\n\nVom **1. bis zum 7. Juli** erhältst du an jedem Tag, an dem du dich anmeldest, **1 Geburtstagsticket** direkt in dein Inventar.\n\n## Auf zum Hafen von Prêche!\n\nNutze deine Tickets für ein **besonderes Geburtstags-Rubbelfeld** und versuche, zahlreiche Schätze und exklusive Belohnungen zu gewinnen!\n\nMit jedem Ticket kannst du **3 Felder freirubbeln**.\n\nVergiss nicht, dich täglich anzumelden, um deine Chancen zu erhöhen!\n\nDas gesamte Team von DinoRPG Remastered dankt dir dafür, dass du dieses Abenteuer am Leben erhältst. Alles Gute zum Geburtstag, DinoRPG!"
+				}
+			},
 			"bastille_day": {
 				"start": {
 					"title": "Schönen Nationalfeiertag!",
