@@ -392,7 +392,11 @@
 				"leave": "Salir del clan"
 			},
 			"stat": {
-				"last_login": "Última conexión el {date}."
+				"last_login": "Última conexión el {date}.",
+				"last_login_today": "Última conexión: hoy",
+				"last_login_one_day": "Última conexión: hace 1 día",
+				"last_login_days": "Última conexión: hace {count} días",
+				"last_login_never": "Última conexión: desconocida"
 			}
 		},
 		"ingredients": {
@@ -443,6 +447,7 @@
 		"disclaimer": {
 			"text": "Los clanes son grupos de jugadores que luchan juntos en el universo Dinoland."
 		},
+		"cannot_create_info": "Para crear tu propio clan, debes tener al menos 15 puntos en la clasificación y {money} :gold:.",
 		"button": {
 			"create": "Crear un clan"
 		},
@@ -995,6 +1000,27 @@
 				"dinozTooHighLevel": "Todos los Dinoz de tu equipo deben tener un nivel igual o inferior a {maxLevel}.",
 				"notEnoughDiversity": "Tu equipo debe estar formado por al menos {required} razas diferentes (actualmente {count}).",
 				"noTeamToDelete": "No tienes ningún equipo inscrito que puedas eliminar."
+			}
+		},
+		"clan": {
+			"create": {
+				"alreadyInClan": "Ya perteneces a un clan.",
+				"hasPendingJoinRequest": "Ya tienes una solicitud de ingreso pendiente. Debes cancelarla antes de poder crear un clan.",
+				"notEnoughPoints": "Debes tener al menos {required} puntos en la clasificación para crear un clan (actualmente tienes {current}).",
+				"notEnoughMoney": "Debes tener al menos {required} :gold: para crear un clan (actualmente tienes {current}).",
+				"nameTaken": "El nombre de clan «{name}» ya está en uso.",
+				"nameRequired": "Introduce un nombre para tu clan.",
+				"nameTooShort": "El nombre del clan debe tener al menos {min} caracteres.",
+				"nameTooLong": "El nombre del clan no debe superar los {max} caracteres.",
+				"nameInvalidCharacters": "El nombre del clan solo puede contener letras, números, espacios, guiones y guiones bajos.",
+				"descriptionTooLong": "La descripción del clan no debe superar los {max} caracteres.",
+				"success": "¡El clan «{name}» se ha creado correctamente!"
+			},
+			"join": {
+				"alreadyInClan": "Ya perteneces a un clan.",
+				"hasPendingRequest": "Ya tienes una solicitud de ingreso pendiente en un clan.",
+				"clanIsFull": "Este clan ha alcanzado el número máximo de miembros.",
+				"requestNotFound": "Esta solicitud de ingreso ya no existe."
 			}
 		},
 		"basicError": "Se ha producido un error",
