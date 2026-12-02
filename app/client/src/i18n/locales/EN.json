@@ -6607,6 +6607,7 @@
 					"win": "You survived! According to the books of the Elemental Master, you now have a better understanding of lightning..."
 				},
 				"elmaTalk": "This is the second part of the training. Go to the Swamp and kill 3 Eeloz in order to study how their skin generates electricity!",
+				"killeeloz": "Eeloz",
 				"eeloz": {
 					"name": "Study Eeloz Skin",
 					"text": "The Master was right! After having inspected the Eeloz skin, you can see hundreds of « Minilec »: these little bugs naturally generate Lightning energy! You now have a far better knowledge of lightning..."
