@@ -4323,24 +4323,24 @@
 		"dian": {
 			"name": "Dian Korgsey",
 			"dialog": {
-				"begin": "Salut, éleveur... Ne fais pas un bruit, il ne faut surtout pas déranger les Korgons !",
+				"begin": "Hola, Maestro... No hagas ruido, ¡no hay que molestar a los korgones!",
 				"korgons": "Oui, ce sont les petites créatures qui se sont installées ici. De vraies petites teignes si on n'y prête pas gare ! Déjà, ne les regarde surtout pas dans les yeux... Et si l'un d'eux s'approche trop, tu peux toujours essayer de lui donner un bout de bois à grignoter.",
-				"why": "Ils pourraient prendre ça pour un défi ! Et là, je vous laisse imaginer ce qui se passerait si tous les Korgons du campement se mettaient dans la tête que vous étiez un ennemi... Les derniers à avoir essayé ont été servis en souper le soir même.",
-				"wood": "Ils adorent ça ! C'est d'ailleurs la raison pour laquelle ils se sont installés dans la Jungle de Grumhel. Fascinant n'est-ce pas ? Mais malheureusement pour nous, ils sont capables de manger tout et n'importe quoi, y compris les voyageurs imprudents.",
-				"tame": "Il y a bien longtemps, je pense que les Korgons étaient domestiqués. Probablement bien avant la chute de l'île de Jazz... Mais aujourd'hui, ils sont revenus totalement à l'état sauvage ! Pas moyen de les approcher sans risquer d'y perdre un bras. Quelques éleveurs s'y sont aussi frottés, mais personne n'a obtenu mieux de leur part qu'un grand coup de dents.",
-				"interest": "N'est-ce pas ! Je suis heureuse de voir que ces adorables Korgons vous plaisent autant ! Si cela vous intéresse, vous pourriez me rendre quelques petits services au Camp ?",
-				"service": "Parfait ! Voilà ce dont j'ai besoin...",
-				"nothing": "D'accord, bon voyage !"
+				"why": "Sí, ¡podrían tomarlo como un desafío! Y ahí ya... te dejo imaginar lo que pasaría si a todos los korgones del campamento se les metiera en la cabeza que eres un enemigo... Los últimos que lo intentaron acabaron siendo la cena en el mismo día.",
+				"wood": "¡Les encanta! Por cierto ésa es la razón por la cual se han instalado en la Jungla de Grumhel. ¿No es fascinante? Desafortunadamente para nosotros, son capaces de comer de todo. Viajeros imprudentes incluidos.",
+				"tame": "Creo que hace mucho tiempo los korgones llegaron a estar domesticados. Probablemente antes de la caída de la Isla de Jazz... Pero hoy en día se han vuelto totalmente salvajes. No hay forma de acercarse sin arriesgarse a perder un brazo. Algunos maestros han intentado domesticarlos, pero nadie ha conseguido nada mejor que un gran mordisco.",
+				"interest": "¡A que sí! Soy feliz de ver que estos adorables korgones te gusten tanto. Si te interesa, ¿podrías hacerme algunos favores en el campamento?",
+				"service": "¡Perfecto! Esto es lo que necesito...",
+				"nothing": "Vale. ¡Buen viaje!"
 			},
 			"choice": {
-				"korgons": "Les Korgons ?",
-				"nothing": "Oh pardon, je m'en vais...",
-				"why": "Il ne faut pas les regarder ?",
-				"wood": "Ils mangent du bois ?",
-				"tame": "Personne n'en a jamais dressé ?",
-				"interest": "Tout ça est vraiment passionnant !",
-				"service": "Oui, avec plaisir !",
-				"missions": "Consulter la liste des Missions"
+				"korgons": "¿Los korgones?",
+				"nothing": "Oh perdón, ya me iba...",
+				"why": "¿No se les puede mirar?",
+				"wood": "¿Comen madera?",
+				"tame": "¿Nunca nadie se ha dirigido a ellos?",
+				"interest": "¡Es apasionante!",
+				"service": "Claro, ¡sin problema!",
+				"missions": "Consultar la lista de Misiones"
 			}
 		},
 		"nicolasHulot": {
