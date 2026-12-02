@@ -3859,22 +3859,22 @@
 			}
 		},
 		"coralMiner": {
-			"name": "Mineur Coralien",
+			"name": "Minero Coraliano",
 			"dialog": {
-				"begin": "Pinc ! Pinc ! Pinc ! Pffff ce corail est plus dur que de la pierre tu savais ça toi ?",
-				"yes": "Ah bon tu étais au courant ? Tiens, je te prête une vielle pelle pour que toi aussi tu puisses creuser. Elle est en très mauvais état donc à la première utilisation elle va se casser, mais c'est ma pelle porte-chance, avec elle tu pourras trouver les plus grands trésors de Dinoland ! Alors, on dit quoi ?",
-				"nothing": "Alors elle te plaît ma pelle ? On dit quoi ?",
-				"repair": "Ah c'est toi ? Alors comme ça tu as cassé ma pelle ? Bouge pas... voilà je te l'ai réparée !... Hep ! Tu n'oublies pas quelque chose ?",
-				"nothing2": "Alors elle te plaît ma pelle avec le manche ergonomique ? On dit quoi ?",
-				"repair2": "Ah c'est toi ? Alors comme ça tu as cassé ma pelle ? Bouge pas... voilà je te l'ai réparée !... Hep ! Tu n'oublies pas quelque chose ?",
-				"thanks": "T'es sympa ! Reviens ici quand ta pelle sera cassée, je la réparerai.",
-				"no": "Pfff, oui c'est très très dur à creuser, c'est pour celà qu'il faut des gars costauds comme moi pour faire ce métier.",
-				"next": "Oui, tout à fait ! Regarde-moi ces muscles ! Je suis nominé aux Corail Awards, catégorie \"Mineur Gros-bras\" cette année.",
-				"next2": "Oui, puisque j'te le dis ! Va falloir que je bosse encore beaucoup si je veux un jour ressembler à mon idole...",
-				"next3": "Et alors ?!!? Tu me demandes même pô qui c'est mon idole ?",
-				"qui": "Mais voyons ! Sylverter Staline bien sûr ! Trois fois gagnant des Corail Awards, dans les catégories \"Muscles Ultimes\" et \"Replique qui tue\". Il est vraiment trop coool, et il a toujours réussi a éliminer tous ses opposants !",
-				"ok": "Oui c'est le plus fort ! Alàlà, le bon vieux temps, je pourrais en parler pendant des heures... Mais bon je te laisse j'ai du boulot ! Pinc ! Pinc ! Pinc !",
-				"give": "Ah ! Je vois que toi aussi tu aime bien ce Corail dûr comme la pierre ! Tiens, j'te donne cet enchantillon, je l'ai cassé tout à l'heure !"
+				"begin": "¡Pinc! ¡Pinc! ¡Pinc! Pffff este coral está más duro que el cemento, ¿sabías eso?",
+				"yes": "Ah, ¿ya lo sabías? Ten, te presto una vieja pala para que tú también puedas excavar. Está en muy mal estado, ¡se romperá si la usas! Pero se trata de mi gran pala de la buena suerte. Con ella podrás encontrar los tesoros más grandes de Dinoland. Bueno, ¿qué se dice?",
+				"nothing": "Entonces, ¿te gusta mi pala? ¿Qué se dice?",
+				"repair": "Ah, ¿eres tú? ¿Entonces rompiste mi pala? No te muevas... ¡Mira! ¡Ya te la he arreglado!... ¿No olvidas algo?",
+				"nothing2": "Entonces, ¿te gusta mi pala con mango ergonómico? ¿Qué dices...?",
+				"repair2": "Ah, ¿eres tú? ¿Entonces rompiste mi pala? No te muevas... ¡Mira! ¡Ya te la he arreglado!... ¿No olvidas algo?",
+				"thanks": "¡Qué simpático eres! Vuelve cuando se rompa la pala, te la arreglaré.",
+				"no": "Pfff, pues sí que es duro de excavar. Es por eso que hacen falta tíos grandes y fuertes como yo para cumplir con esta profesión.",
+				"next": "Sí, ¡por supuesto que sí! ¡Mira mis músculos! Estoy nominado en los Corales Awards, este año en la categoría \"Minero de brazos fuertes\".",
+				"next2": "Claro, ¡te lo digo yo! Pero todavía tengo que trabajar muy duro si quiero ser como mi ídolo...",
+				"next3": "¡¿Y entonces?! ¿No me preguntas por mi ídolo?",
+				"qui": "¿Pues quién si no? ¡Sylverter Staline por supuesto! Tres veces ganador de los Corales Awards, en las categorías \"Músculos Definitivos\" y \"Réplica que mata\". Es un tío super guay, ¡siempre consigue eliminar a sus oponentes!",
+				"ok": "Sí, es el más fuerte. ¡Aquellos buenos tiempos! Podría hablar de eso durante horas... Pero bueno, tengo que dejarte. ¡A trabajar! ¡Pinc! ¡Pinc! ¡Pinc!",
+				"give": "¡Ajá! Veo que a ti también te gusta el Coral duro como el cemento. Ten, aquí tienes una muestra. ¡Lo rompí hace un momento!"
 			},
 			"choice": {
 				"yes": "Sí",
@@ -3882,14 +3882,14 @@
 				"repair": "Sí",
 				"nothing2": "Sí",
 				"repair2": "Sí",
-				"give": "Génial !",
+				"give": "¡Genial!",
 				"no": "No",
-				"thanks": "Merci !",
-				"next": "Ah bon...",
-				"next2": "Vraiment...",
+				"thanks": "¡Gracias!",
+				"next": "Pues sí...",
+				"next2": "¿De verdad...?",
 				"next3": "...",
-				"qui": "Euh... et qui est votre idole ?",
-				"ok": "Il a l'air fort !"
+				"qui": "(suspiro)... ¿y quién es tu ídolo?",
+				"ok": "¡Pues entonces sí que es fuerte!"
 			}
 		},
 		"atlanteGuard": {
