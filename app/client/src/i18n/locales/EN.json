@@ -3683,6 +3683,7 @@
 		"clinic": {
 			"name": "Anna Tomie",
 			"nurseName": "Nurse",
+			"eugeneName": "Professor Eugene",
 			"dialog": {
 				"services": {
 					"liste": "Still have time? I have a few assignments to help keep the clinic running.",
@@ -3704,6 +3705,11 @@
 					"blabla": "Well I was wondering if you wouldn't mind going around Dinotown for me and asking people where the best place to build a clinic would be... It would be really kind of you sweetie!",
 					"end": "Anna has already left to talk to someone else. If you want to impress her, it would be better to keep quiet!",
 					"quit": "It seems you're not the person I'm after......too bad."
+				},
+				"eugene": {
+					"avis": "Ha! You've been tricked by the beautiful nurse too! You're not the first person to come and see me about this... But I can't have such a noisy neighbour, we need to have peace and quiet in order to study!",
+					"non": "Don't push it, there are already too many buildings in Dinotown as it is, you'd be better off looking elsewhere.",
+					"end": "You leave disappointed, who else could possibly help you?"
 				},
 				"return": {
 					"begin": "Ah, finally some good news from my little hero I hope!",
@@ -3751,6 +3757,11 @@
 					"info": "You're not from Dinotown, are you?",
 					"bref": "Sorry, what were you saying?",
 					"end": "I'll run, I'll fly, I'll jump....... but where should I go first?"
+				},
+				"eugene": {
+					"avis": "I'm looking for somewhere to build a clinic!",
+					"non": "That's a shame, there's loads of free space here. It seems like it would be a great location for a clinic.",
+					"end": "Ok, ok, I'll go and ask someone else then."
 				},
 				"return": {
 					"suite": "(Hero?...Gulp).... I've found the perfect location for you to build your clinic!",
