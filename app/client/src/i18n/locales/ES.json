@@ -494,9 +494,9 @@
 			"qualification": ":chrono: Aún quedan {day} días, {hours} horas y {minutes} minutos antes del fin de las clasificatorias.",
 			"pools": ":chrono: El siguiente combate de la fase de grupos tendrá lugar en {day} días, {hours} horas y {minutes} minutos.",
 			"finals": ":chrono: El siguiente combate de las fases finales tendrá lugar en {day} días, {hours} horas y {minutes} minutos.",
-			"nextQualif": ":chrono: Las próximas fases clasificatorias comenzarán en {day} días, {hours} horas y {minutes} minutos.",
 			"cashPrice": "¡¡:gold: El premio en oro para este torneo es de {cashPrice} :gold:!!",
-			"noTeam": "No has inscrito un equipo para este torneo."
+			"noTeam": "No has inscrito un equipo para este torneo.",
+			"nextQualif": ":chrono: Las próximas fases clasificatorias comenzarán en {day} días, {hours} horas y {minutes} minutos."
 		},
 		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por **{team} Dinos** con un **nivel máximo de {level}**. Las razas de Dinos disponibles son **{races}**. Estas razas ya están filtradas para tu selección.",
 		"qualification": "Tienes hasta el **{qualificationEnd}** para estar entre los 64 primeros en el ranking de Dojos, y así clasificarte para la fase de grupos. La fase de grupos comenzará el **{poolsStart}**, ¡prepárate!&&El premio en oro es actualmente de **{cashPrice}** :gold:.",
@@ -3548,6 +3548,10 @@
 	"npc": {
 		"clinic": {
 			"name": "Anna Tomie",
+			"nurseName": "Enfermera",
+			"sellerName": "Vendedor de vino",
+			"eugeneName": "Profesor Eugenio",
+			"michelName": "Guía Michel",
 			"dialog": {
 				"services": {
 					"liste": "¿Aún tienes tiempo? Tengo algunas misiones para que la clínica siga funcionando.",
@@ -3560,6 +3564,59 @@
 					"ope": "La cirugía estética cambia para siempre el rostro de tu Dinoz. Dura una hora y solo se permite cada 30 días por Dinoz. Puede perder rasgos visuales raros. ¿Quieres continuar?",
 					"oui": "Tu Dinoz está en manos del cirujano. ¡Vuelve dentro de una hora para ver su nuevo rostro!",
 					"non": "Tu Dinoz parece aliviado. Prefieres conservar su apariencia actual."
+				},
+				"intro": {
+					"begin": "Te encuentras paseando por las calles de Dinovilla. Ves a una persona que te llama para que te acerques a ella...",
+					"salut": "Hola Maestro Dinoz. Me llamo Anna Tomie. Acabo de llegar a la ciudad y necesitaría tu ayuda, por favor.",
+					"aide": "Acabo de instalarme en Dinovilla para ejercer mi profesión. Me gustaría construir una clínica. Tengo la autorización del Rey, pero no sé dónde construirla. Parece que no hay nadie que quiera vivir cerca de un lugar tan frecuentado que pueda romper la tranquilidad de la vecindad.",
+					"info": "Vengo de una comarca más al norte, pero decidí partir de allí para ejercer mi profesión libremente. Que quede entre nosotros: \"Anna Tomie\" no es mi verdadero nombre. Lo inventé por cuestiones de marketing. Aunque no cambiemos de tema... oye... ¿me estás escuchando?",
+					"blabla": "¿Tendrías la gentileza de dar una vuelta por Dinovilla para ayudarme? Podrías preguntar a los habitantes en qué lugar, aislado y tranquilo, podría construir el edificio. Si hicieras eso por mí, serías un amor.",
+					"end": "Anna Tomie te deja y se dirige a otra persona. Si la quieres impresionar, ¡más vale darse prisa!",
+					"quit": "Veo que no eres la persona que buscaba..."
+				},
+				"eugene": {
+					"avis": "¿Mmm? ¿Tú también te has dejado llevar por esa extraña enfermera? No eres el primero... No quiero tener un vecino ruidoso, ¡es categórico! Necesitamos tranquilidad para realizar nuestras investigaciones y para estudiar correctamente.",
+					"non": "No insistas, ya hay demasiados lugares en Dinovilla. Busca en otro sitio.",
+					"end": "Te alejas un poco contrariado. ¿Quién podría darte más información?"
+				},
+				"michel": {
+					"avis": "¿Una clínica? Es una buena idea. No hay ningún establecimiento que dé un servicio así en Dinovilla por el momento. Necesitas un lugar aislado para poder levantar un edificio así. ¿Quizás tengas suerte en la zona oeste de Dinovilla? Te aconsejo que vayas a dar una vuelta por allí.",
+					"super": "Te alejas contento en dirección de Dinoplaza."
+				},
+				"sommelier": {
+					"begin": "¡Hola, amante de los buenos placeres de la vida! Déjame guiarte con nuestra selección de mejores vinos. El Xerez Acuoso 128 es muy suculento. El Seco Rio-ojón 142 es casi único...",
+					"ou": "¿Una clínica?... ¿Y eso qué tiene que ver conmigo? No creo que los pacientes vayan a beber vino.",
+					"oue": "Ah sí, ¿y quién me dice que esta persona tiene suficientes conocimientos para vender el vino?",
+					"truc": "Mmmm por qué no. Podría sacrificar una parte de las viñas de Dinovilla. No sería una gran pérdida. Buaaa, buaa... ejem, no he dicho nada.",
+					"end": "El vendedor de vino acepta cederte una parte de sus viñas para construir la clínica.",
+					"quit": "Me he equivocado respecto a ti. No tenemos los mismos valores. ¡Desaparece de mi vista!"
+				},
+				"return": {
+					"begin": "Aja. ¡Por fin algunas novedades de mi campeón!",
+					"suite": "Qué bien. ¡Dime rápido dónde se encuentra este maravilloso lugar!",
+					"vin": "¿El vendedor de vino? Qué lindo es. Vamos a ver este terreno. Habrá que darle las gracias al vendedor como se las merece.",
+					"end": "Anna Tomie ya se ha ido sin esperarte."
+				},
+				"site": {
+					"begin": "Sí que es verdad que este lugar es conveniente para construir la clínica. Aunque ahora hay que encontrar la mano de obra...",
+					"cool": "No soy más que una pobre y débil enfermera. ¿Pensabas dejarme construir la clínica sola con mis propias manos, tan delicadas?",
+					"snif": "Tendrás que pedir ayuda a tus amigos. Visto lo fuerte que eres... ¡seguro que perteneces a un clan!",
+					"dinoz": "Cuantos quieras, pero cuanto más numerosos seáis, más rápido irá todo. Lo ideal sería pertenecer a un clan con el máximo posible de maestros Dinoz.",
+					"voir": "Gracias. ¡Sabía que podría contar con alguien tan generoso como tú!",
+					"merci": "Tienes que encontrar el número máximo posible de Dinoz con tu clan para poder construir la clínica lo más rápido posible."
+				},
+				"finished": {
+					"begin": "¿Cómo? ¿Ya has terminado? ¡Quiero verla, por favor!",
+					"ok": "Desvelas a Ana el resultado de tus horas de intenso trabajo. ¡Tu espíritu de equipo ha triunfado!"
+				},
+				"opening": {
+					"begin": "Estupendo. ¡Tú y tus amigos habéis construido una clínica magnífica! Bueno, se han visto mejores, pero la hemos construido con lo que hemos podido...",
+					"ok": "Venga, nadie puede decir que yo sea una ingrata. Ven a verme de vez en cuando. Te ofreceré servicios hospitalarios gratuitamente.",
+					"merci": "En realidad es \"Señora\". Lo siento, pequeñín."
+				},
+				"lost": {
+					"begin": "Maestro Dinoz, ¿no ibas a ayudarnos a construir la clínica? Tu nuevo clan no tiene acceso a sus servicios: reconstruye la clínica con él.",
+					"end": "Venga, ¡a trabajar!"
 				}
 			},
 			"choice": {
@@ -3571,6 +3628,54 @@
 					"ope": "Quiero una operación estética para mi Dinoz.",
 					"oui": "¡Sí, confirmo esta operación irreversible!",
 					"non": "No, prefiero su aspecto actual."
+				},
+				"intro": {
+					"salut": "Hola señorita... (¡whaaa!).",
+					"aide": "Claro que sí. ¿Qué puedo hacer por ti, señorita?",
+					"beat": "Quedarse mirando de forma anonadada...",
+					"blabla": "Sí que puede ser un problema, pero es por una buena causa.",
+					"info": "Tú no eres de aquí, ¿no es así?",
+					"bref": "Sí, perdón... ¿qué decías?",
+					"end": "Saltaré, volaré, haré lo que sea... ¿pero por dónde empiezo?"
+				},
+				"eugene": {
+					"avis": "¡Estoy buscando un lugar apropiado para construir una clínica!",
+					"non": "Qué lástima. Porque aquí hay sitio...",
+					"end": "De acuerdo. En ese caso, preguntaré a otra persona."
+				},
+				"michel": {
+					"avis": "Preguntas dónde podría haber sitio para una clínica.",
+					"super": "Gracias una vez más. ¡Siempre ofreces consejos útiles!"
+				},
+				"sommelier": {
+					"ou": "De hecho, sólo estoy buscando un lugar para construir una clínica.",
+					"et": "Parece que usas mucho espacio para producir el vino de Dinovilla. ¡Y me han dicho que está malísimo!",
+					"oue": "Qué va, al contrario. Una vez curados, los pacientes se precipitarán a por ti para llevarse las botellas. ¡Y la enfermera me ha garantizado que vendrá a echarte una mano en la tienda! (pequeña mentira...).",
+					"truc": "Con tantos maestros Dinoz, no hace falta ser un experto en vinos...",
+					"end": "¡No he oído nada!"
+				},
+				"return": {
+					"suite": "(¿Campeón? Glup)... ¡He encontrado un lugar ideal para tu clínica!",
+					"vin": "El vendedor de vino está dispuesto a sacrificar una parte de sus hectáreas de viñas para tu causa.",
+					"end": "¡Pero si soy yo quien ha hecho todo el trabajo!",
+					"end2": "Sí, es gracias a él que vamos a construir una super clínica."
+				},
+				"site": {
+					"cool": "¿Ah, sí?",
+					"snif": "¿Pero cómo lo hacemos? ¡Es imposible construir una clínica entre dos!",
+					"dinoz": "¿Y a cuántos Dinoz tendría que reunir?",
+					"voir": "Veré lo que puedo hacer.",
+					"merci": "¡Volveré con más Dinoz!"
+				},
+				"finished": {
+					"ok": "De acuerdo. Uno, dos, tres... ¡tataaaaa!"
+				},
+				"opening": {
+					"ok": "¿Cómo? Pero si lo he dado todo de mí...",
+					"merci": "¡Muchas gracias señorita!"
+				},
+				"lost": {
+					"end": "Pero..."
 				}
 			}
 		},
@@ -4736,9 +4841,9 @@
 					"raison": "T'as bien raison, moi aussi je l'attends héhé, d'ailleurs ça fait bien 10 ans que je l'attends, c'est ma régulière qui doit pas être contente, huhuhu !",
 					"gloups": "L'aventure arrive toujours au moment où on l'attend le moins !\n...\n_(CLassssH KABOUMmmmm, FOUIIiiiicshhhhhhHHHH, VRacccc...)_",
 					"explo": "Oh, ça ?\nC'est juste la brêche des chutes mutantes qui a sauté...\nHa, mais au fait, c'est moi qui suis sensé surveiller cette brêche !\nMême pas le temps de boire un petit coup, c'est bien triste, je retiens mon maître, lui et son cadeau empoisonné...",
-					"fight": "",
 					"fightWin": "Voilà qui est facheux, les monstres sombres ne sont pas supposés être si puissant...\nJ'espère qu'un des anciens n'a pas décidé de mettre le nez dans notre monde, ce serait gravissime...",
-					"fin": "En avant, je vais te conduire aux îles atlantéinées, tu verras comment on botte les fesses des monstres par ici !"
+					"fin": "En avant, je vais te conduire aux îles atlantéinées, tu verras comment on botte les fesses des monstres par ici !",
+					"fight": ""
 				},
 				"choice": {
 					"poivrot": "Je veux devenir le plus puissant maître dinoz !",
@@ -4766,10 +4871,10 @@
 				"dialog": {
 					"begin": "Nous y voilà !",
 					"pop": "Vers l'ouest, en passant par le marail collant !\nAttention, voilà un autre dinoz sombre !",
-					"fight": "",
 					"fightWin": "Bien joué, tu me rappelles ma prime jeunesse...\nEnfin, je ne suis pas encore aussi vieux que Papy joe...Tu le connais ?",
 					"papy": "C'est un ancien champion de surf sur Anguilloz et grand séducteur de ces dames, il ne conserve plus que ses lunettes en mémoire de ce glorieux passé.\nIl a fait la promesse de ne plus jamais se raser il y a 40 ans, décision forcée puisque d'après la légende, il aurait perdu le pari d'être capable de s'arracher un poil de nez sans pleurer.\nIl reste néanmoins un personnage important de Dinoville et il te sera utile de le consulter régulièrement.",
-					"papy2": "Continuons notre périple, nous sommes bientôt arrivés !"
+					"papy2": "Continuons notre périple, nous sommes bientôt arrivés !",
+					"fight": ""
 				},
 				"choice": {
 					"pop": "Par où doit-on passer ?",
@@ -4783,10 +4888,10 @@
 					"begin": "Je te vois m'observer avec attention, tu dois te poser des questions sur les combats !",
 					"baston": "Tous les assauts de ton dinoz font des dégats élémentaires, à chaque fois, l'élément change, si ton dinoz est fort en feu, il frappera au maximum de sa force à son premier assaut.\nFeu, bois, eau, foudre, et enfin air, chaque élément y passe, il est donc tout à fait normal que tu ne frappes pas à chaque fois avec la même puissance.\nSeuls les montres ne possédant pas d'affinité élémentaire frappe toujours de la même puissance.",
 					"battle": "Maintenant que tu as compris, essaie de battre le dinoz sombre derrière toi...",
-					"fight": "",
 					"fightWin": "Haha, heureusement que je suis là !\nA ton retour à Dinoville, je te conseille d'aller voir Maître Zenith.",
 					"zenith": "Personnage au style vestimentaire encore plus étrange que son affreuse habitude à boire des breuvages à base de feuilles infusées..\nIl hérita de sa mère une technique martiale certes douloureuse mais *unique*, la *capilotraction* !\nIl essaie de promouvoir l'art et la rigueur de l'entrainement au combat aux maîtres Dinoz, il t'aidera à te créer ton Dojo.",
-					"zenith2": "Continuons notre chemin."
+					"zenith2": "Continuons notre chemin.",
+					"fight": ""
 				},
 				"choice": {
 					"baston": "Mon dinoz ne frappe pas toujours avec la même force !",
@@ -4814,10 +4919,10 @@
 					"begin": "Un monstre gigantesque, ressemblant à un énorme Moueffe infernal surgit des chutes, une aura malsaine entoure son corps sombre.",
 					"taurus": "Enfin le soleil, rien ne vaut la lumière du monde de la surface...\nGufufufu....",
 					"vade": "Laisse moi faire, celui-là, il est coriace !",
-					"fight": "",
 					"fightWin": "Keuf... Groumph...\nNe pense pas t'être débarassé du grand Taurus, le moueffe infernal, je reviendrais... et à ce moment là...\nVotre monde sera plongé dans un cauchemar permanent.\nJe me retire pour le moment...",
 					"ouf": "Bon débarras !...\nIl te reste encore bien du chemin à parcourir, mais un jour, je n'en doute pas, tu seras plus fort que moi,\net à ce moment, ce seras toi qui sauvera le monde de Dinoland, en attendant, deviens plus fort !",
-					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé..."
+					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé...",
+					"fight": ""
 				},
 				"choice": {
 					"taurus": "Je ne peux pas bouger, sa force est trop écrasante !",
@@ -6821,7 +6926,9 @@
 		"surgeryVerifying": "El tiempo de la operación ha terminado. Comprobando su nueva apariencia…"
 	},
 	"scenarios": {
-		"clinik": { "name": "Clínica de Dinoland" },
+		"clinik": {
+			"name": "Clínica de Dinoland"
+		},
 		"star": {
 			"name": "La Plume Sidérale",
 			"texts": {
@@ -7047,7 +7154,6 @@
 			}
 		}
 	},
-	"errors": {},
 	"event": {
 		"christmas": {
 			"reward": {
@@ -7143,5 +7249,6 @@
 		"actionUnavailable": "Todavía hay una acción no disponible. Comprueba los Dinoz del grupo.",
 		"irmaUsedOne": "Has usado {count} poción de Irma para tu grupo de Dinoz.",
 		"irmaUsedMany": "Has usado {count} pociones de Irma para tu grupo de Dinoz."
-	}
+	},
+	"errors": {}
 }
