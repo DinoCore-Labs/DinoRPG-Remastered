@@ -3682,6 +3682,7 @@
 	"npc": {
 		"clinic": {
 			"name": "Anna Tomie",
+			"nurseName": "Nurse",
 			"dialog": {
 				"services": {
 					"liste": "Still have time? I have a few assignments to help keep the clinic running.",
@@ -3694,6 +3695,42 @@
 					"ope": "Cosmetic surgery permanently changes your Dinoz’s face. It takes one hour and is allowed once every 30 days per Dinoz. Rare visual features may be lost. Do you want to continue?",
 					"oui": "Your Dinoz is now with the surgeon. Come back in one hour to discover its new face!",
 					"non": "Your Dinoz looks relieved. You decide to keep its familiar appearance."
+				},
+				"intro": {
+					"begin": "Whilst walking through Dinotown, you notice someone beckoning you towards them...",
+					"salut": "Hello Dinoz master, my name is Anna Tomie, I've just arrived in Dinotown and I need your help.",
+					"aide": "Well, although I've just arrived in Dinotown and I am very talented, there's nowhere for me to work! I'd really like to build a clinic so I can help heal Dinoz... I've got permission from the King, but I haven't found the right place to build it yet........it seems no-one likes the idea of living next to a busy clinic!",
+					"info": "You're right, I actually come from a region in the north, but I decided to leave so that I could work on my own. Psssssss! Anna Tomie isn't my real name, but don't tell anyone! I just wanted to blend in more. But that's not the point, were you even listening to me in the first place?",
+					"blabla": "Well I was wondering if you wouldn't mind going around Dinotown for me and asking people where the best place to build a clinic would be... It would be really kind of you sweetie!",
+					"end": "Anna has already left to talk to someone else. If you want to impress her, it would be better to keep quiet!",
+					"quit": "It seems you're not the person I'm after......too bad."
+				},
+				"return": {
+					"begin": "Ah, finally some good news from my little hero I hope!",
+					"suite": "Yippee! Quick, tell me where it is!",
+					"vin": "The Wine Merchant? He's cute, hehe! Ok, go and take a look at the land, I need to go and thank the Wine Merchant.",
+					"end": "Anna has already left without you."
+				},
+				"site": {
+					"begin": "Finally, we've found the perfect location to build the clinic. Now all we need to do is figure out how we're going to build it...",
+					"cool": "I'm only a weak nurse, do you really think I'm capable of building the clinic on my own with these tiny hands?",
+					"snif": "No, you should ask your friends to help you. As strong as you may be, you'd be better off being part of a clan!",
+					"dinoz": "It's not important, but the more you have, the quicker you'll finish building the clinic. It's best to be in a clan with the maximum number of Dinoz.",
+					"voir": "Thanks! I knew I could count on you!",
+					"merci": "Make sure to have as many Dinoz as possible in your clan so that you can build the clinic as quickly as possible."
+				},
+				"finished": {
+					"begin": "What? You've already finished? Let me see!",
+					"ok": "You show Anna the clinic after spending countless hours painstakingly building it. You're very proud of yourself and your team, it would never have been possible without your excellent team spirit!"
+				},
+				"opening": {
+					"begin": "Well done, you and your friends have managed to build an impressive clinic. I've seen better, but still..............it's not bad.",
+					"ok": "That wasn't to say I'm not extremely grateful to you. Come and see me from time to time, I'll give you my services for free!",
+					"merci": "Actually it's Mrs............sorry little one."
+				},
+				"lost": {
+					"begin": "Dinoz Master, weren't you going to help us build the clinic? Your new clan can't access its services: build it again with them.",
+					"end": "Hurry up! Get to work!"
 				}
 			},
 			"choice": {
@@ -3705,6 +3742,38 @@
 					"ope": "I would like cosmetic surgery for my Dinoz.",
 					"oui": "Yes, I confirm this irreversible operation!",
 					"non": "No, I prefer its current appearance."
+				},
+				"intro": {
+					"salut": "Hello young lady....(Wow)!",
+					"aide": "Of course! What can I do for you ?",
+					"beat": "Stare at her blissfully...",
+					"blabla": "It might be a problem, but it's all for a good cause.",
+					"info": "You're not from Dinotown, are you?",
+					"bref": "Sorry, what were you saying?",
+					"end": "I'll run, I'll fly, I'll jump....... but where should I go first?"
+				},
+				"return": {
+					"suite": "(Hero?...Gulp).... I've found the perfect location for you to build your clinic!",
+					"vin": "The Wine Merchant is willing to sacrifice part of his vineyard so that you can build your clinic.",
+					"end": "But I did all the work!",
+					"end2": "Yes, but it's thanks to him that we'll be able to build a fantastic clinic."
+				},
+				"site": {
+					"cool": "What?",
+					"snif": "Are you suggesting we build the clinic ourselves?",
+					"dinoz": "But how many Dinoz do I need to have?",
+					"voir": "I'll see what I can do....",
+					"merci": "I'll be back with more Dinoz!"
+				},
+				"finished": {
+					"ok": "OK, 1...2...3... TADA!"
+				},
+				"opening": {
+					"ok": "Hufff, hufff, but I gave it my all...",
+					"merci": "Thanks very much Miss!"
+				},
+				"lost": {
+					"end": "But..."
 				}
 			}
 		},
