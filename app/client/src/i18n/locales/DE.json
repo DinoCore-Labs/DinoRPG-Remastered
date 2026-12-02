@@ -6006,33 +6006,33 @@
 		},
 		"hulot": {
 			"seqact": {
-				"name": "La route du grand péril",
-				"begin": "Pour pénétrer dans la jungle, il faut d'abord franchir un endroit qu'on appelle le Chemin Glauque... C'est une route dangereuse qui part au nord ! Pourriez-vous y faire un peu de ménage pour moi ?",
-				"end": "On n'entend plus rien grogner par là-bas... C'est bon signe non ?",
+				"name": "Die Route der großen Gefahr",
+				"begin": "Um in den Dschungel vordringen zu können, muss man zunächst einen Ort durchqueren, der der Graugrüne Pfad genannt wird...Es handelt sich um eine gefährliche Route, die in den Norden führt! Könntest du da bitte ein bisschen für mich aufräumen?",
+				"end": "Man hört von dort kein Gebrüll mehr...Das ist ein gutes Zeichen, oder?",
 				"kill": "Monstres du Chemin Glauque"
 			},
 			"toxic": {
-				"name": "Allergies",
-				"begin": "Je suis victime d'allergies à certaines plantes de la Jungle... Mais j'ignore pour le moment lesquelles ! Pourriez-vous me trouver quelques plantes à l'air suspect, afin que je fasse quelques tests ?",
-				"end": "Ça m'a l'air d'aller... Je vais essayer de trouver laquelle de ces plantes provoque une allergie chez moi... Voilà pour le service.",
+				"name": "Allergien",
+				"begin": "Ich bin gegen bestimmte Pflanzen aus dem Wald allergisch...Aber ich weiß im Moment noch nicht gegen welche! Könntest du mir ein paar verdächtige Pflanzen bringen, so dass ich sie testen kann?",
+				"end": "Die sehen ja ganz passabel aus...Ich werde versuchen welche von diesen Pflanzen bei mir eine Allergie auslöst...Das ist für deine Dienste.",
 				"figonicia": {
-					"name": "Figonicia Furonclée",
-					"text": "Vous cueillez une fleur boursouflée et toute poisseuse..."
+					"name": "Warzige Figonicia",
+					"text": "Du pflückst eine aufgeblasene und klebrige Blume..."
 				},
 				"purulente": {
-					"name": "Purulente Noire",
+					"name": "Eitrige Schwarze",
 					"text": "La Purulente dégage un petit nuage de pollen malodorant vraiment suspect."
 				},
 				"visqueuse": {
-					"name": "Visqueuse des Boues",
-					"text": "Vous trouvez une sorte de gros nénuphar verdâtre étalé dans une large flaque d'eau croupie."
+					"name": "Zähflüssige aus dem Schlamm",
+					"text": "Du findest eine Art grünliches Seerosenblatt, welches in einer modrigen Wasserpfütze ausgebreitet ist."
 				}
 			},
 			"map": {
-				"name": "Cartographie",
-				"begin": "Une bonne carte, ça aide toujours, il paraît. Seulement voilà, il n'en existe aucune pour la Jungle de Grumhel ! Pourriez-vous partir vers le nord et prendre quelques notes pour moi ? Il y a des collines à l'Est, ça pourrait être un bon endroit pour avoir une vue d'ensemble !",
-				"end": "Ça m'a l'air pas mal du tout ! Je vais étudier un peu tout cela pour bien préparer mon expédition de l'extrême.",
-				"kill": "Fauve-Souris espiègle",
+				"name": "Kartographie",
+				"begin": "Es scheint, dass eine gute Karte immer nützlich ist. Das Problem ist nur, dass es für den Grumhel-Dschungel keine Einzige gibt! Könntest du in den Norden gehen und ein paar Notizen für mich machen? Es gibt ein paar Hügel im Osten, das könnte ein guter Ort sein, um einen Überblick zu bekommen!",
+				"end": "Das sieht wirklich gut aus! Ich werde mir das mal etwas genauer ansehen, um mich gut auf meine Extremexpedition vorzubereiten.",
+				"kill": "Schelmische Raubtierfledermaus töten",
 				"highPoint": {
 					"title": "Trouver un point élevé"
 				},
@@ -6043,47 +6043,47 @@
 					"title": "Retourner aux Collines Hantées"
 				},
 				"draw": {
-					"name": "Tracer une carte",
+					"name": "Eine Karte zeichnen",
 					"text": "Vous vous installez en haut d'une vieille souche pour tracer la carte des environs... Soudain, une Fauve-Souris hideuse jaillit de nulle part et s'empare de votre bloc-notes d'un coup de dents ! D'un battement d'aile, elle s'éloigne et se pose sur une branche haute..."
 				},
 				"catch": {
-					"name": "Attraper la Fauve-Souris",
-					"text": "Vous êtes presque certain de l'entendre ricaner du haut de son perchoir... Vous attrapez une branche que vous secouez pour tenter de la faire tomber, mais celle-ci s'envole et s'éloigne dans la jungle !"
+					"name": "Die Raubtierfledermaus fangen",
+					"text": "Du hast das Gefühl, sie auf ihrer Stange sitzend hämisch lachen zu hören...Du schnappst dir einen Ast und versuchst, die Fledermaus durch Schütteln runterzuholen, aber diese fliegt einfach weg und verschwindet im Dschungel!"
 				},
 				"bat": {
-					"name": "Fauve-Souris",
-					"text": "La vilaine bestiole s'est perchée au sommet d'un énorme arbre ! Elle vous fixe impassiblement."
+					"name": "Raubtierfledermaus",
+					"text": "Dieses hinterhältige Biest hat sich auf die Spitze eines riesigen Baumes gesetzt! Gleichmütig start sie dich an."
 				},
 				"stone": {
-					"name": "Lancer une pierre",
+					"name": "Einen Stein werfen",
 					"text": "Vous faites mouche ! La Fauve-Souris pousse un cri et laisse tomber votre bloc-notes au pied de son arbre. Agacée, elle se pose alors juste à côté et vous adresse un regard de défi..."
 				},
 				"notebook": {
-					"name": "Ramasser le carnet",
-					"text": "Vous récupérez finalement votre bloc-notes !"
+					"name": "Den Notizblock aufheben",
+					"text": "Endlich hast du deinen Notizblock wieder!"
 				},
 				"finish": {
-					"name": "Tracer la carte",
-					"text": "Vous finissez de tracer votre carte, en restant sur vos gardes cette fois-ci..."
+					"name": "Die Karte zeichnen",
+					"text": "Du schließt deine Kartenzeichungen ab, diesmal jedoch mit einem wachsamen Auge..."
 				}
 			},
 			"hucure": {
-				"name": "Remède",
-				"begin": "F'est bien aimable de votre part... Ve pense que les Boines de l'île des Futes mutantes pourraient m'aider... Prenez les blantes que vous m'avez amenées et allez les voir de ma bart... Snirf...",
-				"end": "Glou glou ! Merfi bien... Efpérons que fa fasse effet... Fa devenait limite là... Tenez prenez fette pofion en gave de gratitude.",
+				"name": "Gegenmittel",
+				"begin": "Sas ist wirklich sehr nett von dir...Is glaube sass die Önche der Mutierenden Surzfluden mir helfen könnten...Nimm die Flansen mit, die du mir gebracht hass und such die Önche in meinem Auftrag auf...Schnief....",
+				"end": "Gluck, gluck!Filen dang...Hofn wir, das das wirkt...Sas war langsam echt gnap...Hier, nimm siesen Drang als Seichen meiner Dangbarkeit.",
 				"plants": {
-					"name": "Prendre les plantes",
-					"text": "Vous récupérez les plantes toxiques de Nicolas Mulot. On dirait bien qu'il a essayé de s'en faire une infusion..."
+					"name": "Die Pflanzen einpacken",
+					"text": "Du nimmst die Pflanzen von Heinz Fielmann wieder mit. Man könnte meinen, dass er versucht hätte, sich einen Tee zu brauen..."
 				},
 				"monk": {
-					"name": "Moine médecin",
-					"text": "Vous lui avez donné des Figonicia Furonclées ? De la Purulente Noire ?! Une Visqueuse des Boues !! Ouh la la... Il vaut mieux ne pas tarder ! Apportez-moi un peu de poudre de corail pour commencer.",
-					"text2": "Ramenez-moi quelques crocs de Korgons du Chemin Glauque et quelques paires d'ailes de Fauve-Souris du nord.",
-					"text3": "Parfait ! Je vais pouvoir me préparer un délicieux pot-au-feu avec tout ça... Pardon ? Ah vous veniez pour le remède ? Oui c'est vrai. J'en avais déjà une pleine caisse à vrai dire, servez-vous. Je vous garde un peu de pot-au-feu ?"
+					"name": "Medizin Mönch",
+					"text": "Du hast ihm die Warzige Figonicia gegeben? Die Eitrige Schwarze?! Eine Zähflüssige aus dem Schlamm!! Au weia...!! Wir sollten keine Zeit verlieren! Bring mir doch gleich mal etwas Korallenpulver.",
+					"text2": "Bring mir ein paar Korgonenzähne vom Graugrünen Pfad und ein Paar Raubtierfledermausflügel aus dem Norden.",
+					"text3": "Das ist perfekt! Damit kann ich mir eine leckere Brühe machen...Verzeihung? Ah, du kommst wegen des Gegenmittels? Ja, das stimmt. Um ehrlich zu sein, hatte ich davon schon eine ganze Kiste. Soll ich dir etwas von der Brühe aufheben?"
 				},
 				"coral": {
-					"name": "Morceau de corail",
-					"text": "Vous ramassez un bout de corail brisé : ça devrait bien faire l'affaire !"
+					"name": "Korallenstück",
+					"text": "Du sammelst ein Stück abgebrochene Koralle ein: Das wird ihm wohl bekommen!"
 				},
 				"backCoral": {
 					"title": "Ramener le corail au moine"
@@ -6098,54 +6098,54 @@
 					"kill": "Fauve-Souris du nord"
 				},
 				"fangs": {
-					"name": "Ramasser des crocs",
-					"text": "Vous récupérez quelques crocs de Korgons."
+					"name": "Die Zähne einsammeln",
+					"text": "Du erhälst ein paar Korgonenzähne."
 				},
 				"wings": {
-					"name": "Récupérer des ailes",
-					"text": "Vous récupérez une belle collection d'ailes de Fauve-Souris..."
+					"name": "Die Flügel einsammeln",
+					"text": "Du erhälst eine schöne Sammlung Raubtierfledermausflügel..."
 				},
 				"antidote": {
-					"name": "Caisse de remèdes",
-					"text": "Vous emportez trois ou quatre flacons d'antidote pour Nicolas Mulot, sait-on jamais..."
+					"name": "Kiste mit Gegenmittel",
+					"text": "Du nimmst drei oder vier Flakons Gegengift für Heinz mit, man weiß ja nie..."
 				}
 			},
 			"bckpck": {
-				"name": "Kit de l'aventurier",
-				"begin": "Avant d'envisager mon voyage incroyable en terre inconnue, il me manque une chose primordiale ! Un bon sac à dos. J'ai perdu le mien en contournant les Chutes Mutantes... Pourriez-vous me le retrouver ?",
-				"end": "Euh vous allez rire... Figurez-vous que j'ai reçu justement un Sac à dos de rechange ! Je l'avais commandé en prévision de mon expédition... Bon écoutez, voilà ce qu'on va faire : je récupère mon vieux sac et je vous donne le nouveau ! Ça marche ?",
+				"name": "Abenteurerausrüstung",
+				"begin": "Bevor ich meine unglaubliche Reise in ein unbekanntes Land beginne, fehlt mir noch etwas unverzichtbares! Ein guter Rucksack. Ich habe meinen verloren, als ich die Mutierenden Sturzfluten umfahren habe... Könntest du ihn für mich wiederfinden?",
+				"end": "Äh, du wirst jetzt lachen... aber stell dir vor, ich habe soeben einen Ersatzrucksack erhalten! Ich hatte ihn für meine Expedition bestellt... Gut, dann machen wir es so: Ich nehme wieder meinen alten Rucksack und gebe dir den neuen! Ist das OK für dich?",
 				"extremeFisher": {
-					"name": "Pêcheur de l'extrême",
-					"text": "Un sac d'os qu'vous dites ? Nan j'crois pas avoir pêché ça ! Faudrait p'têt voir s'il aurait pas été emporté plutôt vers le marais avec les courants ? C'est qu'ça coule dans un sens pas banal ici..."
+					"name": "Extremfischer",
+					"text": "Einen Rucksack sagst du? Ne, glaub nich' so etwas gefischt zu haben! Du müsstest vielleicht mal schauen, ob er von der Strömung nicht Richtung Sumpf gespült wurde. Die Strömung fließt hier nicht ganz normal..."
 				},
 				"seaweedCollector": {
-					"name": "Ramasseur d'algues",
-					"text": "Ah si j'm'en rappelle !! Un bin beau sac à dos qu'c'était celui-là, tout collé dans le bourbier d'une fougasse des marais qu'il était ! J'l'ai refilé à mon cousin de la mine, pour porter ses caillasses qu'c'est bin pratique ! Diou !"
+					"name": "Algensammler",
+					"text": "Ah, ja doch, ich erinnere mich!! Ein richtig schöner Rucksack war das, der klebte richtig in einem Schlammfladen! Ich habe ihn meinem Cousin in den Minen gegeben, damit er seine Steine tragen kann. Der ist richtig praktisch! Heia!"
 				},
 				"miners": {
-					"name": "Interroger les mineurs",
-					"text": "Vous questionnez quelques mineurs, on vous indique l'un d'eux du doigt..."
+					"name": "Die Minenarbeiter befragen",
+					"text": "Du fragst ein paar Minenarbeiter und man zeigt mit dem Finger auf einen von ihnen..."
 				},
 				"restingMiner": {
-					"name": "Mineur qui prend sa pause",
+					"name": "Minenarbeiter, der seine Pause macht",
 					"text": "Ouais. J'vois bien de quoi tu parles. Mais l'sac, je l'ai plus. [Il crache par terre] Ouais. Il a pas tenu deux jours le machin. Je l'ai envoyé à mon cousin du Port de Prêche. Ouais. Ça pouvait faire un bon filet, je me suis dit. [Il crache à nouveau]"
 				},
 				"busyFisher": {
-					"name": "Pêcheur affairé",
-					"text": "Le sac ? Oui je l'ai toujours ! Mais il est en piteux état ! Tenez, si ça peut vous rendre service, je peux vous le réparer et vous le laisser, il ne me sert pas à grand chose ici... Mais pour ça il me faut une bobine de fil et des aiguilles. On en vend à Dinoville je pense.",
+					"name": "Geschäftiger Fischer",
+					"text": "Der Rucksack? Ja, den habe ich noch immer! Aber der ist in einem bedauernswerten Zustand! Hier, falls du damit noch was anfangen kannst. Ich kann ihn dir reparieren, doch dazu bräuchte ich ein paar Sachen... Eine Fadenrolle und ein paar Nadeln müssten reichen. Du findest alles in Dinoville.",
 					"text2": "Ah c'est tout ce qu'il me faut pour rafistoler votre sac. [Il s'en occupe pendant une petite heure...] Voila ! Il devrait tenir pendant un petit moment encore."
 				},
 				"sewingMaterial": {
-					"name": "Trouver une bobine",
-					"text": "Vous faites rapidement le tour des étalages du marché pour trouver du Matériel de Couture. Vous finissez par trouver la boutique d'une couturière..."
+					"name": "Eine Fadenrolle finden",
+					"text": "Du drehst eine schnelle Runde auf dem Markt, um etwas Nähmaterial zu finden. Schließlich findest du einen Näherinnenladen......"
 				},
 				"seamstress": {
-					"name": "Couturière",
+					"name": "Näherin",
 					"text": "Bien le bonjour Maître des Dinoz, bienvenue dans mon échoppe ! Du fil et des aiguilles ? Oui j'en vends mais ça n'est pas donné... Mais je veux bien vous en laisser gratuitement si vous me rendez un petit service ! Ma maison se trouve près de la fontaine et il ne se passe pas un soir sans qu'on y soit attaqué par ces monstrueux CoqDurs ! Aidez-moi et le matériel est à vous.",
-					"text2": "Merci mille fois pour votre intervention ! Voici le matériel comme promis..."
+					"text2": "Tausend Dank für ihren Einsatz! Wie versprochen, hier das Material..."
 				},
 				"coq": {
-					"kill": "CoqDurs acharnés"
+					"kill": "Verbissene Hartschalen umbringen"
 				},
 				"backDinoville": {
 					"title": "Faire votre rapport à Dinoville"
