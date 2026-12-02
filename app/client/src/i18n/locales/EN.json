@@ -3683,6 +3683,7 @@
 		"clinic": {
 			"name": "Anna Tomie",
 			"nurseName": "Nurse",
+			"sellerName": "Wine Merchant",
 			"eugeneName": "Professor Eugene",
 			"michelName": "Michael The Guide",
 			"dialog": {
@@ -3715,6 +3716,14 @@
 				"michel": {
 					"avis": "A clinic? That's a great idea, Dinotown doesn't have one at the moment, You'll need to find an isolated location for a building of that size... maybe you'd be better off looking in the west of the town? Go and see what you can find.",
 					"super": "You set off for Dinoplaza, satisfied."
+				},
+				"sommelier": {
+					"begin": "Good day! Allow me to guide you through our finest vintages, the pompelope 142 is succulent, l'extremitédeau 144 is extremely rare. You should buy some bottles before a wine collector buys all my stock!",
+					"ou": "A clinic?.... What's that got to do with me? I don't think the patients would want to drink wine.",
+					"oue": "Oh yeah! And who says that this person knows enough about wine to be able to sell it, huh?",
+					"truc": "Well, I might be able to sacrifice part of my vineyard... it wouldn't be a great loss. COUGH COUGH, I didn't say anything...",
+					"end": "The Wine Merchant agrees to sacrifice part of his vineyard so it can be used to build the clinic.",
+					"quit": "I was wrong, your clinic isn't as important as my wine! Get out of my sight!"
 				},
 				"return": {
 					"begin": "Ah, finally some good news from my little hero I hope!",
@@ -3771,6 +3780,13 @@
 				"michel": {
 					"avis": "Ask where would be a good place to build a clinic.",
 					"super": "Thanks, you've been really helpful!"
+				},
+				"sommelier": {
+					"ou": "I'm actually looking for somewhere to build a clinic.",
+					"et": "It seems you use a lot of land to cultivate the Dinotown vintage, but you've already told me that it's disgusting and tastes of vinegar!",
+					"oue": "Ah, but you're wrong! Once they've been cured, the patients will come to your shop to buy some wine! The nurse has even promised me that she'll come and give you a hand in the shop! (...a little white lie never hurts...)",
+					"truc": "To be honest, seeing how crazy the Dinoz masters are, I don't think she needs to know much...",
+					"end": "I didn't hear anything!"
 				},
 				"return": {
 					"suite": "(Hero?...Gulp).... I've found the perfect location for you to build your clinic!",
