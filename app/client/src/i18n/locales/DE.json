@@ -511,7 +511,7 @@
 			"cashPrice": ":gold: La cagnotte pour ce tournoi est de {cashPrice} :gold: !!",
 			"noTeam": "Vous n'avez pas inscrit d'équipe pour ce tournoi."
 		},
-		"createTournamentTeam": "Vous n'avez pas d'équipe pour le prochain tournoi. L'équipe doit être constituée de **{team} Dinoz** étant au maximum **niveau {level}**. Les races de Dinoz acceptées sont **{races}**. Elles sont déjà filtrées pour vous.",
+		"createTournamentTeam": "Du hast noch kein Team für das nächste Turnier. Dein Team muss aus genau **{team} Dinoz** mit höchstens **Stufe {level}** und mindestens **{racesMin} verschiedenen Rassen** bestehen. Zugelassen sind die folgenden Dinoz-Rassen: **{races}**. Sie wurden bereits für dich gefiltert.",
 		"qualification": "Vous avez jusqu'au **{qualificationEnd}** pour être dans les 64 premiers au classement des dojos afin d'être qualifié pour les phases de poules. La phase de poules commencera le **{poolsStart}**, soyez prêt !&&Le cash prize est actuellement à **{cashPrice}** :gold:.",
 		"pools": "Les phases de poules sont en cours, elles termineront le {finalsStart}. &&La cagnotte est maintenant de **{cashPrice}** :gold:.",
 		"finals": "Et voici les phases finales tant attendues.&&La cagnotte est à présent de **{cashPrice}** :gold:.",
@@ -618,7 +618,7 @@
 			"start": {
 				"title": "Nouveau Tournoi inter Dojo",
 				"excerpt": "Ein neues Inter-Dojo-Turnier beginnt! Stelle deine Teams zusammen und kämpfe um Ruhm und Ehre!",
-				"content": "## Tournois \n\nLes phases qualificatives auront lieux jusqu'au {endDate}. Les règles de créations d'équipes sont:\n\n* Les équipes sont constituées de {teamSize} membres avec au moins {raceMinimum} races différentes.\n* Les races autorisées à participer sont {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* La limite de niveau maximum est fixé à {levelLimit}.\n\n### Récompenses\n\nLes récompenses seront les suivantes:\n\n* Pour le premier, un oeuf de Toufufu rare, une boîte légendaire et 15% du cash price.\n* Pour les deuxième, un oeuf de toufufu, une boite légendaire et 10% du cash price.\n* Pour le troisième et quatrième, un oeuf de Toufufu, une boîte épique et 7,5% du cash price chacun.\n* Pour les 5 à 8ème, une boîte rare et 4% du cash price chacun.\n* Pour les 9 à 16ème, une boîte rare et 2% du cash price chacun.\n* Pour les 17 à 32ème, 1% du cash price chacun.\n* Pour les 33 à 48ème, 0,75% du cash price chacun.\n* Pour les 49 à 64ème, 0,625% du cash price chacun.\n\n### Récompenses de qualifications\n\nN'oubliez pas qu'il y a des récompenses pour les personnes atteignant les paliers de 500, 750, 1000, 1200, 1300 et 1400 points à la fin des qualifications!\n\nBon tournois à tous !"
+				"content": "## Turnier\n\nDie Qualifikation findet vom {startDate} bis zum {endDate} statt. Für die Zusammenstellung der Teams gelten folgende Regeln:\n\n* Die Teams bestehen aus {teamSize} Mitgliedern mit mindestens {raceMinimum} verschiedenen Rassen.\n* Die zugelassenen Rassen sind {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* Die Höchststufe beträgt {levelLimit}.\n\n### Belohnungen\n\nEs gibt folgende Belohnungen:\n\n* 1. Platz: ein Toufufu-Ei, ein seltenes Toufufu-Ei, eine legendäre Box, 2 goldene Napodinos und 15 % des Preisgeldes.\n* 2. Platz: ein Toufufu-Ei, ein seltenes Toufufu-Ei, 1 goldener Napodino und 10 % des Preisgeldes.\n* 3. und 4. Platz: je ein Toufufu-Ei, ein goldener Napodino und 7,5 % des Preisgeldes.\n* 5. bis 8. Platz: je ein Toufufu-Ei, ein goldener Napodino und 4 % des Preisgeldes.\n* 9. bis 16. Platz: je ein Toufufu-Ei und 2 % des Preisgeldes.\n* 17. bis 32. Platz: je ein Toufufu-Ei und 1 % des Preisgeldes.\n* 33. bis 48. Platz: je ein Toufufu-Ei und 0,75 % des Preisgeldes.\n* 49. bis 64. Platz: je ein Toufufu-Ei und 0,625 % des Preisgeldes.\n\n### Qualifikationsbelohnungen\n\nVergiss nicht, dass es auch Belohnungen für die Qualifikation gibt. Gib dein Bestes, um Schatzgutscheine und weitere tolle Überraschungen bei 1000, 2000 und 2500 Punkten zu erhalten!\n\nViel Spaß beim Turnier!"
 			},
 			"end": {
 				"title": "Ende des Inter-Dojo-Turniers!",
@@ -1013,7 +1013,7 @@
 		"itemBought": "Du hast {quantity} {itemName} gekauft.",
 		"ingredientSold": "Du hast deine Zutaten zu einem Gesamtpreis von {value} :gold: verkauft.",
 		"needIngredientToSell": "Du benötigst die Zutaten, die du verkaufen möchtest.",
-		"finishGrid": "Glückwunsch! Du hast für das Freiräumen des Rasters 1000 Gold erhalten!",
+		"finishGrid": "Glückwunsch! Du hast 1000 :gold: für das Abschließen des Rasters erhalten!",
 		"finishDailyGrid": "Du hast :void_sphere: für das Abschließen des täglichen Rasters erhalten.",
 		"transeNocturneBonus": "Dein Dinoz hat {elements} erhalten.",
 		"errorFetchingRankings": "Beim Abrufen der Rangliste ist ein Fehler aufgetreten.",
@@ -1074,7 +1074,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Trop de comptes ont été créés depuis ce navigateur ce mois-ci. Veuillez réessayer le mois prochain.",
 		"Too_many_accounts_created_from_this_network_this_month": "Trop de comptes ont été créés depuis ce réseau ce mois-ci. Veuillez réessayer le mois prochain.",
 		"userNotFound": "Le joueur {userId} a été supprimé ou n'existe plus.",
-		"dinozNotFound": "Le Dinoz {{dinozId}} n'a pas été trouvé.",
+		"dinozNotFound": "Der Dinoz {dinozId} wurde nicht gefunden.",
 		"dinozDoesNotBelongToUser": "Le Dinoz {dinozId} n'appartient pas au joueur {userId}.",
 		"invalidId": "L'id est invalide",
 		"invalidSkillId": "L'id de la compétence est invalide",
@@ -1085,7 +1085,7 @@
 		"missingIrma": "Du benötigst Tränke von Madame Irma, um diese Aktion auszuführen.",
 		"dinozCannotLvlUp": "Le Dinoz ne peut pas monter de niveau.",
 		"dead": "Votre Dinoz est mort.",
-		"backpackFull": "Dieser Dinoz {dinozId} hat nicht genügend freie Ausrüstungsplätze.",
+		"backpackFull": "Du hast keine freien Ausrüstungsplätze mehr bei diesem Dinoz.",
 		"OnlyLettersAndNumbers": "Nom incorrect ! Seulement entre 3 et 32 lettres et chiffres peuvent être utilisés.",
 		"tooManyActiveDinoz": "Vous avez déjà trop de Dinoz actifs.",
 		"notEnoughIngredients": "Vous n'avez pas assez d'ingrédients.",
@@ -1902,7 +1902,7 @@
 			"Hypnose": "Un des ennemis est placé sous hypnose et vient se battre à vos côtés pendant 4 cycles",
 			"Vendetta": "Augmente les chances de contre-attaque de 20%",
 			"Secousse": "Frappe le sol avec un pouvoir Bois 4 + Air 4 sur tous les ennemis",
-			"Bulle": "Enveloppe le Dinoz dans une bulle réduisant les dégâts des sorts élémentaux de type autre que le Bois. L'efficacité est basée sur la proportion des éléments Eau et Air devant les autres éléments avec un minimum de 30%.",
+			"Bulle": "Umhüllt den Dinoz mit einer Blase, die den Schaden von Elementarzaubern außer Holz reduziert. Die Wirksamkeit hängt vom Anteil der Wasser- und Luftelemente an allen Elementen ab und beträgt mindestens 30 %.&&&&**Blasenquote:**&&• (:eau: + :air:) / Summe aller Elemente (30 % bis 100 %)&&&&**Erlittener Schaden:**&&• Schaden × (1 − Quote) (mindestens 1 LP)",
 			"Electrolyse": "Augmente la vitesse de tous les Dinoz du groupe de 5%",
 			"MaitreElementaire": "Augmente les éléments Eau et Feu de 2",
 			"Increvable": "Augmente toutes les défenses de 2",
