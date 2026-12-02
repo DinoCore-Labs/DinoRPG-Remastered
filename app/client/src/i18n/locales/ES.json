@@ -654,6 +654,18 @@
 					"content": "¡Con motivo de la **Fiesta Nacional**, Dinovilla se ilumina con mil colores!\n\nDel **14 al 28 de julio**, el Rey de Dinoland invita a todos los maestros Dinoz a unirse al gran espectáculo pirotécnico.\n\n## ¡Petardos Mágicos cada día!\n\n* **Primer día de conexión:** ¡Recibe un lote inicial de **6 :fire_cracker: Petardos Mágicos**!\n* **Días siguientes:** Conéctate cada día para recibir **2 :fire_cracker: Petardos Mágicos** adicionales.\n\n## ¡Rumbo a Dinovilla para los Fuegos Artificiales!\n\nDirígete a **Dinovilla** con tus Dinoz para lanzar tus petardos. Cada petardo mágico utilizado permitirá ganar fabulosas recompensas: huevos de Dinoz raros, raciones de combate, energías elementales, oro y ¡mucho más!\n\nEl evento finalizará el **{eventEndDate} a las 23:59**."
 				}
 			}
+		},
+		"monsterHunt": {
+			"start": {
+				"title": "¡Comienza la caza! ¡A por los monstruos oscuros!",
+				"excerpt": "¡El portal del Mundo Oscuro se ha entreabierto y poderosos monstruos invaden Dinoland!",
+				"content": "¡El portal del Mundo Oscuro se ha entreabierto!\n\nAl parecer, muchos maestros Dinoz se han infiltrado en este mundo de pesadilla con la ayuda de un extraño personaje. Debido a la entrada masiva de maestros, ¡poderosos monstruos han logrado escapar e invadir Dinoland!\n\n¡Prepárate para la invasión de Dinoland por los aterradores monstruos oscuros! A veces, estos monstruos dejarán caer un objeto que otorgará cierta cantidad de puntos al maestro Dinoz que lo consiga. Acumulando estos objetos, avanzarás en la clasificación de la Caza de Monstruos.\n\n## Recompensas de la clasificación\n\n* **1.º**: 1 Huevo de Mahamuti + 1 Huevo de Toufufu + la distinción Cazador supremo\n* **2.º a 5.º**: 1 Huevo de Toufufu\n* **6.º a 10.º**: 1 Huevo de Kabuki\n* **11.º a 20.º**: 5 Tickets Taque\n* **21.º a 50.º**: 50 Bonos del Tesoro\n* **51.º a 100.º**: 25 Bonos del Tesoro\n\n## Recompensas personales\n\nEl Rey también te ofrecerá recompensas cada vez que alcances un objetivo:\n\n* **500 puntos**: 5 Pociones de la Bruja Lola\n* **1000 puntos**: 2 Panes calientes\n* **1500 puntos**: 2 Panes calientes + 3 Pociones de Ángel + 10 Pociones de la Bruja Lola\n* **2000 puntos**: 1 conjunto de objetos de Nimbao\n* **3000 puntos**: 1 Ticket Taque + 1 Ticket de Navidad\n* **4000 puntos**: 200 Tickets Demonio\n* **5000 puntos**: 1 Napodinoz\n\nLa caza terminará el **{endDate}**.\n\n[Ver la clasificación de la Caza de Monstruos]({rankingUrl})"
+			},
+			"end": {
+				"title": "¡La Caza de Monstruos ha terminado!",
+				"excerpt": "¡Los monstruos oscuros han sido repelidos! Descubre a los tres mejores cazadores de esta edición.",
+				"content": "¡La Caza de Monstruos ha terminado oficialmente!\n\nGracias al esfuerzo de los maestros Dinoz, la invasión de los monstruos oscuros ha sido repelida. Las recompensas finales de la clasificación se han distribuido entre los jugadores correspondientes.\n\n### Los 3 mejores cazadores\n\n**Posición — Maestro — Puntos — Objetos**\n\n{topPlayers}\n\n¡Enhorabuena a todos los participantes y gracias por defender Dinoland!\n\n[Consultar la clasificación completa]({rankingUrl})"
+			}
 		}
 	},
 	"newsPage": {
@@ -1149,12 +1161,19 @@
 		"serverTime": "Hora del servidor"
 	},
 	"ranking": {
+		"event": {
+			"edition": "Edición",
+			"archiveDisclaimer": "Se conservan las clasificaciones de las ediciones anteriores.",
+			"viewEdition": "Ver la clasificación de la edición {edition}",
+			"archiveOnly": "Actualmente no hay ningún evento clasificatorio en curso. Estás consultando los archivos de las ediciones anteriores."
+		},
 		"tabs": {
 			"players": "Jugadores",
 			"average": "Promedio",
 			"event": "Événement - Noël",
 			"eventPlayers": "Événement de Noël - Joueurs",
-			"eventClans": "Événement de Noël - Clans"
+			"eventClans": "Événement de Noël - Clans",
+			"monsterHunt": "Caza de Monstruos"
 		},
 		"th": {
 			"pos": "Pos.",
@@ -1178,6 +1197,19 @@
 		"placeholder": {
 			"searchUser": "Buscar un Maestro",
 			"searchClan": "Buscar un Clan"
+		},
+		"monsterHunt": {
+			"edition": "Edición:",
+			"objects": "Objetos",
+			"lootDetails": "Objetos encontrados",
+			"lootPoints": "{points} puntos obtenidos",
+			"noLoot": "No se ha encontrado ningún objeto",
+			"archive": "Esta edición de la Caza de Monstruos ha terminado. Estás consultando su clasificación archivada.",
+			"period": "Del {start} al {end}",
+			"myRank": "Tu clasificación:",
+			"myRankValue": "{position}.º — {points} puntos — {objects} objetos",
+			"empty": "Ningún Maestro Dinoz ha participado todavía en esta caza.",
+			"noEdition": "No hay ninguna edición de la Caza de Monstruos disponible."
 		}
 	},
 	"accountPage": {
@@ -3430,6 +3462,13 @@
 			"gropi": "Gropignon",
 			"mimic": "Mimic",
 			"earth2": "Elémental jambes",
+			"marca2": "Marcanglier",
+			"megou2": "Megapignon Sombre",
+			"megaw2": "Mégaloup",
+			"pirao3": "Pirhan-os",
+			"garou2": "Garouzore",
+			"amanp3": "Amenpenne",
+			"mimic3": "Mimic",
 			"yakuzi": "Yakuzi",
 			"???": "???",
 			"Ninjutsu": "Ninjutsu",
@@ -3493,6 +3532,9 @@
 		},
 		"event": {
 			"christmas_ticket": "Il semblerait que ce monstre possédait un ticket de Noël sur lui. Quelle aubaine !"
+		},
+		"monsterHunt": {
+			"points": "+{points} puntos de caza"
 		},
 		"vs": "VS"
 	},
@@ -7266,6 +7308,23 @@
 			"reward": {
 				"title": "Récompenses de Noël",
 				"content": "Félicitations pour votre participation à l'événement de Noël ! En guise de remerciement pour vos exploits face aux Piglous, vous avez reçu vos récompenses directement dans votre inventaire.\n\n{items}\n\nMerci de votre participation, le Père Joël."
+			}
+		},
+		"monsterHunt": {
+			"name": "Caza de Monstruos",
+			"edition": {
+				"darkWorldInvasion": {
+					"name": "La invasión del Mundo Oscuro"
+				}
+			},
+			"loot": {
+				"darkBoarTusk": "Colmillo ennegrecido",
+				"darkSpore": "Espora oscura",
+				"megaWolfFang": "Colmillo de Mégaloup",
+				"pirhanosTooth": "Diente de Pirhan-os",
+				"werezoreClaw": "Garra de Garouzore",
+				"amenpenneFeather": "Pluma de Amenpenne",
+				"cursedMimicFragment": "Fragmento de Mimic maldito"
 			}
 		}
 	},
