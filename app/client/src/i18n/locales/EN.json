@@ -3684,6 +3684,7 @@
 			"name": "Anna Tomie",
 			"nurseName": "Nurse",
 			"eugeneName": "Professor Eugene",
+			"michelName": "Michael The Guide",
 			"dialog": {
 				"services": {
 					"liste": "Still have time? I have a few assignments to help keep the clinic running.",
@@ -3710,6 +3711,10 @@
 					"avis": "Ha! You've been tricked by the beautiful nurse too! You're not the first person to come and see me about this... But I can't have such a noisy neighbour, we need to have peace and quiet in order to study!",
 					"non": "Don't push it, there are already too many buildings in Dinotown as it is, you'd be better off looking elsewhere.",
 					"end": "You leave disappointed, who else could possibly help you?"
+				},
+				"michel": {
+					"avis": "A clinic? That's a great idea, Dinotown doesn't have one at the moment, You'll need to find an isolated location for a building of that size... maybe you'd be better off looking in the west of the town? Go and see what you can find.",
+					"super": "You set off for Dinoplaza, satisfied."
 				},
 				"return": {
 					"begin": "Ah, finally some good news from my little hero I hope!",
@@ -3762,6 +3767,10 @@
 					"avis": "I'm looking for somewhere to build a clinic!",
 					"non": "That's a shame, there's loads of free space here. It seems like it would be a great location for a clinic.",
 					"end": "Ok, ok, I'll go and ask someone else then."
+				},
+				"michel": {
+					"avis": "Ask where would be a good place to build a clinic.",
+					"super": "Thanks, you've been really helpful!"
 				},
 				"return": {
 					"suite": "(Hero?...Gulp).... I've found the perfect location for you to build your clinic!",
