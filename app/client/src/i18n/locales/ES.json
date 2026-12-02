@@ -3990,29 +3990,29 @@
 			}
 		},
 		"weirdMan": {
-			"name": "Homme bizarre",
+			"name": "Hombre raro",
 			"dialog": {
-				"begin": "Un individu bizarre maladroitement caché entre les arbres vous fixe avec un regard inquiétant... Il brandit une lanterne dans votre direction.",
-				"hi": "L'homme a l'air inquiet et continue à vous toiser sans rien dire...",
-				"approach": "A peine faites-vous un pas dans sa direction que l'homme bondit, terrorisé, et se jette dans un fourré un peu plus loin ! Un instant plus tard, sa tête émerge du feuillage et vous fixe à nouveau avec inquiétude...",
-				"run": "Vous prenez vos jambes à votre cou !",
-				"ignore": "Vous tournez la tête ailleurs pour essayer de l'ignorer. Mais tandis que vous jetez à nouveau un coup d'oeil dans sa direction, vous constatez avec surprise qu'il se dresse face à vous droit comme un piquet !! Vous ne pouvez vous empêcher de pousser un cri de surprise ! Il vous colle alors sa lanterne sous le nez et vous renifle bruyamment...",
-				"intro": "Peur ? Peur de quoi ? Les ombres ou les voix ? Vous avez peur aussi ? On a tous peur ! Moi je les ai vus !",
-				"leave": "Vous reculez lentement puis vous tournez les talons sans prendre la peine de jeter un regard derrière vous...",
-				"seenWhat": "Gorgoth !! Celui qu'on appelle l'innommable mangeur de têtes de la noirceur abyssale !!",
-				"show": "Il terrorise tout ce qui vit dans la Jungle de Grumhel !! Sachant que la Jungle terrorise déjà tout le monde. Tenez regardez, il est juste là (il pointe du doigt la végétation épaisse et noire) !",
-				"fight": "Alors que vous recherchez du regard l'homme bizarre, vous constatez sans grand surprise qu'il a disparu... La bonne nouvelle c'est qu'il a laissé sa lanterne en prenant ses jambes à son cou. Vous pourrez utiliser cette lanterne pour ne plus perdre votre chemin dans les endroits obscurs."
+				"begin": "Un individuo raro escondido torpemente entre los árboles te mira fijamente con una mirada inquietante... Tiene una linterna que apunta hacia tu dirección.",
+				"hi": "El hombre parece inquieto y te mira de arriba a abajo sin decir nada...",
+				"approach": "Apenas haces un paso en su dirección y el hombre pega un brinco aterrorizado y se lanza a la maleza. Un instante más tarde, su cabeza emerge de las plantas y te echa otra mirada inquietante...",
+				"run": "¡Echas a correr!",
+				"ignore": "Giras la cabeza para intentar ignorarlo. Cuando echas una mirada rápida en su dirección, constatas con sorpresa que corre hacia ti como un loco. ¡No puedes evitar lanzar un grito de sorpresa! Te pega la linterna bajo la nariz e intenta sonarte la nariz...",
+				"intro": "¿Tienes miedo? ¿Miedo de qué? ¿Las sombras o las voces? ¿Tú también? ¿Tú también tienes miedo? ¡Todos tenemos miedo! ¡Yo los he visto!",
+				"leave": "Retrocedes lentamente y te vuelves sobre los talones sin más miramientos...",
+				"seenWhat": "¡¡Gorgoth!! ¡¡Ése al que dicen el innombrable comedor de cabezas de la perfidia abisal!!",
+				"show": "¡Aterroriza todo lo que vive en la Jungla de Grumhel! Sabiendo además que la Jungla de por sí da mucho miedo a todo el mundo. Anda mira, está justo ahí (señala la vegetación espesa y negra).",
+				"fight": "Buscas la mirada del hombre raro, pero constatas con sorpresa que ha desaparecido... La buena noticia es que ha olvidado su linterna. A partir de ahora podrás usar la linterna para no perderte más en los lugares oscuros."
 			},
 			"choice": {
-				"hi": "Euh... Bonjour ?",
-				"approach": "Tenter de s'approcher...",
-				"ignore": "L'ignorer",
-				"run": "Partir en courant !",
-				"intro": "Argh ! Vous m'avez fait peur !",
-				"seenWhat": "Vu quoi ?",
-				"leave": "Euh je vais vous laisser...",
-				"show": "Erk ! Il a l'air dangereux !",
-				"fight": "Attaquer Gorgoth (l'innommable mangeur de têtes de la noirceur abyssale) !"
+				"hi": "Eh... ¿Hola?",
+				"approach": "Intentar acercarse...",
+				"ignore": "Ignorarlo",
+				"run": "¡Salir corriendo!",
+				"intro": "¡Argh! ¡Me has asustado!",
+				"seenWhat": "¿Qué has visto?",
+				"leave": "Creo que me marcho...",
+				"show": "¡Erk! ¡Parece peligroso!",
+				"fight": "¡Atacar a Gorgoth (el innombrable comedor de cabezas de la perfidia abisal)!"
 			}
 		},
 		"speleleologue": {
