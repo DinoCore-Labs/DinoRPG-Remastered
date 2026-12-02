@@ -4108,30 +4108,30 @@
 			}
 		},
 		"shamanMou": {
-			"name": "Shaman Mou",
+			"name": "Chamán Lacio",
 			"dialog": {
-				"begin": "B'jour jeune av'turier, bienv'nue à Fosselave... la capitale du Grand T'chaud... Hésite pô à admirer nos super sculptures en basalte. Y'a aussi les bains de magma, là bas... Ca va te relaxer, tu verras c'est coooool... Si t'as faim, t'peux goûter not' spécialité : les merguez de Gobelin... Ca te ravigore, youuuhouuu, tu peux pas imaginer...",
-				"charm": "Ah ouais, c'est vrai... y parait que j'dois t'aider... Tiens, un Charme de Feu... ça aidera bien ton dinoz dans ses prochains combats.",
-				"boost": "Bouge pas, j'vais t'enchanter de la magie des Shamans... Oyééé, oyééé ! ZZZZzzzzzz... ... C'est bon, tu peux y'aller, t'es un balaise maintenant.",
-				"nothing": "Hey, essaye pas d'me rouler, ton dinoz a déjà un charme... Reviens me voir plus tard.",
-				"vener": "Uhmm... ? Le V'nérable ?... Quel bourrin celui là... hier il a failli me bouffer... tout ça parce qu'il me trouve trop agité, et que ça l'empêche de dormir... Tu veux vraiment y aller ? Boah... c'est toi qui voit... Tourne à droite aux Forges, et c'est tout droit.",
-				"force": "Fort ? le gros dorogon Vener' là ?... bah ouais un peu... C'est la première cause de mortalité chez les touristes, juste devant les crises cardiaques causées par nos merguez... Ha la la, qué p'tites natures ces touristes...",
-				"merci": "Tchao mon pote... à la prochaine...",
-				"souvenir": "Des souv'nirs ?... Bah... j'ai bien ma pile de feuilles d'incantations en retard là, mais je sais pas si ça t'interesse... J'peux te filer un autographe aussi, signé de mon vrai nom, Baston Labaf... non ? Ok tant pis... Sinon y'a des trucs de combats aux Forges... des équipements de combat, et tout ça là... Y'aura p'têt un truc cool pour toi.",
-				"more": "Uhmm.... Si ton Dinoz accepte de remplir quelques missions pour moi, j'lui confierai mon Guide de Stratégie. C'est super pratique...",
-				"accept": "Marché conclu...",
+				"begin": "H'la joven av'nturero, bienven'do a Fosalava, la capital del Gran S'Quema... No dude' en admirar nuestras esculturas de basalto. Tamb'en están los baños de magma, por allí... no veas, eso sí que va a relaj'rte... es genial... Si tien's hambr', puedes probar nuest' especialid': las salchichas de Goblin. No sabes, yuuuuujuuuu, lo buenas que están...",
+				"charm": "Ah sí, es verdad... parece que tengo que ayud'rt'... Ten, un Talismán de Fuego... te será útil.",
+				"boost": "No te muevas, te voy a encantar con la magia de los Chamanes... heee, heee.... zZZZZZzzz... Ya está, ya te puedes ir. Tu Dinoz está bien fuerte ahora.",
+				"nothing": "Oye, sin abusar. Tu Dinoz ya tiene un Talismán... ven a verme más tarde.",
+				"vener": "Uhm... ¿El venerable?... ese sí que es un bruto... ayer por poco me come... y todo porque dice que soy muy nervioso y que no le dejo dormir... ¿De verdad quieres ir? Bah, eso es asunto tuyo... Coge la primera a la derecha en las Fraguas, y luego ve todo recto.",
+				"force": "¿Fuerte? El gran daragon Vener'bl... pues sí un poquillo sí... es la primera causa de mortalidad de los turistas, justo antes de las crisis cardíacas causadas por las salchichas... ja ja ja, qué graciosos estos turistas...",
+				"merci": "Chao coleguilla, hasta la próxima...",
+				"souvenir": "¿Recue'dos?... bah... tengo mi pequeña pila de hojas de encantamientos en retraso, pero no sé si eso te interesa... Te puedo dar un autógrafo, firmado con mi verdadero nombre, Baston Labaf... ¿eh? ¿no?, bueno pues nada... También hay objetos de combate en las Fraguas... ... quizás haya a'go chulo para ti.",
+				"more": "Uhmm.... Si tu Dinoz acepta cumplir algunas misiones para mí, le confiaré mi Guía de Estrategia. Es supe' pra'tica...",
+				"accept": "De acuerdo.",
 				"missions": "(Bientôt disponible)"
 			},
 			"choice": {
-				"vener": "Le Vénérable...",
-				"souvenir": "On peut acheter des souvenirs dans le coin ?",
-				"missions": "Consulter la liste des Missions",
-				"charm": "On m'a parlé d'un charme...",
-				"acceptCharm": "Accepter le Charme",
-				"force": "Ah ? Et il est fort ?",
-				"merci": "Merci, je tiendrai compte de vos conseils !",
-				"more": "Et c'est tout ?",
-				"accept": "Accepter"
+				"vener": "El Venerable...",
+				"souvenir": "¿Se puede comprar recuerdos por aquí?",
+				"missions": "Consultar la lista de Misiones",
+				"charm": "Me han hablado de un Talismán...",
+				"acceptCharm": "Aceptar el Talismán",
+				"force": "¿Ah? ¿Y es fuerte?",
+				"merci": "Gracias, tendré en cuenta tus consejos.",
+				"more": "¿Eso es todo?",
+				"accept": "Aceptar"
 			}
 		},
 		"rodeur": {
