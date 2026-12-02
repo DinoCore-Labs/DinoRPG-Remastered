@@ -5774,23 +5774,23 @@
 		},
 		"rodeur": {
 			"rodriz": {
-				"name": "Le Riz Amnésique",
-				"begin": "J'ai besoin de Riz pour recharger ma cape magique. On en trouve paraît-il dans le Marais Collant des Iles Atlantéinées. Peux-tu m'en rapporter suffisamment pour que je puisse à nouveau devenir invisible ? Vite, c'est urgent !",
+				"name": "El Arroz Amnésico",
+				"begin": "Necesito Arroz para recargar mi capa mágica. Parece que hay en el Pantano Pegajoso de las Islas Atlanteidas. ¿Podrías traerme lo suficiente para que pueda volverme de nuevo invisible? Rápido, ¡es urgente!",
 				"search": {
-					"name": "Chercher du Riz",
-					"text": "Aprés quelques recherches, vous trouvez un coin du Marais où pousse du Riz Amnésique, une variété trés rare de Riz aux propriétés étonnantes. Le seul problème c'est que des dizaines de Pirhanoz protègent l'accés. Il va falloir d'abord nettoyer le chemin !"
+					"name": "Buscar Arroz",
+					"text": "Tras varios intentos, encuentras un lugar del Pantano donde crece el Arroz Amnésico, una variedad muy rara de Arroz con propiedades extrañas. El problema es que hay decenas de Pirantas que protegen el acceso. ¡Tendrás que limpiar el camino!"
 				},
 				"kill": "Piranhoz",
 				"pick": {
-					"name": "Ramasser le Riz",
-					"text": "Félicitations ! Vous obtenez du Riz Amnésique !"
+					"name": "Recolectar Arroz",
+					"text": "¡Enhorabuena! Obtienes Arroz Amnésico"
 				},
-				"end": "Ah ! Uhm euh... En fait, j'avais mal compris. Un petit peu d'énergie foudre était seulement nécessaire pour recharger ma cape... Tiens, voilà pour toi, et tu peux garder le riz, je n'en ai pas besoin."
+				"end": "¡Ah! Uhm... Creo que entendí mal. Finalmente solo necesito un poco de energía de rayo para recargar mi capa... Quédate con el Arroz, no lo necesito."
 			},
 			"rodlif": {
-				"name": "Les Dinoz Sombres",
-				"begin": "Trois Dinoz Sombres de Caushemesh t'attendent aux Chutes Mutantes. Va les vaincre et reviens me voir pour obtenir ta récompense... Je te conseille de ne pas tenter de les battre tout seul, car tu pourrais y laisser la vie de ton Dinoz !",
-				"end": "Pas mal pour un Dinoz faible de Dinoville... Tiens, voilà pour toi !"
+				"name": "Los Dinoz Sombra",
+				"begin": "Tres Dinoz Sombra de Caushemesh te esperan en las Caídas Mutantes. Ve a vencerlos y vuelve a verme para obtener tu recompensa... Te aconsejo que no intentes eliminarlos tú solo.",
+				"end": "No está mal para un pequeño Dinoz de Dinovilla... ten, ¡toma esto para ti!"
 			}
 		},
 		"baoBob": {
