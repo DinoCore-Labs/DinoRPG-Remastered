@@ -6567,96 +6567,96 @@
 		},
 		"elMaster": {
 			"elma": {
-				"name": "Les Courses du Maître",
-				"begin": "Il n'a qu'à commencer par aller me faire mes courses déjà, ça lui fera les pieds... Il me faut de l'eau, des braises, du poisson, du pain et des champignons frais !",
+				"name": "Die Einkaufsliste des Meisters",
+				"begin": "Er kann ja schon einmal anfangen, ein paar Einkäufe für mich zu machen. Da kann er gleich mal was lernen... Ich brauche Wasser, Kohlenglut, Fisch, Brot und ein paar frische Champignons!",
 				"water": {
-					"name": "Puiser de l'Eau",
-					"text": "Vous avez obtenu de l'eau pour le Maître Elémentaire"
+					"name": "Wasser schöpfen",
+					"text": "Du hast etwas Wasser für den Meister der Elemente erhalten."
 				},
 				"ember": {
-					"name": "Ramasser les Braises Chaudes",
-					"text": "Vous avez obtenu des braises encore chaudes pour le Maître Elémentaire"
+					"name": "Die Warmen Kohlen aufsammeln",
+					"text": "Du hast ein paar warme Kohlen für den Meister der Elemente erhalten."
 				},
 				"fish": {
-					"name": "Acheter un Poisson",
-					"text": "Vous avez obtenu un poisson plutôt frais pour le Maître Elémentaire. Il ne manque plus que le pain et les champignons..."
+					"name": "Einen Fisch kaufen",
+					"text": "Du hast einen frischen Fisch für den Meister der Elemente gekauft. Jetzt fehlen nur noch das Brot und die Pilze..."
 				},
 				"bread": {
-					"name": "Acheter du Pain",
-					"text": "Vous avez obtenu du bon pain chaud pour le Maître Elémentaire"
+					"name": "Brot kaufen",
+					"text": "Du hast gutes warmes Brot für den Meister der Elemente gekauft."
 				},
-				"kill": "Goupignons",
+				"kill": "Gupignons",
 				"smashroom": {
-					"name": "Ramasser les Morceaux",
-					"text": "Vous avez ramassé les morceaux des Goupignons que vous avez vaincu, miam ! La liste des courses du Maître Elémentaire est enfin complète..."
+					"name": "Gupignonreste aufsammeln",
+					"text": "Du hast die Gupignonreste aufgesammelt, die nach dem Kampf übrig geblieben sind. Mmmh, lecker! Die Einkaufsliste für den Meister der Elemente ist endlich fertig..."
 				},
-				"end": "Il a bien tout rapporté, c'est déjà ça..."
+				"end": "Er hat alles gebracht, na wenigstens das..."
 			},
 			"elmalightning": {
-				"name": "Leçon 1 - la Foudre",
-				"begin": "Vu qu'il persévère, nous allons essayer de lui enseigner la compréhension de l'élément le plus simple à capter : la Foudre. Mais vu son niveau, il va falloir qu'il retourne étudier les bases à l'Université d'abord...",
+				"name": "Lektion 1 - Der Blitz",
+				"begin": "Da er so tapfer durchhält, werden wir ihm jetzt, eine Einweisung in das Element geben, das am einfachsten einzufangen ist: Der Blitz. Angesichts seines Levels, muss er zunächst jedoch zurück an die Universität, um die Grundlagen zu lernen...",
 				"study": {
-					"name": "Etudier la Foudre",
-					"text": "La Foudre est l'élément le plus simple à capter, mais il est assez complexe à conserver. Seuls les Dinoz formés à la compétence Paratonnerre peuvent y parvenir..."
+					"name": "Den Blitz studieren",
+					"text": "Der Blitz ist das am einfachsten einzufangende Element. Allerdings ist er etwas schwer aufzubewahren. Allein die Dinoz, die die Fähigkeit \"Blitzableiter\" besitzen, können das bewerkstelligen..."
 				},
 				"study2": {
-					"text": "La plupart des livres sur le sujet ont été écrits par le Maître Elémentaire ! Pour comprendre la Foudre, son conseil aux étudiants semble être de se rendre au sommet du Grand Tout-Chaud un jour d'orage, de l'expérimenter directement... et d'y survivre..."
+					"text": "Die meisten Bücher zu diesem Thema wurden vom Meister der Elemente geschrieben! Um den Blitz zu verstehen, rät der Meister, an einem gewittrigen Tag, auf die Spitze der Großen Dauerhitze zu steigen und dort direkt zu experimentieren... Dabei sollte man jedoch auch überleben..."
 				},
 				"experiment": {
 					"name": "Expérimenter la Foudre",
 					"win": "Vous avez survécu à la Foudre. D'après le livre du Maître Elémentaire, vous comprenez un peu plus comment elle marche..."
 				},
-				"elmaTalk": "Seconde partie : il va aller tuer 3 Anguilloz du Marais pour étudier la façon dont leur peau génère de l'électricité !",
+				"elmaTalk": "Teil 2: Er muss 3 Aalos aus dem Sumpf töten, um die Art und Weise zu erforschen, wie ihre Haut Elektrizität erzeugt!",
 				"killeeloz": "Anguilloz",
 				"eeloz": {
-					"name": "Etudier les Peaux d'Anguilloz",
-					"text": "Le Maître avait raison ! En observant bien les peaux d'Anguilloz, vous y trouvez des centaines de « Minilec » : ces petits insectes produisent de la Foudre naturellement ! Vos connaissances de cet élément sont désormais meilleures..."
+					"name": "Die Aaloshaut untersuchen",
+					"text": "Der Meister hatte recht! Als du dir die Aaloshäute etwas genauer anschaust, entdeckst du darauf Hunderte von \"Minilec\": Diese kleinen Insekten erzeugen auf natürliche Art und Weise Strom! Deine Kenntnisse dieses Elements sind inzwischen besser geworden..."
 				},
-				"end": "Tiens le revoilà ! Bon, c'est pas du travail très propre, mais on va peut-être arriver à faire quelque chose de lui..."
+				"end": "Da ist er ja wieder! Na gut, es ist zwar keine saubere Arbeit, aber vielleicht können wir noch etwas aus ihm machen..."
 			},
 			"elmafire": {
-				"name": "Leçon 2 - le Feu",
-				"begin": "Le Feu... un élément qui a toujours fasciné les hommes ! Alors que finalement, c'est l'un des plus simples, pas très complexe à comprendre...",
-				"elmaTalk1": "Nous sommes au parfait endroit pour apprendre le Feu. Déjà il va commencer par aller tuer le Vénérable, on discutera de l'élément ensuite...",
+				"name": "Lektion 2 - Das Feuer",
+				"begin": "Feuer - das Element, das die Menschen seit jeher fasziniert! Letztendlich ist es doch ziemlich einfach und nicht sehr schwer zu verstehen...",
+				"elmaTalk1": "Wir sind an der richtigen Stelle, um mehr über das Feuer zu lernen. Fangen wir also schon mal an. Du musst den Ehrwürdigen töten, danach werden wir über das Element reden...",
 				"venerable": {
-					"name": "Tuer le Venerable",
-					"text": "Alors que vous vous apprètiez à attaquer, certain d'y laisser la peau de votre Dinoz, vous recevez un message du Maître Elémentaire vous demandant de rentrer."
+					"name": "Den Ehrwürdigen töten",
+					"text": "Während du gerade im Begriff bist anzugreifen - wohlwissend, dass dein Dinoz dabei draufgehen wird - erreicht dich eine Nachricht, in der dich der Meister dazu auffordert, wieder zurückzukommen."
 				},
-				"elmaTalk2": "Alors si on lui disait d'aller sauter d'une falaise, il le ferait ? Quelle stupidité ! Il aura au moins appris à ne pas jouer avec le Feu ! En parlant de cela... Je pense qu'un bon entrainement consisterait à préparer une compote de Flammèches...",
+				"elmaTalk2": "Angenommen man würde ihn dazu auffordern, von einem Felsen zu springen, würde er es dann tun? Was für ein Narr! Hoffentlich hat er wenigstens gelernt, nicht mit dem Feuer zu spielen! Wenn wir schon dabei sind... Ich denke, dass es eine gute Übung sein könnte, ein Flammenkompott zuzubereiten...",
 				"killflam": "Flammèches",
-				"elmaTalk3": "Les Flammèches sont la personnification de l'élément Feu. Paradoxalement, elles se nourissent d'Air et ont la capacité de se diviser en plusieurs Flammèches indépendantes. Quand on ne le connait pas, le Feu peut faire de gros dégats en combat. Mais si l'on apprend à le manier, il devient inoffensif. Comme les Flammèches...",
-				"elmaTalk4": "Bon, il ne faut pas qu'il se fasse d'illusion : les Flammèches n'étaient qu'un petit échauffement. Il va maintenant commencer les vrais exercices... Je ne pense pas qu'il puisse faire des étincelles, mais bon, puisqu'il cherche la mort à tout prix...",
-				"elmaTalk5": "Pour la suite, il faut qu'il aille voir les Frères Pignuit des Ruines Ashpouk. Il y a quelques années, ils m'ont emprunté mon Super-Poivron-d'Invincibilité, et refusent toujours de me le rendre... Qu'il les écrase donc et me ramène au plus vite mon Poivron !",
+				"elmaTalk3": "Die Flammen sind das Feuer in Person. Paradoxerweise ernähren sie sich von Luft und haben die Fähigkeit, sich in mehrere unabhängige Flammen zu teilen. Wenn man nicht weiß, wie man damit umgehen soll, kann das Feuer im Kampf großen Schaden anrichten. Aber wenn man weiß, wie es zu handhaben ist, ist es ungefährlich. Genau so ist es mit den Flammen...",
+				"elmaTalk4": "Na gut, er darf sich da nicht täuschen: Die Flammen waren nur ein kleines Heißlaufen. Jetzt kommen die richtigen Übungen... Ich glaube nicht mal, dass er imstande ist, auch nur ein paar Funken zu erzeugen. Nur gut, dass er vor nichts Angst zu haben scheint...",
+				"elmaTalk5": "Als nächstes wird er die Pignuit-Brüder in den Aschpuckruinen aufsuchen müssen. Vor einigen Jahren haben sie sich meine Superpaprika der Unbesiegbarkeit ausgeliehen und seitdem wollen sie sie mir nicht zurückgeben... Er soll sie vernichten und mir schnellstmöglich meine Superpaprika bringen!",
 				"pignfight": {
 					"name": "Combattre les Frères Pignuit",
 					"begin": "Les Frères Pignuit sont des jumeaux Pigmous, particulièrement doués dans leur maîtrise du Feu...",
 					"win": "Vous avez vaincu les Frères Pignuit ! Leur caverne vous est grande-ouverte..."
 				},
 				"search": {
-					"name": "Fouiller la Caverne",
-					"text": "Après quelques recherches, vous trouvez un étrange Poivron, comme vous n'en avez jamais vu... Il brille dans le noir et semble posséder un étrange pouvoir magique..."
+					"name": "Die Höhle durchsuchen",
+					"text": "Nach einigem Suchen entdeckst du eine seltsame Paprikaschote, wie du noch keine zuvor gesehen hast... Sie glitzert im Dunkeln und scheint eine seltsame, magische Kraft zu besitzen..."
 				},
-				"end": "Ah ! Il a rapporté mon cher Super-Poivron-d'Invincibilité ! Je vais enfin pouvoir préparer ma Super-Piperade !"
+				"end": "Ah! Er hat mir meine teure Superpaprika der Unbesiegbarkeit wieder gebracht! Jetzt kann ich endlich mein Super-Ratatouille kochen!"
 			},
 			"elmawood": {
-				"name": "Leçon 3 - le Bois",
-				"begin": "L'élément Bois. Sûrement l'un des éléments les plus sous-estimés, et pourtant quelle puissance...",
-				"elmaTalk1": "Tiens, le Bois me rappelle quelque chose... Il y a bien longtemps, je me suis rendu sur l'Ile Secrète des Monstres. D'étranges créatures nommées les Végétox y pullulent. Ils sont mi-insectes, mi-végétaux, et maîtrisent particulièrement bien le Bois ! Peut-être qu'un jour il pourra lui aussi s'y rendre... Mais j'en oubliais mes instructions !",
-				"elmaTalk2": "Bref ! Pour apprendre le Bois, il faudrait qu'il se rende dans la Forêt de Grumhel, mais c'est un peu loin donc il va faire avec ce qu'on a sous la main...",
-				"elmaTalk3": "J'ai entendu dire justement qu'un mystérieux groupe se faisant appeler les Korgons Vengeurs ont réussi à s'introduire au Grand-Tout-Chaud en passant par le Tunnel sous la Branche. Il devrait aller voir là-bas ce qu'il se passe et me tenir informé, car je n'ai vraiment aucune envie d'y aller moi-même...",
+				"name": "Lektion 3 - Das Holz",
+				"begin": "Das Holzelement. Sicherlich eines der meistunterschätzten Elemente. Und das bei der Stärke...",
+				"elmaTalk1": "Ach! Das Holz erinnert mich an etwas... Vor schon langer Zeit bin ich zur geheimen Monsterinsel gereist. Es wimmelt dort von komischen Kreaturen, die sich Vegetox nennen. Sie sind halb Tier, halb Gemüse und beherrschen das Holz außerordentlich gut! Vielleicht wird er eines Tages selbst in der Lage sein, dorthin zu gehen... Aber ich habe meine Anweisungen ganz vergessen!",
+				"elmaTalk2": "Also! Um etwas über das Holz zu lernen, muss er in den Grumhel-Wald gehen, doch der ist etwas weit entfernt. Deswegen werden wir mit dem auskommen müssen, was uns zur Verfügung steht...",
+				"elmaTalk3": "Mir ist neulich zu Ohren gekommen, dass es eine geheimnisvolle Gruppe, die sich die \"Korgonenrächer\" nennt, geschafft hat, zur Großen Dauerhitze vorzustoßen, indem sie den Tunnel unter dem Ast benützt haben. Er sollte da mal hinschauen und mich auf dem Laufenden halten, denn ich habe wirklich keine Lust, da selbst vorbeizusehen...",
 				"find": {
-					"name": "Se Renseigner",
-					"text": "Un groupe de cinq Korgons Vengeurs a été vu sortant du Tunnel. Ils se sont dirigés vers Fosselave."
+					"name": "Sich erkundigen",
+					"text": "Eine Gruppe von fünf Korgonenrächern wurde dabei beobachtet, wie sie den Tunnel verließen. Sie sind in Richtung Lavaloch aufgebrochen."
 				},
-				"elmaTalk4": "Qu'est-ce qu'il dit ?? Bien entendu que je sais qu'ils sont passés ici ! Ces saletés de Korgons m'ont volé ma Baguette de Bois-Maudit. Je ne sais pas ce qu'ils comptent en faire, mais il faut à tout prix que je la récupère au plus vite ! Qu'il s'occupe d'eux, ils se sont enfuis vers le Sud !",
+				"elmaTalk4": "Was sagt er da?? Selbstverständlich weiß ich, dass sie hier vorbeigekommen sind! Diese kleinen dreckigen Korgonen haben mir meinen Stab aus verfluchtem Holz geklaut. Ich weiß nicht was sie damit vorhaben, aber ich muss mir den Stab um jeden Preis so schnell wie möglich wiederholen! Er soll sich darum kümmern, sie sind in Richtung Süden geflohen!",
 				"fight1": {
 					"name": "Combattre les Korgons Vengeurs",
 					"begin": "Alors que vous vous approchez, les cinq Korgons vengeurs se séparent en deux groupes : deux s'enfuient et trois restent sur place pour combattre...",
 					"win": "Où a bien pu s'enfuir le reste du Groupe..."
 				},
 				"korven": {
-					"name": "Korgons Vengeurs",
-					"text": "Un habitant de l'Ile vous assure avoir aperçu les deux Korgons Vengeurs restants. Ils semblaient fuir à toute vitesse en direction de l'Ouest, et transportaient une étrange Baguette de bois..."
+					"name": "Korgonenrächer",
+					"text": "Ein Inselbewohner beteuert, die zwei übrig gebliebenen Korgonenrächer gesehen zu haben. Sie schienen in einem Affentempo gen Westen zu flüchten und trugen einen seltsamen Holzstab bei sich..."
 				},
 				"fight2": {
 					"name": "Combattre les Korgons Vengeurs",
@@ -6664,26 +6664,26 @@
 					"win": "Vous avez vaincu les Korgons-Vengeurs !!!"
 				},
 				"wand": {
-					"name": "Ramasser la Baguette Magique",
-					"text": "Cette étrange Baguette semble resceller des pouvoirs qui dépassent le commun des mortels... Il vaudrait mieux la ramener au plus vite à son propriétaire avant qu'elle ne fasse plus de victimes !"
+					"name": "Zauberstab aufheben",
+					"text": "Diesem seltsamen Stab scheinen Kräfte innezuwohnen, die die jedes Normalsterblichen weit übertreffen... Es wäre besser, ihn so schnell wie möglich seinem Besitzer zurückzubringen, bevor er noch mehr Schaden anrichtet."
 				},
-				"end": "Ah ! Ma Baguette ! Il a bien travaillé ! Saleté de Korgons ! S'il a des problèmes d'effets secondaires, qu'il vienne donc me voir plus tard..."
+				"end": "Ah! Mein Zauberstab! Das hat er gut gemacht! Dreckige Korgonen! Wenn er ein paar Nebenwirkungen spüren sollte, dann möge er mich später wieder besuchen..."
 			},
 			"elmaair": {
-				"name": "Leçon 4 - l'Air",
-				"begin": "Quand quelque chose disparaît, l'Air prend sa place. Avec cet élément, tout est une question de densité !",
-				"elmaTalk1": "L'élément Air est plutôt mal connu à Dinoville, car la proximité du Grand Tout-Chaud et des Iles Atlantéinées favorise l'étude des éléments Feu et Eau. Il a fallu que j'aille jusqu'à Caushemesh où ils l'ont parfaitement maîtrisé pour pouvoir compléter mes études sur le sujet...",
-				"elmaTalk2": "Mais plutôt que de lui demander d'aller si loin, ce qu'il serait certainement incapable de faire, je préfère lui demander un petit service... qu'il aille donc me ramener ces parchemins qui ont été trouvés dans les récents travaux d'aménagement de Dinoplaza, j'aimerais les étudier de façon plus précise...",
+				"name": "Lektion 4 - Die Luft",
+				"begin": "Sobald etwas verschwindet, nimmt die Luft seinen Platz ein. Bei diesem Element ist alles eine Frage der Dichte!",
+				"elmaTalk1": "Das Luftelement ist ein eher unbekanntes Element in Dinoville. Die Nähe der Großen Dauerhitze und der Atlantinischen Inseln begünstigt das Studium der Elemente Feuer und Wasser. Um meine Studien beenden zu können, musste ich deshalb bis zum Caushemesh gehen. Dort haben sie den Umgang mit dem Luftelement perfektioniert...",
+				"elmaTalk2": "Anstatt ihn jedoch zu bitten so weit zu reisen, wozu er sicherlich ohnehin nicht in der Lage wäre, ziehe ich es vor, ihn um einen Gefallen zu bitten... Er möge mir doch bitte diese Pergamentrollen bringen, die vor kurzem bei Bauarbeiten in Dinoplaza gefunden wurden. Ich würde sie gerne etwas eingehender studieren...",
 				"scrolls": {
-					"name": "Récupérer les Parchemins",
-					"text": "On vous explique que ces parchemins ont été trouvés lors de récentes fouilles, mais seul un maître serait capable de les décrypter..."
+					"name": "Pergamentrollen besorgen",
+					"text": "Man erklärt dir, dass diese Pergamentrollen vor kurzem bei Ausgrabungen gefunden wurden. Nur ein Meister sei in der Lage sie zu entziffern..."
 				},
 				"fight1": {
 					"name": "Donner les Parchemins",
 					"begin": "Alors que vous alliez apporter les parchemins chez le Maître Elémentaire, vous tombez dans une embuscade !",
 					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
 				},
-				"elmaTalk3": "Quoi ?!? Il s'est fait voler ce que je lui avais demandé de ramener ?!? Quelle incompétence !! Il ne sait même pas à quel point ces parchemins sont précieux ! Qu'il me les rapporte au plus vite ! Les voleurs n'ont pas pu aller bien loin...",
+				"elmaTalk3": "Wie bitte?!? Er hat sich das, was ich ihn beauftragt hatte zu holen, stehlen lassen?!? Wie inkompetent!! Er weiß nicht einmal wie wertvoll diese Pergamentrollen sind! Er soll sie mir so schnell wie möglich wiederbringen! Die Diebe können nicht weit sein...",
 				"fight2": {
 					"name": "Voleurs de Parchemins",
 					"begin": "Vous trouvez un des complices des voleurs des Parchemins...",
@@ -6694,30 +6694,30 @@
 					"begin": "Vous trouvez le cerveau des voleurs des Parchemins...",
 					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
 				},
-				"elmaTalk4": "Qu'il me laisse quelques instants pour étudier ces parchemins...",
-				"elmaTalk5": "........ Bien, j'ai terminé. C'est une incroyable découverte : ces documents parlent de l'Ile du Dragon. D'après les légendes de plusieurs pays, ce serait une île munie de grandes ailes et qui serait capable de se déplacer !",
-				"elmaTalk6": "Si ces parchemins sont authentiques, cela voudrait dire que l'Ile du Dragon existerait vraiment... Mais c'est étrange, les explications sur la façon d'y accéder s'arrêtent brusquement, comme s'il manquait une page...",
-				"elmaTalk7": "Nous n'en saurons sans doûte pas plus tant que de nouvelles preuves n'auront pas été découvertes.... C'est bien dommage, j'aurais beaucoup aimé explorer cette nouvelle île !",
-				"elmaTalk8": "Mais revenons à notre leçon sur l'élement Air.... Nous perdons du temps, avec toutes ces histoires ! Qu'il me ramène donc 2 Energies d'Air au plus vite !",
+				"elmaTalk4": "Er möge mir ein paar Augenblicke gewähren, um diese Pergamente hier näher zu untersuchen...",
+				"elmaTalk5": "........gut, ich bin fertig. Das ist eine unglaubliche Entdeckung: Diese Dokumente sprechen von einer Dracheninsel. Den Legenden mehrerer Länder zufolge, handelt es sich um eine Insel mit riesigen Flügeln, die imstande sei, sich fliegend fortzubewegen!",
+				"elmaTalk6": "Wenn diese Pergamente echt sind, dann würde das bedeuten, dass die Dracheninsel wirklich existiert... Eins ist jedoch seltsam... Die Erklärungen, die Aufschluss darüber geben, wie man diese Insel erreichen kann, brechen schlagartig ab, ganz so, als ob eine Seite fehlen würde...",
+				"elmaTalk7": "Wir werden bestimmt nicht mehr darüber herausfinden, solange wir keine neuen Beweise haben... Das ist wirklich schade. Ich hätte nur allzu gerne diese neue Insel erkundet!",
+				"elmaTalk8": "Doch zurück zu unserer Lektion über das Luftelement... Wir verlieren Zeit mit diesen ganzen Geschichten! Er soll mir so schnell wie möglich 2 Luftenergien bringen!",
 				"giveAirEnergy1": "Donner 2 énergie air",
-				"elmaTalk9": "Quoi ? C'est tout ? Je lui avais pourtant bien dit d'aller me chercher 5 Energies d'Air ! Aller, encore trois !!",
+				"elmaTalk9": "Was? Das ist alles? Ich hatte ihm doch gesagt, dass er mir 5 Luftenergien bringen möge! Jetzt aber dalli, noch 3 weitere!!",
 				"giveAirEnergy2": "Donner 3 énergie air et Valider la Mission",
-				"end": "Bien bien bien, il y arrive quand il veut, mais c'est dommage qu'il faille tout le temps répéter !"
+				"end": "Fein, fein, er schafft es schon, wenn er Lust hat. Es ist nur schade, dass man ständig alles wiederholen muss!"
 			},
 			"elmawater": {
-				"name": "Leçon 5 - l'Eau",
-				"begin": "Notre dernière Leçon va s'appliquer à l'élément Eau...",
-				"elmaTalk1": "Je garde toujours l'élément Eau pour la fin... En fait, je ne l'aime pas du tout : c'est froid et mouillé ! C'est pour cette raison d'ailleurs que je me suis installé au Grand-Tout-Chaud...",
-				"elmaTalk2": "Bien que je maîtrise parfaitement l'élément Eau, je n'ai donc aucune envie de le lui enseigner. Qu'il aille donc voir Bao de ma part pour faire son apprentissage !",
-				"baoTalk1": "Mmmm.... voilà donc l'éleve dont le Maître Elémentaire m'a parlé ? Tu tombes plutôt bien, j'ai récemment eu quelques problèmes de fuites avec le Portail dont j'ai la garde, et des monstres qui ne devraient pas se trouver dans ce monde se sont dispersés dans les Iles... Pourrais-tu faire le ménage ?",
+				"name": "Lektion 5 - Das Wasser",
+				"begin": "Unsere letzte Lektion dreht sich um das Wasserelement...",
+				"elmaTalk1": "Ich hebe mir das Wasserelement immer bis zum Schluss auf... Ich mag es nämlich überhaupt nicht: Es ist kalt und nass! Aus diesem Grund bin ich übrigens auch zur Großen Dauerhitze gezogen...",
+				"elmaTalk2": "Obwohl ich das Wasserelement ausgezeichnet beherrsche, habe ich gar keine Lust, es ihm beizubringen. Er möge doch in meinem Auftrag Bao aufsuchen, um bei ihm in die Lehre zu gehen!",
+				"baoTalk1": "Mhhmm... Hier ist also der Schüler, von dem der Meister der Elemente gesprochen hatte. Du kommst gerade richtig. Ich hatte neulich ein paar Probleme mit einem leckenden Tor, das ich bewache. Monster, die nicht in diese Welt gehören, sind durchgesickert und habe sich auf den Inseln verteilt... Könntest du da mal ein bisschen aufräumen?",
 				"killpirao2": "Pirhan-os",
-				"baoTalk2": "Merci pour ton aide, je peux difficilement me déplacer quand le Portail est faible, et il vaut mieux de toute façon que je reste ici au cas où une créature bien plus puissante essaierait de venir dans ce monde...",
-				"baoTalk3": "Mais j'en ai peut-être déjà trop dit... Mmmmm... Si nous parlions plutôt de l'élément Eau ?",
-				"baoTalk4": "L'Eau est particulièrement présente dans les Iles Atlantéeinées, et c'est un élément trés puissant contre la Foudre. Savais-tu d'ailleurs qu'au delà de la Forêt de Grumhel s'étendent les Steppes Magnétiques où la Foudre est l'élément principal ?",
-				"baoTalk5": "Mmm.... L'Eau possède bien des pouvoirs. L'un des plus recherché permet d'immobiliser presque totalement un adversaire. On ne peut apprendre cette compétence de façon normale, mais peut-être un jour un de tes Dinoz pourra la maîtriser ?",
-				"baoTalk6": "Mmm.... C'est à peu près tout ce que j'avais à te dire sur l'Eau. Je vais faire savoir au Maître Elémentaire que tu as fini ta formation...",
-				"elmaTalk3": "Alors, comment va ce vieux Bao ? Je n'ai eu que peu d'occasions de le voir depuis qu'il a été assigné à la garde du Portail par Mandragore... Mais bon, apparemment, la formation est terminée...",
-				"end": "La dernière leçon se termine, qu'il vienne donc me parler pour sa récompense finale..."
+				"baoTalk2": "Danke für dein Hilfe. Ich kann mich nur schlecht fortbewegen, wenn das Tor schwach bewacht ist. Es ist glaube ich besser, dass ich hier bleibe, falls eine weitaus stärkere Kreatur versuchen sollte, in diese Welt zu dringen...",
+				"baoTalk3": "Aber ich habe vielleicht schon zuviel verraten... Und wenn wir stattdessen vom Wasserelement sprechen würden?",
+				"baoTalk4": "Das Wasser kommt bei den Atlantinischen Insel sehr häufig vor. Es ist ein sehr mächtiges Element, um sich gegen den Blitz zu wappnen. Wusstest du übrigens, dass sich jenseits des Grumhel-Waldes die Magnetischen Steppen ausdehnen, in denen wiederum der Blitz das Hauptelement ist?",
+				"baoTalk5": "Mhmm... Das Wasser besitzt zahlreiche Kräfte. Eine der gefragtesten ist die Fähigkeit, sich eines Kämpfers zu bemächtigen und ihn gegen seine Gruppe vorgehen zu lassen. Diese Fähigkeit kann man nicht auf gewöhnliche Art erlernen. Aber wer weiß, vielleicht wird einer deiner Dinoz eines Tages imstande sein, sie zu beherrschen?",
+				"baoTalk6": "Mhhmm... Das ist so ziemlich alles, was ich dir zum Wasser sagen konnte. Ich werde dem Meister der Elemente sagen, dass du deine Lehre erfolgreich abgeschlossen hast...",
+				"elmaTalk3": "Na, wie geht es dem alten Bao? Ich hatte nicht allzu viele Gelegenheiten ihn zu sehen, seitdem er die Bewachung des Mandragore-Tores übernommen hat... Nun gut, sieht so aus, als ob deine Ausbildung zu Ende sei...",
+				"end": "Die letzte Lektion ist zu Ende. Er soll mich doch bitte aufsuchen und ansprechen. Ich möchte ihm noch etwas auf den Weg mitgeben..."
 			}
 		},
 		"requestOffice": {
