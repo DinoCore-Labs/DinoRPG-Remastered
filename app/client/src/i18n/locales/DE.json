@@ -6154,108 +6154,108 @@
 		},
 		"forestGuardian": {
 			"unmute": {
-				"name": "Le Gardien de la Forêt",
+				"name": "Der Waldwächter",
 				"begin": "Le parchemin qui vous est tombé dessus comporte ce message :&&« Trouvez 1 mesure d'eau filante, puis 1 mesure d'eau croupie, puis 1 mesure d'eau pure et enfin 1 mesure d'eau Bouillonnante. »&&À peine avez-vous fini de lire ce message qu'une petite gourde vide tombe à son tour du feuillage sur votre tête ! Poc !",
-				"end": "Le vieil arbre se penche vers vous dans un bruissement... Il secoue alors lentement son feuillage, faisant tomber quelques beaux fruits à vos pieds.",
+				"end": "Der alte Baum senkt sich raschelnd in deine Richtung...Er schüttelt langsam sein Laubwerk und lässt ein paar schöne Früchte vor deine Füße fallen.",
 				"juminWater": {
-					"name": "Eau du Fleuve Jumin",
-					"description": "Vous remplissez la gourde du vieil arbre avec un peu d'eau du Fleuve Jumin. Voilà pour l'eau filante !"
+					"name": "Wasser aus dem Jumin-Fluss",
+					"description": "Du füllst die Feldflasche des alten Baumes mit ein wenig Wasser aus dem Jumin-Fluss auf. Somit hättest du schonmal das fließende Wasser!"
 				},
 				"swampWater": {
-					"name": "Eau trouble",
-					"description": "Vous ajoutez dans la gourde du vieil arbre un peu d'eau du Marais Collant. Elle sent vraiment mauvais..."
+					"name": "Trübes Wasser",
+					"description": "Du gibst etwas Wasser aus dem Klebrigen Sumpf in die Feldflasche des alten Baumes. Es riecht wirklich eklig..."
 				},
 				"pureWater": {
-					"name": "Eau rafraîchissante",
-					"description": "Vous ajoutez dans la gourde du vieil arbre de l'eau claire de la Fontaine et vous en profitez pour vous y rafraîchir."
+					"name": "Erfrischendes Wasser",
+					"description": "Du befüllst die Feldflasche des alten Baumes mit ein wenig klarem Brunnenwasser. Gleichzeitig nutzt du die Gelegenheit, um dich ein wenig zu erfrischen."
 				},
 				"boilingWater": {
-					"name": "Eau bouillonnante",
-					"description": "Vous complétez le contenu de la gourde avec un peu de l'eau bouillonnante qui inonde les Gorges. C'est chaud !"
+					"name": "Kochendes Wasser",
+					"description": "Du vervollständigst den Inhalt der Feldflasche mit ein wenig kochendem Wasser aus den Schluchten. Es ist heiß!"
 				},
 				"pourGourd": {
-					"name": "Verser la gourde sur les racines",
-					"description": "Les feuillages du vieil arbre s'agitent brusquement dans tous les sens et une lumière apaisante emplit la jungle tout autour de vous..."
+					"name": "Den Inhalt der Feldflasche auf die Wurzeln schütten.",
+					"description": "Die Blätter des alten Baumes schütteln sich urplötzlich in alle Richtungen und ein beruhigendes Licht breitet sich um dich herum im Dschungel aus..."
 				}
 			},
 			"orchid": {
-				"name": "La main verte",
+				"name": "Die grüne Hand",
 				"begin": "Un parchemin pendouille à une branche. Vous pouvez y lire :&&« Partez arroser l'Orchidée Quidée plantée à l'Aurée de la Jungle ».&&Quelque chose dans les feuillages vous jette alors une gourde vide. Poc !",
-				"end": "Vous déposez la gourde vide au pied de l'arbre. Un gros fruit se décroche des branches supérieures et tombe à côté de vous avec un bruit mat.",
+				"end": "Du stellst die leere Feldflasche am Fuße des Baumes ab. Eine große Frucht löst sich daraufhin aus den oberen Ästen und schlägt neben dir mit einem dumpfen Geräusch auf.",
 				"takeWater": {
-					"name": "Prendre de l'eau",
-					"description": "Vous remplissez la gourde d'eau du Fleuve Jumin."
+					"name": "Wasser schöpfen.",
+					"description": "Du füllst die Feldflasche mit Wasser aus dem Jumin-Fluss auf."
 				},
 				"waterOrchid": {
-					"name": "Arroser l'Orchidée",
+					"name": "Die Orchidee gießen.",
 					"description": "Vous versez tout le contenu de la gourde sur une magnifique fleur qui doit être l'Orchidée Quidée. Aussitôt, celle-ci s'illumine de mille feux et de jolies gouttelettes de rosée perlent sur ses feuilles gracieuses."
 				},
 				"talkingOrchid": {
-					"name": "Orchidée Quidée parlante",
-					"text": "Quoi ?! Qu'est-ce que tu r'gardes comme ça ? T'as jamais vu une Orchidée pousser ?! T'as rien à faire ailleurs ? Allez du vent, laisse-moi, tu m'fais de l'ombre !!"
+					"name": "Sprechende Orchidee Quide",
+					"text": "Was?! Was schaust du mich so an? Hast du noch nie eine Orchidee wachsen sehen?! Hast nicht was anderes zu tun? Los hau ab, lass mich in Ruhe, und gehe mir aus der Sonne!!"
 				}
 			},
 			"licens": {
-				"name": "Permis de couper",
+				"name": "Erlaubnis zum Schneiden",
 				"begin": "Un parchemin, que vous n'aviez pas remarqué jusque-là, est ficelé à une racine. Vous pouvez y lire :&&« Les Korgons et les Roncivores du Sud dépassent de loin les quotas de coupe de bois que j'ai autorisés dans la Jungle de Grumhel. Allez réguler leur travail. »",
-				"end": "Quelques fruits tombent de l'arbre autour de vous...",
-				"kill": "Roncivores ou Korgons"
+				"end": "Ein paar Früchte fallen vom Baum nebenan...",
+				"kill": "Brombeerstrauchfresser oder Korgone"
 			},
 			"king": {
-				"name": "Le roi de la Jungle",
+				"name": "Der König des Dschungels",
 				"begin": "Un message est inscrit sur un bout de tissu accroché à une branche :&&« Nous entretenons depuis des années une légende parlant d'un Roi de la Jungle pour éloigner les éventuels touristes. Rendez-vous aux Collines Hantées pour entretenir ce mythe... »",
-				"end": "Un fruit tombe à côté de vous. Tandis que vous vous penchez pour le ramasser, une grosse bourse pleine d'or tombée de nulle part s'écrase droit sur votre tête ! SCHLING !",
+				"end": "Eine Frucht ist neben dir auf den Boden gefallen. Als du dich bückst um sie aufzuheben, fällt dir wie aus dem Nichts ein großer Beutel voller Goldmünzen auf den Kopf! AUTSCH!",
 				"cry": {
-					"name": "Pousser le cri du Roi de la Jungle",
-					"description": "Vous poussez un cri particulièrement ridicule, qui n'effraierait probablement même pas un Korgon... Il va falloir trouver mieux !"
+					"name": "Den Schrei des Dschungelkönigs nachmachen.",
+					"description": "Du stößt einen extrem lächerlichen Schrei aus, der wahrscheinlich nicht mal einen Korgonen erschrecken würde... Du musst dir was besseres einfallen lassen!"
 				},
 				"talkingOrchid": {
-					"name": "Orchidée Quidée parlante",
-					"text": "Encore là l'empaffé de la jungle ?! Qu'est-ce qu'il a l'autre à m'regarder comme ça ?"
+					"name": "Sprechende Orchidee Quide",
+					"text": "Schon wieder dieser Trottel aus dem Dschungel?! Was schaut der mich schon wieder so an?"
 				},
 				"pickOrchid": {
-					"name": "Cueillir l'Orchidée",
-					"description": "Sans ménagement, vous arrachez l'orchidée et vous l'emmenez avec vous. Celle-ci crie, vous insulte copieusement et se débat autant qu'elle peut..."
+					"name": "Die Orchidee pflücken.",
+					"description": "Schonungslos reißt du die Orchidee aus und nimmst sie mit dir. Sie schreit, überhäuft dich mit Beschimpfungen und ringt mit dir so gut es geht..."
 				},
 				"plantOrchid": {
-					"name": "Planter l'Orchidée",
+					"name": "Die Orchidee einpflanzen.",
 					"description": "Vous replantez d'un coup sec l'Orchidée Quidée qui ne manque pas de vous hurler dessus. Tandis que vous vous éloignez, vous pouvez encore l'entendre crier des atrocités à votre égard... Voilà qui fera bien l'affaire pour effrayer les touristes !"
 				}
 			},
 			"wishes": {
-				"name": "Faites vos voeux",
+				"name": "Wünsch dir was",
 				"begin": "Vous pouvez lire, gravé sur une branche :&&« On raconte que les Chutes au sud auraient des propriétés magiques... Partez jeter une pièce dans le gouffre des Chutes Mutantes pour faire le voeu de réduire la population Korgon et Roncivore dans la jungle. »&&Une pièce de cuivre roule alors le long d'une branche et vient buter contre votre pied.",
-				"end": "Quelques fruits tombent de l'arbre autour de vous...",
+				"end": "Ein paar Früchte fallen vom Baum nebenan...",
 				"throwCoin": {
-					"name": "Jeter une pièce",
-					"description": "Vous jetez une pièce au coeur des chutes et vous attendez quelques minutes... Évidemment rien ne se produit et vous décidez d'aller exaucer le voeu de réduire la population des monstres par vous-même."
+					"name": "Eine Münze hineinwerfen.",
+					"description": "Du wirfst eine Münze mitten in die Sturzfluten und wartest ein paar Minuten...Offensichtlich tut sich nichts, worauf du beschließt, den Wunsch, die Monsterpopulationen zu verringen, selbst zu erfüllen."
 				},
-				"kill": "Roncivores ou Korgons"
+				"kill": "Brombeerstrauchfresser oder Korgone"
 			},
 			"newplt": {
-				"name": "Un cric pour la forêt",
+				"name": "Eine Hebebühne für den Wald",
 				"begin": "Une longue bande de tissu est enroulée autour du vieil arbre :&&« Nos efforts pour développer les forêts autour du Grand Tout-Chaud ont récemment été compromis par un important éboulement près des Ruines Ashpouk. Prenez ce cric pour vous aider à dégager les plantes des amas rocheux. »&&Aussitôt, un lourd cric en fer s'écrase juste à côté de vous.",
 				"end": "Deux gros fruits se décrochent et tombent dans un buisson près de vous...",
 				"volunteer": {
-					"name": "Bénévole « Paix Verte »",
-					"text": "Bonjour ! Toi aussi tu viens pour aider à déblayer toute cette roche ? Pour le moment, j'ai un gros problème sur les bras... Des monstres en tous genres viennent régulièrement m'empêcher de travailler... Tu peux faire quelque chose ?",
-					"text2": "Il ne faut plus perdre une seconde, continuons !",
+					"name": "Freiwilliger des 'Grünen Friedens'",
+					"text": "Guten Tag! Kommst du auch, um zu helfen, diesen Felsen aus dem Weg zu räumen? Momentan habe ich ein großes Problem an der Backe... Monster aller Art kommen regelmäßig und hindern mich am Arbeiten... Kannst du da was machen?",
+					"text2": "Du darfst keine Sekunde mehr verlieren, auf geht`s, weiter!",
 					"text3": "Je vais rester ici pour arroser les plantes survivantes. Va faire un rapport pour moi auprès du Gardien de la Forêt !"
 				},
 				"killAny": "Monstres en tous genres",
 				"liftRocks": {
-					"name": "Soulever les rochers",
-					"description": "Vous installez le cric puis commencez à soulever et pousser les rochers tombés sur la forêt... Mais tandis que vous pensiez être enfin au calme, un grognement inquiétant se fait entendre derrière vous...",
-					"description2": "L'opération vous occupe encore plusieurs heures, même avec le cric, mais vous parvenez tout de même à dégager de nombreux arbres et plantes ensevelies sous les rochers."
+					"name": "Die Felsen hochheben",
+					"description": "Du bringst die Hebebühne an und beginnst damit, die auf den Wald gefallenen Felsen hochzuheben und wegzudrücken... Doch während du denkst, endlich in Ruhe arbeiten zu können, hörst du hinter dir ein beunruhigendes Fauchen...",
+					"description2": "Die ganze Sache hält dich trotz Hebebühne noch mehrere Stunden auf Trab. Aber dennoch gelingt es dir, zahlreiche unter dem Geröll begrabene Bäume und Pflanzen freizulegen"
 				}
 			},
 			"gshop": {
-				"name": "Monnaie de singe",
+				"name": "Affengeld",
 				"begin": "Un écriteau de bois et un petit seau en fer blanc sont pendus à une branche :&&« Déposez de l'or dans le seau pour votre ration quotidienne. »",
-				"end": "Le texte de l'écriteau en bois a changé ! Il est écrit : « Conservez cette branche fleurie en gage de notre gratitude. »",
+				"end": "Der Text auf dem hölzernen Hinweisschild hat sich geändert! Dort steht nun: \"Bewahre diesen blühenden Ast als Zeichen unserer Dankbarkeit auf.\"",
 				"examineBucket": {
-					"name": "Examiner le seau",
-					"description": "Vous trouvez une petite branche fleurie dans le seau..."
+					"name": "Den Eimer untersuchen.",
+					"description": "Du findest einen kleinen blühenden Ast im Eimer......"
 				}
 			}
 		},
