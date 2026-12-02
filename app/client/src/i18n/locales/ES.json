@@ -7046,28 +7046,28 @@
 		},
 		"michel": {
 			"move": {
-				"name": "Découvert bucolique",
-				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parcourir les vertes contrées de notre monde, tiens-toi prêt... Essaie d'aller à l'université et parle moi là-bas !",
-				"end": "LeGuide Michel semble satisfait, il te donne une potion d'irma en cadeau, tu pourras te déplacer une fois de plus !",
+				"name": "Descubrimiento bucólico",
+				"begin": "Bienvenido a Dinoland, voy a enseñarte a recorrer los vastos territorios de Dinoland, ¿listo?... Bien, ¡intenta llegar a la Universidad y háblame desde allí!",
+				"end": "El Guía Michel parece satisfecho, te da una Poción de la Bruja Lola como regalo, ¡con ella podrás desplazarte una vez más!",
 				"guideMichel": {
-					"text": "Bravo, tu as réussi à venir jusqu'ici, il ne te reste plus qu'à valider la mission en revenant me voir à Dinoville"
+					"text": "Bravo, ahora que llegaste aquí, solo te queda validar la misión volviendo a verme en Dinovilla."
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
-					"text": "Bien joué ! On peut passer à la suite."
+					"name": "Doña Seyche",
+					"text": "¡Perfecto! Pasemos a lo siguiente."
 				}
 			},
 			"atk": {
-				"name": "Bataille dangeureuse",
-				"begin": "Tu as du combattre précédemment pour atteindre l'Université, maintenant, tu vas déclencher un combat ici-même !",
-				"kill": "Monstres sauvages",
-				"end": "Bravo, tu as battu des monstres à toi seul ! Tu feras de nombreuses rencontres lors de tes aventures, plus tu combattras, plus tu deviendras fort !"
+				"name": "Batalla peligrosa",
+				"begin": "Has debido combatir anteriormente para llegar a la Universidad, ahora, ¡vas a iniciar el combate aquí mismo!",
+				"kill": "Monstruos salvajes",
+				"end": "Bravo, has vencido al monstruo, ¡tu Dinoz comienza a mostrar su alma de guerrero! Encontrarás muchos personajes y aventuras en tu camino, ¡mientras más combates realices, más fuerte será tu Dinoz!"
 			},
 			"boutik": {
-				"name": "Prenons de l'altitude",
-				"begin": "Tu vas maintenant acheter une potion d'ange à la boutique volante, elle sert à ressuciter ton dinoz s'il vient à succomber aux blessures infligés par les monstres !\nPour ce faire, il faut que tu cliques sur le bouton \"Boutique\" en haut à gauche de l'interface, tu pourras ensuite me donner l'objet que tu auras acheté !",
+				"name": "Salvar a tu Dinoz",
+				"begin": "En algún momento tendrás que salvar a tu Dinoz de morir después de una batalla, para eso necesitarás una Poción de Ángel en la tienda voladora, Para obtener una, haz clic en el botón \"Tienda\" arriba a la derecha de la pantalla, y despúes me mostrarás el objeto que compraste.",
 				"angel": "Poción de Ángel",
-				"end": "Félicitations ! Tu as su te servir correctement de la boutique, elle est accessible à n'importe quel endroit du jeu, n'hésite pas à l'utiliser en cas de besoin !"
+				"end": "¡Felicitaciones! ya sabes utilizar la tienda, será accesible desde cualquier parte del juego, ¡no dudes en acudir a ella cuando lo necesites!"
 			}
 		}
 	},
