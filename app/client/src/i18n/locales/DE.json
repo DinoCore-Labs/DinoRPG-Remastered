@@ -5436,16 +5436,16 @@
 		"validate": "Valider la mission",
 		"papy": {
 			"fish": {
-				"name": "Du poisson frais",
-				"begin": "Madame Seyche, habitante de Dinoville, recherche du poisson frais pour organiser un dîner avec ses amis. Peux-tu aller lui chercher du poisson chez le Marchand au Port de Prêche au sud ? Il a été prévenu et il t'attend.",
-				"end": "Madame Seyche est très contente de toi, voilà ta récompense !",
+				"name": "Frischer Fisch",
+				"begin": "Madame Seyche, eine Einwohnerin von Dinoville, braucht frischen Fisch, weil sie mit ihren Freunden ein Abendessen machen will. Kannst du für sie etwas Fisch beim Händler vom Predigerhafen im Süden holen? Er wurde schon benachrichtigt und wartet schon auf dich.",
+				"end": "Madame Seyche ist dir sehr dankbar. Hier ist deine Belohnung!",
 				"fishMerchant": {
-					"name": "Marchand de Poisson",
-					"text": "Salut mon ptit, tu viens chercher du poisson c'est ça ? Tiens, prends-le et apporte-le à Dinoville au plus vite."
+					"name": "Fischhändler",
+					"text": "Hallo mein Kleiner, du bist gekommen, um Fisch zu holen, stimmt's? Hier, bring ihn so schnell wie möglich nach Dinoville."
 				},
 				"madameSeyche": {
 					"name": "Madame Seyche",
-					"text": "Ooooohhhh merci mon petit, ce dîner va être très réussi grâce à toi ! Retourne vite voir Papy Joe pour obtenir ta récompense..."
+					"text": "Ooooohhhh, danke mein Kleiner! Dank dir wird das ein sehr gelungenes Abendessen! Kehre schnell zu Papy Joe zurück, um dir deine Belohnung abzuholen..."
 				},
 				"validation": {
 					"name": "Papy Joe",
@@ -5453,92 +5453,92 @@
 				}
 			},
 			"dog": {
-				"name": "Le chien perdu",
-				"begin": "La Vieille Ducraft a perdu son caniche alors qu'elle visitait son fils dans les Collines Escarpées, sauras-tu le retrouver ?",
-				"end": "Uhmm... Elle ne perd rien pour attendre cette vieille peau ! Enfin, voilà pour toi",
+				"name": "Der verlorene Hund",
+				"begin": "Die Alte Ducraft hat ihren Pudel verloren als sie ihren Sohn in den Steilen Hügeln besuchte. Kannst du ihn wiederfinden?",
+				"end": "Hhmm...Der alten Schachtel werde ich es schon noch heimzahlen! Hier nun also deine Belohung.",
 				"jacquelineDucraft": {
 					"name": "Jacqueline Ducraft",
-					"text": "Bonjour jeune homme ! Nioufniouf, mon petit amour de caniche, a disparu ! Je l'avais puni car il avait fait une bêtise...ohh... comme je regreettte ! Vite, retrouve-le s'il te plaît. Je suis certaine qu'il n'a pas pu grimper ces montagnes avec ses petites pattes, il doit donc être parti vers le Sud.",
-					"text2": "Mon NioufNiouf chéri !!! Pardonne-moi, ta moooman a été très méchante avec le gentil chienchien ! Merci jeune homme, retournez au plus vite chez ce vieux schnock pour obtenir votre récompense !"
+					"text": "Guten Tag junger Mann! Foufou, mein kleines Pudelherz ist verschwunden! Ich hatte ihn bestraft, denn er hatte eine Dummheit begangen...oohh, wie seeehr ich das bereue! Schnell, suche ihn bitte für mich. Ich bin mir sicher, dass er mit seinen kleinen Pfötchen nicht auf diese Berge gestiegen ist. Er wird wahrscheinlich in den Süden gegangen sein.",
+					"text2": "Mein geliebter Foufou!!! Verzeih mir, die Mama war sehr böse mit dem lieben Hündlein! Danke junger Mann. Kehre so schnell es geht zu diesem alten Knacker zurück, um dir deine Belohung abzuholen!"
 				},
 				"findNioufniouf": {
-					"name": "NioufNiouf",
-					"description": "Vous avez retrouvé NioufNiouf ! Ramenez-le vite à sa propriétaire !"
+					"name": "Foufou",
+					"description": "Du hast Foufou wiedergefunden! Bring ihn schnell seiner Besitzerin wieder zurück!"
 				}
 			},
 			"kilgou": {
-				"name": "Les Goupignons des Collines",
-				"begin": "De nombreux Loups et Goupignons sévissent dans les Collines Escarpées au nord de Dinoville, le chef d'un village voisin cherche quelqu'un pour en tuer quelques-uns et ainsi leur faire peur pour qu'ils se calment, sauras-tu te montrer suffisamment fort ?",
-				"end": "Bravo, grâce à toi les Collines ont retrouvé un certain calme, félicitations !",
-				"kill": "Loups et Goupignons"
+				"name": "Gupignons in den Hügeln",
+				"begin": "Zahlreiche Wölfe und Gupignons machen die Steilen Hügel im Norden von Dinoville unsicher. Der Dorfvorsteher eines benachbarten Dorfs sucht jemanden, der ein paar von ihnen umbringt und ihnen so etwas Angst einjagt, damit sie sich beruhigen. Bist du stark genug, um dich zu beweisen?",
+				"end": "Bravo! Dank dir ist in den Hügeln wieder etwas Ruhe eingekehrt. Herzlichen Glückwunsch!",
+				"kill": "Wölfe und Gupignons"
 			},
 			"kilwlf": {
-				"name": "La chasse aux loups",
-				"begin": "Récemment, les paysans ont beaucoup de problèmes avec des groupes de Loups qui attaquent leurs chèvres. Peux-tu faire un tour ici-et-là et en tuer quelques-uns histoire de les éloigner ?",
-				"end": "Bravo, c'est bien joué, avec ça ils ne devraient plus trop s'approcher des chèvres pendant quelque temps !",
+				"name": "Die Wolfsjagd",
+				"begin": "Die Bauern haben seit kurzem viele Probleme mit einer Gruppe von Wölfen, die ihre Ziegen angreifen. Könntest du mal hier, mal dort vorbeischauen, eine Runde drehen und ein paar umbringen? Es geht nur darum sie zu verscheuchen.",
+				"end": "Bravo, gut gemacht! Jetzt dürften sie sich einige Zeit lang nicht mehr den Ziegen nähern.",
 				"kill": "Loups"
 			},
 			"fflow": {
-				"name": "Le rosier en danger",
-				"begin": "Le rosier préféré de Madame Seyche est en sale état à cause de la canicule. Pourrais-tu aller chercher de l'Eau Pure à la Fontaine et lui en apporter ?",
-				"end": "Cette charmante Madame Seyche m'a félicité pour ton travail, tu as bien mérité ta récompense !",
+				"name": "Rosenstock in Gefahr",
+				"begin": "Der Lieblingsrosenstock von Madame Seyche ist aufgrund der brütenden Hitze in einem sehr schlechten Zustand. Könntest du für sie etwas Reines Wasser am Brunnen holen und es ihr bringen?",
+				"end": "Diese bezaubernde Madame Seyche hat mich für deine Arbeit gelobt. Du hast dir deine Belohnung wahrlich verdient!",
 				"pureWater": {
-					"name": "Eau Pure",
-					"description": "Vous obtenez de l'Eau Pure qui est particulièrement conseillée pour arroser les fleurs..."
+					"name": "Reines Wasser",
+					"description": "Du erhälst Reines Wasser, das insbesondere zum Blumengießen empfohlen wird..."
 				},
 				"madameSeyche": {
 					"name": "Madame Seyche",
-					"text": "Ooohhh merci mon petit, grâce à toi mon rosier va pouvoir retrouver de belles couleurs ! Retourne vite voir Papy Joe, il te donnera ta récompense..."
+					"text": "Ooohhh, danke mein Kleiner! Dank dir wird mein Rosenstock wieder in den prächtigsten Farben aufblühen! Kehre schnell zu Papy Joe zurück, er wird dir deine Belohnung geben..."
 				}
 			},
 			"kbook": {
-				"name": "Le livre de recettes",
-				"begin": "J'ai à nouveau reçu une demande de la ravissante Madame Seyche. Elle voudrait consulter un livre de recettes qui se trouve à l'Université, peux-tu aller lui chercher ?",
-				"end": "Bravo, grâce à toi Madame Seyche m'a remercié en m'envoyant un bout de Korgon grillé. Un vrai délice !",
+				"name": "Das Rezeptbuch",
+				"begin": "Ich habe wieder einen Auftrag von der verzückenden Madame Seyche erhalten. Sie würde gerne ein Rezeptbuch lesen, das sich in der Universität befindet. Kannst du ihr es holen?",
+				"end": "Bravo! Madame Seyche hat mir deinetwegen recht herzlich gedankt und mir ein gegrilltes Korgonenstück zukommen lassen. Das ist eine wahre Delikatesse!",
 				"recipeBook": {
-					"name": "Livre de recettes",
-					"description": "Vous obtenez \"100 Façons de cuire un Korgon\", écrit et illustré par Gorak le borgne"
+					"name": "Rezeptbuch",
+					"description": "Du erhälst \"100 Arten einen Korgonen zu kochen\", Text und Bilder von Gorak, dem Einäugigen."
 				},
 				"madameSeyche": {
 					"name": "Madame Seyche",
-					"text": "OOOooooooh merci mon petit ! Je vais pouvoir expérimenter différentes recettes de Korgons, n'hésite pas à venir y goûter un peu de temps en temps !"
+					"text": "Ooooh, danke mein Kleiner! Jetzt kann ich verschiedene Korgonenrezepte ausprobieren! Du bist herzlich eingeladen vorbeizukommen, um etwas zu probieren!"
 				}
 			},
 			"msg": {
-				"name": "Les Timbres",
-				"begin": "J'ai très envie d'écrire une lettre à une certaine personne qui me tient à coeur. Mais il se trouve que mes Timbres ont été volés par des Goupignons Chapardeurs qui se regroupent habituellement à la Fontaine de Jouvence. Si tu les tues, je te laisserai utiliser mes Timbres, ça te va ?",
-				"end": "Merci, génial, je vais pouvoir écrire ma lettre ! Tiens, tu as bien mérité tes timbres...",
-				"kill": "Goupignons Chapardeurs",
+				"name": "Die Briefmarken",
+				"begin": "Ich habe große Lust einer gewissen Person zu schreiben, die mir am Herzen liegt. Leider wurden die Briefmarken von ein paar diebischen Gupignon gestohlen, die sich für gewöhlich am Brunnen aufhalten. Wenn du sie umbringst, erlaube ich dir meine Briefmarken zu benutzen, sagt dir das zu?",
+				"end": "Danke, das ist fantastisch. Jetzt kann ich endlich meinen Brief schreiben! Hier, du hast deine Briefmarken zurecht verdient...",
+				"kill": "Diebische Gupignons",
 				"collectStamps": {
-					"name": "Ramasser les Timbres",
-					"description": "Bravo, vous récupérez les Timbres, ramenez-les vite à Papy Joe !"
+					"name": "Die Briefmarken aufsammeln",
+					"description": "Bravo, du hast die Briefmarken erhalten! Bring sie so schnell es geht zu Papy Joe!"
 				}
 			},
 			"lettre": {
-				"name": "La lettre confidentielle",
-				"begin": "Uhm... Cette fois-ci c'est pour moi, Papy Joe, que tu vas travailler... J'aurais besoin de toi pour que tu apporte d'URGENCE cette lettre à une certaine personne à Dinoville. Il faut faire très vite surtout !",
-				"end": "Uhm ! Ehm... Une réponse ?! Déjà ?!? GENIAL ! Elle accepte mon invitation à dîner. C'est dans la poche : malgré mon grand âge, la nuit va être chaude !",
+				"name": "Der vertrauliche Brief",
+				"begin": "Hhmm...Dieses Mal wirst du für mich, Papy Joe, arbeiten...Ich bräuchte dich, damit du für mich diesen Brief DRINGEND einer Person in Dinoville bringst. Du musst dich vor allem beeilen!",
+				"end": "Hmm! Ähm...Eine Antwort?! Jetzt schon?!? Das ist GENIAL! Sie hat meine Einladung zum Abendessen angenommen. Das wäre gebongt: Trotz meines hohen Alters wird das eine heiße Nacht werden!",
 				"madameSeyche": {
 					"name": "Madame Seyche",
-					"text": "Oohhhh mon petit, que m'apportes-tu cette fois ? Quoi ? Une lettre de papy ? .... ..... Apporte-lui vite cette réponse !"
+					"text": "Oohhhh mein Kleiner, was bringst du mir denn dieses Mal? Ein Brief von Papy?.... .... Bring ihm schnell diese Antwort!"
 				}
 			},
 			"kilglu": {
-				"name": "Un étrange monstre",
-				"begin": "Un étrange monstre est apparu ces derniers temps dans le Royaume de Dinoville. Il est assez coriace et peut suivant les cas faire beaucoup de dégâts lors d'un combat. Pourrais-tu en tuer un et me le ramener pour que je puisse l'étudier ?",
-				"end": "Merci, c'est un beau spécimen. Voilà pour ta récompense !",
+				"name": "Ein seltsames Monster",
+				"begin": "Ein seltsames Monster ist in letzter Zeit im Königreich von Dinoville aufgetaucht. Es ist ziemlich zäh und kann je nach Lage in einem Kampf großen Schaden anrichten. Könntest du eines umbringen und es mir dann bringen, damit ich ihn etwas näher untersuchen kann?",
+				"end": "Danke, das ist ein schönes Exemplar. Hier ist deine Belohnung!",
 				"kill": "Gluon"
 			},
 			"kilgnt": {
-				"name": "Les Géants",
-				"begin": "Je ne sais pas si tu t'en es aperçu, mais le Royaume de Dinoville est envahi par d'immenses Géants Verts qui ne semblent pas se nourrir que de légumes ! Peux-tu aller en exterminer une douzaine au plus vite ? Il s'agit d'un ordre du Roi, alors il faut faire vite !",
-				"end": "Ouf ! C'était juste ! Merci tu m'as bien aidé, je vais pouvoir parler de cet exploit au Roi demain pendant que nous jouerons au golf.",
+				"name": "Die Riesen",
+				"begin": "Ich weiß nicht, ob du es bemerkt hast, aber das Königreich von Dinoville ist von enormen Grünen Riesen bevölkert, die sich nicht von Gemüse zu ernähren scheinen! Könntest du so schnell wie möglich ein gutes Dutzend umbringen? Es handelt sich um einen Befehl des König, deshalb musst du dich beeilen!",
+				"end": "Uff! Das war knapp! Danke, du hast mir sehr geholfen. Ich werde dem König morgen von deiner Heldentat erzählen, wenn wir wieder Golf spielen.",
 				"kill": "Géants Verts"
 			},
 			"kilcoq": {
-				"name": "L'exploit du mois",
-				"begin": "Uhm... J'ai encore un Golf de prévu avec le Roi le mois prochain, et figure toi qu'il veut encore entendre parler de tes exploits... Que dirais-tu d'aller tuer quelques Coqdur rapidement ? Tu seras bien récompensé !",
-				"end": "Ah ! Super ! Je vais maintenant réfléchir à rajouter un peu d'épique pour relever tout cela ! Le Roi devrait être ravi !",
+				"name": "Heldentat des Monats",
+				"begin": "Hhmm...Ich habe noch eine Golfpartie mit dem König für nächsten Monat eingeplant und stell dir vor, er möchte, dass man ihm weiterhin von deinen Heldentaten erzählt...Was hältst du davon auf die Schnelle ein paar Hartschalen zu töten? Du wirst gut belohnt werden!",
+				"end": "Ah! Super! Ich werde jetzt mal etwas überlegen müssen und dem Ganzen etwas episches hinzufügen! Der König dürfte begeistert sein!",
 				"kill": "Coqs"
 			}
 		},
