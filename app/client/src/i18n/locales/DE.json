@@ -392,7 +392,11 @@
 				"leave": "Quitter le clan"
 			},
 			"stat": {
-				"last_login": "Dernière connexion le {date}."
+				"last_login": "Dernière connexion le {date}.",
+				"last_login_today": "Letzte Anmeldung: heute",
+				"last_login_one_day": "Letzte Anmeldung: vor einem Tag",
+				"last_login_days": "Letzte Anmeldung: vor {count} Tagen",
+				"last_login_never": "Letzte Anmeldung: unbekannt"
 			}
 		},
 		"ingredients": {
@@ -443,6 +447,7 @@
 		"disclaimer": {
 			"text": "Les Clans sont des groupes de joueurs qui combattent ensemble dans l'univers de Dinoland."
 		},
+		"cannot_create_info": "Um deinen eigenen Klan zu gründen, benötigst du mindestens 15 Ranglistenpunkte und {money} :gold:.",
 		"button": {
 			"create": "Créer un Clan"
 		},
@@ -996,6 +1001,27 @@
 				"dinozTooHighLevel": "Alle Dinoz deines Teams dürfen höchstens Stufe {maxLevel} haben.",
 				"notEnoughDiversity": "Dein Team muss aus mindestens {required} verschiedenen Rassen bestehen (derzeit {count}).",
 				"noTeamToDelete": "Du hast kein angemeldetes Team, das du löschen könntest."
+			}
+		},
+		"clan": {
+			"create": {
+				"alreadyInClan": "Du gehörst bereits einem Klan an.",
+				"hasPendingJoinRequest": "Du hast bereits eine offene Beitrittsanfrage. Du musst sie zurückziehen, bevor du einen Klan gründen kannst.",
+				"notEnoughPoints": "Du benötigst mindestens {required} Ranglistenpunkte, um einen Klan zu gründen (derzeit hast du {current}).",
+				"notEnoughMoney": "Du benötigst mindestens {required} :gold:, um einen Klan zu gründen (derzeit hast du {current}).",
+				"nameTaken": "Der Klanname „{name}“ wird bereits verwendet.",
+				"nameRequired": "Bitte gib einen Namen für deinen Klan ein.",
+				"nameTooShort": "Der Klanname muss mindestens {min} Zeichen lang sein.",
+				"nameTooLong": "Der Klanname darf höchstens {max} Zeichen lang sein.",
+				"nameInvalidCharacters": "Der Klanname darf nur Buchstaben, Zahlen, Leerzeichen, Bindestriche und Unterstriche enthalten.",
+				"descriptionTooLong": "Die Klanbeschreibung darf höchstens {max} Zeichen lang sein.",
+				"success": "Der Klan „{name}“ wurde erfolgreich gegründet!"
+			},
+			"join": {
+				"alreadyInClan": "Du gehörst bereits einem Klan an.",
+				"hasPendingRequest": "Du hast bereits eine offene Beitrittsanfrage bei einem Klan.",
+				"clanIsFull": "Dieser Klan hat die maximale Mitgliederzahl erreicht.",
+				"requestNotFound": "Diese Beitrittsanfrage existiert nicht mehr."
 			}
 		},
 		"basicError": "Ein Fehler ist aufgetreten",
