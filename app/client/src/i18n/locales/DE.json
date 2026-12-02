@@ -5795,130 +5795,130 @@
 		},
 		"baoBob": {
 			"kilpir": {
-				"name": "Le cadeau d'anniversaire",
-				"begin": "C'est bientôt l'anniversaire de la petite Sophie de l'Ile Waikiki. Son plat préféré est le Pirhanoz du Marais Collant. Peux-tu lui en apporter quelques-uns de ma part ?",
+				"name": "Das Geburtstagsgeschenk",
+				"begin": "Bald ist der Geburtstag der kleinen Sophie von der Waikiki-Insel. Ihr Lieblingsgericht ist der Piranhoz aus dem Klebrigen Sumpf. Kannst du ihr für mich welche bringen?",
 				"kill": "Piranhos",
 				"sophie": {
-					"name": "La petite Sophie",
-					"text": "Oh ! Merci ! C'est très gentil de m'avoir apporté ces délicieux Piranhoz pour mon anniversaire ! Fait des gros bisoux à Monsieur Bao de ma part !"
+					"name": "Die kleine Sophie",
+					"text": "Oh! Danke! Das ist sehr nett von dir, dass du mir diesen köstlichen Piranhoz zu meinem Geburtstag gebracht hast! Gib Herrn Bao einen dicken Kuss von mir!!"
 				},
-				"end": "J'aime bien faire des cadeaux... Tiens, voici ta récompense."
+				"end": "Ich mache gerne Geschenke...Hier, das ist deine Belohnung."
 			},
 			"troc": {
-				"name": "Le Troc des Iles Atlantéinées",
-				"begin": "Il y a un grand marché dans les Iles où on peut échanger ce que l'on veut. J'aimerais obtenir un porte-manteau contre cette banane, est-ce que tu peux t'en occuper ?",
+				"name": "Der Tausch der Atlantinischen Inseln",
+				"begin": "Es gibt einen großen Markt auf den Inseln, auf dem man alles tauschen kann was man will. Ich würde gerne diese Banane gegen einen Kleiderständer tauschen. Kannst du dich darum kümmern?",
 				"merchant": {
-					"name": "Un Marchand",
-					"text": "Cette banane a l'air délicieuse, je te l'échange contre ce cerf-volant !"
+					"name": "Ein Händler",
+					"text": "Diese Banane sieht köstlich aus. Ich tausche sie dir gegen diesen fliegenden Drachen!"
 				},
 				"lover": {
-					"name": "Un Amoureux",
-					"text": "Pfff... je pars a la Fontaine de Jouvence, et si tu veux je t'échange ce cerf-volant contre cette bague de fiancailles toute neuve... jamais servie..."
+					"name": "Ein Verliebter",
+					"text": "Pfff...Ich mache mich auf in Richtung Jungbrunnen. Wenn du willst, tausche ich dir diesen fliegenden Drachen gegen diesen ganz neuen Verlobungsring...der ist noch unbenutzt..."
 				},
 				"jeweler": {
-					"name": "Un Bijoutier",
-					"text": "Quoi ?!!??? Mais que vois-je ?!!?? Cette Bague fait partie d'une ancienne collection Royale ! Je vous l'échange contre ce que j'ai de plus cher au monde : ma villa sur l'Ile du Totem ! Tenez, voilà les clés, vous ne pouvez pas refuser !"
+					"name": "Ein Juwelier",
+					"text": "Was?!?? Ja was sehe ich denn da?!!? Dieser Ring ist Teil einer alten königlichen Sammlung! Ich tausche ihn dir gegen das, was mir am wertvollsten auf der Welt ist: Meine Villa auf der Totem-Insel! Hier sind die Schlüssel. Das können Sie nicht ablehnen!"
 				},
 				"tourist": {
-					"name": "Un Touriste Enlisé",
-					"text": "J'en ai RAZ LE BOL de ce Marais de M...... !!!!! Ca fait trois fois que notre Camping-Car s'enlise, quelle idée à la c... de venir passer des VACANCES DANS UN MARAIS !!! Quoi ? Une villa sur l'Ile du Totem ? Ok, sans problème, je l'échange contre mon camping-car !"
+					"name": "Ein steckengebliebener Tourist",
+					"text": "Ich habe die SCHNAUZE VOLL von diesem Sch... Sumpf!!!! Das ist jetzt schon das dritte Mal, dass unser Campingwagen stecken bleibt! Was für eine besch... Idee, URLAUB IN EINEM SUMPF zu machen!! Was? Eine Villa auf der Totem-Insel? Ok, kein Problem, ich tausch meinen Campingwagen gegen die Villa!"
 				},
 				"artist": {
-					"name": "Un Artiste Enthousiaste",
-					"text": "S.u.p.e.r. !! Je suis archi content ! Regarde ces visages ? C'est une composition art-ist-ique ! Quoi comment ça c'est nul ? Toi, tu ne comprends rien à l'Art avec un grand \"A\" ! D'ailleurs, mon oeuvre vaut bien un camping car, voilà, je confirme l'échange !"
+					"name": "Ein begeisterter Künstler",
+					"text": "Wun-der-bar!! Ich bin sehrrr zufrieden! Siehst du diese Gesichter? Das ist eine vir-tu-ose Komposition! Was soll denn das heißen: \"Das sieht ja nach nichts aus.\"? Du verstehst doch gar nichts von Kunst, von DER Kunst! Und überhaupt, mein Kunstwerk ist gut und gern einen Campingwagen wert. Voila, der Tausch ist gültig!"
 				},
 				"oldLady": {
 					"name": "Une Vieille Dame",
-					"text": "J'ai entendu que tu cherchais un porte-manteau ? Je te l'échange contre ce que tu veux... C'est quoi ça ? Des visages ? Ca ressemble a rien... mais bon, ça doit pas valoir grand chose, ce Monsieur Picassi est completement inconnu. Bon allez, prends ce porte-manteau en échange !"
+					"text": "Ich habe gehört, du suchst einen Kleiderständer? Ich tausche ihn dir gegen was immer du willst...Was ist denn das? Gesichter? Das sieht nach nichts aus...aber gut, das wird nicht viel wert sein, dieser Herr Picassi ist total unbekannt. Nun gut, nimm diesen Kleiderständer dafür!"
 				},
-				"end": "Tu as trouvé mon porte-manteau ? J'espère que ce petit voyage t'auras appris que les plus grandes richesses sont éphémères !"
+				"end": "Hast du meinen Kleiderständer auftreiben können? Ich hoffe, dass dir diese kleine Reise beigebracht hat, dass die größten Reichtümer vergänglich sind!"
 			},
 			"kilksk": {
-				"name": "La chasse à la Kazkadine",
-				"begin": "J'ai reçu un appel urgent du Dome Soulaflotte. Les Atalantes s'inquiètent d'un grand nombre de Kazkadines des Profondeurs qui ont enhavi les lieux. Pourrais-tu emmener ton Dinoz faire un petit peu de nettoyage ? Attention à ne pas te faire électrocuter.",
+				"name": "Kazkadinenjagd",
+				"begin": "Mich hat ein dringender Hilferuf vom Unterwasserdom erreicht. Die Atlantiner sind beunruhigt, da eine große Anzahl von Kazkadinen ihre Stätten heimgesucht haben. Könntest du mit deinem Dinoz hingehen und ein wenig aufräumen? Pass auf, dass du keinen tödlichen elektrischen Schlag abbekommst.",
 				"kill": "Kazkadine",
-				"end": "Bravo, c'était une mission branchée n'est-ce pas ?"
+				"end": "Bravo, das war doch eine lässige Mission, nicht wahr?"
 			},
 			"kilang": {
-				"name": "Les anguilloz au vinaigre",
-				"begin": "Connais-tu le plat traditionnel des Anguilloz au Vinaigre ? C'est vraiment délicieux ! Peux-tu te procurer des Anguilloz fraîches et du vinaigre, puis apporter le tout à mon ami au Port de Prêche ? C'est pour un cadeau !",
+				"name": "Aalos in Essig",
+				"begin": "Kennst du das traditionelle Gericht \"Aalos in Essig\"? Es ist wirklich köstlich! Könntest du frische Aalos und Essig besorgen und das Ganze dann meinem Freund im Predigerhafen bringen? Es ist für ein Geschenk!",
 				"kill": "Anguilloz",
 				"wineMerchant": {
-					"name": "Marchand de Vins",
-					"text": "Uhm ? Tu viens de la part de M. Bao ? Tu cherches du vinaigre ?? Tiens, j'ai ce vieux Chateau Forcebrut qui devrait être parfait pour la cuisine."
+					"name": "Weinhändler",
+					"text": "Hmm? Du sagst, dass Hr. Bao dich schickt? Und du brauchst Essig? Hier, ich habe hier diesen Chateau Forcebrut, der perfekt zum Kochen geeignet sein müsste."
 				},
 				"fisher": {
-					"name": "Pêcheur",
-					"text": "Tu cherches l'ami de M. Bao ? Il me semble qu'il était parti rendre visite à Madame Seyche a Dinoville."
+					"name": "Fischer",
+					"text": "Du suchst Herrn Baos Freund? Es scheint so, als ob er nach Dinoville gegangen sei, um Madame Seyche einen Besuch abzustatten."
 				},
 				"madameSeyche": {
 					"name": "Madame Seyche",
-					"text": "Ooooh le mignonn toupiti Dinoz !!! Quoi ? Vous cherchez l'ami de M. Bao ? Il est parti voir ce bon vieux Papy Joe, ils avaient des histoires d'hommes a discuter paraît-il !"
+					"text": "Ooohh, dieser kleine, putzige Dinoz!! Wie bitte? Du suchst Herrn Baos Freund? Er ist zum guten alten Papy Joe aufgebrochen. Es schien, als hätten sie sich ein paar Männergeschichten zu erzählen!"
 				},
 				"adamNature": {
-					"name": "Adam Nature",
-					"text": "Uhmmm ! Des anguilloz au vinaigre !! J'adoooore ! Désolé de ne pas avoir attendu au Port de Prêche, je vais prévenir ce cher Bob pour qu'il te récompense correctement !"
+					"name": "Adam Natur",
+					"text": "Hhmmm! Aalos in Essig!! Mein Lieblingsgericht! Es tut mir Leid, dass ich nicht im Predigerhafen auf dich gewartet habe. Ich werde dem lieben Bob Bescheid sagen, dass er dich anständig belohnen soll!"
 				},
-				"end": "Alors comme ça on se balade un peu partout pendant une Mission ? Adam m'as tout raconté, voilà pour toi."
+				"end": "Was soll denn das heißen, du wärst für diese Mission ein bisschen überall gewesen? Adam hat mir alles erzählt. Hier das ist für dich."
 			},
 			"bigpch": {
-				"name": "La Grande Chasse",
-				"begin": "Je suis un petit peu embêté. J'ai promis à l'Archisage du Dome Soulaflotte que j'exterminerai 150 monstres des Iles Atlantéinées en à peine dix jours, mais je me suis cassé le bras et je ne peux pas trop me déplacer. Peux-tu t'occuper d'en tuer une trentaine pour moi ? Pour le reste, je me débrouillerai !",
+				"name": "Die große Jagd",
+				"begin": "Ich bin ein kleines bisschen gelangweilt. Ich habe dem Altweisen vom Unterwasserdom versprochen, dass ich 150 Monster der Atlantinischen Inseln in weniger als 10 Tagen umbringen würde, aber ich habe mir den Arm gebrochen und kann mich deshalb nicht allzu gut bewegen. Kannst du für mich vielleicht so um die dreißig töten? Für die restlichen wird mir schon etwas einfallen!",
 				"kill": "monstres",
-				"end": "Super ! Finalement, j'ai exterminé le reste moi-même, en me servant uniquement de mes pieds, mais je te remercie tout de même pour ton aide."
+				"end": "Super! Ich habe die restlichen Monster schließlich selbst fertig gemacht und zwar ausschließlich mit meinen Füßen! Aber ich danke dir trotzdem für deine Hilfe."
 			},
 			"rally1": {
-				"name": "Le Rallye des Sardines",
-				"begin": "Participe au Rallye des Sardines ! Rejoins le Port de Prêche le plus rapidement possible !",
+				"name": "Die Sardinenrallye",
+				"begin": "Nimm an der Sardinenrallye teil! Begib dich so schnell wie möglich zum Predigerhafen!",
 				"step": {
-					"name": "Etape du Rallye",
-					"description": "Vous avez franchi une étape du Rallye, vous devez maintenant rentrer voir M. Bao Bob !"
+					"name": "Rallye-Etappe",
+					"description": "Du hast eine Etappe der Rallye abgeschlossen. Du musst jetzt erneut Herrn Bao Bob besuchen!"
 				},
-				"end": "Félicitations pour ce Rallye, voilà ton prix."
+				"end": "Herzlichen Glückwünsch zur Rallye! Hier ist dein Preis!"
 			},
 			"rally2": {
-				"name": "Le Rallye des Poissons",
-				"begin": "Participe au Rallye des Poissons ! Rejoins le Port de Prêche le plus rapidement possible !",
+				"name": "Die Fischrallye",
+				"begin": "Nimm an der Fischrallye teil! Begib dich so schnell wie möglich zum Predigerhafen!",
 				"step": {
-					"name": "Etape du Rallye",
-					"description": "Vous avez franchi la première étape du Rallye, vous devez maintenant aller à l'Université !",
-					"description2": "Vous avez franchi la seconde étape du Rallye, vous devez maintenant retourner voir M. Bao Bob !"
+					"name": "Rallye-Etappe",
+					"description": "Du hast die erste Etappe der Rallye abgeschlossen. Du musst jetzt zur Universität gehen!",
+					"description2": "Du hast die zweite Etappe der Rallye abgeschlossen. Du musst jetzt wieder Herrn Bao Bob aufsuchen!"
 				},
-				"end": "Félicitations pour ce Rallye, voilà ton prix."
+				"end": "Herzlichen Glückwünsch zur Rallye! Hier ist dein Preis!"
 			},
 			"rally3": {
-				"name": "Le Rallye des Requins",
-				"begin": "Participe au Rallye des Requins ! Rejoins les Mines de Corail le plus rapidement possible !",
+				"name": "Die Haifischrallye",
+				"begin": "Nimm an der Haifischrallye teil! Begib dich so schnell wie möglich zu den Korallenminen!",
 				"step": {
-					"name": "Etape du Rallye",
-					"description": "Vous avez franchi la première étape du Rallye, vous devez maintenant aller à Forcebrut !",
-					"description2": "Vous avez franchi la seconde étape du Rallye, vous devez maintenant aller sur les Pentes de Basalte !",
-					"description3": "Vous avez franchi la dernière étape du Rallye, vous devez maintenant retourner voir M. Bao Bob !"
+					"name": "Rallye-Etappe",
+					"description": "Du hast die erste Etappe der Rallye abgeschlossen. Du musst jetzt nach Rohkraft gehen!",
+					"description2": "Du hast die zweite Etappe der Rallye abgeschlossen. Du musst jetzt die Basalthänge aufsuchen!",
+					"description3": "Du hast die letzte Etappe der Rallye abgeschlossen. Du musst jetzt wieder Herrn Bao Bob aufsuchen!"
 				},
-				"end": "Félicitations pour ce Rallye, voilà ton prix."
+				"end": "Herzlichen Glückwünsch zur Rallye! Hier ist dein Preis!"
 			},
 			"rally4": {
-				"name": "Le Rallye des Baleines",
-				"begin": "Participe au Rallye des Baleines ! Rejoins Fosselave puis reviens ici le plus rapidement possible !",
+				"name": "Die Walfischrallye",
+				"begin": "Nimm an der Walfischrallye teil! Begib dich so schnell wie möglich nach Lavaloch und komm anschließend so schnell wie möglich wieder zurück!!",
 				"step": {
-					"name": "Etape du Rallye",
-					"description": "Vous avez franchi l'étape du Rallye, vous devez maintenant retourner chez M. Bao Bob au plus vite !"
+					"name": "Rallye-Etappe",
+					"description": "Du hast die Etappe der Rallye abgeschlossen. Du musst jetzt so schnell wie möglich zu Herrn Bao Bob zurückkehren!"
 				},
-				"end": "Félicitations pour ce Rallye, voilà ton prix."
+				"end": "Herzlichen Glückwünsch zur Rallye! Hier ist dein Preis!"
 			},
 			"tour": {
-				"name": "Le Tour de Dinoland",
-				"begin": "Le Tour de Dinoland est la plus célebre des courses ! Faites le tour de Dinoland en moins de dix jours ! La première étape se situe sur l'Ile Waïkiki.",
+				"name": "Die Dinolandtour",
+				"begin": "Die Dinolandtour ist das berühmteste aller Wettrennen! Bring die Tour in weniger als zehn Tagen hinter dich! Die erste Etappe ist die Waïkiki-Insel.",
 				"step": {
-					"name": "Etape du Tour",
-					"description": "Félicitations pour avoir franchi la première étape du Tour de Dinoland. La prochaine étape se trouve à Forcebrut. Bon courage !",
-					"description2": "Félicitations pour avoir franchi la seconde étape du Tour de Dinoland. La prochaine étape se trouve aux Collines Escarpées. Bon courage dans les côtes !",
-					"description3": "Félicitations pour avoir franchi la troisième étape du Tour de Dinoland. La prochaine étape se trouve à Fosselave. Bonne chance pour l'escalade du Grand Tout-Chaud !",
-					"description4": "Félicitations pour avoir franchi la quatrième étape du Tour de Dinoland. La prochaine étape se trouve au Camp Korgon de la Forêt de Grumhel. Evitez de vous faire ralentir par ces sales bestioles !",
-					"description5": "Félicitations pour avoir franchi la cinquième étape du Tour de Dinoland. La prochaine étape se trouve à l'Orée de la Forêt ! Attention à ne pas vous perdre sur le Chemin Sombre...",
-					"description6": "Félicitations pour avoir franchi la sixième étape du Tour de Dinoland ! La dernière étape consiste à rejoindre M. Bao Bob pour remporter ce Tour !"
+					"name": "Tour-Etappe",
+					"description": "Herzlichen Glückwunsch für das Erreichen der ersten Etappe der Dinolandtour. Die nächste Etappe ist Rohkraft. Viel Glück!",
+					"description2": "Herzlichen Glückwunsch für das Erreichen der zweiten Etappe der Dinolandtour. Die nächste Etappe sind die Steilen Hügel. Viel Glück auf den Hängen!",
+					"description3": "Herzlichen Glückwunsch für das Erreichen der dritten Etappe der Dinolandtour. Die nächste Etappe ist Lavaloch. Viel Glück für den Aufstieg auf die Große Dauerhitze!",
+					"description4": "Herzlichen Glückwunsch für das Erreichen der vierten Etappe der Dinolandtour. Die nächste Etappe ist das Korgonenlager im Grumhel-Wald. Vermeide es, dich von diesen kleinen, dreckigen Biestern aufhalten zu lassen!",
+					"description5": "Herzlichen Glückwunsch für das Erreichen der fünften Etappe der Dinolandtour. Die nächste Etappe liegt am Waldrand! Pass auf, dass du dich nicht auf dem Finsteren Weg verläufst...",
+					"description6": "Herzlichen Glückwunsch für das Erreichen der sechsten Etappe der Dinolandtour. Die letzte Etappe besteht darin wieder zu Herrn Bao Bob zurückzukehren!"
 				},
-				"end": "Bravo ! C'était un magnifique Tour de Dinoland, voici une récompense digne de votre exploit !"
+				"end": "Bravo! Das war eine wunderbare Tour! Hier eine Belohnung, die deiner Meisterleistung würdig ist!"
 			}
 		},
 		"dian": {
