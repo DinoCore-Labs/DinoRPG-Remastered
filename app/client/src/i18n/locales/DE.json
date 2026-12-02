@@ -483,6 +483,8 @@
 		"build": "Construire mon dojo",
 		"group": "Groupe {group}",
 		"seeFinal": "Voir la finale",
+		"remainingSeries": "Verbleibende Serien: {qty}",
+		"dailyResetTooltip": "Du hast noch {qty} Serien übrig.&&Während der Qualifikation werden täglich um Mitternacht 5 neue Herausforderungsserien hinzugefügt. Nicht genutzte Serien bleiben erhalten.&&Für jede abgeschlossene Serie erhältst du ein :ticket:.",
 		"dailyReset": "Vous en êtes à la vague {qty} de défis.&&À chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer {max} vagues par jour au maximum.//",
 		"soon": "Bientôt",
 		"seeFight": "Voir le combat entre {playerA} et {playerB}",
@@ -491,9 +493,11 @@
 		"on": "Activé",
 		"off": "Désactivé",
 		"timer": {
+			"starting": "Das Turnier beginnt bald! Die Qualifikation startet in {day} Tag(en), {hours} Stunde(n) und {minutes} Minute(n).",
 			"qualification": ":chrono: Il reste encore {day} jours, {hours} heures et {minutes} minutes avant la fin des qualifications.",
 			"pools": ":chrono: Le prochain match de poule aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
 			"finals": ":chrono: Le prochain match des finales aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
+			"over": "Das Turnier ist beendet! Vielen Dank für deine Teilnahme und bis zum nächsten Turnier!",
 			"cashPrice": ":gold: La cagnotte pour ce tournoi est de {cashPrice} :gold: !!",
 			"noTeam": "Vous n'avez pas inscrit d'équipe pour ce tournoi.",
 			"nextQualif": ":chrono: Les prochaines qualifications commenceront dans {day} jours, {hours} heures et {minutes} minutes."
@@ -514,6 +518,7 @@
 			"myDinoz": "Mes combattants",
 			"ennemis": "Adversaires",
 			"seeFight": "Voir le combat",
+			"seeTournament": "Turnier ansehen",
 			"link": "Lien",
 			"copyLink": "Copier le lien",
 			"tournamentType": "Type de tournois",
@@ -556,6 +561,12 @@
 			"validate": "Valider ma sélection",
 			"edit": "Modifier ma sélection",
 			"launch": "Lancer le combat",
+			"abandon": "Serie abbrechen",
+			"confirmAbandon": "Möchtest du die laufende Serie wirklich abbrechen? Diese Serie wird abgezogen und dein Team wird zurückgesetzt, damit du ein neues zusammenstellen kannst.",
+			"abandonSuccess": "Die Serie wurde abgebrochen. Du kannst nun ein neues Team zusammenstellen.",
+			"noSeriesLeftDisclaimer": "**Keine Serie verfügbar**&&Du hast alle verfügbaren Kampfserien aufgebraucht. Komm morgen wieder, um 5 neue Serien zu erhalten!",
+			"noActiveSeries": "Derzeit läuft keine Serie.",
+			"noSeriesLeft": "Du hast keine Serien mehr übrig.",
 			"challenge": {
 				"kill": "Remportez la victoire en anéantissant votre adversaire avant la fin du temps imparti, ne lui laissez aucune chance !",
 				"takeAttack": "Remportez la victoire en subissant au maximum {goal} attaques de votre adversaire.",
@@ -597,7 +608,13 @@
 		"tournament": {
 			"start": {
 				"title": "Nouveau Tournoi inter Dojo",
+				"excerpt": "Ein neues Inter-Dojo-Turnier beginnt! Stelle deine Teams zusammen und kämpfe um Ruhm und Ehre!",
 				"content": "## Tournois \n\nLes phases qualificatives auront lieux jusqu'au {endDate}. Les règles de créations d'équipes sont:\n\n* Les équipes sont constituées de {teamSize} membres avec au moins {raceMinimum} races différentes.\n* Les races autorisées à participer sont {races}.\n* {poisonStatus}.\n* {itemsStatus}.\n* La limite de niveau maximum est fixé à {levelLimit}.\n\n### Récompenses\n\nLes récompenses seront les suivantes:\n\n* Pour le premier, un oeuf de Toufufu rare, une boîte légendaire et 15% du cash price.\n* Pour les deuxième, un oeuf de toufufu, une boite légendaire et 10% du cash price.\n* Pour le troisième et quatrième, un oeuf de Toufufu, une boîte épique et 7,5% du cash price chacun.\n* Pour les 5 à 8ème, une boîte rare et 4% du cash price chacun.\n* Pour les 9 à 16ème, une boîte rare et 2% du cash price chacun.\n* Pour les 17 à 32ème, 1% du cash price chacun.\n* Pour les 33 à 48ème, 0,75% du cash price chacun.\n* Pour les 49 à 64ème, 0,625% du cash price chacun.\n\n### Récompenses de qualifications\n\nN'oubliez pas qu'il y a des récompenses pour les personnes atteignant les paliers de 500, 750, 1000, 1200, 1300 et 1400 points à la fin des qualifications!\n\nBon tournois à tous !"
+			},
+			"end": {
+				"title": "Ende des Inter-Dojo-Turniers!",
+				"excerpt": "Das Inter-Dojo-Turnier ist beendet! Herzlichen Glückwunsch an unsere großen Champions!",
+				"content": "## Ende des Inter-Dojo-Turniers\n\n**D**as Inter-Dojo-Turnier ist nun beendet!\n\n**H**erzlichen Glückwunsch an {winner}, der die Zen-Medaille und großartige Belohnungen erhält! Glückwunsch auch an den tapferen Gegner {runnerUp}, der sich hervorragend geschlagen hat. Was für ein schöner Kampf!\n\n**D**u kannst den Finalkampf und das gesamte Turnier jederzeit in deinem Dojo ansehen, um die Techniken der verschiedenen Spieler zu studieren. Vielleicht schaffst auch du es eines Tages mit deinem Team an die Spitze der Rangliste und gewinnst die begehrte Zen-Medaille!\n\n**V**ielen Dank an alle für eure Teilnahme! Die Belohnungen wurden verteilt. Bis zum nächsten Turnier!"
 			},
 			"poison": {
 				"enabled": "Le poison est activé",
@@ -967,6 +984,20 @@
 		"errorFetchingRankings": "Beim Abrufen der Rangliste ist ein Fehler aufgetreten.",
 		"maxDinozSelected": "Du hast bereits die Höchstanzahl an Dinoz ausgewählt.",
 		"noDinozSelected": "Keine Dinoz ausgewählt.",
+		"notEnoughDinozSelected": "Du musst mindestens {min} Dinoz auswählen (du hast {count} ausgewählt).",
+		"dojo": {
+			"tournament": {
+				"qualificationOver": "Die Qualifikation für das Inter-Dojo-Turnier ist beendet.",
+				"wrongNumberOfDinoz": "Dein Team muss aus genau {expected} Dinoz bestehen (du hast {count} ausgewählt).",
+				"dojoNotFound": "Du benötigst ein Dojo, um ein Team für das Turnier anzumelden.",
+				"teamAlreadyRegistered": "Du hast bereits ein Team für dieses Turnier angemeldet.",
+				"dinozNotFound": "Mindestens einer der ausgewählten Dinoz wurde nicht gefunden, ist nicht verfügbar oder gehört dir nicht.",
+				"wrongRaceSelected": "Mindestens einer der ausgewählten Dinoz gehört nicht zu den für dieses Turnier zugelassenen Rassen.",
+				"dinozTooHighLevel": "Alle Dinoz deines Teams dürfen höchstens Stufe {maxLevel} haben.",
+				"notEnoughDiversity": "Dein Team muss aus mindestens {required} verschiedenen Rassen bestehen (derzeit {count}).",
+				"noTeamToDelete": "Du hast kein angemeldetes Team, das du löschen könntest."
+			}
+		},
 		"basicError": "Ein Fehler ist aufgetreten",
 		"special": {
 			"box_common": "Die gewöhnliche Box enthielt {qty} {value}!",
