@@ -6723,62 +6723,62 @@
 		"requestOffice": {
 			"common": {
 				"soulefMoissa": {
-					"name": "Intendant Soulef Moissa"
+					"name": "Intendente Sulef Moisa"
 				},
 				"aliLabah": {
-					"name": "Eclaireur Ali Labah"
+					"name": "Explorador Ali Labah"
 				},
 				"guard": {
 					"name": "Garde en faction"
 				}
 			},
 			"dexplo": {
-				"name": "Ouvrir la route",
-				"begin": "« RECHERCHE : mercenaire H ou F pour exploration désert et sécurisation des chemins. Candidats peu motivés s'abstenir.»",
+				"name": "Despejar el camino",
+				"begin": "«SE BUSCA: mercenario chico o chica para explorar el desierto y asegurar los caminos. Abstenerse candidatos poco motivados.»",
 				"takeNotesCrossroads": {
-					"name": "Prendre des notes",
-					"description": "Vous commencez à écrire votre rapport."
+					"name": "Tomar notas",
+					"description": "Empiezas a escribir tu informe."
 				},
 				"takeNotesToutemba": {
-					"name": "Prendre des notes",
-					"description": "Vous ajoutez les détails de cette étape à votre rapport. Le défilé semble être plutôt calme..."
+					"name": "Tomar notas",
+					"description": "Añades los detalles de esta etapa a tu informe. Por el momento todo parece en calma..."
 				},
 				"climbCliff": {
-					"name": "Grimper la paroi",
-					"description": "Au prix d'un gros effort, vous parvenez au sommet d'un plateau de Toulaho. La vue est splendide !"
+					"name": "Trepar el muro",
+					"description": "Con un gran esfuerzo, consigues subir hasta el altiplano de Tulaho. ¡La vista es magnífica!"
 				},
 				"takeMoreNotes": {
 					"name": "Prendre d'autres notes",
 					"begin": "Alors que vous vous installez pour prendre quelques notes en profitant de cette position stratégique, un groupe de brigands en embuscade ici se jète sur vous !",
 					"win": "Ouf, c'était moins une ! Il faut à tout prix signaler leur présence à l'Avant-Poste..."
 				},
-				"end": "Tandis que vous lisez votre rapport, une inquiétude grandissante se lit sur le visage des marchands qui vous écoutent. Plusieurs d'entre eux s'empressent de rédiger de nouvelles annonces au Bureau."
+				"end": "A medida que expones tu informe, una inquietud creciente se aprecia en los mercaderes que te escuchan. Varios de ellos se disponen a escribir nuevos anuncios en el tablón."
 			},
 			"dcarav": {
-				"name": "La caravane occidentale",
-				"begin": "« Association des Marchands recherche transporteur qualifié pour livraison de routine. S'adresser à l'intendant Soulef Moissa. Pillards du désert s'abstenir.»",
+				"name": "La caravana occidental",
+				"begin": "«Asociación de Mercaderes busca transportista cualificado para un reparto rutinario. Diríjase al intendente Sulef Moisa. Ladrones del desierto abstenerse.»",
 				"soulefMoissaStart": {
-					"text": "Ordre de mission 51... Ok. Pour la caravane, allez prendre livraison des caisses de matériel à la Frontière crépitante. C'est au sud. Suivant !"
+					"text": "Orden de misión 51... Ok. Ve a coger las cajas con el material en la Frontera Crepitante. Está en el sur. ¡Siguiente!"
 				},
 				"carrier": {
-					"name": "Porteur",
-					"text": "Voilà les caisses. C'est bizarre, j'aurais juré avoir entendu du bruit dedans... Emmenez-les aux Pylônes de Magnétite, tout au nord."
+					"name": "Portador",
+					"text": "Aquí tienes las cajas. Qué raro, diría que he oído algo en el interior... Llévalos a los Pilares de Magnetita, justo al norte."
 				},
 				"pickUpCrates": {
-					"name": "Caisses à livrer",
-					"description": "Vous ramassez 4 petites caisses. "
+					"name": "Cajas de reparto",
+					"description": "Recoges 4 cajas pequeñas."
 				},
 				"citadelBreak": {
-					"name": "Faire une pause",
-					"description": "C'est qu'elles sont lourdes ces caisses... Pfiou !"
+					"name": "Hacer una pausa",
+					"description": "Qué pesadas son estas cajas... ¡uf!"
 				},
 				"deliveryService": {
-					"name": "Service livraison",
-					"text": "Ah parfait ! Mais je n'ai besoin que d'une caisse. Envoyez donc les autres à mon collègue de Toutemba. Mais passez par le lac, ça sera moins dangereux."
+					"name": "Servicio de reparto",
+					"text": "Ah, ¡perfecto! Pero tan sólo necesito una caja. Envía las otras a mi colega de Tutumba. Ve por el lago, es menos peligroso."
 				},
 				"syphonBreak": {
-					"name": "Faire une pause",
-					"description": "Le poids des caisses devient de plus en plus pénible ! Vous faites une petite pause histoire de souffler un peu."
+					"name": "Hacer una pausa",
+					"description": "¡El peso de las cajas se vuelve cada vez más difícil! Haces una pequeña pausa para recuperar el aliento."
 				},
 				"suspiciousNoise": {
 					"name": "Bruit suspect",
@@ -6787,15 +6787,15 @@
 					"lost": "Les Korgons se sont échappés ! Il va falloir les retrouver..."
 				},
 				"soulefMoissaEnd": {
-					"text": "Des Korgons vous dites ? Hmmm... C'est bien noté, je vais faire le nécessaire. Allez chercher votre paie maintenant."
+					"text": "¿Korgones dices? Hmmm... vale, haré todo lo necesario. Ve a buscar tu paga ahora."
 				},
-				"end": "Vous signez votre rapport de mission au Bureau pour empocher votre prime."
+				"end": "Firmas tu informe de misión para llevarte tu prima."
 			},
 			"scorp1": {
-				"name": "Zeste de Scorpwink",
-				"begin": "« Apothicaire sans scrupule recherche Dard de scorpwink en bon état pour expériences douteuses. Une bonne connaissance des poisons sera un plus appréciable pour votre candidature. »",
+				"name": "Dardo de Scorpwink",
+				"begin": "«Boticario sin escrúpulos busca Dardo de Scorpwink en buen estado para experimentos sospechosos. Un buen conocimiento en veneno es apreciado para el puesto.»",
 				"soulefMoissa": {
-					"text": "Des dards ? Encore ? Vous devriez aller près de la dévoreuse de l'Est. Ca pullule de scorpwinks dans les rochers là-bas."
+					"text": "¿Dardos? ¿Otra vez? Deberías ir hacia la Devorosa del Este. Hay Scorpwinks en las rocas de por allí."
 				},
 				"searchScorpwink": {
 					"name": "Chercher un scorpwink",
@@ -6807,30 +6807,30 @@
 					"begin": "Vous parvenez, non sans mal, en haut de l'amas rocailleux... pour tomber sur un scorpwink en plein combat contre un Longbrik ! Ils se retournent tous deux dans votre direction et se jettent sur vous."
 				},
 				"collectStinger": {
-					"name": "Récupérez le dard",
-					"description": "Vous ramassez un dard de scorpwink."
+					"name": "Recuperar el Dardo",
+					"description": "Recoges un Dardo de Scorpwink."
 				},
-				"end": "Vous donnez le dard à l'Intendant, il se chargera de le livrer à l'apothicaire."
+				"end": "Le das el dardo al Intendente. Se encargará de llevárselo al boticario."
 			},
 			"brig1": {
-				"name": "Sécuriser la croisée",
-				"begin": "« Le Consortium des Filous Associés recrute ! Si vous êtes jeune, en bonne santé et que vous aimez les rencontres enrichissantes, cette opportunité est pour vous. Adressez-vous à Ali Labah, l'éclaireur. »",
+				"name": "Asegurar la encrucijada",
+				"begin": "«¡El Consorcio de Mafiosos Asociados ofrece un puesto! Si eres joven, estás en buena salud y te gustan los encuentros enriquecedores, esta oportunidad es para ti. Dirígete a Ali Labah, el explorador.»",
 				"aliLabah": {
-					"text": "C'est vous qu'on envoie pour faire le ménage. Mouais. Bon. On attend de vous que vous nettoyiez les alentours de la Croisée des Nomades. Suivez la route au sud. Quand on vous attaquera, c'est que vous y serez."
+					"text": "¿Eres tú al que envían para hacer la limpieza? Conque eso es lo que hay... Bueno. Tienes que limpiar los alrededores de la Encrucijada de los Nómada. Sigue el camino hacia el sur. Cuando te ataquen, eso querrá decir que ya has llegado."
 				},
-				"banditsToEliminate": "Brigands à éliminer",
-				"end": "Le Consortium sait reconnaître ses alliés. Voici pour votre peine !"
+				"banditsToEliminate": "Bandas a eliminar",
+				"end": "El Consorcio sabe reconocer a sus aliados. Ten, ¡por tu logro!"
 			},
 			"kitchn": {
-				"name": "Le voleur gourmand",
-				"begin": "« Recherche dinoz rapide pour petit boulot à la Citadelle. Contacter cuisinère Malika Ramhel. »",
+				"name": "El ladrón goloso",
+				"begin": "«Se busca Dinoz rápido para un pequeño trabajo en la Ciudadela. Contactar con la cocinera Malika Ramhel.»",
 				"guardStart": {
-					"text": "Malika se trouve aux cuisines du palais au fond à gauche."
+					"text": "Malika se encuentra en la cocina del palacio al fondo a la izquierda."
 				},
 				"malikaRamhel": {
 					"name": "Malika Ramhel",
-					"startText": "Merci d'avoir répondu à mon annonce ! Depuis plusieurs jours, un petit malin s'amuse à piller tous nos stocks de nourriture... Il faudrait régler ce problème au plus vite !",
-					"endText": "Hé beh. C'est vraiment plus ce que c'était notre bonne vieille Citadelle. Ca rentre et ça sort tout le temps, ça crie, ça se tape dessus... Bon bah merci quand même. Votre paie vous attend à l'Avant-Poste Rocky."
+					"startText": "¡Gracias por haber respondido a mi anuncio! Desde hace varios días, un pequeño travieso se divierte robándome nuestro almacén de comida... ¡Hay que arreglar el problema lo más rápido posible!",
+					"endText": "Vaya, vaya. Ya nada es lo de antes. Entran, salen, gritan, aquí la gente hace lo que quiere. Bueno, gracias de todos modos. Tu paga te espera en el puesto avanzado Rokky."
 				},
 				"enterStoreroom": {
 					"name": "Aller dans les réserves",
@@ -6845,26 +6845,26 @@
 					"name": "Poursuivre le scorpwink",
 					"begin": "Pourquoi il revient sans rien ? ... Hé... Regardez là-bas ! Un intrus !"
 				},
-				"end": "Un agent du Bureau des Requêtes vous accueille sans un sourire et vous tend votre prime pour ce travail."
+				"end": "Un agente de la Oficina de Servicios te espera con una sonrisa y te da tu prima por este trabajo."
 			},
 			"worms": {
-				"name": "Vermifuge",
-				"begin": "« L'entreprise Caravoies de l'Est recherche un agent de maintenance pour l'entretien de ses voiries. Contactez la contremaître Fadoua Al-Hépluvit au chantier de la Frontière Crépitante pour plus d'informations. »",
+				"name": "Vermifuga",
+				"begin": "«La empresa Caravías del Este busca un agente para el mantenimiento de la vía pública. Contacta con el contramaestre Fadua Al-Hepluvit en la obra de la Frontera Crepitante para más información.»",
 				"fadoua": {
-					"name": "Contremaître Fadoua Al-Hépluvit",
-					"startText": "Vous là ! Qu'est-ce que vous faîtes sans casque de protection sur mon chantier ?!",
-					"briefingText": "C'est vous l'agent de maintenance ? Bien. On a des problèmes sur la voie qui traverse les Pylônes de magnétite, au nord. Des attaques de Longbriks. Vous voulez nous rendre service ? Allez faire le ménage là-bas.",
-					"endText": "Une Matriarche... Ca n'est pas bon signe. J'espère que votre intervention calmera un peu les choses. Merci pour le service rendu !"
+					"name": "Contramaestre Fadua Al-Hepluvit",
+					"startText": "¡Eh tú! ¿Qué haces sin casco de protección en mi obra?",
+					"briefingText": "¿Eres tú el agente de mantenimiento? Bien. Tenemos problemas en la vía que atraviesa los Pilares de Magnetita, en el norte. Ataques de Longbriks. ¿Querrías hacernos un favor? Ve a hacer un poco de limpieza por ahí.",
+					"endText": "Una Matriarca... No es buena señal. Espero que tu intervención calmará un poco las cosas. ¡Gracias por el favor que nos has hecho!"
 				},
 				"takeHelmet": {
-					"name": "Prendre un casque",
-					"description": "Vous enfilez un casque de chantier."
+					"name": "Coger un casco",
+					"description": "Te pones un casco de obra."
 				},
 				"worker": {
-					"name": "Ouvrier de Caravoies",
-					"startText": "Ah, enfin de l'aide ! On a encore essuyé une attaque de Longbriks ce matin. Ca bloque l'avancée des travaux ! Pire, ils détruisent les routes qu'on construit avec les trous qu'ils laissent derrière eux...",
-					"holeText": "Merci pour le coup de main ! Mais... Qu'est-ce que c'est que ce bruit ?! Regardez ! Un trou énorme s'est ouvert dans le sol !",
-					"endText": "J'ai bien cru qu'on allait y rester... Merci pour votre aide, Caravoies saura vous récompenser ! A bientôt !"
+					"name": "Obrero de Caravías",
+					"startText": "Ah, ¡por fin un poco de ayuda! Hemos sufrido otro ataque de Longbriks esta misma mañana. ¡Nos impide avanzar las obras! Y aún peor, pues destruyen las carreteras que construimos con los agujeros que dejan detás de ellos...",
+					"holeText": "Gracias por la ayuda. Pero... ¡¿Qué es ese ruido?! ¡Mira! ¡Hay un agujero enorme en el suelo!",
+					"endText": "Creía que dejaríamos nuestras vidas... Gracias por tu ayuda, ¡la empresa Caravías te recompensará! ¡hasta pronto!"
 				},
 				"longbriksToEliminate": "Longbriks à éliminer",
 				"jumpIntoHole": {
@@ -6872,20 +6872,20 @@
 					"begin": "Argh ! Une Matriarche Longbrik !"
 				},
 				"returnToFadoua": "Retourner voir Fadoua Al-Hépluvit",
-				"end": "L'entreprise Caravoies de l'Est vous remercie pour votre intervention sur nos chantiers. En vous souhaitant un bon voyage sur nos routes !"
+				"end": "La empresa Caravías del Este te agradece por tu intervención en nuestras obras. ¡Te deseo lo mejor en tu viaje sobre nuestras carreteras!"
 			},
 			"brig2": {
-				"name": "On recherche: Sahalami le trancheur",
-				"begin": "« ON RECHERCHE : Sahalami dit \"le Trancheur sans pitié\". Individu TRÈS dangereux coupable d'innombrables actes de piraterie. Aucune piste concernant sa cachette. Forte récompense à la clé ! Dinoz de faible niveau s'abstenir ! »",
+				"name": "Se busca: Sahalami el Cortador",
+				"begin": "«SE BUSCA: Sahalami llamado \"el Cortador sin piedad\". Individuo MUY peligroso culpable de numerosos actos de piratería. No hay ninguna pista sobre su escondite. Se ofrece fuerte recompensa. Dinoz débiles abstenerse.»",
 				"findSahalamiTrail": "Retrouver la trace de Sahalami",
 				"attackedCaravan": {
-					"name": "Caravane attaquée",
-					"description": "Vous trouvez les restes d'une caravane qui a semble-t-il été attaquée récemment..."
+					"name": "Caravana atacada",
+					"description": "Encuentras los restos de una caravana que parece que ha sido atacada recientemente..."
 				},
 				"findBandits": "Trouver les pillards",
 				"stackedCrates": {
-					"name": "Caisses empilées",
-					"description": "Vous remarquez la présence de divers objets entassés, volés de toute évidence, à l'entrée d'une caverne sombre... Peut-être que les coupables se cachent à l'intérieur ?"
+					"name": "Montaña de cajas",
+					"description": "Observas varios objetos amontonados en la entrada de una oscura caverna. Parecen robados. ... Quizás los culpables se escondan en el interior."
 				},
 				"enterHideout": {
 					"name": "Entrer dans le repaire",
@@ -6898,56 +6898,56 @@
 					"win": "Vous avez vaincu Sahalami le Trancheur !"
 				},
 				"strangePendant": {
-					"name": "Pendentif étrange",
-					"description": "Sahalami portait un pendentif en forme de Couperet de cuisine. Etrange..."
+					"name": "Colgante extraño",
+					"description": "Sahalami llevaba un colgante en forma de Cuchillo de cocina. Extraño..."
 				},
-				"end": "Sahalami ne terrorisera plus personne. Reste à élucider le mystère de ce pendentif..."
+				"end": "Sahalami ya no aterrorizará a nadie nunca más. Lo único que queda es averiguar el misterio de este colgante..."
 			},
 			"penden": {
-				"name": "Un collier bien mystérieux",
-				"begin": "Le pendentif en forme de Couperet de cuisine trouvé sur Sahalami est quand même très étrange... Vous devriez mener l'enquête à son sujet.",
+				"name": "Un collar misterioso",
+				"begin": "El colgante en forma de cuchillo encontrado en Sahalami es bien extraño... Deberías seguir investigando.",
 				"soulefMoissa": {
-					"text": "Ce pendentif ne me dit rien. Désolé."
+					"text": "Este colgante no me dice nada. Lo siento."
 				},
 				"aliLabah": {
-					"text": "C'est très intéressant... J'ai déjà vu ce pendentif au cou de certains chefs au cours de mes expéditions. On dirait bien que certains clans de voleurs se sont associés ! Voici la liste des noms des chefs en question."
+					"text": "Es muy interesante... He visto a algunos jefes de expediciones llevar este colgante. ¡Parece que los ladrones se han asociado! Aquí tienes la lista de los jefes en cuestión."
 				},
 				"takeList": {
-					"name": "Prendre la liste",
-					"description": "Vous obtenez les noms de plusieurs chefs brigands. Ils sont probablement liés à cette association de voleurs !"
+					"name": "Coger la lista",
+					"description": "Obtienes los nombres de varios jefes de bandas de ladrones. ¡Probablemente estén ligados a esta asociación de ladrones!"
 				},
-				"end": "Vous avez obtenu les informations qu'il vous fallait. "
+				"end": "Has obtenido la información que necesitabas."
 			},
 			"hunt1": {
-				"name": "On recherche: Tripou le mou",
-				"begin": "« ON RECHERCHE : Tripou, le pillard mou des nuits sans lune. Les derniers rapports font état d'une attaque au pied de la Dévoreuse du nord. Mission très dangereuse, belle récompense à prévoir. »",
+				"name": "Se busca: Tripú el blandengue",
+				"begin": "«SE BUSCA: Tripú, el saqueador blandengue de las noches sin luna. Los últimos informes constatan un ataque en la Devorosa del norte. Es una misión muy peligrosa. Se prevé una bella recompensa.»",
 				"waitForAttack": {
-					"name": "Attendre une attaque",
-					"description": "Vous vous installez au pied de la dévoreuse pour attendre une éventuelle attaque..."
+					"name": "Esperar un ataque",
+					"description": "Te instalas en el pie de la devorosa para esperar un eventual ataque..."
 				},
 				"wait": {
-					"name": "Attendre...",
-					"description": "Après un long moment... rien ne se passe."
+					"name": "Esperar...",
+					"description": "Tras un largo rato... nada ocurre."
 				},
 				"passingMerchant": {
-					"name": "Marchand de passage",
-					"text": "Vous cherchez Tripou ? Ah non, pas vu aujourd'hui. Et j'en suis bien content !"
+					"name": "Mercader de paso",
+					"text": "¿Buscas a Tripú? Ah no, hoy no lo hemos visto. ¡Y bien contento que estoy!"
 				},
 				"waitAgain": {
-					"name": "Attendre encore...",
-					"description": "Vous tournez en rond, tandis que rien ne vous arrive..."
+					"name": "Esperar un poco más...",
+					"description": "Das vueltas en redondo, sigue sin ocurrir nada..."
 				},
 				"keepWaiting": {
-					"name": "Persister dans l'attente",
-					"description": "De longues heures s'écoulent. Rien ne se produit."
+					"name": "Persistir en la espera",
+					"description": "Pasan largas horas. No ocurre nada."
 				},
 				"passingAdventurer": {
-					"name": "Une aventurière qui passait par là",
-					"text": "Tripou... Jamais entendu ce nom là, désolée. Bonne journée !"
+					"name": "Un aventurero que pasa por aquí",
+					"text": "¿Tripú?... Nunca había oído hablar de él, lo siento. ¡Hasta pronto!"
 				},
 				"walkInCircles": {
-					"name": "Tourner en rond",
-					"description": "La fatigue vous gagne, mais c'est bien la seule chose d'intéressante qui se produit..."
+					"name": "Seguir dando vueltas",
+					"description": "No puedes más con el cansancio. Ya no sabes qué hacer..."
 				},
 				"waitLonger": {
 					"name": "Attendre un peu plus...",
@@ -6955,8 +6955,8 @@
 					"win": "Vous apercevez Tripou, caché derrière ses hommes, à quelques pas de vous..."
 				},
 				"tripou": {
-					"name": "Tripou",
-					"taunt": "Tu ne fais pas le poids ! Vas-t-en !"
+					"name": "Tripú",
+					"taunt": "¡No pesas lo suficiente! ¡Márchate!"
 				},
 				"henchmen": {
 					"name": "Hommes de main",
@@ -6968,23 +6968,23 @@
 					"win": "Vous avez vaincu Tripou le pillard mou des nuits sans lune !"
 				},
 				"cleaverPendant": {
-					"name": "Pendentif du Couperet",
-					"description": "Tripou portait bien l'un des pendentifs que vous recherchez. Voilà une bonne chose de faite."
+					"name": "Colgante en forma de Cuchillo",
+					"description": "Tripú llevaba un colgante en forma de cuchillo. Bueno, otra cosa más ya está hecha."
 				},
-				"end": "Vous avez réussi à vaincre Tripou ! Félicitations !"
+				"end": "¡Has conseguido vencer a Tripú! ¡Enhorabuena!"
 			},
 			"hunt2": {
-				"name": "On recherche: Boukané l'intuable",
-				"begin": "« ON RECHERCHE : Boukané, l'intuable tortionnaire des abîmes insondables ! Il se terre dans son repaire en Extrême Occident, mission hautement périlleuse ! »",
+				"name": "Se busca: Bukané el inmatable",
+				"begin": "«SE BUSCA: Bukané, el inmatable torturador de los abismos insondables. Se encuentra en su guarida en el Extremo Occidente, ¡es una misión altamente peligrosa!»",
 				"findBoukane": {
 					"name": "Trouver Boukané",
 					"begin": "Aaah ! Ce n'est pas moi ! Ce n'est pas moi ! Si vous cherchez Boukané, il est parti avec la bande à la Citadelle... Pitié, laissez-moi partir !",
 					"win": "Hmmm... Ce voleur a parlé de la Citadelle... Je devrais aller jeter un oeil là-bas."
 				},
 				"guard": {
-					"startText": "Boukané ? Ici ? Non c'est impossible. Mais jetez un oeil si vous pensez qu'il est à l'intérieur.",
-					"cellarText": "Vous l'avez trouvé ? Bah il reste les caves à vérifier à la limite. Personne n'y va jamais.",
-					"endText": "Ca alors... Boukané.. Chez nous.. Heureusement que vous étiez là !"
+					"startText": "¿Bukané? ¿Aquí? No, eso es imposible. Ve a mirar si de verdad crees que está ahí dentro.",
+					"cellarText": "¿Lo has encontrado? Te queda el sótano, pero vamos, que allí no va nadie nunca.",
+					"endText": "Fíjate... Bukané.. en nuestra propia casa... ¡Menos mal que estabas aquí!"
 				},
 				"searchHall": {
 					"name": "Fouiller le hall",
@@ -7000,22 +7000,22 @@
 					"win": "Vous avez vaincu Boukané l'intuable et ses hommes !"
 				},
 				"cleaverPendant": {
-					"name": "Pendentif du Couperet",
-					"description": "Boukané portait bien l'un des pendentifs que vous recherchez. Un chef de moins."
+					"name": "Colgante en forma de Cuchillo",
+					"description": "Bukané llevaba un colgante como los de antes. Un jefe de menos."
 				},
-				"end": "Vous avez déjoué les plans de Boukané. De toutes évidences, il s'apprêtait à attaquer la Citadelle par son point faible..."
+				"end": "Has desbaratado los planes de Bukané. Todo apunta a que quería atacar la Ciudadela desde su punto débil..."
 			},
 			"hunt3": {
-				"name": "On recherche: Cervelah l'empoisonneur",
-				"begin": "« ON RECHERCHE : Cervelah, l'empoisonneur verdâtre. Grand, brun, porte une capuche et est toujours accompagné de Pikouz, son fidèle scorpwink. Individu extrêmement hostile. Forte prime offerte par le Consortium des Filous Associés ! Contactez Aboul Tonhor, marchand aux Pylônes. »",
+				"name": "Se busca: Cervelah el envenenador",
+				"begin": "«SE BUSCA: Cervelah, el envenenador verdoso. Alto, moreno, con capucha y siempre acompañado de su fiel scorpwink. Individuo extremadamente hostil. El Consorcio de los Pillos Asociados ofrece una gran recompensa. Contacte con Abul Tonhor, mercader en los Pilares de Magnetita.»",
 				"aboulTonhor": {
-					"name": "Aboul Tonhor",
-					"text": "Cervelah ? Oui j'le connais ! Son scorpwink horrible m'a piqué alors qu'ils essayaient de me détrousser... J'en ai été malade pendant plusieurs semaines ! J'ai entendu dire que sa bande se cachait dans le sud..."
+					"name": "Abul Tonhor",
+					"text": "¿Cervelah? Sí que lo conozco. Su horrible scorpwink me hizo una picadura cuando intentaron robarme... estuve malo durante varias semanas. He oído que su banda se escondía en el sur..."
 				},
 				"findAttackers": "Retrouver les aggresseurs d'Aboul Tonhor",
 				"noiseBehindRocks": {
-					"name": "Bruits derrière les rochers",
-					"description": "Vous avancez prudemment jusqu'à la source des bruits et vous découvrez un petit groupe de pillards festoyant sur les bords du lac de sable-magnétite... Profitons-en !"
+					"name": "Ruidos detrás de las rocas",
+					"description": "Avanzas prudentemente hasta el lugar de donde provienen los ruidos y descubres un pequeño grupo de ladronzuelos jugueteando en la orilla del lago de arena-magnetita... ¡Aprovechemos el momento!"
 				},
 				"attackCamp": {
 					"name": "Attaquer le campement",
@@ -7028,8 +7028,8 @@
 					"win": "Il faut à tout prix retrouver ce brigand."
 				},
 				"searchFugitive": {
-					"name": "Chercher le fuyard",
-					"description": "Personne. Mais vous remarquez des traces de pas allant vers les plateaux de Toulaho..."
+					"name": "Buscar al fugitivo",
+					"description": "Nadie. Sin embargo hay rastros en el suelo que van hacia la planicie de Tulaho..."
 				},
 				"findFugitive": "Trouver où est parti le fuyard",
 				"climb": {
@@ -7038,10 +7038,10 @@
 					"win": "Quel combat ! Vous avez vaincu Cervelah l'empoisonneur et son fidèle Pikouz."
 				},
 				"cleaverPendant": {
-					"name": "Pendentif du Couperet",
-					"description": "Cervelah portait l'un des pendentifs du Couperet que vous recherchiez..."
+					"name": "Colgante en forma de Cuchillo",
+					"description": "Cervelah llevaba un colgante con forma de cuchillo..."
 				},
-				"end": "Le Consortium des Filous Associés vous remercie pour votre aide précieuse. Voilà une belle prime pour votre efficacité."
+				"end": "El Consorcio de los Pillos Asociados te agradece tu preciada ayuda. Toma una bonita prima por tu eficacidad."
 			}
 		},
 		"michel": {
