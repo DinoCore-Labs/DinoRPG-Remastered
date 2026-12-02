@@ -4249,7 +4249,7 @@
 		"woundedSoldier": {
 			"name": "Injured Soldier",
 			"dialog": {
-				"begin": "Sur le bord d'une rue, vous rencontrez un Soldat Blessé. Il a l'air vraiment mal en point, mais il est encore conscient.",
+				"begin": "At the side of the road, you meet an Injured Soldier. He looks to be in very bad shape, but he is still conscious.",
 				"talk": "Some.........bread .......please!",
 				"no": "You don't stop, but instead keep walking, it's dangerous to talk to strangers!",
 				"give": ".....yum.....yum...THANKS!!! I feel much better already, you're my saviour!",
