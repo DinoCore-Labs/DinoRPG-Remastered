@@ -3922,7 +3922,7 @@
 				"attack": "Bien entendu, Jovébozé n'a rien compris a vos instructions... <br> Après votre fier combat, il vous ramène au Port de Prêche. Il n'a pas décroché un mot depuis l'attaque du Rascaphandre mais il vous observe du coin de l'oeil, l'air satisfait. Au moment de vous séparer, il vous serre la main vivement, en guise d'encouragement pour la suite de vos aventures. Il vous confie un Appeau a Rascaphandre qu'il a sculpté..."
 			},
 			"choice": {
-				"sry": "... pardon ?!?",
+				"sry": "¡¿perdón?!",
 				"trad": "Aller chercher un traducteur",
 				"go": "Suivre Jovébozé",
 				"attack": "Continuer",
