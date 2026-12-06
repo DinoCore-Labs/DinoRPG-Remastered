@@ -3,7 +3,7 @@
 		"account": "Mi Cuenta",
 		"actions": "Acciones",
 		"back": "Volver",
-		"bank": "Banque",
+		"bank": "Banco",
 		"clan": "Clan",
 		"clans": "Clanes",
 		"clanTreasure": "Tesoro del Clan",
@@ -12,7 +12,7 @@
 		"details": "Detalles",
 		"dinoz": "Dinos",
 		"dojo": "Dojo",
-		"gains": "Gains",
+		"gains": "Ganancias",
 		"gameRules": "Reglamento del juego",
 		"goldCoins": "Monedas de oro",
 		"group": "Grupo",
@@ -20,12 +20,12 @@
 		"inventory": "Inventario",
 		"items": "Objetos",
 		"lastUpdated": "Última actualización: {date}",
-		"legalNotices": "Mentions légales",
-		"loading": "Chargement...",
+		"legalNotices": "Aviso legal",
+		"loading": "Cargando...",
 		"master": "Maestro",
 		"myTeam": "Mi Equipo",
-		"name": "Nom",
-		"newMessage": "Nouveau message",
+		"name": "Nombre",
+		"newMessage": "Nuevo mensaje",
 		"page": "Página",
 		"quantity": "Cantidad",
 		"race": "Raza:",
@@ -37,26 +37,26 @@
 		"sell": "Vender",
 		"skills": "Competencias",
 		"stock": "Almacén",
-		"title": "Titre",
-		"treasureNotes": "Vos Bons du Trésor",
-		"treasureValue": "Valeur du trésor",
-		"type": "Type"
+		"title": "Título",
+		"treasureNotes": "Tus bonos del Tesoro",
+		"treasureValue": "Valor del tesoro",
+		"type": "Tipo"
 	},
 	"notifications": {
 		"title": "Notificaciones",
 		"clearAll": "Ver todo",
-		"newClanJoinRequest": "Le joueur {name} a demandé à rejoindre le clan.",
-		"newReward": "Vous avez reçu une récompense : {rewards}",
-		"xmasReward": "Fin de l'évènement, Joyeux Noël !<br><br>{rewards}",
+		"newClanJoinRequest": "El jugador {name} ha solicitado unirse al clan.",
+		"newReward": "Has recibido una recompensa: {rewards}",
+		"xmasReward": "¡Fin del evento, feliz Navidad!<br><br>{rewards}",
 		"marketOfferWin": "Ganaste la subasta con {value} :ticket:",
-		"marketOfferSold": "Votre enchère a été vendue ! Vous avez gagné {price} pièces d'or.",
+		"marketOfferSold": "¡Se ha vendido tu subasta! Has ganado {price} monedas de oro.",
 		"marketOfferUnsold": "Su oferta no encontró comprador.",
 		"ok": "OK",
-		"forumTopicReply": "{name} a répondu au sujet « {topic} ».",
-		"devourerAttacked": "Quelqu'un tente de vous prendre le contrôle de la dévoreuse !",
-		"devourerSeedsGathered": "Vous avez récolté {amount} graine(s) de dévoreuse !",
+		"forumTopicReply": "{name} ha respondido al tema «{topic}».",
+		"devourerAttacked": "¡Alguien intenta arrebatarte el control de la devoradora!",
+		"devourerSeedsGathered": "¡Has recogido {amount} semilla(s) de devoradora!",
 		"elementalMasterSphere": "El Maestro Elemental te ofrece: {sphere}",
-		"view": "Voir",
+		"view": "Ver",
 		"bastilleDayReward": "¡Feliz Fiesta Nacional! Aquí tienes tu regalo del día:<br><br>{rewards}"
 	},
 	"homepage": {
@@ -100,7 +100,7 @@
 			"messagerie": "Mensajería",
 			"news": "Novedades",
 			"cinema": "Cine",
-			"forum": "Forum",
+			"forum": "Foro",
 			"faq": "FAQ",
 			"guide": "Guía del Juego",
 			"disconnect": "Desconectarse",
@@ -108,7 +108,7 @@
 			"skipLevelAnimation": "Saltar la animación de subida de nivel",
 			"skipFightAnimation": "Mostrar directamente el resultado del combate",
 			"autoReequipItems": "Reequipar automáticamente los objetos consumidos",
-			"bypassGatheringGrid": "Passer la grille de collecte",
+			"bypassGatheringGrid": "Omitir la cuadrícula de recolección",
 			"moveDinozDetailsDownMobile": "Vista móvil: mover información y estados abajo",
 			"goodbye": "Adiós, Maestro {name}..."
 		}
@@ -144,7 +144,7 @@
 			"full": "Almacén lleno",
 			"sortBy": "Ordenar por",
 			"confirmUse": "¿Confirmas el uso del objeto {name} en tu Dino?",
-			"confirmEquipMagicItem": "Êtes vous sur de vouloir équiper cet objet ?",
+			"confirmEquipMagicItem": "¿Seguro que quieres equipar este objeto?",
 			"sort": {
 				"default": "Por defecto",
 				"nameAsc": "Nombre (A → Z)",
@@ -261,14 +261,14 @@
 		"manageDinoz": "DinoRPG [ Gestión de mi Dino ]",
 		"market": "DinoRPG [ Mercado de los Maestros ]",
 		"skillTrees": "DinoRPG [ Árbol de Competencias ]",
-		"bank": "DinoRPG [ Banque de Dinoland ]",
+		"bank": "DinoRPG [ Banco de Dinoland ]",
 		"admin": "DinoRPG [ Panel de Admin ]",
-		"moderation": "DinoRPG [ Moderation ]",
+		"moderation": "DinoRPG [ Moderación ]",
 		"clan": "DinoRPG [ Clan: {clan} ]",
 		"createClan": "DinoRPG [ Crear Clan ]",
 		"clansList": "DinoRPG [ Clanes ]",
 		"dojo": "DinoRPG [ Dojo ]",
-		"forum": "DinoRPG [ Forum ]",
+		"forum": "DinoRPG [ Foro ]",
 		"missions": "Misiones"
 	},
 	"adminPage": {
@@ -331,7 +331,7 @@
 		"icons": {
 			"members": "Número de miembros",
 			"crown": "Líder del Clan",
-			"eventRank": "Classement à l'événement"
+			"eventRank": "Clasificación del evento"
 		},
 		"header": {
 			"title": "Clan: {name}",
@@ -411,7 +411,7 @@
 			"confirm": "¿Realmente quieres entregar al Clan estos ingredientes por un valor de {gold} de Oro?"
 		},
 		"discussion": {
-			"delete": "Supprimer le message",
+			"delete": "Eliminar el mensaje",
 			"pagination": {
 				"go_to": "Ir a la página"
 			}
@@ -422,8 +422,8 @@
 				"PLAYER_JOIN": "Un jugador se ha unido al clan.",
 				"PLAYER_LEAVE": "Este jugador decidió dejar el clan.",
 				"PLAYER_EXCLUSION": "Este jugador ha sido expulsado del clan.",
-				"NEW_LEADER": "Le chef du clan a changé.",
-				"NEW_NAME": "Le nom du clan {msg} a changé."
+				"NEW_LEADER": "El jefe del clan ha cambiado.",
+				"NEW_NAME": "El nombre del clan {msg} ha cambiado."
 			}
 		},
 		"settings": {
@@ -435,8 +435,8 @@
 				"title": "Idiomas"
 			},
 			"name": {
-				"title": "Changer le nom du clan",
-				"save": "Changer le nom"
+				"title": "Cambiar el nombre del clan",
+				"save": "Cambiar el nombre"
 			},
 			"leader": {
 				"title": "Cambiar al líder del Clan",
@@ -499,9 +499,9 @@
 		"soon": "Pronto",
 		"seeFight": "Ver el combate entre {playerA} y {playerB}",
 		"deleteTeam": "Eliminar mi equipo",
-		"poison": "Poison",
-		"on": "Activé",
-		"off": "Désactivé",
+		"poison": "Veneno",
+		"on": "Activado",
+		"off": "Desactivado",
 		"timer": {
 			"starting": "¡El torneo está a punto de comenzar! Las clasificaciones comenzarán en {day} día(s), {hours} hora(s) y {minutes} minuto(s).",
 			"qualification": ":chrono: Aún quedan {day} días, {hours} horas y {minutes} minutos antes del fin de las clasificatorias.",
@@ -626,24 +626,24 @@
 				"content": "## Fin del Torneo Inter-Dojo\n\n**¡E**l Torneo Inter-Dojo ha terminado!\n\n**E**nhorabuena a {winner}, que se lleva la medalla Zen y magníficas recompensas. Felicidades también a su valiente rival, {runnerUp}, que ha luchado muy bien. ¡Ha sido un gran combate!\n\n**P**uedes ver y volver a ver el combate final y todo el torneo desde tu dojo para estudiar las técnicas de los demás jugadores y, algún día, llevar a tu equipo a lo más alto de la clasificación y quizás ganar la prestigiosa medalla Zen.\n\n**G**racias a todos por participar. Las recompensas se han distribuido. ¡Nos vemos en el próximo torneo!"
 			},
 			"poison": {
-				"enabled": "Le poison est activé",
-				"disabled": "Le poison est désactivé"
+				"enabled": "El veneno está activado",
+				"disabled": "El veneno está desactivado"
 			},
 			"items": {
-				"enabled": "Les objets sont activés",
+				"enabled": "Los objetos están activados",
 				"disabled": "les objets sont désactivés"
 			}
 		},
 		"event": {
 			"christmas": {
 				"start": {
-					"title": "La Grande Chasse de Noël est ouverte !",
-					"excerpt": "L'hiver s'installe sur Dinoland... et avec lui, l'invasion des terribles Piglous ! Battez-les et remportez de superbes cadeaux !",
+					"title": "¡Comienza la Gran Caza de Navidad!",
+					"excerpt": "El invierno llega a Dinoland... ¡y con él, la invasión de los terribles Piglous! ¡Derrótalos y consigue magníficos regalos!",
 					"content": "L'hiver s'installe et les terribles Piglous avec ! Mais pas de panique, car qui dit Piglou dit aussi cadeaux de Noël !\n\n**Les Règles de la Chasse**\nL'événement est simple, mais quelques astuces feront de vous les meilleurs chasseurs :\n* Les Piglous : Pendant toute la durée de l'événement, ces monstres viendront pimenter vos combats sur les chemins de Dinoville. Et plus vos dinoz sont forts, plus les piglous le seront aussi.\n* Les cadeaux : En affrontant ces monstres, vous aurez la chance d'obtenir de précieux :xmas_ticket:. Attention, les Piglous se font plus timides après vos 100 premières rencontres de la journée, alors connectez-vous régulièrement pour maximiser vos chances !\n* La Grille de Noël : Une fois vos tickets en poche, rendez-vous vite à Dinoville pour tenter votre chance dans l'espoir de trouver des :xmas_egg:, des :smog_egg: ou pleins d'autres récompenses encore !\n\n**Récompenses Individuelles** \nLa grille regorge de trésors pour ceux qui auront le courage d'affronter le froid :\n* 1er au 5ème : 2 :napo: + 1 :feross_xmas_egg: + 1 :xmas_egg: + 15 :xmas_ticket: + 100 :ticket: \n* 6ème au 20ème : 1 :napo: + 1 :xmas_egg: + 10 :xmas_ticket: + 75 :ticket:\n* 21ème au 50ème : 1 :napo: + 1 :xmas_egg: + 10 :xmas_ticket: + 50 :ticket:\n* 51ème au 100ème : 10 :xmas_ticket: + 25 :ticket:\n* Pour tous les autres ayant tués au moins 500 piglous : 10 :xmas_ticket:\n\n**Récompenses de Clan**\nL'esprit d'équipe sera également récompensé ! À la fin de l'événement, le classement des meilleurs clans (basé sur le nombre total de Piglous vaincus) permettra de distribuer des lots épiques à tous les membres des clans victorieux :\n* 1er Clan : 2 :napo: + 1 :mahamuti_egg: + 1 :triceragnon_baby: + 150 :ticket: \n* 2ème et 3ème Clans : 1 :napo: + 1 :mahamuti_egg: + 1 :triceragnon_baby: + 100 :ticket:\n* 4ème au 10ème Clans : 1 :napo: + 1 :triceragnon_baby: + 50 :ticket:\n* 11ème au 20ème Clans : 1 :xmas_egg: + 25 :ticket:\n\n**Attention - Règle des Clans :** \nPour garantir l'équité du classement des clans pour cet événement, il sera strictement impossible de rejoindre un clan (ou d'accepter une candidature) durant les 10 derniers jours de l'événement. Soyez prévoyants et organisez vos équipes à l'avance !\n\nBonne chasse à tous, couvrez-vous bien, et que l'esprit de Noël soit avec vous !\n\nL'événement se terminera le **{eventEndDate} à 23h59**."
 				},
 				"end": {
-					"title": "Fin de l'événement de Noël !",
-					"excerpt": "Les Piglous ont tous été chassés, il est l'heure de distribuer les récompenses !",
+					"title": "¡Fin del evento de Navidad!",
+					"excerpt": "¡Todos los Piglous han sido cazados, es hora de repartir las recompensas!",
 					"content": "La grande chasse aux Piglous est officiellement terminée !\n\nGrâce à vos efforts conjoints, la menace des Piglous a été repoussée (du moins pour l'instant...). Les récompenses individuelles et de clan ont été distribuées automatiquement et ajoutées dans vos inventaires. Vous devriez avoir reçu une notification détaillant vos gains lors de votre connexion.\n\n### :conts1: Top 3 Joueurs\n{topPlayers}\n\n### :cup1: Top 3 Clans\n{topClans}\n\nFélicitations à tous les participants, et merci pour votre incroyable engouement !\n\nÀ très bientôt pour de prochaines aventures !"
 				}
 			},
@@ -702,130 +702,130 @@
 		}
 	},
 	"forum": {
-		"title": "Forum",
-		"backHome": "Accueil des forums",
-		"backTopics": "Liste des sujets",
+		"title": "Foro",
+		"backHome": "Inicio del foro",
+		"backTopics": "Lista de temas",
 		"categories": {
 			"QUESTIONS": {
-				"title": "Questions / Réponses",
-				"description": "Trouvez ici toutes les réponses à vos questions !"
+				"title": "Preguntas y respuestas",
+				"description": "¡Encuentra aquí todas las respuestas a tus preguntas!"
 			},
 			"GAME": {
-				"title": "Discussions autour du jeu",
-				"description": "Discutez du monde de DinoRPG : dinoz, lieux, missions, etc..."
+				"title": "Discusiones sobre el juego",
+				"description": "Habla del mundo de DinoRPG: Dinoz, lugares, misiones, etc."
 			},
 			"CLANS": {
 				"title": "Clanes",
-				"description": "Discutez entre Clans, ou venez recruter ici vos futurs membres !"
+				"description": "¡Habla con otros clanes o recluta aquí a tus futuros miembros!"
 			},
 			"CHAOS": {
-				"title": "Auberge du Chaos",
-				"description": "Les discussions sans rapport avec DinoRPG sont à écrire ici."
+				"title": "Posada del Caos",
+				"description": "Escribe aquí las conversaciones que no estén relacionadas con DinoRPG."
 			}
 		},
 		"favorites": {
-			"title": "Mes favoris",
-			"description": "La liste de vos sujets de discussion préférés."
+			"title": "Mis favoritos",
+			"description": "La lista de tus temas de conversación favoritos."
 		},
 		"actions": {
 			"cancel": "Cancelar",
-			"writeMessage": "Écrire un message",
-			"createTopic": "Créer le sujet",
-			"home": "Accueil",
-			"addFavorite": "Favoris",
-			"removeFavorite": "Retirer des favoris",
-			"pin": "Post-It",
-			"unpin": "Retirer le Post-It",
+			"writeMessage": "Escribir un mensaje",
+			"createTopic": "Crear tema",
+			"home": "Inicio",
+			"addFavorite": "Favoritos",
+			"removeFavorite": "Quitar de favoritos",
+			"pin": "Fijar tema",
+			"unpin": "Desfijar tema",
 			"close": "Cerrar",
-			"reopen": "Rouvrir",
+			"reopen": "Reabrir",
 			"reply": "Responder",
 			"edit": "Editar",
 			"delete": "Eliminar",
 			"save": "Guardar",
-			"follow": "Suivre",
-			"unfollow": "Ne plus suivre",
-			"report": "Signaler",
-			"quote": "Citer"
+			"follow": "Seguir",
+			"unfollow": "Dejar de seguir",
+			"report": "Denunciar",
+			"quote": "Citar"
 		},
 		"table": {
-			"subject": "Sujet",
-			"author": "Auteur",
-			"replies": "Réponses",
-			"postIt": "POST-IT",
-			"closed": "Sujet fermé",
-			"empty": "Aucun sujet pour le moment."
+			"subject": "Tema",
+			"author": "Autor",
+			"replies": "Respuestas",
+			"postIt": "FIJADO",
+			"closed": "Tema cerrado",
+			"empty": "No hay temas por el momento."
 		},
 		"pagination": {
-			"ariaLabel": "Pagination du forum",
-			"page": "Page {page} / {pageCount}"
+			"ariaLabel": "Paginación del foro",
+			"page": "Página {page} / {pageCount}"
 		},
 		"composer": {
-			"subject": "Sujet",
-			"message": "Message",
-			"subjectPlaceholder": "[FR] Titre de votre sujet",
-			"languagePrefixHelp": "Le titre doit commencer par [FR], [EN], [ES] ou [DE]."
+			"subject": "Tema",
+			"message": "Mensaje",
+			"subjectPlaceholder": "[ES] Título de tu tema",
+			"languagePrefixHelp": "El título debe comenzar por [FR], [EN], [ES] o [DE]."
 		},
 		"search": {
-			"title": "Recherche",
-			"label": "Rechercher dans les forums",
+			"title": "Búsqueda",
+			"label": "Buscar en los foros",
 			"button": "Buscar",
-			"results": "Résultats pour « {query} »"
+			"results": "Resultados para «{query}»"
 		},
-		"topicCount": "{count} sujet(s)",
+		"topicCount": "{count} tema(s)",
 		"unread": {
-			"firstUnread": "Aller au premier message non lu"
+			"firstUnread": "Ir al primer mensaje no leído"
 		},
 		"closed": {
-			"manual": "Sujet fermé.",
-			"automatic": "Sujet fermé automatiquement après {count} messages."
+			"manual": "Tema cerrado.",
+			"automatic": "Tema cerrado automáticamente tras {count} mensajes."
 		},
 		"roles": {
-			"moderator": "Modérateur",
-			"admin": "Administrateur"
+			"moderator": "Moderador",
+			"admin": "Administrador"
 		},
 		"confirm": {
-			"deleteMessage": "Supprimer ce message ?"
+			"deleteMessage": "¿Eliminar este mensaje?"
 		},
-		"loginToReply": "Connectez-vous pour répondre à ce sujet.",
+		"loginToReply": "Inicia sesión para responder a este tema.",
 		"deleted": {
-			"author": "Ce message a été supprimé par son auteur.",
-			"moderation": "Ce message a été supprimé par la modération."
+			"author": "Este mensaje ha sido eliminado por su autor.",
+			"moderation": "Este mensaje ha sido eliminado por moderación."
 		},
 		"moderation": {
 			"delete": "Eliminar",
-			"restore": "Restaurer",
-			"history": "Historique de modération",
+			"restore": "Restaurar",
+			"history": "Historial de moderación",
 			"historyShort": "Historial",
-			"loading": "Chargement de l'historique...",
-			"empty": "Aucune action de modération pour ce sujet.",
-			"reason": "Raison :",
-			"reasonRequired": "Une raison est obligatoire.",
-			"reasonPlaceholder": "Indiquez la raison de la suppression...",
-			"deleteTitle": "Supprimer ce message",
-			"deleteDescription": "Vous allez supprimer le message de {name}.",
+			"loading": "Cargando el historial...",
+			"empty": "No hay acciones de moderación para este tema.",
+			"reason": "Motivo:",
+			"reasonRequired": "Es obligatorio indicar un motivo.",
+			"reasonPlaceholder": "Indica el motivo de la eliminación...",
+			"deleteTitle": "Eliminar este mensaje",
+			"deleteDescription": "Vas a eliminar el mensaje de {name}.",
 			"actions": {
-				"MESSAGE_DELETE": "a supprimé le message",
-				"MESSAGE_RESTORE": "a restauré le message",
-				"TOPIC_PIN": "a épinglé le sujet",
-				"TOPIC_UNPIN": "a retiré le sujet des post-it",
-				"TOPIC_CLOSE": "a fermé le sujet",
-				"TOPIC_REOPEN": "a rouvert le sujet"
+				"MESSAGE_DELETE": "ha eliminado el mensaje",
+				"MESSAGE_RESTORE": "ha restaurado el mensaje",
+				"TOPIC_PIN": "ha fijado el tema",
+				"TOPIC_UNPIN": "ha desfijado el tema",
+				"TOPIC_CLOSE": "ha cerrado el tema",
+				"TOPIC_REOPEN": "ha reabierto el tema"
 			}
 		},
 		"errors": {
-			"loadForum": "Impossible de charger le forum.",
-			"titleMin": "Le titre doit contenir au moins 3 caractères.",
-			"messageEmpty": "Le message ne peut pas être vide.",
-			"createTopic": "Impossible de créer le sujet.",
-			"loadFavorites": "Impossible de charger vos favoris.",
-			"search": "Impossible d’effectuer la recherche.",
-			"searchMin": "La recherche doit contenir au moins {count} caractères.",
-			"loadTopic": "Impossible de charger ce sujet.",
-			"reply": "Impossible de répondre.",
-			"titleLanguagePrefix": "Le titre doit commencer par [FR], [EN], [ES] ou [DE].",
-			"subscription": "Impossible de modifier le suivi de ce sujet.",
-			"restoreMessage": "Impossible de restaurer ce message.",
-			"moderateMessage": "Impossible de modérer ce message."
+			"loadForum": "No se ha podido cargar el foro.",
+			"titleMin": "El título debe contener al menos 3 caracteres.",
+			"messageEmpty": "El mensaje no puede estar vacío.",
+			"createTopic": "No se ha podido crear el tema.",
+			"loadFavorites": "No se han podido cargar tus favoritos.",
+			"search": "No se ha podido realizar la búsqueda.",
+			"searchMin": "La búsqueda debe contener al menos {count} caracteres.",
+			"loadTopic": "No se ha podido cargar este tema.",
+			"reply": "No se ha podido responder.",
+			"titleLanguagePrefix": "El título debe comenzar por [FR], [EN], [ES] o [DE].",
+			"subscription": "No se ha podido modificar el seguimiento de este tema.",
+			"restoreMessage": "No se ha podido restaurar este mensaje.",
+			"moderateMessage": "No se ha podido moderar este mensaje."
 		}
 	},
 	"button": {
@@ -892,7 +892,7 @@
 	"modal": {
 		"messagerie": {
 			"system": "Sistema",
-			"locked": "Vous devez d'abord débloquer la messagerie.",
+			"locked": "Primero debes desbloquear la mensajería.",
 			"create": "Escribir",
 			"search": "Buscar una conversación...",
 			"conversations": "Conversaciones",
@@ -916,51 +916,51 @@
 			"blockSender": "Bloquear remitente"
 		},
 		"password": {
-			"title": "Modifier le mot de passe",
-			"old": "Ancien mot de passe :",
-			"new": "Nouveau mot de passe :",
-			"confirm": "Confirmer le nouveau mot de passe :",
+			"title": "Cambiar la contraseña",
+			"old": "Contraseña anterior:",
+			"new": "Nueva contraseña:",
+			"confirm": "Confirmar la nueva contraseña:",
 			"errors": {
-				"oldPasswordRequired": "Veuillez renseigner l’ancien mot de passe.",
-				"fieldsRequired": "Veuillez remplir tous les champs.",
-				"passwordMismatch": "Les nouveaux mots de passe ne correspondent pas."
+				"oldPasswordRequired": "Introduce la contraseña anterior.",
+				"fieldsRequired": "Rellena todos los campos.",
+				"passwordMismatch": "Las nuevas contraseñas no coinciden."
 			}
 		},
 		"confirmAction": {
-			"label": "Veuillez entrer votre mot de passe pour confirmer :",
-			"passwordPlaceholder": "Mot de passe",
+			"label": "Introduce tu contraseña para confirmar:",
+			"passwordPlaceholder": "Contraseña",
 			"confirm": "Confirmar",
-			"passwordRequired": "Veuillez entrer votre mot de passe pour confirmer."
+			"passwordRequired": "Introduce tu contraseña para confirmar."
 		},
 		"modif": "Modificar...",
 		"valid": "Aceptar",
 		"close": "Cerrar"
 	},
 	"richTextEditor": {
-		"boldButtonTitle": "G",
-		"boldButtonDescription": "Gras",
-		"italicButtonTitle": "I",
-		"italicButtonDescription": "Italique",
-		"boldItalicButtonTitle": "G+I",
-		"boldItalicButtonDescription": "Gras et italique",
-		"strikeButtonTitle": "B",
-		"strikeButtonDescription": "Barré",
+		"boldButtonTitle": "N",
+		"boldButtonDescription": "Negrita",
+		"italicButtonTitle": "C",
+		"italicButtonDescription": "Cursiva",
+		"boldItalicButtonTitle": "N+C",
+		"boldItalicButtonDescription": "Negrita y cursiva",
+		"strikeButtonTitle": "T",
+		"strikeButtonDescription": "Tachado",
 		"highlightButtonTitle": "==",
-		"highlightButtonDescription": "Surligné",
+		"highlightButtonDescription": "Resaltado",
 		"blockquoteButtonTitle": "\" \"",
-		"blockquoteButtonDescription": "Citation",
+		"blockquoteButtonDescription": "Cita",
 		"spoilerButtonTitle": "SP",
-		"spoilerButtonDescription": "Texte caché (spoiler)",
+		"spoilerButtonDescription": "Texto oculto (spoiler)",
 		"codeButtonTitle": "< >",
-		"codeButtonDescription": "Code",
-		"cleanButtonDescription": "Supprimer le texte",
-		"buttonValidateAdvEditor": "Valider et envoyer le message"
+		"codeButtonDescription": "Código",
+		"cleanButtonDescription": "Eliminar el texto",
+		"buttonValidateAdvEditor": "Confirmar y enviar el mensaje"
 	},
 	"toast": {
-		"eventLock": "Vous ne pouvez pas faire cela avant la fin de l'événement en cours.",
+		"eventLock": "No puedes hacer esto hasta que termine el evento actual.",
 		"Account_banned_until": "Tu cuenta está suspendida hasta el {date} a las {time} por el siguiente motivo: {reason}.",
-		"Account_muted_until": "Vous êtes rendu muet jusqu'au {date} à {time} à cause de : {reason}.",
-		"Account_banned": "Votre compte est banni.",
+		"Account_muted_until": "Has sido silenciado hasta el {date} a las {time} por: {reason}.",
+		"Account_banned": "Tu cuenta ha sido bloqueada.",
 		"autoReequipSuccess": "Objeto(s) reequipado(s) automáticamente: {items}",
 		"autoReequipMissing": "Objeto(s) faltante(s) para el reequipamiento: {items}",
 		"heal": "Tu Dino ha recuperado {value} :hp:.",
@@ -970,25 +970,25 @@
 		"resurrect": "Tu Dino ha resucitado.",
 		"egg": "Has abierto un huevo de {value}.",
 		"dinozAlreadySelling": "Tu Dino ya está a la venta.",
-		"cannotEquipSellingDinoz": "Vous ne pouvez pas équiper d'objet sur un dinoz en vente",
+		"cannotEquipSellingDinoz": "No puedes equipar objetos a un Dinoz que está a la venta.",
 		"noPDA": "Necesitas la Piedra en Diamantito Aglomerado para acceder a esta página.",
 		"noPMI": "Necesitas el Pequeño Misionario Ilustrado para acceder a esta página.",
 		"noPAC": "Necesitas el Pergamino de Competencias Compiladas para acceder a esta página.",
 		"dinozListMissing": "Lista de Dinos que faltan.",
-		"viewFight": "Vous avez déjà visionné ce combat.",
+		"viewFight": "Ya has visto este combate.",
 		"dinozDataMissing": "Faltan datos de Dino.",
 		"selectADinozAtMarketFirst": "Primero debes seleccionar un Dino en el mercado.",
 		"unknownDinoz": "Dinoz desconocido.",
 		"noFollowers": "El Dino no está siendo seguido.",
 		"leaderChanged": "Tu Dino es el nuevo líder del grupo",
-		"disband": "Vous avez dissous le groupe !!!",
+		"disband": "¡Has disuelto el grupo!",
 		"missingUser": "Usuario perdido.",
 		"missingData": "Datos perdidos.",
 		"reincarnation": "Tu Dino ha sido reencarnado.",
-		"loginToLike": "Connectez-vous pour aimer cette news.",
+		"loginToLike": "Inicia sesión para indicar que te gusta esta noticia.",
 		"shovelMine": "¡No vas a excavar al lado del minero, ¿verdad?!",
 		"gatherAlertError": "Error durante la recolección automática",
-		"dialogNotFound": "Dialogue introuvable.",
+		"dialogNotFound": "No se ha encontrado el diálogo.",
 		"market": {
 			"minimalValueError": "El valor total de su oferta no alcanza el valor mínimo.",
 			"tooManyItems": "No puedes vender más de {items} objetos diferentes a la vez.",
@@ -999,13 +999,13 @@
 		},
 		"bank": {
 			"exchange": {
-				"success": "Vous avez converti {quantity} :ticket: contre {gold} :gold:.",
-				"rateError": "Impossible de récupérer le taux de change de la banque."
+				"success": "Has cambiado {quantity} :ticket: por {gold} :gold:.",
+				"rateError": "No se ha podido obtener el tipo de cambio del banco."
 			},
 			"savings": {
-				"success": "Vous avez placé {gold} :gold: en épargne pendant {days} jours. Vous récupérerez {total} :gold:.",
-				"claimSuccess": "Vous avez récupéré votre épargne : {gold} :gold:.",
-				"loadError": "Impossible de récupérer vos épargnes."
+				"success": "Has depositado {gold} :gold: durante {days} días. Recuperarás {total} :gold:.",
+				"claimSuccess": "Has recuperado tus ahorros: {gold} :gold:.",
+				"loadError": "No se han podido cargar tus ahorros."
 			}
 		},
 		"isSelling": "Tu Dino está actualmente a la venta en el Mercado de los Maestros.",
@@ -1066,21 +1066,21 @@
 			"easter_egg": "¡El Huevo de Urma contenía {qty} {value}!",
 			"box_treasure_ticket": "¡La caja legendaria contenía {qty} bonos del tesoro!"
 		},
-		"Invalid_credentials": "Identifiants incorrects.",
-		"Too_many_login_attempts": "Trop de tentatives de connexion ont été effectuées. Par sécurité, veuillez patienter 5 minutes avant de réessayer.",
-		"Too_many_registration_attempts": "Trop de tentatives de création de compte ont été effectuées. Veuillez patienter 1 heure avant de réessayer.",
-		"Rate_limit_exceeded": "Vous avez effectué trop d'actions en peu de temps. Veuillez patienter 60 secondes avant de réessayer.",
-		"Missing_device_cookie": "Impossible d’identifier votre navigateur. Veuillez autoriser les cookies et réessayer.",
-		"Too_many_accounts_created_from_this_device_this_month": "Trop de comptes ont été créés depuis ce navigateur ce mois-ci. Veuillez réessayer le mois prochain.",
-		"Too_many_accounts_created_from_this_network_this_month": "Trop de comptes ont été créés depuis ce réseau ce mois-ci. Veuillez réessayer le mois prochain.",
-		"userNotFound": "Le joueur {userId} a été supprimé ou n'existe plus.",
+		"Invalid_credentials": "Credenciales incorrectas.",
+		"Too_many_login_attempts": "Se han realizado demasiados intentos de inicio de sesión. Por seguridad, espera 5 minutos antes de volver a intentarlo.",
+		"Too_many_registration_attempts": "Se han realizado demasiados intentos de crear una cuenta. Espera 1 hora antes de volver a intentarlo.",
+		"Rate_limit_exceeded": "Has realizado demasiadas acciones en poco tiempo. Espera 60 segundos antes de volver a intentarlo.",
+		"Missing_device_cookie": "No se ha podido identificar tu navegador. Permite las cookies y vuelve a intentarlo.",
+		"Too_many_accounts_created_from_this_device_this_month": "Se han creado demasiadas cuentas desde este navegador este mes. Vuelve a intentarlo el próximo mes.",
+		"Too_many_accounts_created_from_this_network_this_month": "Se han creado demasiadas cuentas desde esta red este mes. Vuelve a intentarlo el próximo mes.",
+		"userNotFound": "El jugador {userId} ha sido eliminado o ya no existe.",
 		"dinozNotFound": "Le Dinoz {{dinozId}} n'a pas été trouvé.",
-		"dinozDoesNotBelongToUser": "Le Dinoz {dinozId} n'appartient pas au joueur {userId}.",
-		"invalidId": "L'id est invalide",
-		"invalidSkillId": "L'id de la compétence est invalide",
-		"skillNotFound": "Compétence introuvable.",
+		"dinozDoesNotBelongToUser": "El Dinoz {dinozId} no pertenece al jugador {userId}.",
+		"invalidId": "El ID no es válido.",
+		"invalidSkillId": "El ID de la habilidad no es válido.",
+		"skillNotFound": "No se ha encontrado la habilidad.",
 		"notLeader": "Este Dino no es el líder del grupo.",
-		"invalidLeader": "Leader invalide.",
+		"invalidLeader": "Líder no válido.",
 		"notEnoughIrma": "No tienes suficientes pociones de la Bruja Lola.",
 		"missingIrma": "Necesitas más pociones de la Bruja Lola para realizar esta acción.",
 		"dinozCannotLvlUp": "El Dino no puede subir de nivel.",
@@ -1088,11 +1088,11 @@
 		"backpackFull": "Tu Dino ya no tiene espacio suficiente en su equipamiento {dinozId}.",
 		"OnlyLettersAndNumbers": "¡Nombre incorrecto! Debes usar entre 3 y 32 caracteres, que pueden ser números o letras.",
 		"tooManyActiveDinoz": "Ya tienes demasiados Dinos activos.",
-		"notEnoughIngredients": "Vous n'avez pas assez d'ingrédients.",
-		"itemNotFound": "Cet objet est introuvable.",
-		"itemNotEquipped": "Ce Dinoz n'a pas équipé cet objet.",
-		"itemCannotBeEquipped": "Cet objet ne peut pas être équipé sur un Dinoz.",
-		"magicItemHomesick": "Cet Objet Magique souffre du mal du pays. Il doit encore s'habituer à son porteur avant de pouvoir être retiré !",
+		"notEnoughIngredients": "No tienes suficientes ingredientes.",
+		"itemNotFound": "No se ha encontrado este objeto.",
+		"itemNotEquipped": "Este Dinoz no lleva equipado este objeto.",
+		"itemCannotBeEquipped": "Este objeto no se puede equipar a un Dinoz.",
+		"magicItemHomesick": "Este objeto mágico tiene morriña. ¡Todavía debe acostumbrarse a su portador antes de poder retirarlo!",
 		"tooManyMagicItemEquiped": "Tu Dino no puede equiparse con más objetos mágicos.",
 		"notEnoughItems": "No tienes suficiente cantidad de este objeto.",
 		"notEnoughMoney": "No tienes suficiente oro.",
@@ -1100,59 +1100,59 @@
 		"missingStatus": "Uno de tus Dinos no cumple con las condiciones necesarias para realizar esta acción.",
 		"noFight": "Hoy la marea está perdida en la bruma... Seguramente no encontrarás ningún monstruo a combatir.",
 		"noMovement": "¡Hoy el pantano está totalmente inundado! No puedes desplazarte hoy. Tendrás que esperar a mañana para poder salir de este fangoso lugar.",
-		"cannotFollowSelf": "Un Dinoz ne peut pas se suivre lui-même.",
-		"lifeCannotExceedMaxLife": "La vie ne peut pas dépasser la vie maximale.",
-		"missionProgressionMustBePositiveInteger": "La progression doit être un entier positif ou nul.",
-		"missionTrackingMustBePositiveInteger": "Le tracking doit être un entier positif ou nul.",
-		"missionProgressionOutOfRange": "La progression dépasse le nombre d’étapes de la mission.",
-		"dinozMissionNotFound": "Aucune mission {missionKey} trouvée pour ce Dinoz.",
-		"onlyCompletedMissionsCanBeReplayable": "Seules les missions terminées peuvent être rendues rejouables.",
-		"invalidNewsPayload": "Les données de la news sont invalides.",
-		"collectionNotOwnedByUser": "La collection {collectionKey} n'appartient pas au joueur {userId}.",
-		"unknown": "Une erreur est survenue.",
-		"unknownMission": "Mission inconnue : {missionKey}.",
+		"cannotFollowSelf": "Un Dinoz no puede seguirse a sí mismo.",
+		"lifeCannotExceedMaxLife": "La vida no puede superar la vida máxima.",
+		"missionProgressionMustBePositiveInteger": "El progreso debe ser un número entero positivo o cero.",
+		"missionTrackingMustBePositiveInteger": "El seguimiento debe ser un número entero positivo o cero.",
+		"missionProgressionOutOfRange": "El progreso supera el número de etapas de la misión.",
+		"dinozMissionNotFound": "No se ha encontrado la misión {missionKey} para este Dinoz.",
+		"onlyCompletedMissionsCanBeReplayable": "Solo se pueden habilitar para repetir las misiones completadas.",
+		"invalidNewsPayload": "Los datos de la noticia no son válidos.",
+		"collectionNotOwnedByUser": "La colección {collectionKey} no pertenece al jugador {userId}.",
+		"unknown": "Se ha producido un error.",
+		"unknownMission": "Misión desconocida: {missionKey}.",
 		"offerInProgress": "No puedes cancelar una subasta que tenga al menos una oferta.",
 		"noDinozAtMarket": "No tienes ningún Dino en el mercado.",
 		"alreadyOffer": "Ya tienes una oferta en curso.",
 		"bidsOngoing": "Aún tienes subastas en curso.",
-		"dinozLevelCapReached": "Votre Dinoz a atteint le palier du niveau {level}. Vous devez débloquer la limite de niveau avant de continuer.",
-		"dinozNotEnoughExperience": "Votre Dinoz n'a pas assez d'expérience pour monter de niveau.",
+		"dinozLevelCapReached": "Tu Dinoz ha alcanzado el límite del nivel {level}. Debes desbloquear el límite de nivel antes de continuar.",
+		"dinozNotEnoughExperience": "Tu Dinoz no tiene suficiente experiencia para subir de nivel.",
 		"forcebrut": {
-			"notEnoughIrma": "Vous devez posséder une Potion d’Irma pour participer au tournoi.",
-			"notRegistered": "Ce Dinoz n’est pas inscrit au Tournoi de Forcebrut.",
-			"wrongPlace": "Votre Dinoz doit être à Forcebrut pour participer au tournoi.",
-			"noOpponent": "Aucun adversaire n’est encore disponible pour ce palier."
+			"notEnoughIrma": "Debes tener una poción de Irma para participar en el torneo.",
+			"notRegistered": "Este Dinoz no está inscrito en el Torneo de Forcebrut.",
+			"wrongPlace": "Tu Dinoz debe estar en Forcebrut para participar en el torneo.",
+			"noOpponent": "Todavía no hay ningún adversario disponible para este nivel."
 		},
 		"notEnoughGold": "No tienes suficiente oro.",
-		"wrongQuantity": "La quantité demandée est invalide.",
-		"wrongBankSavingDuration": "La durée d'épargne demandée est invalide.",
-		"bankSavingNotReady": "Cette épargne n'est pas encore disponible.",
-		"bankSavingAlreadyClaimed": "Cette épargne a déjà été récupérée.",
-		"bankSavingNotFound": "Cette épargne est introuvable.",
-		"bankSavingMaxDepositExceeded": "Vous ne pouvez pas épargner plus de 1 000 000 :gold: à la fois.",
-		"bankSavingPlanAlreadyActive": "Vous avez déjà une épargne de cette durée en attente de récupération.",
-		"concentrationStopped": "Votre Dinoz a arrêté de se concentrer.",
-		"darkPortalEntered": "Votre Dinoz a franchi le portail vers le Monde sombre.",
-		"dinozAlreadyConcentrating": "Ce Dinoz se concentre déjà.",
-		"dinozNotConcentrating": "Ce Dinoz ne se concentre pas.",
-		"dinozConcentrating": "Ce Dinoz se concentre actuellement et ne peut effectuer aucune autre action.",
-		"concentrationInvalidPlace": "Le Dinoz doit se trouver auprès de Mr Bao.",
-		"concentrationDeadDinoz": "Un Dinoz mort ne peut pas se concentrer.",
-		"concentrationUnavailableDinoz": "Ce Dinoz est actuellement indisponible.",
-		"concentrationMissingFlippers": "Le Dinoz doit posséder les Palmes pour commencer cette concentration.",
-		"concentrationSylvenoireKey": "Un Dinoz possédant déjà la Clé de Sylvenoire ne peut pas participer.",
-		"concentrationFull": "Les sept places de cette concentration sont déjà occupées.",
-		"concentrationCannotStopAfterOpening": "La concentration est terminée : le Dinoz doit maintenant entrer dans le portail.",
-		"concentrationNotCompleted": "Sept Dinoz doivent terminer leur concentration avant que le portail puisse être franchi.",
-		"maxFollowers": "Vous ne pouvez pas avoir plus de {maxFollowers} Dinoz dans votre groupe.",
-		"dinozCannotFollowBrave": "Vous ne pouvez pas grouper ce dinoz ou diriger le groupe à cause de la compétence Brave.",
-		"dinozCannotFollowSharedElement": "Vous ne pouvez pas grouper ce dinoz ou diriger le groupe à cause d'une mauvaise affinité élémentaire entre vos dinoz.",
+		"wrongQuantity": "La cantidad solicitada no es válida.",
+		"wrongBankSavingDuration": "La duración del ahorro solicitada no es válida.",
+		"bankSavingNotReady": "Estos ahorros aún no están disponibles.",
+		"bankSavingAlreadyClaimed": "Estos ahorros ya se han recuperado.",
+		"bankSavingNotFound": "No se han encontrado estos ahorros.",
+		"bankSavingMaxDepositExceeded": "No puedes ahorrar más de 1 000 000 :gold: a la vez.",
+		"bankSavingPlanAlreadyActive": "Ya tienes un depósito de esta duración pendiente de recuperar.",
+		"concentrationStopped": "Tu Dinoz ha dejado de concentrarse.",
+		"darkPortalEntered": "Tu Dinoz ha atravesado el portal al Mundo Oscuro.",
+		"dinozAlreadyConcentrating": "Este Dinoz ya se está concentrando.",
+		"dinozNotConcentrating": "Este Dinoz no se está concentrando.",
+		"dinozConcentrating": "Este Dinoz se está concentrando y no puede realizar ninguna otra acción.",
+		"concentrationInvalidPlace": "El Dinoz debe estar junto al Sr. Bao.",
+		"concentrationDeadDinoz": "Un Dinoz muerto no puede concentrarse.",
+		"concentrationUnavailableDinoz": "Este Dinoz no está disponible en este momento.",
+		"concentrationMissingFlippers": "El Dinoz debe tener las aletas para comenzar esta concentración.",
+		"concentrationSylvenoireKey": "Un Dinoz que ya tenga la llave de Sylvenoire no puede participar.",
+		"concentrationFull": "Las siete plazas de esta concentración ya están ocupadas.",
+		"concentrationCannotStopAfterOpening": "La concentración ha terminado: ahora el Dinoz debe entrar en el portal.",
+		"concentrationNotCompleted": "Siete Dinoz deben completar su concentración antes de poder atravesar el portal.",
+		"maxFollowers": "No puedes tener más de {maxFollowers} Dinoz en tu grupo.",
+		"dinozCannotFollowBrave": "No puedes agrupar a este Dinoz ni hacer que dirija el grupo debido a la habilidad Valiente.",
+		"dinozCannotFollowSharedElement": "No puedes agrupar a este Dinoz ni hacer que dirija el grupo debido a una mala afinidad elemental entre tus Dinoz.",
 		"dinozGroupDead": "Tu Dinoz está muerto, no puede realizar esta acción.",
 		"dinozGroupUnavailable": "Tu Dinoz no está disponible para esta acción.",
-		"keepSeedReincarnationLimitReached": "Vous avez atteint la limite de {limit} réincarnations conservant la même destinée.",
-		"fearFactorDesequip": "Vous ne pouvez pas déséquiper le Trouillomètre tant que ce Dinoz est dans un groupe.",
-		"tutorialMovementRestricted": "Le tutoriel vous demande de suivre un autre chemin pour le moment.",
-		"tournamentMaxLevelLimitReached": "Votre dinoz ne peut pas dépasser le niveau maximum autorisé pour le tournoi.",
+		"keepSeedReincarnationLimitReached": "Has alcanzado el límite de {limit} reencarnaciones que conservan el mismo destino.",
+		"fearFactorDesequip": "No puedes desequipar el medidor de miedo mientras este Dinoz esté en un grupo.",
+		"tutorialMovementRestricted": "El tutorial te pide que sigas otro camino por ahora.",
+		"tournamentMaxLevelLimitReached": "Tu Dinoz no puede superar el nivel máximo permitido para el torneo.",
 		"Session_expired": "Tu sesión ha expirado. Vuelve a iniciar sesión."
 	},
 	"tooltip": {
@@ -1706,14 +1706,14 @@
 			"Renforts": "Refuerzos",
 			"Resistance": "Resistencia",
 			"ElementalDisciple": "Disciple élémentaire",
-			"CursedWand": "Baguette Maudite",
+			"CursedWand": "Varita maldita",
 			"Elemental": "Élémentaire",
-			"Steal": "Vol",
-			"Flee": "Fuite",
-			"Stinger": "Dard",
+			"Steal": "Robar",
+			"Flee": "Huida",
+			"Stinger": "Dardo",
 			"PoisonedPicks": "Pics empoisonnées",
-			"Contamination": "Contamination",
-			"WormCall": "Appel",
+			"Contamination": "Contaminación",
+			"WormCall": "Llamada",
 			"Invisibility": "Invisibilidad",
 			"Yakuzi": "¡Yakuzi!"
 		},
@@ -2016,7 +2016,7 @@
 			"TranseNocturne": "El Dinoz recibe hasta 4 puntos de elementos adicionales distribuidos aleatoriamente según sus afinidades elementales.",
 			"Veilleuse": "Permet à tous les Dinoz suivant votre Dinoz de récupérer également une action supplémentaire chaque jour.",
 			"Matelasseur": "Tous vos Dinoz récupèrent une action supplémentaire chaque jour (non cumulable).",
-			"WormCall": "Appelle un bébé worm"
+			"WormCall": "Llama a un bebé gusano"
 		}
 	},
 	"status": {
@@ -2329,7 +2329,7 @@
 			"banishement": "Empêche tous les Dinoz d'appeler des renforts pendant le combat.",
 			"battering_ram": "Le Dinoz attaque deux fois le château adverse en cas de victoire.",
 			"ember": "Augmente les **assauts** de Feu de tous les combattants de 30%.",
-			"scale": "Un Dinoz est tué si votre Dinoz meurt pendant le combat.",
+			"scale": "Un Dinoz muere si tu Dinoz muere durante el combate.",
 			"scale_discharged": "Un Dinoz muere si tu Dinoz muere durante el combate.",
 			"beer": "Empêche tous les Dinoz de regagner des points de vie pendant le combat.",
 			"encyclopedia": "Augmente le gain d'expérience en fin de combat de 15%.",
@@ -2858,7 +2858,7 @@
 			"warfb": "Chokokookie",
 			"warga": "Armor",
 			"wargb": "Botas Demyon",
-			"warha": "An'or",
+			"warha": "Anilloro",
 			"warhb": "Anillazul",
 			"waria": "Samouraï Étincelant",
 			"warib": "Samurai Fantasma",
@@ -3001,19 +3001,19 @@
 			"chnx2a": "Bouclier américain",
 			"chnx3b": "Bouclier Umbo",
 			"chnx3a": "Bouclier d'Acier",
-			"chox1a": "La paume du plombier",
-			"chox1b": "Point fulgurant",
-			"chox2a": "La main d'Eve",
-			"chox2b": "Main de Gotham",
-			"chox3a": "Point américain",
-			"chox3b": "Patate de forain",
+			"chox1a": "La palma del fontanero",
+			"chox1b": "Puño fulgurante",
+			"chox2a": "La mano de Eva",
+			"chox2b": "Mano de Gotham",
+			"chox3a": "Puño americano",
+			"chox3b": "Puñetazo de feria",
 			"chpx1a": "Dinde rotie",
 			"chpx1b": "Cuissot succulent",
 			"chpx2a": "Fraisier goutu",
 			"chpx2b": "Hot-Dog Chinois",
 			"chpx3a": "Radis Max",
 			"chpx3b": "Carotte tempo",
-			"chrx3b": "Patate de forain",
+			"chrx3b": "Puñetazo de feria",
 			"cinec1": "Dinoz d'Or",
 			"cinec2": "Outstanding Contribution DAFTA",
 			"cinec3": "Best Parody DAFTA",
@@ -3220,8 +3220,8 @@
 			"chox1a": "Ce gant extrêmement rare vous est offert pour avoir remporté la finale de la ligue Élite du 15ème Championnat des clans. Un accessoirement indispensable pour quiconque souhaite aller sauver la princesse... qui sera probablement dans un autre chateau.",
 			"chox1b": "Cette fabuleuse relique vous est offerte pour avoir participé aux phases finales de la ligue Élite du 15ème Championnat des clans. Lire attentivement la notice avant utilisation.",
 			"chox2a": "Cette relique légendaire vous est offerte pour avoir remporté la finale de la ligue Pro du 15ème Championnat des clans. Posséder cette relique octroie le pouvoir de combattre d'égal à égal contre une créature céleste. Si le combat à lieu en métropole, le fabriquant décline toute responsabilité en cas de dommages collatéraux.",
-			"chox2b": "Ce Gant vous est offert pour avoir participé aux phases finales de la ligue Pro du 15ème Championnat des clans. Enfiler ce gant génère un irrépressible besoin de justice.",
-			"chox3a": "Cet incroyable trophée vous est offert pour avoir remporté la finale de la ligue Starter du 15ème Championnat des clans. Délivre un coup de poing au bon goût de liberté.",
+			"chox2b": "Este guante se te concede por haber participado en las fases finales de la liga Pro del 15.º Campeonato de Clanes. Al ponértelo, sentirás una necesidad irresistible de hacer justicia.",
+			"chox3a": "Este increíble trofeo se te concede por haber ganado la final de la liga Starter del 15.º Campeonato de Clanes. Lanza un puñetazo con sabor a libertad.",
 			"chox3b": "Cette incroyable technique vous a été révélée pour avoir participé aux phases finales de la ligue Starter du 15ème Championnat des clans. A vous la victoire à la sortie des boîtes.",
 			"chpx1a": "Cette dinde rôtie au miel du Jura vous est offerte pour avoir remporté la finale de la ligue Élite du 16ème Championnat des clans.",
 			"chpx1b": "Ce cuissot grillé à la braise vous est offert pour avoir participé aux phases finales de la ligue Élite du 16ème Championnat des clans.",
@@ -3270,7 +3270,7 @@
 		},
 		"popupConfirm": "Confirmez-vous l'action {action} pour votre Dinoz ?",
 		"confirm": {
-			"stop_concen": "Votre Dinoz peut essayer d'arrêter de se concentrer à tout moment.",
+			"stop_concen": "Tu Dinoz puede dejar de concentrarse en todo momento.",
 			"enter_portal": "Préparez-vous bien, personne ne sait quels dangers vous guettent de l'autre côté !",
 			"tower_attack": "Prendre le contrôle de la Dévoreuse nécessite de combattre ses défenseurs actuels. Voulez-vous continuer ?",
 			"stop_defend_tower": "Vos dinoz vont cesser de défendre la Dévoreuse. Quelqu'un d'autre pourrait en prendre le contrôle ! Etes-vous sûr de vouloir continuer ?"
@@ -3362,21 +3362,21 @@
 		}
 	},
 	"fight": {
-		"pageName": "Combat !",
-		"win": "Vous **remportez** ce combat !",
-		"lose": "Vous avez **perdu**...",
-		"lvlup": "Un Dinoz a gagné un **niveau supplémentaire** !",
-		"showAnimation": "Afficher le combat",
+		"pageName": "¡Combate!",
+		"win": "¡Has **ganado** este combate!",
+		"lose": "Has **perdido**...",
+		"lvlup": "¡Un Dinoz ha ganado un **nivel adicional**!",
+		"showAnimation": "Mostrar el combate",
 		"history": {
-			"display": "Afficher l'historique",
-			"hide": "Masquer l'historique"
+			"display": "Mostrar el historial",
+			"hide": "Ocultar el historial"
 		},
-		"resume": "Vous avez combattu un {enemy}",
-		"clone": "Clone",
-		"life": "Vie perdue",
-		"experience": "Expérience",
-		"gold": "Or trouvé",
-		"statusReward": "Vous avez reçu : {reward}",
+		"resume": "Has combatido contra un {enemy}",
+		"clone": "Clon",
+		"life": "Vida perdida",
+		"experience": "Experiencia",
+		"gold": "Oro encontrado",
+		"statusReward": "Has recibido: {reward}",
 		"monster": {
 			"goupignon": "Goupignon",
 			"wolf": "Loup",
@@ -3493,59 +3493,59 @@
 			"Poupoule": "Poupoule"
 		},
 		"status": {
-			"asleep": "endormi",
-			"slowed": "ralenti",
-			"petrified": "pétrifié",
-			"poisoned": "empoisonné",
-			"burned": "brûlé",
-			"locked": "verrouillé",
-			"dazzled": "ébloui",
-			"stunned": "étourdi",
-			"torched": "torche",
+			"asleep": "dormido",
+			"slowed": "ralentizado",
+			"petrified": "petrificado",
+			"poisoned": "envenenado",
+			"burned": "quemado",
+			"locked": "bloqueado",
+			"dazzled": "deslumbrado",
+			"stunned": "aturdido",
+			"torched": "antorcha",
 			"intangible": "intangible",
-			"flying": "vol",
-			"quickened": "rapidité",
-			"shielded": "bouclier",
-			"blessed": "béni",
-			"healing": "soigné"
+			"flying": "vuelo",
+			"quickened": "rapidez",
+			"shielded": "escudo",
+			"blessed": "bendecido",
+			"healing": "curado"
 		},
 		"step": {
-			"timeLimit": "Le combat durera au maximum {time} unité de temps.",
-			"timeOut": "Le combat s'est terminé car il a atteint sa durée maximale.",
-			"arrive": "**{name}** est arrivé !",
-			"resist": "**{dinoz}** a résisté et réduit les dégâts.",
-			"hit": "**{fighter}** a effectué un assaut {elements} et a infligé **{damage}** dégâts à **{target}**.",
-			"hit-critical": "**{fighter}** a effectué un assaut {elements} **critique** et a infligé **{damage}** dégâts à **{target}**.",
-			"hit-dodge": "**{target}** a esquivé l'attaque de **{fighter}**.",
-			"hit-skill": "**{fighter}** a infligé **{damage}** {elements} dégâts à **{target}** avec **{skill}**.",
-			"poison": "**{dinoz}** a infligé **{damage} poison** dégâts à **{target}**.",
-			"moveTo": "**{fighter}** déplacé à **{target}**.",
-			"moveBack": "**{fighter}** est retourné à sa position.",
-			"attemptHit": "**{fighter}** a essayé d'attaquer **{target}**.",
-			"evade": "**{fighter}** a esquivé le coup.",
-			"death": "**{fighter}** a succombé à ses blessures !",
-			"counter": "**{fighter}** a contré **{opponent}**.",
-			"survive": "**{dinoz}** a survécu à l'attaque.",
-			"skillAnnounce": "**{dinoz}** utilise **{skill}** (-{energy} energie).",
-			"skillActivate": "**{dinoz}** a utilisé **{skill}**.",
-			"skillActivate-hit-targets": "**{dinoz}** a utilisé **{skill}** sur **{targets}** et leur a respectivement infligé **{damages}**  {elements}.",
-			"skillActivate-heal-targets": "**{dinoz}** a utilisé **{skill}** sur **{targets}** et les a respectivement soigné **{heals}**  {elements}.",
-			"skillExpire": "**{dinoz}**'s **{skill}** a expiré.",
-			"looseHp": "**{fighter}** a perdu **{hp} HP**.",
-			"heal": "**{fighter}** s'est soigné de **{hp} HP**.",
-			"addStatus": "**{fighter}** a obtenu le statut **{status}**.",
-			"removeStatus": "**{fighter}** n'a plus le statut **{status}**.",
-			"itemUse": "**{fighter}** a utilisé **{item}**.",
-			"hypnotize": "**{fighter}** a été hypnotizé et a changé de camp.",
-			"endHypnotize": "**{fighter}** n'est plus hypnotizé et a regagné son camp d'origine.",
-			"gainEnergy": "**{fighter}** regagne de l'énergie et a maintenant **{energy}** énergie.",
-			"newTurn": "C'est au tour de **{fighter}**.",
-			"statusTurn": "Vérication des statuts avant le tour de **{fighter}**",
-			"tired": "**{fighter}** est fatigué et passe son tour.",
-			"loseCostume": "Le costume de **{fighter}** s'est déchiré!"
+			"timeLimit": "El combate durará como máximo {time} unidades de tiempo.",
+			"timeOut": "El combate ha terminado porque ha alcanzado su duración máxima.",
+			"arrive": "¡**{name}** ha llegado!",
+			"resist": "**{dinoz}** ha resistido y reducido el daño.",
+			"hit": "**{fighter}** ha realizado un asalto {elements} y ha infligido **{damage}** puntos de daño a **{target}**.",
+			"hit-critical": "**{fighter}** ha realizado un asalto {elements} **crítico** y ha infligido **{damage}** puntos de daño a **{target}**.",
+			"hit-dodge": "**{target}** ha esquivado el ataque de **{fighter}**.",
+			"hit-skill": "**{fighter}** ha infligido **{damage}** puntos de daño {elements} a **{target}** con **{skill}**.",
+			"poison": "**{dinoz}** ha infligido **{damage}** puntos de daño por veneno a **{target}**.",
+			"moveTo": "**{fighter}** se ha desplazado hacia **{target}**.",
+			"moveBack": "**{fighter}** ha regresado a su posición.",
+			"attemptHit": "**{fighter}** ha intentado atacar a **{target}**.",
+			"evade": "**{fighter}** ha esquivado el golpe.",
+			"death": "¡**{fighter}** ha sucumbido a sus heridas!",
+			"counter": "**{fighter}** ha contraatacado a **{opponent}**.",
+			"survive": "**{dinoz}** ha sobrevivido al ataque.",
+			"skillAnnounce": "**{dinoz}** utiliza **{skill}** (-{energy} de energía).",
+			"skillActivate": "**{dinoz}** ha utilizado **{skill}**.",
+			"skillActivate-hit-targets": "**{dinoz}** ha utilizado **{skill}** contra **{targets}** y les ha infligido respectivamente **{damages}** puntos de daño {elements}.",
+			"skillActivate-heal-targets": "**{dinoz}** ha utilizado **{skill}** en **{targets}** y los ha curado respectivamente **{heals}** {elements}.",
+			"skillExpire": "La habilidad **{skill}** de **{dinoz}** ha expirado.",
+			"looseHp": "**{fighter}** ha perdido **{hp} HP**.",
+			"heal": "**{fighter}** ha recuperado **{hp} HP**.",
+			"addStatus": "**{fighter}** ha obtenido el estado **{status}**.",
+			"removeStatus": "**{fighter}** ya no tiene el estado **{status}**.",
+			"itemUse": "**{fighter}** ha utilizado **{item}**.",
+			"hypnotize": "**{fighter}** ha sido hipnotizado y ha cambiado de bando.",
+			"endHypnotize": "**{fighter}** ya no está hipnotizado y ha vuelto a su bando original.",
+			"gainEnergy": "**{fighter}** recupera energía y ahora tiene **{energy}** de energía.",
+			"newTurn": "Es el turno de **{fighter}**.",
+			"statusTurn": "Comprobación de estados antes del turno de **{fighter}**.",
+			"tired": "**{fighter}** está cansado y pierde su turno.",
+			"loseCostume": "¡El disfraz de **{fighter}** se ha roto!"
 		},
 		"event": {
-			"christmas_ticket": "Il semblerait que ce monstre possédait un ticket de Noël sur lui. Quelle aubaine !"
+			"christmas_ticket": "Parece que este monstruo llevaba un ticket de Navidad. ¡Qué suerte!"
 		},
 		"monsterHunt": {
 			"points": "+{points} puntos de caza"
@@ -3554,34 +3554,34 @@
 	},
 	"gather": {
 		"action": {
-			"cueille": "Cueillir",
-			"fish": "Pêcher",
-			"hunt": "Trophées de Chasse",
-			"seek": "Artefacts",
-			"energy": "Energétiser",
-			"anniv": "Anniversaire",
-			"xmas": "Chasse-Neige",
-			"tictac": "Trésor de Papy Joe",
-			"labo": "Laboratoire de l'Archidorogon",
-			"party": "Feu d'artifice",
-			"daily": "Grille Quotidienne"
+			"cueille": "Recolectar",
+			"fish": "Pescar",
+			"hunt": "Trofeos de caza",
+			"seek": "Artefactos",
+			"energy": "Energizar",
+			"anniv": "Aniversario",
+			"xmas": "Quitanieves",
+			"tictac": "Tesoro de Papy Joe",
+			"labo": "Laboratorio del Archidorogon",
+			"party": "Fuegos artificiales",
+			"daily": "Cuadrícula diaria"
 		},
 		"type": {
-			"cueille": "plantes",
-			"fish": "poissons",
-			"hunt": "Chasser",
-			"seek": "Fouiller",
-			"energy": "énergie",
-			"anniv": "trésors fabuleux",
-			"xmas": "Cadeaux de Noël",
-			"tictac": "trésors dans le jardin de Papy Joe",
-			"labo": "ressources dans le laboratoire de l'Archidorogon",
-			"party": "trésors fabuleux",
-			"daily": "récompenses quotidiennes"
+			"cueille": "plantas",
+			"fish": "peces",
+			"hunt": "cazar",
+			"seek": "buscar",
+			"energy": "energía",
+			"anniv": "tesoros fabulosos",
+			"xmas": "regalos de Navidad",
+			"tictac": "tesoros en el jardín de Papy Joe",
+			"labo": "recursos en el laboratorio del Archidorogon",
+			"party": "tesoros fabulosos",
+			"daily": "recompensas diarias"
 		},
-		"disclaimer": "Cliquez sur {number} case(s) de la grille pour trouver des {search}",
-		"discarded": "Jeté !",
-		"nothing": "Votre Dinoz n'a rien trouvé..."
+		"disclaimer": "Haz clic en {number} casilla(s) de la cuadrícula para encontrar {search}",
+		"discarded": "¡Desechado!",
+		"nothing": "Tu Dinoz no ha encontrado nada..."
 	},
 	"faq": {
 		"intro": "Aquí podrás encontrar todas las respuestas a tus preguntas sobre el juego. Recuerda que muchos secretos se encuentran aquí por lo que te animamos a buscar antes por ti mismo.",
@@ -3609,34 +3609,34 @@
 		}
 	},
 	"trainingCenter": {
-		"title": "Centre d'Entraînement de Fosselave",
+		"title": "Centro de Entrenamiento de Fosselave",
 		"subtitle": "Cher client, bienvenue au C.E.F. Notre Centre est autorisé par l’I.R.A.D (Institut de recherche et d’apprentissage de Dinoz) et vous permet de développer la force musculaire et la performance de votre Dinoz avec l'aide de notre programme de combat sur mesure. ",
-		"description": "Le principe est simple : vous payez pour combattre contre un ou plusieurs monstres. Ce combat vous rapportera de l'expérience, mais pas d'or. Vous avez le choix entre trois difficultés.",
-		"warning": "N'oubliez pas de soigner votre Dinoz avant de choisir un programme ! Le C.E.F. ne consomme pas l'action quotidienne, mais chaque séance est payante.",
-		"monstersNote": "Les monstres rencontrés dépendent du niveau de votre Dinoz et sont tous des monstres du Grand Tout Chaud.",
+		"description": "El principio es sencillo: pagas para combatir contra uno o varios monstruos. Este combate te dará experiencia, pero no oro. Puedes elegir entre tres dificultades.",
+		"warning": "¡No olvides curar a tu Dinoz antes de elegir un programa! El C.E.F. no consume la acción diaria, pero cada sesión es de pago.",
+		"monstersNote": "Los monstruos que encuentres dependen del nivel de tu Dinoz y todos proceden del Gran Todo Caliente.",
 		"xpBonus": "XP",
 		"programs": {
 			"easy": {
-				"name": "Facile",
-				"description": "Un entraînement accessible."
+				"name": "Fácil",
+				"description": "Un entrenamiento asequible."
 			},
 			"intermediate": {
-				"name": "Intermédiaire",
-				"description": "Un entraînement équilibré avec un bonus d'expérience."
+				"name": "Intermedio",
+				"description": "Un entrenamiento equilibrado con una bonificación de experiencia."
 			},
 			"advanced": {
-				"name": "Avancé",
-				"description": "Un entraînement plus risqué avec un meilleur bonus d'expérience."
+				"name": "Avanzado",
+				"description": "Un entrenamiento más arriesgado con una mayor bonificación de experiencia."
 			}
 		},
 		"errors": {
-			"invalidProgram": "Ce programme d'entraînement n'existe pas.",
-			"dinozMustBeNamed": "Votre Dinoz doit avoir un nom avant de s'entraîner.",
-			"unavailable": "Ce Dinoz ne peut pas s'entraîner pour le moment.",
-			"wrongPlace": "Votre Dinoz doit être à Fosselave pour accéder au Centre d'Entraînement.",
-			"levelTooHigh": "Le Centre d'Entraînement est réservé aux Dinoz de niveau inférieur à 30.",
-			"needMemberCard": "Votre Dinoz doit posséder une Carte de Membre pour accéder au Centre d'Entraînement.",
-			"notEnoughGold": "Vous n'avez pas assez d'or pour choisir ce programme."
+			"invalidProgram": "Este programa de entrenamiento no existe.",
+			"dinozMustBeNamed": "Tu Dinoz debe tener un nombre antes de entrenarse.",
+			"unavailable": "Este Dinoz no puede entrenarse por el momento.",
+			"wrongPlace": "Tu Dinoz debe estar en Fosselave para acceder al Centro de Entrenamiento.",
+			"levelTooHigh": "El Centro de Entrenamiento está reservado a Dinoz de nivel inferior a 30.",
+			"needMemberCard": "Tu Dinoz debe tener una tarjeta de socio para acceder al Centro de Entrenamiento.",
+			"notEnoughGold": "No tienes suficiente oro para elegir este programa."
 		}
 	},
 	"skillTrees": {
@@ -3646,37 +3646,37 @@
 		"level": "Niveau {level}"
 	},
 	"bank": {
-		"title": "Banque de Dinoland",
+		"title": "Banco de Dinoland",
 		"rotshil": "Rotshil",
 		"description": "Bienvenue à la Banque de Dinoland, je suis Rotshil, le banquier. && && Chaque jour, je vous offre la possibilité d'échanger vos bons du trésor contre de l'or. Bien sûr, le taux de change va fluctuer chaque jour, alors n'hésitez pas à revenir régulièrement pour profiter des meilleurs taux ! && && En plus de cela, je peux aussi vous proposer d'autres services financiers très intéressants, mais ils ne sont pas encore disponibles, alors un peu de patience !",
 		"tabs": {
-			"conversion": "Conversion",
-			"savings": "Epargner"
+			"conversion": "Conversión",
+			"savings": "Ahorrar"
 		},
 		"exchange": {
-			"title": "Conversion des Bons du Trésor",
-			"dailyRate": "Taux de change du jour",
-			"rateValue": "1 :ticket: = **{gold}** :gold: (taux x{rate})",
-			"quantity": "Quantité à convertir",
+			"title": "Conversión de bonos del Tesoro",
+			"dailyRate": "Tipo de cambio del día",
+			"rateValue": "1 :ticket: = **{gold}** :gold: (tipo x{rate})",
+			"quantity": "Cantidad que convertir",
 			"max": "Max",
-			"youWillReceive": "Vous recevrez **{gold}** :gold:",
+			"youWillReceive": "Recibirás **{gold}** :gold:",
 			"convert": "Convertir"
 		},
 		"savings": {
-			"title": "Épargne",
-			"amount": "Montant à épargner",
-			"duration": "Durée de l'épargne",
-			"durationOption": "{days} jours (+{percent}%)",
-			"save": "Épargner",
-			"activeTitle": "Vos épargnes",
-			"empty": "Vous n'avez aucune épargne en cours.",
-			"previewEmpty": "Choisissez un montant à épargner.",
-			"preview": "Vous épargnez **{gold}** :gold: et recevrez **{interest}** :gold: d'intérêts, soit **{total}** :gold: au total.",
-			"itemDuration": "Durée : {days} jours",
-			"itemGain": "Gain : **{gold}** :gold: — Total : **{total}** :gold:",
-			"unlockAt": "Disponible le {date}",
-			"claim": "Récupérer",
-			"maxDeposit": "Dépôt maximum : {gold} :gold:"
+			"title": "Ahorros",
+			"amount": "Importe que ahorrar",
+			"duration": "Duración del ahorro",
+			"durationOption": "{days} días (+{percent}%)",
+			"save": "Ahorrar",
+			"activeTitle": "Tus ahorros",
+			"empty": "No tienes ningún ahorro en curso.",
+			"previewEmpty": "Elige un importe que ahorrar.",
+			"preview": "Ahorras **{gold}** :gold: y recibirás **{interest}** :gold: de intereses, es decir, **{total}** :gold: en total.",
+			"itemDuration": "Duración: {days} días",
+			"itemGain": "Ganancia: **{gold}** :gold: — Total: **{total}** :gold:",
+			"unlockAt": "Disponible el {date}",
+			"claim": "Recuperar",
+			"maxDeposit": "Depósito máximo: {gold} :gold:"
 		}
 	},
 	"npc": {
@@ -4945,7 +4945,7 @@
 				"p13": "Ay, ay. ¿Estás perdido, Maestro Dinoz? ¿Por qué no ir al foro a pedir ayuda? Cientos de Maestros Dinoz han pasado también por aquí. Su experiencia te será muy útil. ¡Quizás un día seas tú mismo quien comparta tus conocimientos sobre DinoRPG!"
 			},
 			"choice": {
-				"pub": "J'ai soif d'aventure !",
+				"pub": "¡Vengo en busca de aventuras!",
 				"talk": "Hablar con Michel",
 				"continue": "(continuación)",
 				"p5n": "No, todavía no.",
@@ -4958,8 +4958,8 @@
 		},
 		"intro": {
 			"names": {
-				"barPatron": "Pilier de comptoir",
-				"baoBobFormal": "M. Baobob",
+				"barPatron": "Barril sin fondo",
+				"baoBobFormal": "Don Baobob",
 				"baoBob": "Baobob",
 				"taurus": "Taurus",
 				"unknown": "???"
@@ -4970,66 +4970,66 @@
 					"poivrot": "Hahaha, si c'est pas mignon !\nOn en voit beaucoup des comme toi, plein de fougue, plein d'espoir, ça me fait bien marrer.\nPas vrai Bao ?",
 					"bao": "Tout le monde a droit à sa chance dans notre monde de Dinoland.\nIl y a suffisamment de place pour tous les maîtres dinoz, surtout les plus valeureux d'entre eux.\nOn ne sait jamais quand sera déclaré la prochaine grande guerre contre les monstres sombres...!",
 					"guerre": "Effectivement, les terres de Dinoland ont beau être magnifiques, elles n'en restent pas moins dangeureuses.",
-					"boit": "Oula, ce que t'es sérieux, je préfère quand t'es completement défait, t'es plus rigolo hic !",
+					"boit": "¡Mira qué serio te pones, deberías beber algo para relajarte! ¡Hip!",
 					"glop": "Non, c'est évident, il ne faut pas !\n...\n...\n_(cache sa chope)_\nAlors, maître dinoz, qu'attends-tu pour partir à l'aventure ?",
 					"raison": "T'as bien raison, moi aussi je l'attends héhé, d'ailleurs ça fait bien 10 ans que je l'attends, c'est ma régulière qui doit pas être contente, huhuhu !",
 					"gloups": "L'aventure arrive toujours au moment où on l'attend le moins !\n...\n_(CLassssH KABOUMmmmm, FOUIIiiiicshhhhhhHHHH, VRacccc...)_",
 					"explo": "Oh, ça ?\nC'est juste la brêche des chutes mutantes qui a sauté...\nHa, mais au fait, c'est moi qui suis sensé surveiller cette brêche !\nMême pas le temps de boire un petit coup, c'est bien triste, je retiens mon maître, lui et son cadeau empoisonné...",
 					"fightWin": "Voilà qui est facheux, les monstres sombres ne sont pas supposés être si puissant...\nJ'espère qu'un des anciens n'a pas décidé de mettre le nez dans notre monde, ce serait gravissime...",
-					"fin": "En avant, je vais te conduire aux îles atlantéinées, tu verras comment on botte les fesses des monstres par ici !"
+					"fin": "¡Vamos! Voy a llevarte a las Islas Atlanteidas, ¡así verás como tratamos aquí a los monstruos!"
 				},
 				"choice": {
-					"poivrot": "Je veux devenir le plus puissant maître dinoz !",
-					"bao": "Bao ? Vous voulez dire LE Baobob ?",
-					"guerre": "J'ai remarqué qu'il y avait beaucoup de monstres dans les environs.",
-					"boit": "Je n'ai pas peur !",
-					"glop": "On peut vraiment dire ça sur un site de jeu ?",
+					"poivrot": "¡Quiero convertirme en el más poderoso Maestro de Dinos!",
+					"bao": "¿Bao? ¿Se refiere a EL Baobob?",
+					"guerre": "Sí, he notado que hay muchos monstruos rondando por aquí.",
+					"boit": "¡No le temo a nada!",
+					"glop": "¡Un momento! ¡Yo vine aquí para jugar, no para discutir con borrachos!",
 					"raison": "j'attends l'appel du souffle épique !",
-					"gloups": "Je vais peut-être pas attendre aussi longtemps...",
-					"explo": "D'où viens ce flash ? et ce tremblement ?",
-					"fight": "Un monstre sème le trouble au port de prêche !",
-					"fin": "Il faut intervenir !"
+					"gloups": "Yo no voy a esperar tanto tiempo.",
+					"explo": "¿De dónde viene ese flash y esos temblores?",
+					"fight": "¡Un monstruo siembra el terror en el Puerto!",
+					"fin": "¡Debemos intervenir!"
 				}
 			},
 			"portEscort": {
 				"dialog": {
-					"begin": "Hé bien, tu t'es perdu, suis-moi jusqu'aux chutes mutantes, il faut absolument refermer cette brêche !",
-					"go": "Les chutes mutantes se trouvent à l'ouest des îles atlantéinées, courage !"
+					"begin": "Bueno, te has perdido. Sígueme hasta las Caídas Mutantes, ¡tenemos que cerrar esa grieta!",
+					"go": "Las Caídas Mutantes se encuentran al oeste de las Islas Atlanteidas. ¡Buena suerte!"
 				},
 				"choice": {
-					"go": "Je viens !"
+					"go": "¡Ahí voy!"
 				}
 			},
 			"waikiki": {
 				"dialog": {
-					"begin": "Nous y voilà !",
+					"begin": "¡Ya estamos aquí!",
 					"pop": "Vers l'ouest, en passant par le marail collant !\nAttention, voilà un autre dinoz sombre !",
 					"fightWin": "Bien joué, tu me rappelles ma prime jeunesse...\nEnfin, je ne suis pas encore aussi vieux que Papy joe...Tu le connais ?",
 					"papy": "C'est un ancien champion de surf sur Anguilloz et grand séducteur de ces dames, il ne conserve plus que ses lunettes en mémoire de ce glorieux passé.\nIl a fait la promesse de ne plus jamais se raser il y a 40 ans, décision forcée puisque d'après la légende, il aurait perdu le pari d'être capable de s'arracher un poil de nez sans pleurer.\nIl reste néanmoins un personnage important de Dinoville et il te sera utile de le consulter régulièrement.",
-					"papy2": "Continuons notre périple, nous sommes bientôt arrivés !"
+					"papy2": "Sigamos nuestro camino, ¡ya casi llegamos!"
 				},
 				"choice": {
-					"pop": "Par où doit-on passer ?",
-					"combat": "Je suis prêt !",
-					"papy": "Je ne me rappelle plus...",
-					"papy2": "J'irai lui rendre visite !"
+					"pop": "¿Y ahora por dónde vamos?",
+					"combat": "¡Estoy preparado!",
+					"papy": "No lo recuerdo...",
+					"papy2": "¡Iré a visitarlo!"
 				}
 			},
 			"swamp": {
 				"dialog": {
 					"begin": "Je te vois m'observer avec attention, tu dois te poser des questions sur les combats !",
 					"baston": "Tous les assauts de ton dinoz font des dégats élémentaires, à chaque fois, l'élément change, si ton dinoz est fort en feu, il frappera au maximum de sa force à son premier assaut.\nFeu, bois, eau, foudre, et enfin air, chaque élément y passe, il est donc tout à fait normal que tu ne frappes pas à chaque fois avec la même puissance.\nSeuls les montres ne possédant pas d'affinité élémentaire frappe toujours de la même puissance.",
-					"battle": "Maintenant que tu as compris, essaie de battre le dinoz sombre derrière toi...",
+					"battle": "Ahora que lo has entendido, intenta derrotar al Dinoz oscuro que tienes detrás...",
 					"fightWin": "Haha, heureusement que je suis là !\nA ton retour à Dinoville, je te conseille d'aller voir Maître Zenith.",
 					"zenith": "Personnage au style vestimentaire encore plus étrange que son affreuse habitude à boire des breuvages à base de feuilles infusées..\nIl hérita de sa mère une technique martiale certes douloureuse mais *unique*, la *capilotraction* !\nIl essaie de promouvoir l'art et la rigueur de l'entrainement au combat aux maîtres Dinoz, il t'aidera à te créer ton Dojo.",
-					"zenith2": "Continuons notre chemin."
+					"zenith2": "Sigamos nuestro camino."
 				},
 				"choice": {
-					"baston": "Mon dinoz ne frappe pas toujours avec la même force !",
-					"battle": "Je comprends un peu mieux.",
-					"fight": "Mais je n'ai pas le niveau ! Gloups !",
-					"zenith": "Je ne l'ai pas encore rencontré.",
-					"zenith2": "Un sacré numéro, on dirait..."
+					"baston": "¡Es que mi Dino no golpea siempre con la misma fuerza!",
+					"battle": "Ahora entiendo mejor.",
+					"fight": "¡Pero no tengo el nivel necesario! Gloup...",
+					"zenith": "Aún no lo he visto.",
+					"zenith2": "Interesante..."
 				}
 			},
 			"fallsBao": {
@@ -5040,14 +5040,14 @@
 					"aura": "Oui, prépare-toi, une pression de cette intensité ne peut provenir que d'un monstre terriblement puissant."
 				},
 				"choice": {
-					"shaman": "Le shaman Mou ?",
-					"gard": "Il y a de nombreuses personnes à aller voir !",
-					"aura": "Je sens une aura monstrueuse !"
+					"shaman": "¿El Chamán Lacio?",
+					"gard": "¡Hay mucha gente a la que visitar!",
+					"aura": "¡Siento la presencia de un ser monstruoso!"
 				}
 			},
 			"fallsTaurus": {
 				"dialog": {
-					"begin": "Un monstre gigantesque, ressemblant à un énorme Moueffe infernal surgit des chutes, une aura malsaine entoure son corps sombre.",
+					"begin": "Un monstruo gigantesco, parecido a un Moueffe infernal sale de las cataratas rodeado por un aura muy oscura.",
 					"taurus": "Enfin le soleil, rien ne vaut la lumière du monde de la surface...\nGufufufu....",
 					"vade": "Laisse moi faire, celui-là, il est coriace !",
 					"fightWin": "Keuf... Groumph...\nNe pense pas t'être débarassé du grand Taurus, le moueffe infernal, je reviendrais... et à ce moment là...\nVotre monde sera plongé dans un cauchemar permanent.\nJe me retire pour le moment...",
@@ -5055,11 +5055,11 @@
 					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé..."
 				},
 				"choice": {
-					"taurus": "Je ne peux pas bouger, sa force est trop écrasante !",
-					"vade": "Il faut faire quelque chose...ARGH...",
-					"demon": "Je ne veux pas être inutile ! WAAAAAHHHH !",
-					"ouf": "Retourne dans le monde sombre, et ne reviens jamais !",
-					"move": "Je...je me sens fatigué..."
+					"taurus": "No puedo moverme, ¡su fuerza es aplastante!",
+					"vade": "¡Hay que hacer algo! ARGH...",
+					"demon": "¡No quiero quedarme de brazos cruzados! ¡WAAAAAHHHH!",
+					"ouf": "¡Vuelve a tu oscuro mundo, y no vuelvas jamás!",
+					"move": "Yo, yo estoy cansado..."
 				}
 			}
 		},
@@ -6749,8 +6749,8 @@
 				},
 				"takeMoreNotes": {
 					"name": "Prendre d'autres notes",
-					"begin": "Alors que vous vous installez pour prendre quelques notes en profitant de cette position stratégique, un groupe de brigands en embuscade ici se jète sur vous !",
-					"win": "Ouf, c'était moins une ! Il faut à tout prix signaler leur présence à l'Avant-Poste..."
+					"begin": "Mientras te instalas para tomar más notas desde esta posición estratégica, una banda de ladrones te hacen una emboscada y se lanza sobre ti.",
+					"win": "Uf, ¡ha estado cerca! Hay que señalar su presencia al Puesto Avanzado..."
 				},
 				"end": "A medida que expones tu informe, una inquietud creciente se aprecia en los mercaderes que te escuchan. Varios de ellos se disponen a escribir nuevos anuncios en el tablón."
 			},
@@ -6782,9 +6782,9 @@
 				},
 				"suspiciousNoise": {
 					"name": "Bruit suspect",
-					"begin": "Les caisses se brisent soudainement dans un grand fracas ! Une marée de Korgons énervés en sort en hurlant !",
-					"win": "On dirait bien que cette livraison cache un traffic de Korgons... Vous devriez aller prévenir l'Intendant.",
-					"lost": "Les Korgons se sont échappés ! Il va falloir les retrouver..."
+					"begin": "Las cajas se rompen repentina y estrepitosamente. ¡Una marea de Korgones muy enfadados salen de las cajas gritando!",
+					"win": "Parece ser que este reparto escondía un tráfico de Korgones... Tendrás que decírselo al Intendente.",
+					"lost": "Los Korgones se han escapado. Habrá que encontrarlos de nuevo..."
 				},
 				"soulefMoissaEnd": {
 					"text": "¿Korgones dices? Hmmm... vale, haré todo lo necesario. Ve a buscar tu paga ahora."
@@ -6799,12 +6799,12 @@
 				},
 				"searchScorpwink": {
 					"name": "Chercher un scorpwink",
-					"begin": "Il ne vous faut pas longtemps pour tomber nez à nez avec un scorpwink...",
-					"win": "Malheureusement, le dard de ce scorpwink n'a pas tenu le choc du combat. Il va falloir en trouver un autre en meilleur état..."
+					"begin": "No pasa mucho tiempo hasta que te cruzas con un Scorpwink...",
+					"win": "Desafortunadamente, el Dardo de este Scorpwink no ha soportado el golpe del combate. Habrá que encontrar otro en mejor estado..."
 				},
 				"searchFurther": {
 					"name": "Chercher plus loin",
-					"begin": "Vous parvenez, non sans mal, en haut de l'amas rocailleux... pour tomber sur un scorpwink en plein combat contre un Longbrik ! Ils se retournent tous deux dans votre direction et se jettent sur vous."
+					"begin": "Al fin te las arreglas para subir el montón de rocas... ¡sin embargo caes de bruces frente a un Scorpwink en pleno combate contra un Longbrik! ¡Se vuelven hacia ti y te atacan!"
 				},
 				"collectStinger": {
 					"name": "Recuperar el Dardo",
@@ -6834,16 +6834,16 @@
 				},
 				"enterStoreroom": {
 					"name": "Aller dans les réserves",
-					"description": "Personne ici. Vous décidez de cacher votre Dinoz dans l'obscurité..."
+					"description": "No hay nadie aquí. Decides esconder a tu Dino en la oscuridad..."
 				},
 				"waitInShadows": {
 					"name": "Attendre dans les ombres",
-					"begin": "Après seulement quelques minutes, vous entendez un bruit s'approcher... Un scorpwink ! Il tient de la nourriture entre ses pinces !",
-					"win": "Le scorpwink a fui dans les dédales de la Citadelle !"
+					"begin": "Tras varios minutos, oyes unos pasos acercarse... ¡Se trata de un Scorpwink! ¡Lleva comida en sus pinzas!",
+					"win": "El Scorpwink ha huido en los laberintos de la Ciudadela!"
 				},
 				"chaseScorpwink": {
 					"name": "Poursuivre le scorpwink",
-					"begin": "Pourquoi il revient sans rien ? ... Hé... Regardez là-bas ! Un intrus !"
+					"begin": "¿Por qué vuelves sin nada? ... Eh... ¡Mira allí! ¡Un intruso!"
 				},
 				"end": "Un agente de la Oficina de Servicios te espera con una sonrisa y te da tu prima por este trabajo."
 			},
@@ -6869,33 +6869,33 @@
 				"longbriksToEliminate": "Longbriks à éliminer",
 				"jumpIntoHole": {
 					"name": "Sauter dans le trou",
-					"begin": "Argh ! Une Matriarche Longbrik !"
+					"begin": "¡Argh! ¡Una Matriarca Longbrik!"
 				},
-				"returnToFadoua": "Retourner voir Fadoua Al-Hépluvit",
+				"returnToFadoua": "Volver a ver a Fadua Al-Hepluvit",
 				"end": "La empresa Caravías del Este te agradece por tu intervención en nuestras obras. ¡Te deseo lo mejor en tu viaje sobre nuestras carreteras!"
 			},
 			"brig2": {
 				"name": "Se busca: Sahalami el Cortador",
 				"begin": "«SE BUSCA: Sahalami llamado \"el Cortador sin piedad\". Individuo MUY peligroso culpable de numerosos actos de piratería. No hay ninguna pista sobre su escondite. Se ofrece fuerte recompensa. Dinoz débiles abstenerse.»",
-				"findSahalamiTrail": "Retrouver la trace de Sahalami",
+				"findSahalamiTrail": "Encontrar la pista de Sahalami",
 				"attackedCaravan": {
 					"name": "Caravana atacada",
 					"description": "Encuentras los restos de una caravana que parece que ha sido atacada recientemente..."
 				},
-				"findBandits": "Trouver les pillards",
+				"findBandits": "Encontrar a los saqueadores",
 				"stackedCrates": {
 					"name": "Montaña de cajas",
 					"description": "Observas varios objetos amontonados en la entrada de una oscura caverna. Parecen robados. ... Quizás los culpables se escondan en el interior."
 				},
 				"enterHideout": {
 					"name": "Entrer dans le repaire",
-					"begin": "Intrus ! ALEEEEEEERTE !",
-					"win": "Vous avez éliminé la patrouille de l'entrée."
+					"begin": "¡Intruso! ¡ALEEEEEEERTA!",
+					"win": "Has eliminado la patrulla de la entrada."
 				},
 				"exploreHideout": {
 					"name": "Explorer le repaire",
-					"begin": "Tiens tiens... Regardez qui nous a suivi jusqu'ici... Attrapez-le !",
-					"win": "Vous avez vaincu Sahalami le Trancheur !"
+					"begin": "Ja, ja... Mira quién nos ha seguido hasta aquí... ¡cogedle!",
+					"win": "¡Has vencido a Sahalami el Cortador!"
 				},
 				"strangePendant": {
 					"name": "Colgante extraño",
@@ -6951,8 +6951,8 @@
 				},
 				"waitLonger": {
 					"name": "Attendre un peu plus...",
-					"begin": "Allez les gars, détroussez-moi ce guignol !",
-					"win": "Vous apercevez Tripou, caché derrière ses hommes, à quelques pas de vous..."
+					"begin": "Venga chicos, robadme ese muñeco de ahí.",
+					"win": "Ves al fin a Tripú, escondido tras sus hombres a pocos pasos de ti..."
 				},
 				"tripou": {
 					"name": "Tripú",
@@ -6960,12 +6960,12 @@
 				},
 				"henchmen": {
 					"name": "Hommes de main",
-					"begin": "Il ne doit pas passer !"
+					"begin": "¡No debe pasar!"
 				},
 				"chargeTripou": {
 					"name": "Foncer sur Tripou !",
-					"begin": "Tu es courageux, mais ça ne te suffira pas... Finissons-en !",
-					"win": "Vous avez vaincu Tripou le pillard mou des nuits sans lune !"
+					"begin": "Eres valiente, pero eso no te servirá... ¡acabemos con él!",
+					"win": "¡Has vencido a Tripú el saqueador blandengue de las noches sin luna!"
 				},
 				"cleaverPendant": {
 					"name": "Colgante en forma de Cuchillo",
@@ -6978,8 +6978,8 @@
 				"begin": "«SE BUSCA: Bukané, el inmatable torturador de los abismos insondables. Se encuentra en su guarida en el Extremo Occidente, ¡es una misión altamente peligrosa!»",
 				"findBoukane": {
 					"name": "Trouver Boukané",
-					"begin": "Aaah ! Ce n'est pas moi ! Ce n'est pas moi ! Si vous cherchez Boukané, il est parti avec la bande à la Citadelle... Pitié, laissez-moi partir !",
-					"win": "Hmmm... Ce voleur a parlé de la Citadelle... Je devrais aller jeter un oeil là-bas."
+					"begin": "¡Aaah! ¡Yo no soy Bukané! ¡Que yo no soy, te digo! Si buscas a Bukané, se fue con la banda a la Ciudadela... Piedad, ¡déjame partir!",
+					"win": "Hmmm... Este ladroncillo ha hablado de la Ciudadela... Iré a echar un vistazo por allí."
 				},
 				"guard": {
 					"startText": "¿Bukané? ¿Aquí? No, eso es imposible. Ve a mirar si de verdad crees que está ahí dentro.",
@@ -6988,16 +6988,16 @@
 				},
 				"searchHall": {
 					"name": "Fouiller le hall",
-					"description": "On dirait bien qu'il n'y a personne ici..."
+					"description": "Se diría que no hay nadie en la ciudadela..."
 				},
 				"searchRoof": {
 					"name": "Monter sur le toit",
-					"description": "Jolie vue ! Mais Boukané n'est pas ici non plus... Continuons à fouiller la Citadelle."
+					"description": "¡Bonita vista! Pero Bukané no está por aquí tampoco... Continuemos registrando la Ciudadela."
 				},
 				"enterCellar": {
 					"name": "Descendre à la cave",
-					"begin": "Chut, quelqu'un vient... Raah, on est repérés ! Il ne faut pas les laisser s'enfuir !",
-					"win": "Vous avez vaincu Boukané l'intuable et ses hommes !"
+					"begin": "Ssss, alguien viene... ¡Oh, nos han pillado! ¡No les dejemos huir!",
+					"win": "¡Has vencido a Bukané y sus hombres!"
 				},
 				"cleaverPendant": {
 					"name": "Colgante en forma de Cuchillo",
@@ -7012,30 +7012,30 @@
 					"name": "Abul Tonhor",
 					"text": "¿Cervelah? Sí que lo conozco. Su horrible scorpwink me hizo una picadura cuando intentaron robarme... estuve malo durante varias semanas. He oído que su banda se escondía en el sur..."
 				},
-				"findAttackers": "Retrouver les aggresseurs d'Aboul Tonhor",
+				"findAttackers": "Encontrar a los agresores de Abul Tonhor",
 				"noiseBehindRocks": {
 					"name": "Ruidos detrás de las rocas",
 					"description": "Avanzas prudentemente hasta el lugar de donde provienen los ruidos y descubres un pequeño grupo de ladronzuelos jugueteando en la orilla del lago de arena-magnetita... ¡Aprovechemos el momento!"
 				},
 				"attackCamp": {
 					"name": "Attaquer le campement",
-					"begin": "Ciel !",
-					"win": "Aucune trace de Cervelah... Il doit pourtant se cacher dans les environs..."
+					"begin": "¡Cielos!",
+					"win": "Ninguna pista de Cervelah... Tiene que estar por aquí..."
 				},
 				"circleSyphon": {
 					"name": "Faire le tour du Syphon",
-					"begin": "Retiens ce dinoz, je coure prévenir Cervelah !",
-					"win": "Il faut à tout prix retrouver ce brigand."
+					"begin": "Retén a ese Dino, ¡voy a prevenir a Cervelah!",
+					"win": "Hay que encontrar a ese bribón, ¡a cualquier precio!"
 				},
 				"searchFugitive": {
 					"name": "Buscar al fugitivo",
 					"description": "Nadie. Sin embargo hay rastros en el suelo que van hacia la planicie de Tulaho..."
 				},
-				"findFugitive": "Trouver où est parti le fuyard",
+				"findFugitive": "Ir a ver dónde está el fugitivo",
 				"climb": {
 					"name": "Grimper",
-					"begin": "Chef ! Chef ! Il est là ! Il nous a retrouvé... Tuons-le !",
-					"win": "Quel combat ! Vous avez vaincu Cervelah l'empoisonneur et son fidèle Pikouz."
+					"begin": "¡Jefe! ¡Jefe! ¡Ahí está! Nos ha encontrado... ¡matémoslo!",
+					"win": "¡Menudo combate! Has vencido a Cervelah el envenenador y a su fiel Pikuz."
 				},
 				"cleaverPendant": {
 					"name": "Colgante en forma de Cuchillo",
@@ -7168,34 +7168,34 @@
 		}
 	},
 	"reportModal": {
-		"title": "Signalement",
-		"reportingUser": "Signalement du joueur : ",
-		"reportingDinoz": "Signalement du dinoz : ",
-		"reportingClan": "Signalement du clan : ",
-		"reason": "Raison :",
-		"comment": "Commentaire :",
-		"success": "Signalement envoyé.",
-		"error": "Erreur lors de l'envoi du signalement.",
+		"title": "Denuncia",
+		"reportingUser": "Denuncia del jugador: ",
+		"reportingDinoz": "Denuncia del Dinoz: ",
+		"reportingClan": "Denuncia del clan: ",
+		"reason": "Motivo:",
+		"comment": "Comentario:",
+		"success": "Denuncia enviada.",
+		"error": "Error al enviar la denuncia.",
 		"reasons": {
-			"multiAccounts": "Usage de multicomptes",
-			"pseudo": "Pseudo inapproprié",
-			"description": "Description inappropriée",
-			"avatar": "Avatar inapproprié",
-			"behavior": "Comportement inapproprié",
-			"inappropriateName": "Nom inapproprié",
-			"clanName": "Nom de clan inapproprié",
-			"banner": "Bannière inappropriée",
-			"clanPages": "Description / Pages inappropriées",
-			"other": "Autre",
-			"forumSpam": "Spam ou flood",
-			"forumAbuse": "Insultes ou harcèlement",
-			"forumOffTopic": "Hors-sujet",
-			"forumInappropriate": "Contenu inapproprié"
+			"multiAccounts": "Uso de varias cuentas",
+			"pseudo": "Nombre de usuario inapropiado",
+			"description": "Descripción inapropiada",
+			"avatar": "Avatar inapropiado",
+			"behavior": "Comportamiento inapropiado",
+			"inappropriateName": "Nombre inapropiado",
+			"clanName": "Nombre de clan inapropiado",
+			"banner": "Estandarte inapropiado",
+			"clanPages": "Descripción o páginas inapropiadas",
+			"other": "Otro",
+			"forumSpam": "Spam o flood",
+			"forumAbuse": "Insultos o acoso",
+			"forumOffTopic": "Fuera de tema",
+			"forumInappropriate": "Contenido inapropiado"
 		},
 		"reportUser": "Reportar al jugador",
-		"reportClan": "Signaler ce clan",
-		"reportDinoz": "Signaler ce dinoz",
-		"reportingForumMessage": "Vous signalez un message de "
+		"reportClan": "Denunciar este clan",
+		"reportDinoz": "Denunciar este Dinoz",
+		"reportingForumMessage": "Estás denunciando un mensaje de"
 	},
 	"tutorial": {
 		"objective": "Objectif : {title}",
@@ -7203,23 +7203,23 @@
 		"finish": "Terminer le tutoriel",
 		"objectives": {
 			"dinoz": {
-				"title": "Adopter un Dinoz",
+				"title": "Adoptar un Dino",
 				"begin": "Bienvenue sur DinoRPG. Je serai ton guide pour ces premières étapes. Tout d'abord, il te faut adopter un Dinoz ! Prends ton temps pour le choisir, il sera ton compagnon pour un bon moment.",
-				"end": "Félicitations, vous voilà maintenant plongé dans un immense univers que nous allons continuer à vous présenter !",
+				"end": "¡Felicidades! Ya estás inmerso en un universo inmenso que seguiremos mostrándote.",
 				"helpers": {
-					"shopDinoz": "C'est par ici !",
+					"shopDinoz": "¡Aquí!",
 					"compare": "Compare les caractéristiques de chaque race !",
 					"name": "Très bon choix ! Maintenant, donne un nom à ce Dinoz !"
 				}
 			},
 			"speak": {
-				"title": "Discussion enflammée",
+				"title": "Primera conversación",
 				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parler avec les personnages du jeu ! <strong>Si tu es bloqué, appuie sur le bouton Nouvelle Action !</strong><br>Appuie sur <strong>Leguide Michel</strong> (c'est moi !) dans la partie <strong>actions</strong>, que tu trouveras en dessous de ton Dinoz.",
 				"end": "Tu viens de parler à l'un des premiers habitants de Dinoland. Tu rencontreras encore beaucoup de personnages tout au long de ton aventure !",
 				"helpers": {
-					"dinoz": "C'est par ici !",
-					"answers": "C'est par ici !",
-					"michel": "C'est par ici !"
+					"dinoz": "¡Aquí!",
+					"answers": "¡Aquí!",
+					"michel": "¡Aquí!"
 				}
 			},
 			"move": {
@@ -7240,69 +7240,69 @@
 				}
 			},
 			"pub": {
-				"title": "Vivre une aventure",
+				"title": "Vivir una aventura",
 				"begin": "Discute avec les autochtones locaux pour peut-être en savoir plus sur le monde dans lequel tu viens d'arriver !",
 				"end": "Suis Baobob vers cette nouvelle aventure, il t'apprendra sûrement beaucoup de choses...",
 				"helpers": {
-					"pilier": "C'est lui !"
+					"pilier": "¡Es él!"
 				}
 			},
 			"baobob": {
-				"title": "Suivez Bao Bob",
+				"title": "Sigue a Bao Bob",
 				"begin": "",
 				"end": "Suis Baobob vers cette nouvelle aventure, il t'apprendra sûrement beaucoup de choses...",
 				"helpers": {
-					"intro4": "C'est ici !",
-					"intro5": "C'est ici !",
-					"intro6": "C'est ici !",
-					"intro7": "Gloups...",
-					"levelup": "Félicitations !",
+					"intro4": "¡Aquí!",
+					"intro5": "¡Aquí!",
+					"intro6": "¡Aquí!",
+					"intro7": "Glups...",
+					"levelup": "¡Bravo!",
 					"skill": "Tu viens de gagner un niveau ! Il est maintenant temps de choisir une compétence à faire apprendre à ton Dinoz. Choisis bien ! Ces choix caractérisent le futur de ton compagnon.",
-					"heal": "Utilise un Nuage Burger avant d'être à bout de force pour continuer ton aventure."
+					"heal": "Usa una Nube-Hamburguesa para recuperar energías."
 				}
 			},
 			"papy": {
-				"title": "Rendre service pour un monde meilleur",
+				"title": "Hacer un favor a un personaje",
 				"begin": "L'heure est venue de réaliser ta première mission. Va voir Papy Joe dans sa maison en passant par l'Université, il aura sûrement des missions à te proposer.<br>Rejoins la maison de Papy Joe et accepte ta première mission ! Au-dessus de tes actions, tu retrouveras les étapes de ta mission pour ne pas oublier où tu en es !",
 				"end": "Félicitations, tu as accepté ta première mission. Réaliser des missions est important pour progresser dans le jeu.<br>En plus des missions, certains personnages t'entraîneront dans leurs aventures : des <strong>quêtes</strong> incroyables qui te feront visiter de nouveaux lieux et combattre des monstres terrifiants !",
 				"helpers": {
-					"dinoz": "C'est par ici !",
-					"map": "Direction : Chez Papy Joe !",
-					"papy": "Parler à Papy Joe !",
+					"dinoz": "¡Aquí!",
+					"map": "Destino: La casa de Papy Jose. ¡Allá vamos!",
+					"papy": "Hablar con Papy Jose",
 					"mission": "Choisis une mission parmi celles disponibles."
 				}
 			},
 			"shop": {
-				"title": "L'excitation de l'achat",
+				"title": "Las compras",
 				"begin": "Une fois tous tes objets consommés, il faudra en racheter dans la boutique grâce à l'or que tu auras gagné lors des combats !<br>Appuie sur le bouton <strong>Boutique</strong> en haut à gauche, juste en dessous de ta réserve d'or. Tu découvriras la boutique, il ne te reste plus qu'à choisir <strong>un Nuage Burger</strong> par exemple !",
 				"end": "Bien, ton achat figure désormais dans ton inventaire !",
 				"helpers": {
-					"shop": "C'est par ici !",
-					"burger": "C'est par ici !"
+					"shop": "¡Aquí!",
+					"burger": "¡Aquí!"
 				}
 			},
 			"burger": {
-				"title": "Un petit creux",
+				"title": "Hambre",
 				"begin": "Durant les combats, ton Dinoz perd des points de vie. Pour le guérir, il te faut utiliser des objets. Utilise par exemple un <strong>Nuage Burger</strong> sur ton Dinoz pour lui redonner de la vie.",
 				"end": "Bien, tu as redonné de la vie à ton Dinoz, ton périple peut continuer.",
 				"helpers": {
-					"burger": "Clique ici pour utiliser l'objet."
+					"burger": "Haz clic aquí para utilizar el objeto."
 				}
 			},
 			"clan": {
-				"title": "Les clans surpuissants",
+				"title": "Los poderosos clanes",
 				"begin": "Tu es bientôt prêt à partir à l'aventure. Si tu te sens seul et ne sais pas trop où aller, je te conseille de rejoindre un clan pour discuter et échanger des astuces avec d'autres Maîtres Dinoz.<br>Dans le menu, tu trouveras un bouton <strong>Clans</strong> qui te permettra de découvrir les clans de Dinoland.",
 				"end": "Tu trouveras de nombreux Maîtres Dinoz dans les clans qui se livrent des batailles farouches lors des terrifiantes Guerres de Clans et autres Championnats.",
 				"helpers": {
-					"clan": "C'est ici !"
+					"clan": "¡Aquí!"
 				}
 			},
 			"user": {
-				"title": "Se connaître soi-même",
+				"title": "Conocerse a sí mismo",
 				"begin": "Sais-tu que tu peux accéder aux informations de ton compte à travers la page <strong>Mon Compte</strong> ? Tu pourras y voir tes informations publiques, tes Dinoz, tes titres et tes récompenses épiques !",
 				"end": "N'oublie pas que tu peux éditer tes informations personnelles depuis cette page !",
 				"helpers": {
-					"account": "C'est ici !"
+					"account": "¡Aquí!"
 				}
 			},
 			"end": {
