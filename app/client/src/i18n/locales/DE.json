@@ -72,10 +72,6 @@
 			"message5": "Hey du! Bist du bereit, dich dem Abenteuer anzuschließen?"
 		}
 	},
-	"maintenancepage": {
-		"title": "Wartung",
-		"description": "Die Website wird derzeit gewartet. Das gesamte Administratorenteam arbeitet an der Aktualisierung der Website, die so bald wie möglich wieder erreichbar sein soll. Vielen Dank für deine Geduld und dein Verständnis."
-	},
 	"topBar": {
 		"createAccount": "Ein Konto erstellen",
 		"login": "Einloggen",

@@ -72,10 +72,6 @@
 			"message5": "¡Hola! ¿Listo para unirte a la aventura?"
 		}
 	},
-	"maintenancepage": {
-		"title": "Mantenimiento",
-		"description": "El sitio web se encuentra actualmente en mantenimiento. Todo el equipo de administradores está trabajando para actualizar el sitio web, que debería volver a estar disponible lo antes posible. Gracias por su paciencia y comprensión."
-	},
 	"topBar": {
 		"createAccount": "Crear una cuenta",
 		"login": "Acceder",

@@ -72,10 +72,6 @@
 			"message5": "Hey you! Ready to join the adventure?"
 		}
 	},
-	"maintenancepage": {
-		"title": "Maintenance",
-		"description": "The website is currently undergoing maintenance. Our entire administration team is working to update the website, which should be accessible again as soon as possible. Thank you for your patience and understanding."
-	},
 	"topBar": {
 		"createAccount": "Create an account",
 		"login": "Sign In",
