@@ -2415,9 +2415,9 @@
 			"empty": "No hay ningún objeto en esta casilla.",
 			"undefined": "Este objeto es desconocido. Es algo muy raro y a los desarrolladores les interesará mucho conocer su existencia."
 		},
-		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
+		"empty": "Esta ranura está vacía. Elige un objeto del inventario para equiparlo.&&//Tu Dino podrá utilizar los objetos equipados durante el combate.//",
 		"scaleDischargedNotice": "//Este objeto está descargado. Se recargará automáticamente a medianoche.//",
-		"magicItemHomesickTooltip": "//Cet Objet Magique souffre du mal du pays. Il doit encore s'habituer à son porteur avant de pouvoir être retiré.//&&**Temps restant : {time}**"
+		"magicItemHomesickTooltip": "//Este Objeto Mágico siente nostalgia. Todavía debe acostumbrarse a su portador antes de poder retirarlo.//&&**Tiempo restante: {time}**"
 	},
 	"ingredients": {
 		"disclaimer": "Esta página reúne los ingredientes que has conseguido durante tus distintas acciones de recolección.",
@@ -2683,10 +2683,10 @@
 			"stowr1": "\"Quiconque capturera la Dévoreuse deviendra riche\". Depuis une éternité, les Maîtres Dinoz combattent pour garder ou prendre le contrôle de la production quotidienne des précieuses graînes de la Devoreuse. Il existe trois Dévoreuses dans les Steppes Magnétiques, mais on raconte qu'elles ont toutes la même racine unique. Seul un Grand Seigneur serait capable de conserver le contrôle des trois Dévoreuses !",
 			"stowr2": "\"Quiconque capturera la Dévoreuse deviendra riche\". Depuis une éternité, les Maîtres Dinoz combattent pour garder ou prendre le contrôle de la production quotidienne des précieuses graînes de la Devoreuse. On dit que celui qui en rassemble 100 verra son voeu exaucé. En attendant, les graînes se revendent pour un très bon prix auprès du Marchand Ambulant.",
 			"stowr3": "\"Quiconque capturera la Dévoreuse deviendra riche\". Depuis une éternité, les Maîtres Dinoz combattent pour garder ou prendre le contrôle de la production quotidienne des précieuses graînes de la Devoreuse. D'aprés les légendes nomades, les Dévoreuses se nourissent du sang versé par les victimes cherchant à s'emparer d'elles.",
-			"sband1": "Les Zaxa sont des pillards de père en fils et sont fort logiquement appréciés pour leur travail propre et sans bavure. Leurs attaques de convois sont même recommandées par les guides touristiques de la région…",
+			"sband1": "Los Zaxa son familias de saqueadores muy apreciadas por su trabajo limpio. Sus ataques a los convoyes son incluso recomendados por las guías turísticas de la región...",
 			"sband2": "Los Emema son mercenarios sin piedad conocidos por sus técnicas arcaicas de emboscada: lanzar una roca gigante desde el borde del barranco y después golpear con el mazo hasta que nada se mueva más. Después, se recoge todo lo que tenga valor y se regresa a casa.",
 			"sband3": "Los Matmût son los especialistas en los timos y en los juegos. Son menos agresivos que sus vecinos, pero siguen siendo peligrosos por muy poco que aprecies tu oro. Su técnica consiste en cansar al adversario con sus cantos tradicionales.",
-			"scampw": "Le repaire caché de la Team-W… Ils s'y réfugient en cas de grand danger, de façon à soigner leurs blessures et à préparer leur contre-attaque ! Ces nomades ont une volonté d'acier et ne s'avouent jamais vaincus. Nombreux sont leurs ennemis à avoir péri pour avoir relaché leur attention, croyant les avoir terrassés pour de bon…",
+			"scampw": "La guarida secreta del Equipo-W... Aquí se refugian en caso de mucho peligro para curar sus heridas y preparar sus contraataques. Estos nómadas tienen una voluntad de acero y nunca se declaran vencidos. Muchos han caído bajo sus manos creyendo inocentemente haberlos eliminado para siempre...",
 			"scaush": "En los confines de las Estepas se encuentra una barrera rocosa infranqueable... a lo lejos se percibe una cadena de montañas heladas. Se trata de la patria de los Polvorones: los montes de Caushemesh. ¿Quién sabe los peligros que te esperan allí? Y eso, en el caso en el que consigas llegar hasta allí...",
 			"sport": "Escondido por las tormentas de arena, una gran puerta se impone en el desierto de las estepas, al pie de los montes de Caushesmesh. Como única entrada a ese reino misterioso, impide a cualquiera de ingresar... ¿o más bien de salir?",
 			"iroche": "Te encuentras en el extremo sur de la isla celeste de Nimbao. Rocas puntiagudas emergen del suelo. Algunos lo llaman los cuernos del dragón. Pocas personas provienen de este lugar. Probablemente porque no hay gran cosa que hacer aquí. Contemplar el vacío, quizás.",
@@ -2910,11 +2910,11 @@
 			"warza": "Orbe du tourment",
 			"warzb": "Orbe de glace",
 			"warzc": "Orbe de feu",
-			"ch1x1a": "Coupe Pro d'Or",
+			"ch1x1a": "Copa Profesional de Oro",
 			"ch1x1b": "Copa Profesional de Plata",
 			"ch1x2a": "Copa Sub21 de Oro",
 			"ch1x2b": "Copa Sub21 de Bronce",
-			"ch2x1a": "Coupe Pro d'Or",
+			"ch2x1a": "Copa Pro de Oro",
 			"ch2x2a": "Copa Mediana de Plata",
 			"ch2x2b": "Copa Mediana de Amatista",
 			"ch2x3a": "Trofeo Benjamín de Oro",
