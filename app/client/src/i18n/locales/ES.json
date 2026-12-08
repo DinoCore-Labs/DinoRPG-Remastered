@@ -4156,13 +4156,13 @@
 				},
 				"magnet2": {
 					"begin": "......... uhmm, aurais-je été repéré ??? .....",
-					"view": "Avant que vous ayez pu vous approcher, le Rôdeur a mystérieusement disparu. Que peut-il bien manigancer ici..."
+					"view": "Antes de poder acercarte más, el Merodeador desaparece misteriosamente. Qué estará maquinando..."
 				},
 				"magnet12": {
 					"begin": "Alors c'était donc toi.......",
 					"ask": "Oui ! En plus de faire échouer mon plan, tu me poursuis et comptes peut-être pouvoir m'arrêter ?",
-					"euh": "Sache que je n'oublierai rien de ta participation ! Je dois maintenant retourner faire mon rapport aux maîtres de Caushemesh... Tu as de la chance, je suis pressé, mais la prochaine fois que nous nous rencontrerons, je te ferai payer tes actions !",
-					"end": "Le Rôdeur a mystérieusement disparu... Il semblait très en colère contre vous..."
+					"euh": "¡Que sepas que nunca olvidaré lo que hiciste! Debo volver a completar mi informe a los maestros de Caushemesh... Tienes suerte porque tengo prisa, pero la próxima vez que nos veamos, te haré pagar muy caro por lo que has hecho.",
+					"end": "El merodeador ha desaparecido misteriosamente... parecía muy cabreado contigo..."
 				},
 				"afterSpy": {
 					"begin": "Habiendo terminado su misión de espía, el merodeador se instala en un lugar tranquilo no muy lejos de Dinoplaza. Estirando los dedos de los pies, se recuesta a tomar sol... Es mejor que se quede así, en vez de estar tramando fechorías..."
@@ -4603,9 +4603,9 @@
 				"yes": "Euh... oui ?",
 				"no": "Pas question",
 				"nothing": "De rien...",
-				"dom": "Effectivement, quel dommage !",
+				"dom": "Eso veo, ¡qué mala suerte!",
 				"star": "Des étoiles ?",
-				"how": "Et comment trouver ces étoiles ?",
+				"how": "¿Sabes cómo puedo encontrar esas estrellas?",
 				"ah": "\"Ah\" ?",
 				"et": "Et ?",
 				"listen": "Écouter",
@@ -4616,31 +4616,31 @@
 			"dialog": {
 				"intro": {
 					"begin": ". . . . . moi . . . perdu . . . . . sans puissance . . étoiles . . . . jamais . . . . pouvoir rentrer maison . . . . aider moi ?",
-					"no": "Effectivement, il vaut mieux éviter de s'attirer des problèmes avec des gens bizarres !",
+					"no": "Es verdad, ¡más vale evitarse problemas con gente rara!",
 					"yes": ". . . . . Thank you . . . . very . . . Bziiiiiiiiiiiiiiiiiiit ! Ah ! Voilà ! Mon traducteur simultané est réparé !",
 					"nothing": "C'est tout à votre honneur du poil ! Comme j'essayais de vous le dire à l'instant, j'ai un petit problème technicologique.",
 					"dom": "Voilà, j'aurais donc besoin de votre gentille aide pour pouvoir retrouver pour moi des crystaux de (TcEtCiNo)...",
 					"star": "Oui, tout à fait ! Si vous m'en ramenez exactement sept d'entre elles, je pourrais reprendre ma traversée.",
 					"how": "C'est relativement simple. Il va falloir vous résoudre un certain nombre de spectaculaires divinations.",
-					"ah": "Oui, donc, voilà ! Je vais chercher le Guide du Touriste, ne quittez pas je reviens dans un instant..."
+					"ah": "Si, eso, ¡ya te digo! Voy a buscar la Guía del Turista, no te vayas ahora vuelvo..."
 				},
 				"megawolfHint": {
-					"begin": "Le Guide a dit : \"Un mégaloup t'attends dans la capitale !\"",
-					"et": "Et ? C'est tout ! Il va falloir vous débroussailler tout seul maintenant, désolé d'être aussi éclectique !"
+					"begin": "La Guía dice: \"¡Un megalobo te espera en la capital!\"",
+					"et": "¿Y qué? ¡Eso es todo! Habrá que desarreglárselas uno mismo por el momento, ¡siento ser tan ecléctico!"
 				},
 				"progressHint": {
-					"begin": "Ah ! Je vois que tu avances dans ta quête ! Voyons voir ce que le Guide du Touriste nous raconte ensuite...",
-					"star2": "Je lis dans le Guide : \"le graisseux enthousiaste appréciera un nuage transporté\"... ça te dit quelque chose ?",
-					"star3": "Guide du Touriste, page 879 alinéa b : \"quand on est englué jusqu'au cou, rien ne vaut un bon gâteau\". C'est clair, non ?",
-					"star4": "Je cite : \"L'appel au trou sombre te servira\" ... tu as une idée ??",
+					"begin": "¡Ah! Veo que avanzas en tus investigaciones. Veamos qué nos dice la Guía del Turista...",
+					"star2": "Leo en la Guía: \"el tipo grasiento apreciará una nube transportada\"... ¿te dice algo?",
+					"star3": "Guía del Turista, página 879 apartado b: \"cuando tenemos lodo hasta el cuello, nada mejor que un buen pastel\". Está claro, ¿no?",
+					"star4": "Cito: \"Hacer un agujero en el agujero no es cosa de tonto\" ... ¿¿tienes alguna idea??",
 					"star5": "Les vieux os apprécient parait-il la vue d'un ... capsicum.",
 					"star6": "Annexe B du Guide du Touriste : \"Visite l'homme-dieu quand il sera midi à Pek-1\".",
 					"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\".",
-					"end": "Votre langage local est tout de même bizarre... en tout cas, moi, je n'y comprends rien !"
+					"end": "Tu lenguaje local es bien raro... ¡la verdad es que no te entiendo nada!"
 				},
 				"final": {
 					"begin": ".... Ouiiiiii !!! Merci ! merci ! merci ! Grâce à toi je vais enfin pouvoir retourner sur (PuOsEniLa) !",
-					"ok": "Pourrais-tu me donner les étoiles, je te donnerai - comme promis - un (CiLoJuAeDa) en échange ainsi qu'une babiole que j'ai trouvé dans ton monde !",
+					"ok": "¿Podrías darme las estrellas? Te daré como te prometí un (CiLoJuAeDa) a cambio. ¡También te ofrezco una babiola que encontré en tu mundo!",
 					"give": "L'Être Étrange court dans une sorte de petite maison, puis un grand éclair se produit et la maison disparait..."
 				}
 			}
@@ -4652,9 +4652,9 @@
 				"star": "Ah ?"
 			},
 			"dialog": {
-				"begin": "Ohhh je vois que ton Dinoz transporte un nuage burger ! Savais-tu que cela était très mauvais pour la santé ? A moins que tu ne veuilles que ton Dinoz ne devienne aussi gros qu'un Sumo ?!?",
-				"ok": "Enlève-moi ce vilain Burger et viens plutôt goûter mes merguez à la place ! Tiens, je te donne en cadeau de fidélité ce truc que j'ai trouvé par terre !",
-				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !"
+				"begin": "Ooh, ¡veo que tu Dino transporta una nube-hamburguesa! ¿Sabías que es muy malo para la salud? A menos que no quieras que tu Dino se ponga tan gordo como un luchador de Sumo...",
+				"ok": "Quítame esta nube-hamburguesa de la vista y cómete una de mis salchichas... toma, te doy este objeto que me encontré en el suelo como regalo de fidelidad.",
+				"star": "¡Genial! ¡El vendedor de salchichas te ha dado una de sus estrellas mágicas!"
 			}
 		},
 		"skullyQuest": {
@@ -4664,9 +4664,9 @@
 				"star": "Ah ?"
 			},
 			"dialog": {
-				"begin": "Oh oh oh oh oh oh oh oh oh oh oh oh oh oh !! Mais que vois-je là !!! N'est-ce pas un magnifique exemplaire de \"Capsicum annuum\" ! Quelle couleur, quelle odeur, c'est ma-gni-fi-que !",
-				"ok": "Je te remercie vraiment ! oh oh oh ! En échange pour m'avoir offert cette vision splendide, je vais te donner un truc que j'ai trouvé en cherchant un os que j'avais perdu ! Tiens !",
-				"star": "Félicitations ! Grâce à Skully, vous avez récupéré la 5ème étoile magique ! Plus que deux !"
+				"begin": "¡¡Oh oh oh oh oh oh oh oh oh oh oh oh oh oh!! ¡¡¡¿Pero qué ven mis ojos?!!! ¡Es un magnífico ejemplar de \"Capsicum avuum\"! Qué color, qué olor, ¡es magnífico!",
+				"ok": "¡Te lo agradezco enormemente! ¡oh oh oh! A cambio de haberme ofrecido esta visión espléndida, voy a darte algo que me encontré buscando un hueso que había perdido. ¡Toma!",
+				"star": "¡Enhorabuena! Gracias a Calaveri, has recuperado la 5ª estrella mágica. Ya no quedan más que dos."
 			}
 		},
 		"baobobQuest": {
@@ -4676,9 +4676,9 @@
 				"star": "???"
 			},
 			"dialog": {
-				"begin": "Que viens-tu faire à cette heure si matinale chez moi ?",
-				"ok": "Ah ! Oui, je suis encore dans les vappes, je n'avais pas réalisé. Tiens, je l'avais gardé pour toi, j'espère en tout cas qu'elle ne t'attirera pas trop d'ennuis...",
-				"star": "Sur ces mots étranges, Bao Bob vous confie la 6ème étoile magique ! Plus qu'une dernière !!!"
+				"begin": "¿Qué vienes a hacer a esta hora tan matinal?",
+				"ok": "¡Ah! Sí... se me han pegado las sábanas. Ten, lo había guardado para ti. Espero que no te dé demasiados problemas...",
+				"star": "¡Con estas extrañas palabras, Bao Bob te confía la 6ª estrella mágica! ¡¡¡Ya no queda más que una!!!"
 			}
 		},
 		"forcebrutOrganizer": {
@@ -4699,18 +4699,18 @@
 			"name": "Garde de la Citadelle",
 			"dialog": {
 				"magnet0": {
-					"begin": "Bonjour étranger... Le Roi est bien trop occupé actuellement avec cette tentative de vol de la Magnétite, il ne pourra pas te recevoir pour l'instant !"
+					"begin": "Hola extranjero... El Rey está muy ocupado actualmente a causa de la última tentativa de robo de Magnetita. ¡No puede recibirte por el momento!"
 				},
 				"magnet10": {
-					"begin": "Étranger !! Vite ! Le Roi est attaqué par de puissantes créatures, elles essaient de l'empoisonner et de prendre le contrôle de la Pierre Royale !!! Peux-tu nous aider à les battre ?",
+					"begin": "¡Extranjero! ¡Rápido! El Rey está siendo atacado por varias criaturas. Intentan envenenarlo para tomar el control de la Piedra del Ángel. ¡Ayúdanos, por favor!",
 					"fight": "Vous vous précipitez au secours du Roi des Rockys...",
-					"no": "Faites vite ! La situation est critique !"
+					"no": "¡Rápido! ¡La situación es crítica!"
 				}
 			},
 			"choice": {
 				"magnet10": {
-					"fight": "À l'attaque !",
-					"no": "J'ai besoin de me préparer un peu avant..."
+					"fight": "¡Al ataque!",
+					"no": "Espera, me tengo que preparar un poco..."
 				}
 			}
 		},
@@ -4718,71 +4718,71 @@
 			"name": "Roi des Rockys",
 			"dialog": {
 				"magnet1": {
-					"begin": "Vous racontez que vous avez été attaqué par de féroces Wanwans... Après vous avoir questionné, les gardes vous accordent finalement une audience avec le Roi des Rockys, Monseigneur Rocky IV.",
-					"enter": "Bienvenue à notre cher Maître Dinoz... nous voyons que vous n'êtes pas natif des Steppes Magnétiques, vous avez du faire long voyage, pardonnez-nous de ne pas pouvoir vous recevoir avec l'hospitalité habituelle de notre peuple, mais les événements récents nous ont épuisé...",
-					"events": "Voyez-vous, cela n'est pas un secret, la Famille Royale dont nous sommes l'héritier contrôle tous les Rockys de la région. Ce pouvoir nous a été confié il y a maintenant de nombreuses générations par le Grand-Lourd-Acéré, le dompteur de la Magnétite...",
-					"magnet": "La Magnétite est une pierre que l'on ne trouve que dans les Steppes, qui d'ailleurs lui doivent leur nom... C'est une pierre qui, sous l'action des frottements du vent et du sable, produit de l'énergie électrique !",
-					"magnet2": "A l'état naturel, la Magnétite est très instable et donc difficilement contrôlable, mais le Grand-Lourd-Acéré a dans sa jeunesse découvert une pierre d'une pureté parfaite, la Pierre d'Ange. Les héritiers de la Famille Royale doivent en assurer la protection, pour éviter qu'elle ne tombe dans de mauvaises mains.",
-					"events2": "Et, récemment... quelqu'un a tenté de voler la Pierre d'Ange !!! C'est une lourde responsabilité, mais il faut que nous la protégions à tout prix ! Il en va de l'honneur de la Famille Royale... Avez-vous bien tout compris ?",
-					"me": "Nous y venons... Voyez-vous, de nombreux brigands sévissent à l'extrême-occident des Steppes Magnétiques. On a vu certains d'eux roder à plusieurs reprises aux alentours du château et ce sont sûrement eux qui vous ont attaqué prés du Syphon. Ils se font appeler la Team-W...",
-					"team": "Oui... La Team-W est un groupe de nomades à l'allure étrange contrôlant des Wanwans. Nous les soupçonnons d'être ceux qui cherchent à voler notre Pierre d'Ange. Nous avons envoyé nos soldats d'élite à leur recherche, et nous avons blessé leur leader, mais nous ne savons pas où ils se cachent...",
-					"team2": "Nous avons dû rappeler nos soldats pour qu'ils protègent la Pierre d'Ange, car nous ne savons pas ni quand ni où l'ennemi frappera la prochaine fois... Pourrions-nous vous charger de trouver et de détruire la Team-W ? Vous en serrez royalement récompensé !",
-					"refuse": "Bien bien... nous comprenons, et nous ne voulons pas vous impliquer dans une histoire qui n'est pas la votre. Nous vous souhaitons un bon voyage dans les Steppes Magnétiques, revenez nous voir si malgré tout vous changez d'avis...",
-					"accept": "Vraiment ? Vous nous êtes d'une aide précieuse, cher Maître Dinoz ! Nos conseillers vont vous enseigner les chemins secrets qui vous permettront d'accéder à l'extrême-occident, le repaire des brigands des Steppes... Notre majesté vous souhaite bonne chance, et nous espérons rapidement de positives nouvelles de votre part !",
-					"leave": "Un conseiller du Roi vous explique le chemin qui permet d'accéder aux camps des brigands de l'extrême-occident à partir du Syphon. Il vous met aussi en garde contre les dangers qui vous attendent. Préparez-vous bien !"
+					"begin": "Cuentas que has sido atacado por feroces Wanwans... tras preguntarte algunas cosas, los guardias te permiten finalmente una audiencia con el Rey de los Rokkys, su Majestad Rokky IV.",
+					"enter": "Bienvenido querido Maestro de Dinos... vemos que no eres de las Estepas Magnéticas. Has tenido que hacer un viaje muy largo. Discúlpanos por no poder atenderte con la hospitalidad habitual de nuestro pueblo, pero los últimos acontecimientos nos tienen agotados...",
+					"events": "Bueno, no es un secreto que la Familia Real de la que cual soy el heredero controla a todos los Rokkys de la región. Este poder nos fue confiado hace muchas generaciones por el Gran Acerado, el domador de la Magnetita...",
+					"magnet": "La Magnetita es una piedra que solo se encuentra en las Estepas, a las cuales les debe su nombre... Es una piedra que, cuando es frotada por el viento y la arena, produce energía eléctrica.",
+					"magnet2": "En estado natural, la Magnetita es muy inestable y difícilmente controlable, pero el Gran Acerado descubrió en su juventud una piedra de una pureza perfecta, la Piedra del Ángel. Los herederos de la Familia Real deben asegurar su protección para evitar que no caiga en malas manos.",
+					"events2": "Pues recientemente... ¡¡¡alguien intentó robar la Piedra del Ángel!!! Es una responsabilidad muy grande, pero tenemos que protegerla a todo precio. Se trata del honor de la Familia Real... ¿lo entiendes?",
+					"me": "Hay muchas bandas de ladrones que castigan el extremo occidente de las Estepas Magnéticas. Hemos visto algunos en los alrededores del castillo y son seguramente ellos quienes te atacaron cerca del Sifón. Se hacen llamar el Equipo-W...",
+					"team": "Sí... El Equipo-W es un grupo de nómadas de aspecto extraño que controlan a unos Wanwans. Sospechamos que son los que quieren robarnos la Piedra del Ángel. Enviamos a nuestros soldados de élite en su búsqueda y conseguimos herir a su líder. Sin embargo no sabemos dónde se esconden...",
+					"team2": "Hemos tenido que llamar a nuestros soldados para que protegieran la Piedra del Ángel, pues no sabemos cuándo ni cómo será el próximo ataque... ¿Podrías encargarte de encontrar y destruir el Equipo-W? ¡Serás muy bien recompensado!",
+					"refuse": "Bien, bien... lo entendemeos, no queremos implicarte en una historia que no te pertenece. Te deseamos un buen viaje en las Estepas Magnéticas, vuelve a vernos si a pesar de todo cambias de opinión...",
+					"accept": "¿De verdad? Apreciamos mucho tu ayuda, ¡querido Maestro de Dinos! Nuestros consejeros van a enseñarte los caminos secretos que te permitirán acceder al extremo-occidente hacia la guarida de la banda de ladrones de las Estepas. Te deseo buena suerte, ¡espero tener pronto buenas noticias de ti!",
+					"leave": "Un consejero del Rey te explica el camino que permite acceder a los campos de las bandas del extemo-occidente a partir del Sifón. Te advierte de los peligros que te esperan. ¡Prepárate bien!"
 				},
 				"magnet7": {
-					"begin": "Notre cher Maître Dinoz est déjà de retour ? Nous espérons de tout coeur qu'il nous apporte de bonnes nouvelles...",
-					"next": "Bien ! Nous sommes très heureux, racontez-nous vos exploits, mon cher......",
-					"talk": "Vous racontez au Roi des Rockys votre rencontre avec le Capitaine de la Team-W, sa version de l'histoire concernant l'empoisonnement de Grobourin, et son innocence quand à la tentative de vol de la Magnétite. Le Roi vous écoute avec un silence... royal...",
-					"cont": "Bien bien... Vous comprendrez que nous ne pouvons pas faire confiance à ces étranges personnes immédiatement. Il va falloir que nous diligentions une enquête préalable à tout pour parler avec ces habitants des basses-steppes... Pendant ce temps, nous aimerions que vous nous rendiez un autre service, si cela n'est pas abuser de votre precieux temps.",
-					"serv": "Oui tout a fait, c'est cela : un service... Ces ouï-dire concernant un étrange empoisonnement nous inquiètent. Le cas échéant, nous devrions nous préparer au pire. Si nos informations sont exactes, il pourrait s'agir de Sehd Actif.",
-					"sehd": "Le Sehd est un poison très puissant que l'on ne trouve que dans les steppes magnétiques. Il est obtenu en concentrant du poison de Scorpiowink auquel il faut rajouter un ingrédient secret qui permet d'activer ses pouvoirs cachés. Notre armée à depuis longtemps été interdite de fabrication de Sehd car une fois activé il permet de prendre le contrôle total de l'homme ou du Dinoz empoisonné...",
-					"control": "Oui, tout a fait. Qui est sous le contrôle du Sehd Actif ne peut plus raisonner normalement et il lui est même possible de trahir les siens... Le Sedh a été banni du royaume depuis longtemps par nos ancêtres. S'il s'agit vraiment de ce poison, nous devons arrêter son auteur au plus vite...",
-					"serv2": "Nous aimerions que vous alliez chercher certains ingrédients. Une fois ces ingredients rassemblés, cela vous permettra de constituer une Potion Anti Sedh qui permet de guérir les effets du poison.",
-					"ingr": "Oui. D'après nos légendes il faut rassembler les trois ingrédients perpétuels : le Corail qui jamais ne se brise, la Glace qui jamais ne fond, et la Branche qui jamais ne fane. Une fois ces trois ingrédients rassemblés, il faut trouver un Singe Antique...",
-					"sage": "Ah... euh... c'était peut-être un Sage Antique, nous ne nous rappellons plus bien. En tout cas, il s'agit d'êtres aux grands pouvoirs et qui paraît-il peuvent vivre pendant plusieurs siècles ! On les reconnais à leur troisième oeil, qui peut voir l'autre face de Dinoland...",
-					"face": "Oui... nos légendes racontent que Dinoland possède une autre face, une face Sombre. On appelle cet endroit le Monde Sombre. Personne n'en est jamais revenu bien entendu... mais les Sages (ou singes ?) Antiques peuvent librement voyager dans le Monde Sombre... Mais nous doutons que ces informations puissent vous servir à trouver cet être au troisième oeil...",
-					"end": "En tout cas, notre majesté comptons sur vos efforts pour rassembler les trois ingrédients, trouver le Singe Antique, et nous ramener au plus vite la Potion Anti Sedh qui nous permettra de nous protéger contre ce poison... En ce qui concerne ces nomades, nous allons enquêter sur eux pour vérifier leurs dires... L'audience est levée, au revoir...",
+					"begin": "¿Nuestro querido Maestro de Dinos está ya de vuelta? Esperamos de todo corazón que nos aporte buenas noticias...",
+					"next": "¡Bien! Me haces feliz, cuéntame tus progresos, amigo mío....",
+					"talk": "Le dices al Rey de los Rokkys que conociste al Capitán del Equipo-W así como la historia sobre el Wanwan envenenado y su inocencia respecto al robo de la Magnetita. El Rey te escucha en silencio...",
+					"cont": "Bien, bien... Comprenderás que no podemos confiar en estas personas así como así. Tendremos que realizar una investigación previa respecto a estos habitantes de las Estepas-bajas... Durante este tiempo nos gustaría que nos ayudaras en otro asunto, si tu ocupada agenda nos lo tolera.",
+					"serv": "Sí. Es sobre los envenamientos. Si nuestra información es exacta, podría tratarse de Sehd Activo.",
+					"sehd": "El Sehd es un veneno muy potente que se encuentra en las Estepas Magnéticas. Se obtiene a base de concentrado de Scorpwink, al que se le añade un ingrediente secreto que permite activar sus poderes escondidos. Nuestro ejército prohibió su fabricación ya que una vez activo permite tomar el control total del hombre o del Dino envenenado...",
+					"control": "Sí. Quien está bajo el control de Sehd Activo no puede razonar más y es capaz de traicionar a los suyos... el Sehd fue expulsado del reino desde hace mucho tiempo por nuestros ancestros. Si se trata realmente de eso, tenemos que detener este asunto inmediatamente...",
+					"serv2": "Nos gustaría que fueras a buscar ciertos ingredientes. Una vez que unamos todos esos ingredientes, podrás hacer una Poción Anti Sehd que podrá curar de los efectos del veneno.",
+					"ingr": "Sí. Según nuestras leyendas hay que reunir los tres ingredientes perpetuos: el Coral que no se rompe nunca, el Hielo que no se funde nunca y la Rama que nunca se marchita. Una vez tengas todos los ingredientes, hay que encontrar un Apio Antique...",
+					"sage": "Ah... eh... quizás se tratara de un Sabio Antique, no me acuerdo muy bien. De todos modos, se trata de un ser que tiene grandes poderes y que puede vivir durante varios siglos. Se les reconoce por su tercer ojo, que puede ver el otro lado de Dinoland...",
+					"face": "Sí... nuestras leyendas dicen que Dinoland posee otro lado. Un lado Sombra. Ese lugar es llamado el Mundo Sombra. Nadie ha vuelto para contarlo... pero los Apios (bueno, quizás los Sabios) Antiques pueden viajar libremente en el Mundo Sombra... Aunque no nos cabe duda de que estas informaciones te servirán para encontrar a este ser de tercer ojo...",
+					"end": "Cuento contigo para reunir los 3 ingredientes, encontrar el Apio Antique y traernos la Poción Anti Sehd que nos permitirá protegernos contra este veneno... Sobre los nómadas, vamos a investigar para verificar lo que dicen... la audiencia se levanta. Adiós.",
 					"bye": "Vous voilà reparti pour de nouvelles aventures..."
 				},
 				"magnet12": {
 					"begin": "Cher ami ! Nous sommes très heureux du dénouement de cet affrontement... Nous voulons vous remercier pour les nombreux services que vous avez rendus à la famille Royale, allant même jusqu'à risquer votre vie...",
-					"not": "Pensez-vous ! Grâce à ces événements, nous avons pu nous réconcilier avec les nomades de l'extrême-occident... Nous serons désormais plus attentionnés envers nos lointains sujets, car il semble que notre jugement à leur encontre ait été quelque peu hâtif.",
+					"not": "Gracias a todo lo que ha ocurrido, hemos podido reconciliarnos con los nómadas del extremo-occidente... A partir de ahora prestaremos más atención a nuestro alrededor. Parece que nuestro juicio fue demasiado prematuro.",
 					"not2": "Si, nous insistons pour vous récompenser correctement. Grâce à vous, nous avons pu capturer ces infâmes Goupignons Sombres qui semblent avoir tramé la tentative de vol de la Magnétite, la fabrication du Sehd Actif, l'empoisonnement de Grobourin et l'attaque de la Citadelle... Quel plan machiavélique !!",
 					"plan": "Mais ne vous inquiétez pas, tous les suspects ont été enfermés dans nos geôles les plus profondes et ils ne sont pas près d'en sortir, vous avez notre parole Royale...",
-					"ok": "Bien, bien... Pour vos services rendus, nous vous avons prévu une récompense... royale ! Nous souhaitons que vous l'acceptiez en remerciement de votre action à notre service...",
+					"ok": "Bien, bien, por todos tus servicios hemos previsto una recompensa... ¡real! Espero que la aceptes...",
 					"accept": "Voilà pour vous... Nous vous confions cet Éclat de Magnétite Négative. Il a pour propriété d'annuler les effets de la Magnétite en certains endroits. C'est un objet extrêmement rare et nous souhaitons qu'il vous aide dans vos futurs voyages...",
-					"thanks": "Le Roi des Rockys vous a confié l'objet de collection : « l'Éclat de Magnétite Négative ». Mais à quoi cela peut-il bien servir ?"
+					"thanks": "El Rey de los Rokkys te ha dado el objeto de colección: \"Esquirla de Magnetita Negativa\". Pero, ¿para qué servirá?"
 				}
 			},
 			"choice": {
 				"magnet1": {
 					"enter": "Entrer dans le Palais",
-					"events": "Que s'est-il passé ?",
-					"magnet": "La Magnétite ?",
+					"events": "¿Qué ha ocurrido?",
+					"magnet": "¿La Magnetita?",
 					"magnet2": "...",
 					"events2": "Et ?",
 					"again": "Pouvez-vous répéter ?",
-					"me": "Quel rapport avec moi ?",
-					"team": "La Team-W ?",
+					"me": "¿Y qué relación tiene esto conmigo?",
+					"team": "¿El Equipo-W?",
 					"team2": "Uhm...",
 					"again2": "Pouvez-vous répéter ?",
 					"accept": "J'accepte !",
-					"refuse": "Je ne peux pas accepter pour l'instant",
-					"leave": "Remercier le Roi"
+					"refuse": "No puedo aceptarlo por el momento",
+					"leave": "Darle las gracias al Rey y partir."
 				},
 				"magnet7": {
 					"next": "Ah euh... oui...",
 					"talk": "Raconter",
 					"cont": "Continuer",
 					"serv": "Un service ?",
-					"sehd": "De... quoi ?",
-					"control": "Prendre le contrôle ?",
+					"sehd": "¿Y qué o quién es exactamente?",
+					"control": "¿Tomar el control?",
 					"serv2": "Vous parliez d'un service...",
 					"ingr": "Des ingrédients ?",
-					"sage": "Un Singe Antique ?",
-					"face": "L'autre face ?",
+					"sage": "¿Un Apio Antique?",
+					"face": "¿El otro lado?",
 					"end": "......",
 					"bye": "Partir"
 				},
@@ -4791,8 +4791,8 @@
 					"not2": "Ce n'était rien...",
 					"plan": "Effectivement...",
 					"ok": "....",
-					"accept": "J'accepte — chouette !",
-					"thanks": "Merci beaucoup !"
+					"accept": "La acepto (¡yupiii!)",
+					"thanks": "¡Muchas gracias!"
 				}
 			}
 		},
@@ -4800,8 +4800,8 @@
 			"name": "Capitaine",
 			"dialog": {
 				"magnet6": {
-					"begin": "..... Pourquoi nous as-tu attaqué ? Est-ce pour te venger de notre attaque précédente ? Je pensais pourtant m'être excusé...",
-					"who": "Oui, je ne me suis pas présenté, je suis Mulder, le capitaine de la Team-W... Qui t'envoie et pourquoi nous as-tu attaqué ?",
+					"begin": "..... ¿Por qué nos has atacado? ¿Es para vengarte de nuestro anterior ataque? Creía que me había excusado...",
+					"who": "Cierto, no me he presentado. Soy Mulder, el capitán del Equipo-W... ¿Quién te envía y por qué nos has atacado?",
 					"dont": "Je vois... tu ne veux pas parler... Tu dois donc être un de SES espions ! Je te le demande une dernière fois : qui t'envoie ? Et pourquoi sommes-nous pris pour cible par le Roi ?",
 					"dont2": "Bien... je vois... Puisque tu n'as rien à me dire pour excuser tes actions, va-t'en ! Sache qu'ici nous pouvons tenir des mois face aux attaques du Roi, et que rien ne nous fera abandonner notre mission !",
 					"tell": "Pendant l'heure qui suit, vous racontez au Capitaine tout ce qui vous est arrivé depuis votre entrée dans les Steppes Magnétiques : l'attaque de sa Team-W, puis l'entretien avec le Roi et, bien entendu, le complot pour s'emparer de la Magnétite...",
@@ -4810,39 +4810,39 @@
 					"hist3": "... mais je peux te jurer qu'à aucun moment nous n'avons eu pour projet de nous emparer de la Magnétite. Cette pierre n'a aucune signification pour nous, les nomades, car nous trouvons déjà dans les steppes tout ce qui suffit à nous rendre heureux...",
 					"hist4": "On nous traite souvent de voleurs, mais c'est parce qu'on nous confond avec ces Brigands de l'extrême-occident ! Nous les combattons régulièrement lorsque nous les trouvons... Ils nous détestent, mais les habitants nous aident, car le Roi n'envoie jamais aucun soldat ici... Ils ont bien trop peur du Grand Ver... Les nomades ont été abandonnés par le Roi...",
 					"hist5": "Voilà... je t'ai tout raconté. Souhaites-tu que je répète ?",
-					"ask": "... je suis désolé de ce qu'il s'est passé... mais tu dois comprendre : nous devons absolument soigner Grobourin. Il faiblit de jour en jour et nous craignons le pire... Tu es en contact avec le Roi : pourrais-tu nous aider en plaidant notre cause ? Il s'agit d'un malentendu, et il est possible qu'il puisse nous aider à trouver la cause de l'empoisonnement...",
+					"ask": "... siento por todo lo ocurrido... pero comprende que tenemos que curar a Groburín... se debilita cada vez más y tememos lo peor... Tú estás en contacto con el Rey: ¿podrías ayudarnos a defender nuestra causa? Se trata de un malentendido, es posible que pueda ayudarnos a encontrar la causa del veneno...",
 					"no": "Je comprends... Après tout, nous sommes des inconnus et tu n'es pas obligé de nous croire... Reviens me voir si tu changes d'avis.",
 					"yes": "... vraiment ? Tu feras cela pour nous, alors que nous t'avons attaqué ? Que le Grand Ver veille sur toi ! Fais attention aux Brigands sur ta route... Nous attendons avec impatience de tes nouvelles !"
 				},
 				"magnet7": {
-					"begin": "Tu as vu le Roi ? Tu sais comment soigner Grobourin ? Nous comptons tous sur toi, reviens nous voir avec de bonnes nouvelles !"
+					"begin": "¿Has visto al Rey? ¿Sabes cómo curar a Groburín? .... contamos todos contigo, ¡vuelve a vernos con buenas noticias!"
 				},
 				"magnet11": {
-					"begin": "Merci pour votre aide... Après votre départ, ces Goupignons sombres se sont emparés de Grobourin. Il semblait que le poison qu'ils utilisaient permettait de le contrôler...",
-					"ok": "Ils ont ensuite utilisé la puissance de Grobourin pour attaquer la Citadelle Royale et tenter de s'emparer de la Magnétite... Heureusement, nous sommes arrivés à temps...",
-					"thanks": "Oui, mais c'était naturel, nous ne pouvions pas laisser Grobourin tout détruire de cette façon. Et c'est grâce à votre Potion que le contrôle a pu être rompu...",
+					"begin": "Gracias por tu ayuda... Tras tu partida, los Gupiones sombra habían tomado el control de Groburín. Parece que el veneno que usaban permitía controlarlo...",
+					"ok": "Después han utilizado el poder de Groburín para atacar la Ciudadela Real e intentar obtener la Magnetita... Afortunadamente hemos llegado a tiempo...",
+					"thanks": "Sí, pero fue natural. No podíamos dejar a Groburín destruirlo todo de esta manera. Además es gracias a tu Poción que el control ha sido roto...",
 					"how": "Nous l'avons rapatrié à notre campement. Il est bien amoché, mais il s'en sortira... grâce à vous...",
-					"not": "C'était déjà beaucoup. Le Grand Ver vous a protégé, semble-t-il... Venez nous voir quand vous le voulez au campement, nous vous donnerons accès à notre Boutique secrète...",
-					"thanks2": "Le Capitaine est reparti vers le campement de la Team-W..."
+					"not": "El Gran Ver nos ha protegido... Ven a vernos cuando quieras al campamento, te daremos el acceso a nuestra Tienda secreta.",
+					"thanks2": "El Capitán regresa al campamento del Equipo-W..."
 				}
 			},
 			"choice": {
 				"continue": "Continuer",
 				"magnet6": {
-					"who": "Qui êtes-vous ?",
+					"who": "¿Quién eres?",
 					"dont": "Ne rien raconter",
 					"tell": "Raconter que le Roi des Rockys vous envoie",
 					"dont2": "Se taire",
-					"ask": "Non merci, j'ai tout compris !",
-					"again": "Je n'ai pas tout suivi...",
+					"ask": "No, gracias. Lo comprendí todo.",
+					"again": "Hay algo que no he captado muy bien...",
 					"yes": "Sí",
 					"no": "No"
 				},
 				"magnet11": {
 					"ok": "Je comprends...",
-					"thanks": "Merci de votre aide en combat !",
-					"how": "Comment va-t-il ?",
-					"not": "Ce n'était vraiment rien...",
+					"thanks": "¡Gracias por tu ayuda en combate!",
+					"how": "¿Cómo está?",
+					"not": "Bueno, no ha sido nada...",
 					"thanks2": "À bientôt !"
 				}
 			}
@@ -4884,7 +4884,7 @@
 					"ask3": "Warp Street ?",
 					"deriv": "Des... quoi ?",
 					"deriv2": "Comme vous ?",
-					"ask4": "Que s'est-il passé ?",
+					"ask4": "¿Qué ha ocurrido?",
 					"ask5": "Vous voulez dire immobilière, non ?",
 					"ask6": "La crise mobilière, donc...",
 					"ask7": "Vous avez perdu combien ?",
@@ -4965,7 +4965,7 @@
 					"begin": "Qu'est ce qui nous veut l'marmot ?\nIl veut pas nous laisser tranquillement boire un petit coup ?",
 					"poivrot": "Hahaha, si c'est pas mignon !\nOn en voit beaucoup des comme toi, plein de fougue, plein d'espoir, ça me fait bien marrer.\nPas vrai Bao ?",
 					"bao": "Tout le monde a droit à sa chance dans notre monde de Dinoland.\nIl y a suffisamment de place pour tous les maîtres dinoz, surtout les plus valeureux d'entre eux.\nOn ne sait jamais quand sera déclaré la prochaine grande guerre contre les monstres sombres...!",
-					"guerre": "Effectivement, les terres de Dinoland ont beau être magnifiques, elles n'en restent pas moins dangeureuses.",
+					"guerre": "[Efectivamente muchacho, estas tierras son tan magníficas como peligrosas.]",
 					"boit": "¡Mira qué serio te pones, deberías beber algo para relajarte! ¡Hip!",
 					"glop": "Non, c'est évident, il ne faut pas !\n...\n...\n_(cache sa chope)_\nAlors, maître dinoz, qu'attends-tu pour partir à l'aventure ?",
 					"raison": "T'as bien raison, moi aussi je l'attends héhé, d'ailleurs ça fait bien 10 ans que je l'attends, c'est ma régulière qui doit pas être contente, huhuhu !",
@@ -5013,7 +5013,7 @@
 			},
 			"swamp": {
 				"dialog": {
-					"begin": "Je te vois m'observer avec attention, tu dois te poser des questions sur les combats !",
+					"begin": "[Noto que me miras con atención, ¡debes preguntarte muchas cosas respecto a los combates!]",
 					"baston": "Tous les assauts de ton dinoz font des dégats élémentaires, à chaque fois, l'élément change, si ton dinoz est fort en feu, il frappera au maximum de sa force à son premier assaut.\nFeu, bois, eau, foudre, et enfin air, chaque élément y passe, il est donc tout à fait normal que tu ne frappes pas à chaque fois avec la même puissance.\nSeuls les montres ne possédant pas d'affinité élémentaire frappe toujours de la même puissance.",
 					"battle": "Ahora que lo has entendido, intenta derrotar al Dinoz oscuro que tienes detrás...",
 					"fightWin": "Haha, heureusement que je suis là !\nA ton retour à Dinoville, je te conseille d'aller voir Maître Zenith.",
@@ -5033,7 +5033,7 @@
 					"begin": "Ca va ? Tu arrives à suivre ?\nPrend la vie du bon côté, je suis sûr que le shaman Mou pourra te montrer comment économiser tes forces.\nC'est un grand spécialiste...",
 					"shaman": "Héritier de l'ancienne tribu des \"Flemaches\", le shaman possède des pouvoirs uniques.\nSeulement pour pouvoir prétendre à obtenir son aide, il te faudra être très fort psychologiquement pour venir à bout de son célèbre sortilège du \"langage assommant\".",
 					"gard": "Tu n'imagines pas tous les olibrius qui habitent ce monde.\nEnfin, nous voilà tout proche de la faille, en temps normal, un sceau empêche les monstres sombres de parvenir à la surface. En revanche, il est possible qu'un puissant démon réussisse à forcer cette barrière.\nDans ces cas là, je dois intervenir en ma qualité de gardien de Dinoland !",
-					"aura": "Oui, prépare-toi, une pression de cette intensité ne peut provenir que d'un monstre terriblement puissant."
+					"aura": "[Sí, prepárate, una presión con esa fuerza solo puede venir de un monstruo muy poderoso.]"
 				},
 				"choice": {
 					"shaman": "¿El Chamán Lacio?",
