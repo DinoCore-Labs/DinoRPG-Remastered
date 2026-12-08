@@ -34,6 +34,7 @@ export interface DetailedFighter {
 	size?: number;
 	entrance?: EntranceEffect;
 	type: FighterType;
+	cloneOfType?: FighterType;
 	// In case the fighter is a summon, this is the ID of the fighter that summoned them.
 	master?: number;
 	// Team side

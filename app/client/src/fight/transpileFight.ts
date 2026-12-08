@@ -119,14 +119,32 @@ export function resolveMonsterName(monster: string, t: TFunction) {
 	return t(`fight.monster.${monster}`);
 }
 
-export function resolveFighterSize(fighter: FighterRecap) {
+function resolveCloneSourceType(fighter: FighterRecap): FighterType {
+	if (fighter.cloneOfType !== undefined) {
+		return fighter.cloneOfType;
+	}
+	// Backward compatibility with previously generated Yakuzi clones.
+	const yakuzi = bossList[Boss.YAKUZI];
+	if (fighter.name === yakuzi.name && fighter.display === yakuzi.display) {
+		return FighterType.BOSS;
+	}
+	// Legacy clones were primarily created from Dinoz.
+	return FighterType.DINOZ;
+}
+
+export function resolveFighterSize(fighter: FighterRecap): number {
 	if (fighter.costume) {
 		return fighter.costume.size ? fighter.costume.size / 100 : 1;
-	} else if (fighter.type === FighterType.DINOZ || fighter.type === FighterType.CLONE) {
-		return fighter.maxHp / 100;
-	} else {
-		return fighter.size ? fighter.size / 100 : 1;
 	}
+	if (fighter.type === FighterType.CLONE) {
+		const sourceType = resolveCloneSourceType(fighter);
+		const size = fighter.size ?? (sourceType === FighterType.DINOZ ? fighter.maxHp : 100);
+		return size / 100;
+	}
+	if (fighter.type === FighterType.DINOZ) {
+		return fighter.maxHp / 100;
+	}
+	return fighter.size ? fighter.size / 100 : 1;
 }
 
 function hasDinozIndicator(fighter: FighterRecap): boolean {
@@ -152,12 +170,12 @@ export function resolveFighterDisplay(fighter: FighterRecap): string {
 	return cleanDinozDisplay(rawDisplay);
 }
 
-export function isFighterADinoz(fighter: FighterRecap) {
+export function isFighterADinoz(fighter: FighterRecap): boolean {
 	if (fighter.costume) {
 		return false;
-	} else {
-		return fighter.type === FighterType.DINOZ || fighter.type === FighterType.CLONE || hasDinozIndicator(fighter);
 	}
+	const sourceType = fighter.type === FighterType.CLONE ? resolveCloneSourceType(fighter) : fighter.type;
+	return sourceType === FighterType.DINOZ || hasDinozIndicator(fighter);
 }
 
 function isMonster(value: Monster | Boss): value is Monster {
@@ -403,12 +421,7 @@ export function transpileFight(
 								? myFighter.name
 								: resolveMonsterName(myFighter.name, t),
 						side: myFighter.attacker,
-						scale:
-							myFighter.type === FighterType.DINOZ || myFighter.type === FighterType.CLONE
-								? myFighter.maxHp / 100
-								: myFighter.size
-									? myFighter.size / 100
-									: 1,
+						scale: resolveFighterSize(myFighter),
 						fid: myFighter.id,
 						gfx: resolveFighterDisplay(myFighter),
 						entrance: EntranceEffect.JUMP // Actual default is stand, but it's way less classy
@@ -916,7 +929,7 @@ export function transpileFight(
 					action: DinoAction.ADD,
 					fighter: {
 						props: [myFighter.type === FighterType.BOSS ? 'Boss' : null, myFighter.dark ? 'Dark' : null],
-						dino: myFighter.type === FighterType.DINOZ || myFighter.type === FighterType.CLONE,
+						dino: isFighterADinoz(myFighter),
 						life: step.currentHp,
 						maxLife: myFighter.maxHp,
 						name:
@@ -926,7 +939,7 @@ export function transpileFight(
 						side: myFighter.attacker,
 						scale: resolveFighterSize(myFighter),
 						fid: myFighter.id,
-						gfx: myFighter.display,
+						gfx: resolveFighterDisplay(myFighter),
 						entrance: myFighter.entrance ?? EntranceEffect.RUN // Default to RUN for any post-start arrivals
 					}
 				});

@@ -69,6 +69,7 @@ import {
 } from './getDamage.js';
 import {
 	cloneDinoz,
+	createYakuziClone,
 	getFighterCounter,
 	getFighterCriticalHitChance,
 	getFighterEvasion,
@@ -2772,18 +2773,10 @@ const activateSkill = (fightData: DetailedFight, skill: SkillDetails): boolean =
 			// MT: f.multiAttack *= 1.25
 			fighter.stats.special.multihit *= 1.25;
 
-			// MT: f.clone(m.generateId(), 1)
-			// Clone the current fighter, not the Yakuzi monster definition.
-			const clone = cloneDinoz(fighter, fightData, true);
+			// Clone the current fighter while preserving its appearance.
+			const clone = createYakuziClone(fighter, fightData);
 
-			clone.level = 1;
-			clone.hp = 1;
-			clone.startingHp = 1;
-			clone.maxHp = 1;
-			clone.master = fighter.id;
-			clone.time = fighter.time;
-
-			// MT: m.addFighter(c)
+			// Add the clone to the fight.
 			fightData.fighters.push(clone);
 
 			fightData.steps.push({
