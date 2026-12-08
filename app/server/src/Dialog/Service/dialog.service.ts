@@ -291,6 +291,11 @@ export async function selectDialogLink(params: SelectDialogLinkParams): Promise<
 		const selectedLink = getDialogLink(dialog, params.linkId);
 		ensurePhaseContainsLink(currentPhase, selectedLink.id, dialog.id);
 		if (selectedLink.cond && !checkDialogCondition(selectedLink.cond, currentContext)) {
+			if (dialog.id === 'clinic_anna_services' && (selectedLink.id === 'ope' || selectedLink.id === 'oui')) {
+				throw new ExpectedError('clinic.surgeryCooldown', {
+					statusCode: 409
+				});
+			}
 			throw new Error(`Link "${selectedLink.id}" is not currently available in dialog "${dialog.id}"`);
 		}
 		const targetPhase = getDialogPhase(dialog, selectedLink.target);

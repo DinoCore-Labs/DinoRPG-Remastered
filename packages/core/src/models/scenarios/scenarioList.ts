@@ -1,4 +1,5 @@
 import { clinicScenario } from './data/clinicScenario.js';
+import { clinicSurgeryScenario } from './data/clinicSurgeryScenario.js';
 import { dojoScenario } from './data/dojoScenario.js';
 import { introScenario } from './data/introScenario.js';
 import { jeromeTraderScenario } from './data/jeromeTraderScenario.js';
@@ -18,7 +19,8 @@ export const scenarioList = {
 	intro: introScenario,
 	kabuki: kabukiScenario,
 	kabegg: kabukiEggScenario,
-	clinik: clinicScenario
+	clinik: clinicScenario,
+	clinic_surgery: clinicSurgeryScenario
 } as const;
 
 export type ScenarioKey = keyof typeof scenarioList;

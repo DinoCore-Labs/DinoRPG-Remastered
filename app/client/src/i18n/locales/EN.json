@@ -7082,6 +7082,9 @@
 	},
 	"scenarios": {
 		"clinik": { "name": "Dinoland Clinic" },
+		"clinic_surgery": {
+			"name": "Cosmetic surgery"
+		},
 		"star": {
 			"name": "The Sidereal Feather",
 			"texts": {
