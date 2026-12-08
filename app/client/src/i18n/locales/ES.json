@@ -3810,8 +3810,8 @@
 			}
 		},
 		"description": "Haz clic aquí para hablar con este personaje.",
-		"leave": "Arrêter la discussion",
-		"openLink": "Ouvrir le lien",
+		"leave": "Terminar la conversación",
+		"openLink": "Abrir el enlace",
 		"eugene": {
 			"name": "Professeur Eugène",
 			"dialog": {
@@ -5088,8 +5088,8 @@
 			}
 		},
 		"dialog": {
-			"exit": "À bientôt.",
-			"leave": "Quitter"
+			"exit": "Hasta pronto.",
+			"leave": "Salir"
 		},
 		"yakuzi": {
 			"names": {
@@ -5402,7 +5402,7 @@
 				}
 			}
 		},
-		"header": "Liste des missions",
+		"header": "Lista de misiones",
 		"th": {
 			"status": "Estado"
 		},
@@ -5416,10 +5416,10 @@
 			"title": "Misión bloqueada",
 			"description": "Esta misión no está disponible por ahora. Tendrás que volver más tarde."
 		},
-		"accept": "Accepter la mission",
-		"giveUp": "Abandonner",
-		"already": "Une mission est déjà en cours, il vous faudra la terminer avant d'en accepter une autre.",
-		"lastDialog": "Dernière étape validée",
+		"accept": "Aceptar la misión",
+		"giveUp": "Abandonar la misión",
+		"already": "Ya hay una misión en curso. Tendrás que terminarla antes de aceptar otra.",
+		"lastDialog": "Última etapa completada",
 		"goals": {
 			"atPlace": "Dirigirse a: {place}",
 			"atHidden": "Encontrar el lugar correcto",
@@ -5429,7 +5429,7 @@
 			"wait": "Esperar",
 			"validate": "Volver a ver a {nameKey} para validar la misión"
 		},
-		"validate": "Valider la mission",
+		"validate": "Completar la misión",
 		"papy": {
 			"fish": {
 				"name": "Pescado fresco",
@@ -7088,71 +7088,71 @@
 			"name": "Cirugía estética"
 		},
 		"star": {
-			"name": "La Plume Sidérale",
+			"name": "La Pluma Sideral",
 			"texts": {
-				"fightMegawolf": "Au moment où vous approchez, un immense loup apparait !",
-				"fightStarFound": "A la fin du combat, vous apercevez un objet brillant : il s'agit d'une des 7 étoiles magiques !",
-				"eatStarFound": "Après avoir avalé la Tarte, votre Dinoz aperçoit quelque chose qui brille à quelques mètres... Félicitations ! Vous avez trouvé l'une des 7 étoiles magiques !",
-				"digStarFound": "Au premier coup de pelle, vous entendez un bruit étrange. En creusant un peu vous trouvez l'une des 7 étoiles magiques ! Félicitations !",
-				"resurrectStarFound": "Alors qu'il se réveille à Dinoville, votre Dinoz s'aperçoit que quelqu'un lui a confié la dernière étoile magique ! Ses souvenirs sont troubles, mais il se rappelle de Dinoz étranges, inconnus jusque là, à l'allure de singes au pelage multicolore... Ce sont eux qui lui ont confié la 7ème étoile, mais qui sont-ils ?!?"
+				"fightMegawolf": "¡Cuando te acercas, aparece un lobo enorme!",
+				"fightStarFound": "Al terminar el combate, ves un objeto brillante: ¡es una de las 7 estrellas mágicas!",
+				"eatStarFound": "Tras comerse la tarta, tu Dino ve algo brillante a unos metros... ¡Felicidades! ¡Has encontrado una de las 7 estrellas mágicas!",
+				"digStarFound": "Al primer golpe de pala oyes un ruido extraño. Al cavar un poco, ¡encuentras una de las 7 estrellas mágicas! ¡Felicidades!",
+				"resurrectStarFound": "Al despertar en Dinoville, tu Dino se da cuenta de que alguien le ha entregado la última estrella mágica. Sus recuerdos son confusos, pero recuerda unos Dinos extraños, hasta entonces desconocidos, con aspecto de monos de pelaje multicolor... Ellos le han entregado la 7.ª estrella, pero ¿quiénes son?"
 			}
 		},
 		"merguez": {
-			"name": "L'overdose de Merguez"
+			"name": "Sobredosis de salchichas"
 		},
 		"pac": {
-			"name": "Le Parchemin des Aptitudes"
+			"name": "El Pergamino de las Habilidades"
 		},
 		"devourer": {
 			"name": "La Devorosa",
 			"texts": {
-				"tower_won": "Vous avez remporté le contrôle de la Dévoreuse ! Gardez-le jusqu'à minuit pour obtenir ses précieuses graînes !",
-				"grains_credited": "Félicitations ! Votre contrôle des Dévoreuses vous rapporte <b>::count::</b> graîne(s) qui ont été rajoutées à vos Ingrédients.",
-				"stop_defend_tower": "Vous avez relaché le contrôle de la Dévoreuse."
+				"tower_won": "¡Has conseguido obtener el control de la Devorosa! ¡Guárdalo hasta medianoche para obtener sus preciadas semillas!",
+				"grains_credited": "¡Enhorabuena! El control sobre las Devorosas te ha aportado <b>::count::</b> semilla(s), las cuales han sido añadidas a tus Ingredientes.",
+				"stop_defend_tower": "Has renunciado al control de la Devorosa."
 			},
 			"journal": {
-				"tabLabel": "Journal",
-				"date": "Date",
-				"defense": "Défense",
+				"tabLabel": "Registro",
+				"date": "Fecha",
+				"defense": "Defensa",
 				"attack": "Ataque",
-				"action": "Action",
+				"action": "Acción",
 				"watchFight": "Ver el combate",
 				"copyLink": "Copiar el link",
-				"linkCopied": "Le lien du replay a été copié dans le presse-papier."
+				"linkCopied": "El enlace de la repetición se ha copiado al portapapeles."
 			},
 			"shareFight": {
-				"title": "Replay Dévoreuse"
+				"title": "Repetición de la Devorosa"
 			}
 		},
 		"magnet": {
-			"name": "La Magnétite",
+			"name": "La Magnetita",
 			"texts": {
-				"initialAmbush": "Alors que vous approchez du Syphon Siffleur, trois membres de la Team W surgissent et attaquent votre groupe !",
-				"initialAmbushRescue": "Attendez ! Ce Dinoz est bien trop faible pour faire partie des troupes d'élite du Roi Rocky... Nous avons dû faire une erreur sur notre adversaire, excusez nous !",
-				"initialAmbushRegeneration": "Electrosoins",
-				"fightWTeamStart": "Alors que vous approchez, un Dinoz de la Team-W apparaît... vous l'attaquez !",
-				"fightWTeamLost": "Vous ne passerez pas !",
-				"fightWTeamWon1": "Pourquoi vous attaquez-nous ? Nous saurons nous venger !",
-				"fightWTeamWon2": "Vous êtes surement des espions du Roi Rocky ! Vous ne perdez rien pour attendre !",
-				"fightWTeamWon3": "Vous voulez nous exterminer ?!? Vite ! Refugions-nous au camp du sud !",
-				"fightWTeamEnd": "Attends ! Groubourin n'est pas dans son état normal... Puisque tu nous as suivi jusqu'ici, arrêtons de combattre un instant et parlons entre gens civilisés...",
-				"fightDarkDinoz": "Alors que vous arrivez dans les Steppes Magnétiques, d'étranges ombres vous entourent tout à coup. Il semblerait que vous veniez de tomber dans une embuscade...",
-				"fightPotionStolen": "C'est une catastrophe ! Ces drôles de Goupignons enragés se sont emparés de votre Potion Anti-Sehd !",
-				"fightSkingStart": "Vous reconnaissez le Wanwan Grobourin de la Team-W... Il semble être contrôlé par les Goupignons sombres... mais sont-ils suffisamment intelligents pour faire cela seuls ???",
-				"fightCaptainHelp": "Il semble que vous ayez besoin d'un peu d'aide... Team-W : à l'attaaaaaaque !",
-				"fightSkingEnd1": "Après le combat, vous retrouvez sur le sol la Potion Anti-Sehd que vous aviez confectionnée. Vous l'utilisez sur Grobourin afin qu'il retrouve ses esprits...",
-				"fightSkingEnd2": "Le Roi des Rockys et le Capitaine vous attendent pour vous remercier de votre vaillant combat...",
-				"syphonDeath": "Alors que votre Dinoz tente de franchir le Syphon, une violente décharge magnétique le frappe de plein fouet. Sans protection, il s'effondre instantanément..."
+				"initialAmbush": "Al acercarte al Sifón Silbante, ¡tres miembros del Equipo-W aparecen y atacan a tu grupo!",
+				"initialAmbushRescue": "¡Esperad! Este Dino es demasiado débil para formar parte de las tropas de élite del Rey Rokky... Nos hemos equivocado de adversario. ¡Disculpadnos!",
+				"initialAmbushRegeneration": "Electrocuidados",
+				"fightWTeamStart": "Al acercarte, aparece un Dino del Equipo-W... ¡Lo atacas!",
+				"fightWTeamLost": "¡No pasaréis!",
+				"fightWTeamWon1": "¿Por qué nos atacáis? ¡Nos vengaremos!",
+				"fightWTeamWon2": "¡Seguro que sois espías del Rey Rokky! ¡Ya veréis lo que os espera!",
+				"fightWTeamWon3": "¿¡Queréis exterminarnos!? ¡Rápido! ¡Refugiémonos en el campamento del sur!",
+				"fightWTeamEnd": "¡Espera! Groubourin no está en su estado normal... Ya que nos has seguido hasta aquí, dejemos de luchar un momento y hablemos como gente civilizada...",
+				"fightDarkDinoz": "Al llegar a las Estepas Magnéticas, unas sombras extrañas te rodean de repente. Parece que has caído en una emboscada...",
+				"fightPotionStolen": "¡Es una catástrofe! ¡Esos extraños Goupignons furiosos se han apoderado de tu Poción Anti-Sehd!",
+				"fightSkingStart": "Reconoces a Grobourin, el Wanwan del Equipo-W... Parece estar controlado por los Goupignons oscuros... Pero ¿son lo bastante inteligentes como para hacerlo solos?",
+				"fightCaptainHelp": "Parece que necesitáis un poco de ayuda... Equipo-W, ¡al ataqueeeee!",
+				"fightSkingEnd1": "Tras el combate, encuentras en el suelo la Poción Anti-Sehd que habías preparado. La utilizas en Grobourin para que recupere el juicio...",
+				"fightSkingEnd2": "El Rey de los Rokkys y el Capitán os esperan para agradeceros vuestra valentía en combate...",
+				"syphonDeath": "Cuando tu Dino intenta cruzar el Sifón, una violenta descarga magnética lo alcanza de lleno. Sin protección, se desploma al instante..."
 			}
 		},
 		"jeromeTrader": {
-			"name": "L'affaire Warp Street"
+			"name": "El negocio de Warp Street"
 		},
 		"dojo": {
 			"name": "Dojo"
 		},
 		"intro": {
-			"name": "Taurus le Magnifique"
+			"name": "Taurus el Magnífico"
 		},
 		"kabuki": {
 			"name": "El punk misterioso",
