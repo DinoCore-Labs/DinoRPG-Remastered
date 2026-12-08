@@ -763,37 +763,47 @@ const launchAssault = (
 			});
 		}
 
-		// Get all allies (including summons) excluding the ones with the Whistle, and that are alive
-		const allies = getAllies(fightData, attacker).filter(
-			ally => ally.id !== attacker.id && ally.hp > 0 && !ally.items.some(item => item.itemId === Item.FRIENDLY_WHISTLE)
-		);
+		// Track allies that actually participate in the assault
+		const assistingAllies: DetailedFighter[] = [];
 
-		if (allies.length > 0) {
-			// Make them assault the SAME target
-			allies.forEach(ally => {
-				// Target must still be alive for each assist
-				if (target && target.hp > 0) {
-					// Move the ally to the target manually
-					fightData.steps.push({
-						action: 'moveTo',
-						fid: ally.id,
-						tid: target.id
-					});
+		for (const ally of getAllies(fightData, attacker)) {
+			// Target must still be alive for each assist
+			if (!target || target.hp <= 0) {
+				break;
+			}
 
-					// Launch assault with goto = false (so they don't move back immediately) and isWhistleAssault = true
-					launchAssault(fightData, ally, true, undefined, undefined, target, false, true);
-				}
+			// Incapacitated allies cannot assist
+			if (
+				ally.id === attacker.id ||
+				ally.hp <= 0 ||
+				ally.escaped ||
+				isIncapacitated(ally) ||
+				ally.items.some(item => item.itemId === Item.FRIENDLY_WHISTLE)
+			) {
+				continue;
+			}
+
+			// Move the ally to the target
+			fightData.steps.push({
+				action: 'moveTo',
+				fid: ally.id,
+				tid: target.id
 			});
 
-			// Move all allies back at the same time
-			allies.forEach(ally => {
-				if (ally.hp > 0) {
-					fightData.steps.push({
-						action: 'moveBack',
-						fid: ally.id
-					});
-				}
-			});
+			assistingAllies.push(ally);
+
+			// Launch the assisting assault
+			launchAssault(fightData, ally, true, undefined, undefined, target, false, true);
+		}
+
+		// Move participating allies back at the same time
+		for (const ally of assistingAllies) {
+			if (ally.hp > 0 && !ally.escaped) {
+				fightData.steps.push({
+					action: 'moveBack',
+					fid: ally.id
+				});
+			}
 		}
 	}
 
