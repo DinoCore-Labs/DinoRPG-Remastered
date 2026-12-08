@@ -7163,6 +7163,13 @@
 				"igorFinalAttack": "Aaaannngriiifff!!!",
 				"yakuziFinalWait": "Warte!",
 				"yakuziFinalHelp": "Wir werden dir helfen!!!"
+			},
+			"igorKabuki": {
+				"fight": "Zum Angriff, meine geliebten Dinoz!",
+				"Barbara": "Barbara!",
+				"Choupette": "Schnucki!",
+				"Poupoule": "Pupule!",
+				"leave": "Nachdem Igor gegen dich gekämpft hat, macht er sich in Begleitung seiner treuen Dinoz auf den Weg zur Totem-Insel..."
 			}
 		}
 	},
