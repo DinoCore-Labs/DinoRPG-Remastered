@@ -368,32 +368,32 @@
 			"edit": {
 				"disclaimer": "Auf dieser Seite kannst du die Rechte des Spielers <a style=\"color: #ffee92; cursor: pointer;\">{name}</a> im Clan ändern.",
 				"right": {
-					"MEMBER_EDIT": "Peut changer les droits et surnoms des membres",
-					"PAGE_MANAGE": "Peut gérer les pages du Clan",
-					"MEMBER_ACCEPT_AND_DENY_REQUESTS": "Peut accepter et refuser de nouveaux membres",
-					"MEMBER_EXCLUDE": "Peut renvoyer des membres",
-					"DISCUSSION_DELETE_MESSAGE": "Peut supprimer des messages du fil de discussion",
-					"CLAN_EDIT_BANNER": "Peut changer la bannière du Clan",
-					"CLAN_EDIT_LANG": "Peut changer la langue du Clan",
-					"CLAN_EDIT_NAME": "Peut changer le nom du Clan"
+					"MEMBER_EDIT": "Kann Rechte und Spitznamen der Mitglieder ändern",
+					"PAGE_MANAGE": "Kann die Seiten des Klans verwalten",
+					"MEMBER_ACCEPT_AND_DENY_REQUESTS": "Kann neue Mitglieder annehmen und ablehnen",
+					"MEMBER_EXCLUDE": "Kann Mitglieder ausschließen",
+					"DISCUSSION_DELETE_MESSAGE": "Kann Nachrichten im Diskussionsverlauf löschen",
+					"CLAN_EDIT_BANNER": "Kann das Banner des Klans ändern",
+					"CLAN_EDIT_LANG": "Kann die Sprache des Klans ändern",
+					"CLAN_EDIT_NAME": "Kann den Namen des Klans ändern"
 				},
-				"nickname": "Surnom du joueur",
-				"save": "Enregistrer",
-				"saved": "Modifications enregistrées avec succès !"
+				"nickname": "Spitzname des Spielers",
+				"save": "Speichern",
+				"saved": "Änderungen erfolgreich gespeichert!"
 			},
 			"request": {
-				"title": "Adhésions en attente",
-				"accept": "Accepter",
-				"deny": "Refuser",
-				"maximum": "Le clan est plein, vous ne pouvez pas accepter de nouvelles demandes."
+				"title": "Ausstehende Beitrittsanfragen",
+				"accept": "Annehmen",
+				"deny": "Ablehnen",
+				"maximum": "Der Klan ist voll. Du kannst keine weiteren Anfragen annehmen."
 			},
 			"action": {
-				"edit": "Éditer",
-				"exclude": "Exclure",
-				"leave": "Quitter le clan"
+				"edit": "Bearbeiten",
+				"exclude": "Ausschließen",
+				"leave": "Klan verlassen"
 			},
 			"stat": {
-				"last_login": "Dernière connexion le {date}.",
+				"last_login": "Zuletzt angemeldet am {date}.",
 				"last_login_today": "Letzte Anmeldung: heute",
 				"last_login_one_day": "Letzte Anmeldung: vor einem Tag",
 				"last_login_days": "Letzte Anmeldung: vor {count} Tagen",
@@ -401,73 +401,73 @@
 			}
 		},
 		"ingredients": {
-			"help": "Votre trésor d'une valeur de {value}:gold: est protégé par le château. Vous pouvez donner des ingrédients pour qu'ils soient ajoutés au trésor du Clan.",
+			"help": "Dein Schatz im Wert von {value}:gold: wird von der Burg geschützt. Du kannst Zutaten spenden, die dem Klanschatz hinzugefügt werden.",
 			"price": "{price}:gold:",
-			"giveAway": "Donner au clan",
-			"confirm": "Voulez vous vraiment donner au clan ces ingrédients d'une valeur de {gold} Or"
+			"giveAway": "Dem Klan spenden",
+			"confirm": "Möchtest du dem Klan wirklich diese Zutaten im Wert von {gold} Gold spenden?"
 		},
 		"discussion": {
-			"delete": "Supprimer le message",
+			"delete": "Nachricht löschen",
 			"pagination": {
-				"go_to": "Aller à la page"
+				"go_to": "Zur Seite"
 			}
 		},
 		"history": {
 			"type": {
-				"CLAN_CREATED": "Création du clan.",
-				"PLAYER_JOIN": "Un joueur a rejoint le clan.",
-				"PLAYER_LEAVE": "Un joueur a quitté le clan.",
-				"PLAYER_EXCLUSION": "Le joueur {msg} a été exclu du clan.",
-				"NEW_LEADER": "Le chef du clan a changé.",
-				"NEW_NAME": "Le nom du clan {msg} a changé."
+				"CLAN_CREATED": "Der Klan wurde gegründet.",
+				"PLAYER_JOIN": "Ein Spieler ist dem Klan beigetreten.",
+				"PLAYER_LEAVE": "Ein Spieler hat den Klan verlassen.",
+				"PLAYER_EXCLUSION": "Der Spieler {msg} wurde aus dem Klan ausgeschlossen.",
+				"NEW_LEADER": "Der Klanführer wurde gewechselt.",
+				"NEW_NAME": "Der Name des Klans {msg} wurde geändert."
 			}
 		},
 		"settings": {
 			"banner": {
-				"title": "Changer l'URL de la bannière du clan :",
-				"info": "La bannière a un ratio de 448px de large sur 100px de long."
+				"title": "URL des Klanbanners ändern:",
+				"info": "Das Banner ist 448 px breit und 100 px hoch."
 			},
 			"langs": {
-				"title": "Langues"
+				"title": "Sprachen"
 			},
 			"name": {
-				"title": "Changer le nom du clan",
-				"save": "Changer le nom"
+				"title": "Klannamen ändern",
+				"save": "Namen ändern"
 			},
 			"leader": {
-				"title": "Changer le chef du clan",
-				"save": "Nommer chef",
-				"newLeader": "Chef de Clan modifié avec succès !"
+				"title": "Klanführer wechseln",
+				"save": "Zum Klanführer ernennen",
+				"newLeader": "Klanführer erfolgreich gewechselt!"
 			},
 			"action": {
-				"delete": "Supprimer le clan"
+				"delete": "Klan löschen"
 			}
 		}
 	},
 	"clansList": {
 		"disclaimer": {
-			"text": "Les Clans sont des groupes de joueurs qui combattent ensemble dans l'univers de Dinoland."
+			"text": "Klans sind Gruppen von Spielern, die gemeinsam in der Welt von Dinoland kämpfen."
 		},
 		"cannot_create_info": "Um deinen eigenen Klan zu gründen, benötigst du mindestens 15 Ranglistenpunkte und {money} :gold:.",
 		"button": {
-			"create": "Créer un Clan"
+			"create": "Klan gründen"
 		},
 		"th": {
-			"leader": "Chef",
-			"members": "Membres",
-			"date": "Date de création"
+			"leader": "Anführer",
+			"members": "Mitglieder",
+			"date": "Gründungsdatum"
 		},
 		"request": {
-			"info": "Vous avez envoyé une demande pour rejoindre le clan ",
-			"cancel": "Annuler la demande."
+			"info": "Du hast eine Beitrittsanfrage für folgenden Klan gesendet: ",
+			"cancel": "Anfrage zurückziehen."
 		}
 	},
 	"createClan": {
-		"title": "Créer un clan",
+		"title": "Klan gründen",
 		"information": "Merci de remplir les informations ci-dessous afin de créer votre Clan. La création d'un Clan vous coutera **{cost}** :gold:",
-		"clan_name": "Nom",
-		"clan_langs": "Langues",
-		"clan_description": "Description"
+		"clan_name": "Name",
+		"clan_langs": "Sprachen",
+		"clan_description": "Beschreibung"
 	},
 	"dojo": {
 		"welcome": "Willkommen in deinem Dojo",
@@ -504,68 +504,68 @@
 			"pools": ":chrono: Le prochain match de poule aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
 			"finals": ":chrono: Le prochain match des finales aura lieu dans {day} jours, {hours} heures et {minutes} minutes.",
 			"over": "Das Turnier ist beendet! Vielen Dank für deine Teilnahme und bis zum nächsten Turnier!",
-			"cashPrice": ":gold: La cagnotte pour ce tournoi est de {cashPrice} :gold: !!",
-			"noTeam": "Vous n'avez pas inscrit d'équipe pour ce tournoi."
+			"cashPrice": ":gold: Das Preisgeld für dieses Turnier beträgt {cashPrice} :gold:!!",
+			"noTeam": "Du hast kein Team für dieses Turnier angemeldet."
 		},
 		"createTournamentTeam": "Du hast noch kein Team für das nächste Turnier. Dein Team muss aus genau **{team} Dinoz** mit höchstens **Stufe {level}** und mindestens **{racesMin} verschiedenen Rassen** bestehen. Zugelassen sind die folgenden Dinoz-Rassen: **{races}**. Sie wurden bereits für dich gefiltert.",
-		"qualification": "Vous avez jusqu'au **{qualificationEnd}** pour être dans les 64 premiers au classement des dojos afin d'être qualifié pour les phases de poules. La phase de poules commencera le **{poolsStart}**, soyez prêt !&&Le cash prize est actuellement à **{cashPrice}** :gold:.",
-		"pools": "Les phases de poules sont en cours, elles termineront le {finalsStart}. &&La cagnotte est maintenant de **{cashPrice}** :gold:.",
-		"finals": "Et voici les phases finales tant attendues.&&La cagnotte est à présent de **{cashPrice}** :gold:.",
-		"tournamentInfo": "**ATTENTION :** &&Votre position est indiquée en vert, vous pouvez cliquer sur les participants de chaque combat pour le revoir. **Seuls les gagnants des groupes participeront à la finale.**",
+		"qualification": "Du hast bis zum **{qualificationEnd}** Zeit, um unter die besten 64 der Dojo-Rangliste zu kommen und dich für die Gruppenphase zu qualifizieren. Die Gruppenphase beginnt am **{poolsStart}**. Sei bereit!&&Das aktuelle Preisgeld beträgt **{cashPrice}** :gold:.",
+		"pools": "Die Gruppenphase läuft und endet am {finalsStart}. &&Das Preisgeld beträgt jetzt **{cashPrice}** :gold:.",
+		"finals": "Endlich ist die lang erwartete Finalphase da.&&Das Preisgeld beträgt jetzt **{cashPrice}** :gold:.",
+		"tournamentInfo": "**ACHTUNG:** &&Deine Position ist grün markiert. Du kannst auf die Teilnehmer eines Kampfes klicken, um ihn erneut anzusehen. **Nur die Gruppensieger nehmen am Finale teil.**",
 		"challengeFriend": {
-			"disclaimer": "Aucun :pv: ne sera perdu, aucune :xp: ne sera gagnée et aucun objet ne sera consommé. &&Les frais d'utilisation du dojo d'entrainement sont de **50 :gold: par Dinoz combattant**. Cet argent ira dans la cagnotte du tournoi en cours.",
-			"selectYourDinoz": "Sélectionnez jusqu'à **6 de vos Dinoz**.",
-			"selectOpponentDinoz": "Sélectionnez ici votre adversaire et jusqu'à **6 Dinoz** à affronter.",
+			"disclaimer": "Es gehen keine :pv: verloren, es werden keine :xp: gewonnen und keine Gegenstände verbraucht. &&Die Nutzung des Trainingsdojos kostet **50 :gold: pro kämpfendem Dinoz**. Dieses Gold fließt in das Preisgeld des laufenden Turniers.",
+			"selectYourDinoz": "Wähle bis zu **6 deiner Dinoz** aus.",
+			"selectOpponentDinoz": "Wähle hier deinen Gegner und bis zu **6 Dinoz**, gegen die du kämpfen möchtest.",
 			"startFight": "{gold} :gold:",
-			"doubleDinoz": "Vous ne pouvez pas faire combattre le même Dinoz avec lui-même."
+			"doubleDinoz": "Ein Dinoz kann nicht gegen sich selbst kämpfen."
 		},
 		"history": {
-			"myDinoz": "Mes combattants",
-			"ennemis": "Adversaires",
-			"seeFight": "Voir le combat",
+			"myDinoz": "Meine Kämpfer",
+			"ennemis": "Gegner",
+			"seeFight": "Kampf ansehen",
 			"seeTournament": "Turnier ansehen",
-			"link": "Lien",
-			"copyLink": "Copier le lien",
+			"link": "Link",
+			"copyLink": "Link kopieren",
 			"tournamentType": "Type de tournois",
-			"startDate": "Date du début"
+			"startDate": "Startdatum"
 		},
 		"fightRecap": {
-			"hpLost": "Quantité de points de vie perdus :pv:",
-			"hpHealed": "Quantité de points de vie gagnés",
-			"attacks": "Quantité d'attaques",
-			"multiHit": "Nombre de multi-coups",
-			"assaults": "Nombre d'assauts",
-			"evasions": "Nombre d'esquives",
-			"counters": "Nombre de contres",
-			"criticalHits": "Nombre de coups critiques",
-			"poisoned": "Nombre d'adversaires empoisonnés",
-			"poison_damage": "Dégâts de poison infligés",
-			"burn_damage": "Dégâts de brûlure infligés",
-			"reinforcements": "Nombre de renforts appelés",
-			"petrified": "Nombre d'adversaires pétrifiés",
-			"damageFire": "Dégâts :fire: infligés",
-			"assaultFire": "Nombre d'assauts :fire: réalisés",
-			"damageWater": "Dégâts :water: infligés",
-			"assaultWater": "Nombre d'assauts :water: réalisés",
-			"damageWood": "Dégâts :wood: infligés",
-			"assaultWood": "Nombre d'assauts :wood: réalisés",
-			"damageLightning": "Dégâts :lightning: infligés",
-			"assaultLightning": "Nombre d'assauts :lightning: réalisés",
-			"damageAir": "Dégâts :air: infligés",
-			"assaultAir": "Nombre d'assauts :air: réalisés",
-			"damageVoid": "Dégâts :void: infligés",
-			"assaultVoid": "Nombre d'assauts :void: réalisés",
-			"hpRemaining": "Vie restante",
-			"times_poisoned": "Nombre de fois qu'un Dinoz est empoisonné",
-			"enemyTeam": "Équipe adverse"
+			"hpLost": "Verlorene Lebenspunkte :pv:",
+			"hpHealed": "Wiederhergestellte Lebenspunkte",
+			"attacks": "Anzahl der Angriffe",
+			"multiHit": "Anzahl der Mehrfachtreffer",
+			"assaults": "Anzahl der Angriffe",
+			"evasions": "Anzahl der Ausweichmanöver",
+			"counters": "Anzahl der Gegenangriffe",
+			"criticalHits": "Anzahl kritischer Treffer",
+			"poisoned": "Anzahl vergifteter Gegner",
+			"poison_damage": "Verursachter Giftschaden",
+			"burn_damage": "Verursachter Verbrennungsschaden",
+			"reinforcements": "Anzahl gerufener Verstärkungen",
+			"petrified": "Anzahl versteinerter Gegner",
+			"damageFire": "Verursachter :fire: Schaden",
+			"assaultFire": "Anzahl der :fire: Standardangriffe",
+			"damageWater": "Verursachter :water: Schaden",
+			"assaultWater": "Anzahl der :water: Standardangriffe",
+			"damageWood": "Verursachter :wood: Schaden",
+			"assaultWood": "Anzahl der :wood: Standardangriffe",
+			"damageLightning": "Verursachter :lightning: Schaden",
+			"assaultLightning": "Anzahl der :lightning: Standardangriffe",
+			"damageAir": "Verursachter :air: Schaden",
+			"assaultAir": "Anzahl der :air: Standardangriffe",
+			"damageVoid": "Verursachter :void: Schaden",
+			"assaultVoid": "Anzahl der :void: Standardangriffe",
+			"hpRemaining": "Verbleibende Lebenspunkte",
+			"times_poisoned": "Anzahl der Vergiftungen eines Dinoz",
+			"enemyTeam": "Gegnerisches Team"
 		},
 		"challenge": {
-			"selectChampions": "Choisissez vos champions",
-			"selectTeam": "Sélectionnez votre équipe de Dinoz pour les défis d'aujourd'hui",
+			"selectChampions": "Wähle deine Champions",
+			"selectTeam": "Wähle dein Dinoz-Team für die heutigen Herausforderungen",
 			"disclaimer": "Vous devez sélectionner **entre 5 et 10** Dinoz d'un niveau supérieur ou égal à 10 pour votre équipe. Choisissez bien, vous ne pourrez modifier votre sélection que demain.",
-			"validate": "Valider ma sélection",
-			"edit": "Modifier ma sélection",
-			"launch": "Lancer le combat",
+			"validate": "Auswahl bestätigen",
+			"edit": "Auswahl ändern",
+			"launch": "Kampf starten",
 			"abandon": "Serie abbrechen",
 			"confirmAbandon": "Möchtest du die laufende Serie wirklich abbrechen? Diese Serie wird abgezogen und dein Team wird zurückgesetzt, damit du ein neues zusammenstellen kannst.",
 			"abandonSuccess": "Die Serie wurde abgebrochen. Du kannst nun ein neues Team zusammenstellen.",
@@ -573,34 +573,34 @@
 			"noActiveSeries": "Derzeit läuft keine Serie.",
 			"noSeriesLeft": "Du hast keine Serien mehr übrig.",
 			"challenge": {
-				"kill": "Remportez la victoire en anéantissant votre adversaire avant la fin du temps imparti, ne lui laissez aucune chance !",
+				"kill": "Erringe den Sieg, indem du deinen Gegner vor Ablauf der Zeit besiegst. Lass ihm keine Chance!",
 				"takeAttack": "Remportez la victoire en subissant au maximum {goal} attaques de votre adversaire.",
 				"takeRawDmg": "Remportez la victoire en encaissant au maximum {goal} points de vie.",
-				"takePrctDmg": "Remportez la victoire en encaissant tout au plus {goal}% de points de vie.",
+				"takePrctDmg": "Erringe den Sieg und verliere dabei höchstens {goal}% deiner Lebenspunkte.",
 				"assault": "Remportez la victoire en réalisant au minimum {goal} assauts.",
-				"assaultPrct": "Remportez la victoire en réalisant au moins {goal}% d'assauts parmi l'ensemble de vos attaques.",
+				"assaultPrct": "Erringe den Sieg, wobei mindestens {goal}% deiner Angriffe Standardangriffe sein müssen.",
 				"maxDmg": "Remportez la victoire en ne faisant pas perdre plus de {goal} points de vie à votre adversaire.",
-				"minPrctDmg": "Remportez la victoire en faisant perdre au moins {goal}% de points de vie à votre adversaire.",
-				"counter": "Remportez la victoire en réalisant {goal} contre-attaque(s) ou plus.",
-				"dodge": "Remportez la victoire en réalisant au minimum {goal} esquive(s).",
-				"noPoison": "Remportez la victoire sans vous faire empoisonner.",
-				"poison": "Remportez la victoire en empoisonnant votre adversaire durant le combat.",
-				"undefined": "Erreur : aucun challenge sélectionné"
+				"minPrctDmg": "Erringe den Sieg und ziehe deinem Gegner mindestens {goal}% seiner Lebenspunkte ab.",
+				"counter": "Erringe den Sieg mit mindestens {goal} Gegenangriff(en).",
+				"dodge": "Erringe den Sieg und weiche mindestens {goal}-mal aus.",
+				"noPoison": "Erringe den Sieg, ohne vergiftet zu werden.",
+				"poison": "Erringe den Sieg und vergifte deinen Gegner während des Kampfes.",
+				"undefined": "Fehler: Keine Herausforderung ausgewählt"
 			},
 			"challengeExplanation": {
-				"kill": "Dommage, vous n'avez pas réussi à vaincre votre adversaire avant la fin du temps imparti.",
+				"kill": "Schade, du hast deinen Gegner nicht vor Ablauf der Zeit besiegt.",
 				"takeAttack": "Dommage, vous avez subis {goal} attaques de trop.",
 				"takeRawDmg": "Dommage, vous avez encaissé {goal} dégâts de trop.",
-				"takePrctDmg": "Dommage, vous avez perdu {goal}% de vie en trop.",
+				"takePrctDmg": "Schade, du hast {goal}% zu viel Leben verloren.",
 				"assault": "Dommage, il vous manquait {goal} assaut pour réussir.",
-				"assaultPrct": "Dommage, il vous manque {goal}% d'assauts.",
+				"assaultPrct": "Schade, dir fehlen {goal}% Standardangriffe.",
 				"maxDmg": "Dommage, vous avez infligé {goal} dégâts en trop.",
-				"minPrctDmg": "Dommage, il fallait faire {goal}% de dégâts en plus.",
+				"minPrctDmg": "Schade, du hättest {goal}% mehr Schaden verursachen müssen.",
 				"counter": "Dommage, il fallait faire {goal} contres supplémentaires.",
 				"dodge": "Dommage, il fallait faire {goal} esquives supplémentaires.",
-				"noPoison": "Dommage, vous avez été empoisonné {goal} fois.",
-				"poison": "Dommage, vous n'avez pas réussi à empoisonner votre adversaire.",
-				"looseFight": "Vous n'avez pas réussi à gagner le combat."
+				"noPoison": "Schade, du wurdest {goal}-mal vergiftet.",
+				"poison": "Schade, du hast deinen Gegner nicht vergiftet.",
+				"looseFight": "Du hast den Kampf nicht gewonnen."
 			}
 		}
 	},
@@ -828,18 +828,18 @@
 		"buyDinoz": "Kaufe Dinoz!",
 		"chose": "Auswählen",
 		"name": "Benennen!",
-		"shop": "Boutique",
+		"shop": "Geschäft",
 		"search": "Suche",
-		"cancel": "Annuler",
-		"continue": "Continuer",
-		"create": "Créer",
-		"send": "Envoyer",
+		"cancel": "Abbrechen",
+		"continue": "Weiter",
+		"create": "Erstellen",
+		"send": "Senden",
 		"noResults": "Keine Ergebnisse",
 		"sortDinoz": "Meine Dinoz verwalten",
-		"unavailable": "Indisponible"
+		"unavailable": "Nicht verfügbar"
 	},
 	"popup": {
-		"dojoConfirmMessage": "Voulez-vous construire votre Dojo ? cela coutera 50.000 :gold: ",
+		"dojoConfirmMessage": "Möchtest du dein Dojo bauen? Das kostet 50.000 :gold: ",
 		"confirm": "Diese Aktion bestätigen?",
 		"confirmBanAction": "Wirklich bannen?",
 		"attention": "Achtung",
@@ -847,7 +847,7 @@
 		"reject": "Nein"
 	},
 	"dig": {
-		"item": "Votre Dinoz trouve : {item} x{quantity}",
+		"item": "Dein Dinoz findet: {item} x{quantity}",
 		"gold": "Dein Dinoz hat {gold} :gold: ausgegraben.",
 		"status": "Beim Graben hat dein Dinoz den Gegenstand „{item}“ gefunden. Dieser wird nun beim ihm als Status angezeigt. Glückwunsch!"
 	},
@@ -869,21 +869,21 @@
 	},
 	"reincarnate": {
 		"choice1": {
-			"name": "Choix 1 : <br/>Conserver la destinée ({price}{goldIcon})",
-			"action": "Conserver la destinée",
-			"explanation": "Vous pouvez réincarner votre Dinoz en conservant sa destinée :",
-			"list1": "Il retournera au niveau 1",
-			"list2": "Il prendra les mêmes éléments, dans le même ordre que lors de sa première vie",
+			"name": "Wahl 1: <br/>Schicksal beibehalten ({price}{goldIcon})",
+			"action": "Schicksal beibehalten",
+			"explanation": "Du kannst dein Dinoz wiedergebären und sein Schicksal beibehalten:",
+			"list1": "Es kehrt auf Level 1 zurück",
+			"list2": "Es erhält dieselben Elemente in derselben Reihenfolge wie in seinem ersten Leben",
 			"quota": "Spezielle Reinkarnationen: {count} / {max}<br />({remaining} übrig)",
 			"limitReached": "Limit erreicht: {max} / {max} spezielle Reinkarnationen"
 		},
 		"choice2": {
-			"name": "Choix 2 : <br/>Nouvelle destinée",
-			"action": "Changer de destinée",
-			"explanation": "Vous pouvez réincarner votre Dinoz en changeant sa destinée :",
-			"list2": "Tous ses niveaux seront à nouveau aléatoires"
+			"name": "Wahl 2: <br/>Neues Schicksal",
+			"action": "Schicksal ändern",
+			"explanation": "Du kannst dein Dinoz mit einem neuen Schicksal wiedergebären:",
+			"list2": "Alle seine Levelaufstiege werden erneut zufällig bestimmt"
 		},
-		"finalWarning": "Voulez-vous vraiment réincarner ce Dinoz ? \nAttention, un Dinoz ne peut être réincarné qu'une seule fois !"
+		"finalWarning": "Möchtest du dieses Dinoz wirklich wiedergebären? \nAchtung, ein Dinoz kann nur einmal wiedergeboren werden!"
 	},
 	"modal": {
 		"messagerie": {
@@ -954,44 +954,44 @@
 	},
 	"toast": {
 		"eventLock": "Du kannst das erst nach dem Ende des aktuellen Events tun.",
-		"Account_banned_until": "Votre compte est banni jusqu'au {date} à {time} à cause de : {reason}.",
+		"Account_banned_until": "Dein Konto ist bis zum {date} um {time} gesperrt. Grund: {reason}.",
 		"Account_muted_until": "Du wurdest bis zum {date} um {time} stummgeschaltet. Grund: {reason}.",
 		"Account_banned": "Dein Konto wurde gesperrt.",
-		"autoReequipSuccess": "Objet(s) rééquipé(s) automatiquement : {items}",
-		"autoReequipMissing": "Objet(s) manquant(s) pour le rééquipement : {items}",
+		"autoReequipSuccess": "Automatisch erneut ausgerüstete Gegenstände: {items}",
+		"autoReequipMissing": "Fehlende Gegenstände zum erneuten Ausrüsten: {items}",
 		"heal": "Dein Dinoz hat {value} :hp: wiederhergestellt.",
 		"gold": "Du hast {value} :gold: erhalten.",
 		"sphere": "Dein Dinoz hat die Fähigkeit „{value}“ erlernt.",
 		"action": "Es wurden {value} :irma: Irma getrunken und neue Aktionen gewährt.",
 		"resurrect": "Dein Dinoz wurde wiederbelebt.",
 		"egg": "Ein {value} ist aus dem Ei geschlüpft!",
-		"dinozAlreadySelling": "Votre Dinoz est déjà en vente.",
+		"dinozAlreadySelling": "Dein Dinoz steht bereits zum Verkauf.",
 		"cannotEquipSellingDinoz": "Du kannst einen zum Verkauf stehenden Dinoz nicht mit Gegenständen ausrüsten.",
 		"noPDA": "Tu as besoin de la Pierre en Diamantite Agglomérée pour accéder à cette page.",
 		"noPMI": "Tu as besoin du Petit Missionnaire Illustré pour accéder à cette page.",
 		"noPAC": "Tu as besoin du Parchemin des Aptitudes Compilées pour accéder à cette page.",
-		"dinozListMissing": "Liste des Dinoz manquante.",
+		"dinozListMissing": "Dinoz-Liste fehlt.",
 		"viewFight": "Du hast diesen Kampf bereits angesehen.",
 		"dinozDataMissing": "Dinoz-Daten nicht gefunden.",
-		"selectADinozAtMarketFirst": "Vous devez d'abord amener un Dinoz au marché.",
-		"unknownDinoz": "Dinoz inconnu.",
-		"noFollowers": "Le Dinoz n'est pas suivi.",
+		"selectADinozAtMarketFirst": "Du musst zuerst ein Dinoz zum Markt bringen.",
+		"unknownDinoz": "Unbekanntes Dinoz.",
+		"noFollowers": "Dem Dinoz folgt niemand.",
 		"leaderChanged": "Dein Dinoz ist der neue Gruppenanführer",
 		"disband": "Du hast die Gruppe aufgelöst!",
-		"missingUser": "Utilisateur manquant.",
-		"missingData": "Données manquantes.",
+		"missingUser": "Benutzer fehlt.",
+		"missingData": "Daten fehlen.",
 		"reincarnation": "Dein Dinoz wurde reinkarniert.",
 		"loginToLike": "Melde dich an, um diese Neuigkeit mit „Gefällt mir“ zu markieren.",
-		"shovelMine": "Vous n'allez quand même pas creuser à côté du mineur !?!",
-		"gatherAlertError": "Erreur lors de la collecte automatique.",
+		"shovelMine": "Du willst doch nicht etwa neben dem Bergarbeiter graben?!",
+		"gatherAlertError": "Fehler beim automatischen Sammeln.",
 		"dialogNotFound": "Dialog nicht gefunden.",
 		"market": {
 			"minimalValueError": "Der Gesamtpreis deines Angebots liegt unter dem Minimalwert.",
 			"tooManyItems": "Du kannst nicht mehr als {items} verschiedene Gegenstände am Stück anbieten.",
-			"offerCreated": "Votre offre a été créée.",
-			"offerCancelled": "Votre offre a été annulée.",
-			"notEnoughItems": "Vous n'avez pas assez de cet objet.",
-			"offerClaimed": "Vos gains ont été récupérés"
+			"offerCreated": "Dein Angebot wurde erstellt.",
+			"offerCancelled": "Dein Angebot wurde storniert.",
+			"notEnoughItems": "Du hast nicht genug von diesem Gegenstand.",
+			"offerClaimed": "Du hast deinen Erlös abgeholt."
 		},
 		"bank": {
 			"exchange": {
@@ -1004,7 +1004,7 @@
 				"loadError": "Deine Ersparnisse konnten nicht geladen werden."
 			}
 		},
-		"isSelling": "Votre Dinoz est actuellement en vente au Marché des Éleveurs.",
+		"isSelling": "Dein Dinoz steht derzeit auf dem Züchtermarkt zum Verkauf.",
 		"notEnoughQuantity": "Du hast nicht genug Zutaten.",
 		"itemBought": "Du hast {quantity} {itemName} gekauft.",
 		"ingredientSold": "Du hast deine Zutaten zu einem Gesamtpreis von {value} :gold: verkauft.",
@@ -1077,25 +1077,25 @@
 		"skillNotFound": "Fähigkeit nicht gefunden.",
 		"notLeader": "Dieser Dinoz ist nicht der Gruppenführer.",
 		"invalidLeader": "Ungültiger Gruppenführer.",
-		"notEnoughIrma": "Vous n'avez pas assez de potion d'Irma.",
+		"notEnoughIrma": "Du hast nicht genügend Irma-Tränke.",
 		"missingIrma": "Du benötigst Tränke von Madame Irma, um diese Aktion auszuführen.",
-		"dinozCannotLvlUp": "Le Dinoz ne peut pas monter de niveau.",
-		"dead": "Votre Dinoz est mort.",
+		"dinozCannotLvlUp": "Das Dinoz kann kein Level aufsteigen.",
+		"dead": "Dein Dinoz ist tot.",
 		"backpackFull": "Du hast keine freien Ausrüstungsplätze mehr bei diesem Dinoz.",
-		"OnlyLettersAndNumbers": "Nom incorrect ! Seulement entre 3 et 32 lettres et chiffres peuvent être utilisés.",
-		"tooManyActiveDinoz": "Vous avez déjà trop de Dinoz actifs.",
+		"OnlyLettersAndNumbers": "Ungültiger Name! Es sind nur 3 bis 32 Buchstaben und Zahlen erlaubt.",
+		"tooManyActiveDinoz": "Du hast bereits zu viele aktive Dinoz.",
 		"notEnoughIngredients": "Du hast nicht genügend Zutaten.",
 		"itemNotFound": "Dieser Gegenstand wurde nicht gefunden.",
 		"itemNotEquipped": "Dieser Dinoz hat diesen Gegenstand nicht ausgerüstet.",
 		"itemCannotBeEquipped": "Dieser Gegenstand kann nicht von einem Dinoz ausgerüstet werden.",
 		"magicItemHomesick": "Dieser magische Gegenstand hat Heimweh. Er muss sich noch an seinen Träger gewöhnen, bevor er abgelegt werden kann!",
-		"tooManyMagicItemEquiped": "Ce dinoz ne peut pas équiper autant d'objets magiques.",
-		"notEnoughItems": "Vous n'avez pas la quantité attendue pour l'item requis.",
-		"notEnoughMoney": "Vous n'avez pas assez d'or.",
-		"maxQuantityInventory": "Vous avez déjà trop de cet objet dans votre inventaire",
-		"missingStatus": "L'un de vos Dinoz ne remplit pas les conditions pour faire cette action.",
-		"noFight": "Aujourd'hui, le marais est perdu dans la brume... Vous ne trouverez aucun monstre à combattre.",
-		"noMovement": "Aujourd'hui, le marais est complètement inondé ! Vous ne pouvez pas vous déplacer ici. Vous devez attendre demain pour sortir de ce bourbier.",
+		"tooManyMagicItemEquiped": "Dieses Dinoz kann nicht so viele magische Gegenstände ausrüsten.",
+		"notEnoughItems": "Du hast nicht die erforderliche Menge des Gegenstands.",
+		"notEnoughMoney": "Du hast nicht genug Gold.",
+		"maxQuantityInventory": "Du hast bereits zu viele Exemplare dieses Gegenstands im Inventar.",
+		"missingStatus": "Eines deiner Dinoz erfüllt die Voraussetzungen für diese Aktion nicht.",
+		"noFight": "Heute liegt der Sumpf im Nebel... Du wirst keine Monster zum Kämpfen finden.",
+		"noMovement": "Heute ist der Sumpf völlig überflutet! Du kannst dich hier nicht fortbewegen. Warte bis morgen, um aus diesem Morast herauszukommen.",
 		"cannotFollowSelf": "Ein Dinoz kann sich nicht selbst folgen.",
 		"lifeCannotExceedMaxLife": "Die Lebenspunkte dürfen die maximalen Lebenspunkte nicht überschreiten.",
 		"missionProgressionMustBePositiveInteger": "Der Fortschritt muss eine nichtnegative ganze Zahl sein.",
@@ -1107,10 +1107,10 @@
 		"collectionNotOwnedByUser": "Die Sammlung {collectionKey} gehört nicht dem Spieler {userId}.",
 		"unknown": "Ein Fehler ist aufgetreten.",
 		"unknownMission": "Unbekannte Mission: {missionKey}.",
-		"offerInProgress": "Vous ne pouvez pas annuler une enchère ayant au moins une offre.",
-		"noDinozAtMarket": "Vous n'avez aucun Dinoz au marché.",
-		"alreadyOffer": "Vous avez déjà une vente en cours.",
-		"bidsOngoing": "Vous avez encore des enchères en cours.",
+		"offerInProgress": "Du kannst eine Auktion mit mindestens einem Gebot nicht abbrechen.",
+		"noDinozAtMarket": "Du hast kein Dinoz auf dem Markt.",
+		"alreadyOffer": "Du hast bereits einen laufenden Verkauf.",
+		"bidsOngoing": "Du hast noch laufende Gebote.",
 		"dinozLevelCapReached": "Dein Dinoz hat die Stufengrenze {level} erreicht. Du musst die Stufengrenze freischalten, bevor du fortfahren kannst.",
 		"dinozNotEnoughExperience": "Dein Dinoz hat nicht genug Erfahrung, um eine Stufe aufzusteigen.",
 		"forcebrut": {
@@ -1119,7 +1119,7 @@
 			"wrongPlace": "Dein Dinoz muss sich in Forcebrut befinden, um am Turnier teilzunehmen.",
 			"noOpponent": "Für diese Stufe ist noch kein Gegner verfügbar."
 		},
-		"notEnoughGold": "Vous n'avez pas assez d'or.",
+		"notEnoughGold": "Du hast nicht genug Gold.",
 		"wrongQuantity": "Die angeforderte Menge ist ungültig.",
 		"wrongBankSavingDuration": "Die gewünschte Anlagedauer ist ungültig.",
 		"bankSavingNotReady": "Diese Anlage ist noch nicht verfügbar.",
@@ -1178,8 +1178,8 @@
 			"archiveOnly": "Derzeit läuft kein Event mit Rangliste. Du siehst das Archiv früherer Ausgaben."
 		},
 		"tabs": {
-			"players": "Joueurs",
-			"average": "Moyenne",
+			"players": "Spieler",
+			"average": "Durchschnitt",
 			"event": "Événement - Noël",
 			"eventPlayers": "Événement de Noël - Joueurs",
 			"eventClans": "Événement de Noël - Clans",
@@ -1190,22 +1190,22 @@
 			"points": "Pkte",
 			"average": "Schn.",
 			"completion": "Vollst.",
-			"totalKills": "Total",
-			"dailyKills": "Jour"
+			"totalKills": "Gesamt",
+			"dailyKills": "Tag"
 		},
 		"disclaimer": {
 			"classic": "Die Spielerplatzierung wird in Echtzeit aktualisiert und aus der Summe der Stufe aller Dinoz errechnet.",
 			"average": "Die Spielerplatzierung wird in Echtzeit aktualisiert und aus dem Durchschnitt der Stufe aller Dinoz errechnet.",
 			"completion": "Die Spielerplatzierung wird täglich um Mitternacht aktualisiert und wird anhand einer Formel errechnet, die sowohl auf dem Fortschritt aller aktiven Dinoz, als auch auf dem Spielverlauf basiert.",
-			"clan": "Le classement des clans est mis à jour en temps réel et est calculé à partir de la somme des points des membres d'un clan",
-			"treasure": "Le classement des clans est mis à jour en temps réel et est calculé à partir de la valeur du trésor du clan"
+			"clan": "Die Klanrangliste wird in Echtzeit aktualisiert und anhand der Summe der Punkte aller Klanmitglieder berechnet.",
+			"treasure": "Die Klanrangliste wird in Echtzeit aktualisiert und anhand des Werts des Klanschatzes berechnet."
 		},
 		"page": {
 			"previous": "Vorherige Seite",
 			"next": "Nächste Seite"
 		},
 		"placeholder": {
-			"searchUser": "Rechercher un joueur",
+			"searchUser": "Spieler suchen",
 			"searchClan": "Klansuche"
 		},
 		"monsterHunt": {
@@ -1223,67 +1223,67 @@
 		}
 	},
 	"accountPage": {
-		"userTitle": "Joueur : {name}",
-		"noDescription": "Aucune description sur ce profil...",
-		"editProfile": "Editer mon profil",
+		"userTitle": "Spieler: {name}",
+		"noDescription": "Keine Beschreibung in diesem Profil...",
+		"editProfile": "Mein Profil bearbeiten",
 		"options": {
-			"title": "Options du compte",
-			"mdp": "Modifier le MDP",
-			"reset": "Recommencer le compte",
-			"delete": "Supprimer le compte",
-			"resetDescription": "Êtes-vous sûr de vouloir tout recommencer ? Vous conserverez votre nom, votre description, votre avatar et votre messagerie. Cependant, TOUS VOS DINOZ, VOTRE INVENTAIRE ET VOTRE ARGENT SERONT DÉFINITIVEMENT PERDUS. Vous recommencerez l'aventure à zéro avec 100 000 pièces d'or.",
-			"deleteDescription": "ATTENTION : Êtes-vous absolument sûr de vouloir supprimer votre compte ? Cette action effacera DÉFINITIVEMENT votre progression, vos dinoz, votre inventaire et votre profil. CETTE ACTION EST IRRÉVERSIBLE."
+			"title": "Kontooptionen",
+			"mdp": "Passwort ändern",
+			"reset": "Konto zurücksetzen",
+			"delete": "Konto löschen",
+			"resetDescription": "Möchtest du wirklich von vorne anfangen? Du behältst deinen Namen, deine Beschreibung, deinen Avatar und deine Nachrichten. ALLE DEINE DINOZ, DEIN INVENTAR UND DEIN GOLD GEHEN JEDOCH UNWIDERRUFLICH VERLOREN. Du beginnst das Abenteuer von Neuem mit 100.000 Goldmünzen.",
+			"deleteDescription": "ACHTUNG: Bist du dir absolut sicher, dass du dein Konto löschen möchtest? Dadurch werden dein Fortschritt, deine Dinoz, dein Inventar und dein Profil UNWIDERRUFLICH gelöscht. DIESER VORGANG KANN NICHT RÜCKGÄNGIG GEMACHT WERDEN."
 		},
-		"changeAvatar": "Changer l'avatar",
+		"changeAvatar": "Avatar ändern",
 		"avatarHint": "GIF, PNG, JPG, WEBP — maximal 5 MiB.",
 		"avatarUploading": "Bild wird hochgeladen…",
 		"avatarInvalidFormat": "Nicht unterstütztes Format. Wähle GIF, PNG, JPG oder WEBP.",
 		"avatarTooLarge": "Das Bild überschreitet die Grenze von 5 MiB.",
 		"avatarTooComplex": "Das Bild oder die Animation ist zu komplex. Wähle ein kleineres Bild oder eine kürzere Animation.",
 		"avatarUploadFailed": "Das Bild konnte nicht hochgeladen werden. Überprüfe die Datei und versuche es erneut.",
-		"save": "Sauvegarder le profil",
-		"cancel": "Annuler les changements",
-		"gender_male": "♂ Homme",
-		"gender_female": "♀ Femme",
-		"gender_other": "Pas de préférence",
-		"profil": "Profil DinoRPG",
-		"player": "Joueur :",
-		"dinoz": "Dinoz :",
-		"inscription": "Inscrit le",
-		"clan": "Clan :",
+		"save": "Profil speichern",
+		"cancel": "Änderungen verwerfen",
+		"gender_male": "♂ Männlich",
+		"gender_female": "♀ Weiblich",
+		"gender_other": "Keine Präferenz",
+		"profil": "DinoRPG-Profil",
+		"player": "Spieler:",
+		"dinoz": "Dinoz:",
+		"inscription": "Registriert am",
+		"clan": "Klan:",
 		"keepSeedReincarnation": "Spezielle Reinkarnationen :",
 		"classicReincarnation": "Klassische Reinkarnationen :",
-		"rewards": "Récompenses épiques",
-		"editAccount": "Modifier le profil",
-		"edit": "Editer",
-		"descriptionUpdated": "Description mise à jour !",
+		"rewards": "Epische Belohnungen",
+		"editAccount": "Profil bearbeiten",
+		"edit": "Bearbeiten",
+		"descriptionUpdated": "Beschreibung aktualisiert!",
 		"goals": {
-			"title": "Statistiques DinoRPG",
-			"points": "points",
-			"linkStats": "Statistiques",
+			"title": "DinoRPG-Statistiken",
+			"points": "Punkte",
+			"linkStats": "Statistiken",
 			"help": {
-				"question": "Que signifient ces compteurs ?",
-				"response": "Ces compteurs augmentent en réalisant certaines actions sur DinoRPG. && **Vous gagnez des icônes, des titres et des points en franchissant certains paliers de compteurs.** && Les compteurs **dorés** représentent des gains rares ou difficiles à obtenir !"
+				"question": "Was bedeuten diese Zähler?",
+				"response": "Diese Zähler steigen, wenn du bestimmte Aktionen in DinoRPG ausführst. && **Du erhältst Symbole, Titel und Punkte, wenn du bestimmte Meilensteine erreichst.** && Die **goldenen** Zähler stehen für seltene oder schwer zu erreichende Erfolge!"
 			},
 			"achievements": {
 				"reward": "{name} x {quantity}"
 			},
-			"todo": "à venir..."
+			"todo": "Demnächst..."
 		},
 		"tabs": {
-			"dinoz": "Mes Dinoz",
-			"friends": "Mes Amis"
+			"dinoz": "Meine Dinoz",
+			"friends": "Meine Freunde"
 		},
-		"level": "Niveau",
+		"level": "Level",
 		"dinozFilters": {
-			"level": "Niveau :",
-			"state": "État :",
-			"allRaces": "Toutes les races",
-			"allLevels": "Tous les niveaux",
-			"allStates": "Tous les états",
-			"active": "Actifs",
-			"frozen": "Congelés",
-			"empty": "Aucun Dinoz ne correspond aux filtres."
+			"level": "Level:",
+			"state": "Status:",
+			"allRaces": "Alle Rassen",
+			"allLevels": "Alle Level",
+			"allStates": "Alle Status",
+			"active": "Aktiv",
+			"frozen": "Eingefroren",
+			"empty": "Keine Dinoz entsprechen den Filtern."
 		}
 	},
 	"userCard": {
@@ -1291,7 +1291,7 @@
 	},
 	"dinoz": {
 		"hud": {
-			"fight": "Ce Dinoz peut combattre.",
+			"fight": "Dieses Dinoz kann kämpfen.",
 			"following": "Dieser Dinoz folgt seinem Gruppenführer.",
 			"gather": "Dieser Dinoz kann hier etwas sammeln.",
 			"rest": "Dieser Dinoz ruht sich aus.",
@@ -1302,23 +1302,23 @@
 			"restEnd": "Dein Dinoz hat beim Ausruhen bereits das Maximum an Lebenspunkten wiederhergestellt.",
 			"dojoTeam": "Dieser Dinoz ist bei einem Wettkampf angemeldet. Er kann die Stufe {max} nicht überschreiten bis der laufende Wettkampf beendet ist.",
 			"unfreezeCountdown": "Dieser Dinoz ist am Aufwachen und wird um {time} verfügbar sein",
-			"defendingDevourer": "Votre Dinoz est occupé à défendre la Dévoreuse.",
-			"registeredTID": "Votre dinoz est inscrit pour le prochain TID."
+			"defendingDevourer": "Dein Dinoz verteidigt gerade die Verschlingerin.",
+			"registeredTID": "Dein Dinoz ist für das nächste Inter-Dojo-Turnier angemeldet."
 		},
 		"stateReason": {
 			"frozen": "Dein Dinoz ist eingefroren.",
 			"sacrificed": "Dein Dinoz wurde geopfert.",
 			"selling": "Dein Dinoz wird verkauft.",
-			"superdom": "Votre Dinoz est au superdom",
+			"superdom": "Dein Dinoz befindet sich im Superdom",
 			"resting": "Dein Dinoz ruht sich aus."
 		}
 	},
 	"fb_tournament": {
 		"title": "Rohkraft-Turnier",
-		"disclaimer": "Chaque combat du tournoi consomme une Potion d’Irma. En cas de victoire, votre Dinoz progresse vers l’adversaire suivant.",
-		"stage": "Palier {stage}",
-		"fight": "Combattre {opponent}",
-		"completed": "Votre Dinoz a vaincu tous les adversaires disponibles du tournoi."
+		"disclaimer": "Jeder Turnierkampf verbraucht einen Irma-Trank. Bei einem Sieg rückt dein Dinoz zum nächsten Gegner vor.",
+		"stage": "Stufe {stage}",
+		"fight": "Gegen {opponent} kämpfen",
+		"completed": "Dein Dinoz hat alle verfügbaren Gegner des Turniers besiegt."
 	},
 	"race": {
 		"name": {
@@ -1376,13 +1376,13 @@
 		}
 	},
 	"element": {
-		"fire": "Element **Feu**",
-		"wood": "Element **Bois**",
-		"water": "Element **Eau**",
-		"lightning": "Element **Foudre**",
-		"air": "Element **Air**",
-		"neutral": "Element **Vide** && //(cet élément s'applique face aux attaques normales des montres)//",
-		"void": "Element **Vide** && //(cet élément s'applique face aux attaques normales des montres)//"
+		"fire": "Element **Feuer**",
+		"wood": "Element **Holz**",
+		"water": "Element **Wasser**",
+		"lightning": "Element **Blitz**",
+		"air": "Element **Luft**",
+		"neutral": "Element **Leere** && //(Dieses Element gilt bei normalen Angriffen von Monstern)//",
+		"void": "Element **Leere** && //(Dieses Element gilt bei normalen Angriffen von Monstern)//"
 	},
 	"skill": {
 		"properties": "Eigenschaften",
@@ -2287,22 +2287,22 @@
 			"undefined": "Unbekannt"
 		},
 		"description": {
-			"gold": "{quantity} pièces d'or.",
-			"potion_irma": "La fameuse Potion de Madame Irma permet au Dinoz qui la boit de **jouer une nouvelle action immédiatement** sans devoir attendre le lendemain.",
-			"potion_angel": "Si votre Dinoz est mort, utilisez une Potion d'Ange pour le **ressusciter sans pénalité d'expérience**.",
-			"cloud_burger": "Un bon Burger permet de rendre 10 points de vie à votre Dinoz. A base de nuage, il ne pèse pas trop sur l'estomac, donc aucun risque d'indigestion !",
-			"hot_bread": "En cas de petit coup de blues, un bon Pain Chaud va rendre 100 points de vie à votre Dinoz ! Parfait avant de partir vaincre les dragons et autres affreux monstres.",
-			"meat_pie": "Si votre Dinoz a un gros appétit, rien de mieux qu'une bonne Tarte à la Viande. Elle lui rendra 30 points de vie instantanément.",
-			"fight_ration": "En cas de gros pépin, la ration de combat peut vous rendre **jusqu'à 20 points de vie** lors d'un combat.",
-			"surviving_ration": "En cas de blessures graves, la ration de survie peut vous rendre **entre 10 et jusqu'à 40 points de vie** lors d'un combat.",
+			"gold": "{quantity} Goldmünzen.",
+			"potion_irma": "Madame Irmas berühmter Trank ermöglicht es dem Dinoz, das ihn trinkt, **sofort eine neue Aktion auszuführen**, ohne bis zum nächsten Tag warten zu müssen.",
+			"potion_angel": "Wenn dein Dinoz tot ist, kannst du einen Engeltrank verwenden, um es **ohne Erfahrungsverlust wiederzubeleben**.",
+			"cloud_burger": "Ein leckerer Burger gibt deinem Dinoz 10 Lebenspunkte zurück. Da er aus Wolken besteht, liegt er nicht schwer im Magen. Verdauungsprobleme ausgeschlossen!",
+			"hot_bread": "Bei einem kleinen Durchhänger gibt ein leckeres warmes Brot deinem Dinoz 100 Lebenspunkte zurück! Perfekt, bevor es gegen Drachen und andere schreckliche Monster antritt.",
+			"meat_pie": "Wenn dein Dinoz großen Appetit hat, gibt es nichts Besseres als eine leckere Fleischtorte. Sie gibt ihm sofort 30 Lebenspunkte zurück.",
+			"fight_ration": "In der Not kann dir die Kampfration im Kampf **bis zu 20 Lebenspunkte** zurückgeben.",
+			"surviving_ration": "Bei schweren Verletzungen kann dir die Überlebensration im Kampf **zwischen 10 und 40 Lebenspunkte** zurückgeben.",
 			"goblin_merguez": "Die Spezialität der Großen Dauerhitze. Bitte äußerst maßvoll genießen!",
 			"pampleboum": "Diese schöne, leckere Frucht wartet nur auf einen herzhaften Biss von dir, um dir 15 Lebenspunkte zurückzugeben!",
-			"sos_helmet": "Augmente l'armure de votre Dinoz de 5% quand il est utilisé.",
+			"sos_helmet": "Erhöht bei Verwendung die Rüstung deines Dinoz um 5%.",
 			"little_pepper": "Erhöht die Stärke des nächsten Angriffs deines Dinoz um 10 Punkte.",
 			"zippo": "Dein Dinoz geht in Flammen auf!",
 			"sos_flame": "Nichts geht über eine Unterstützende Flamme, wenn du mal im Kampf Hilfe brauchst.",
 			"refrigerated_shield": "Erhöht deine Feuerverteidigung um 20 Punkte.",
-			"fuca_pill": "Double la vitesse des attaques de votre Dinoz.",
+			"fuca_pill": "Verdoppelt die Angriffsgeschwindigkeit deines Dinoz.",
 			"monochromatic": "Die Angriffe deines Dinoz nehmen alle die Farbe seines besten Elements an.",
 			"poisonite_shot": "Schützt deinen Dinoz vor Vergiftungen.",
 			"loris_costume": "Ein Gegner greift einen seiner Kameraden an.",
@@ -2310,40 +2310,40 @@
 			"goblin_costume": "Mit diesem Kostüm kannst du deinen Dinoz während eines Kampfes als Goblin verkleiden. Vorsicht, es verträgt kein Feuer...",
 			"pampleboum_pit": "Der Pampelboomkern ist besonders zerbrechlich und kann bei der kleinsten Erschütterungen bersten. Sein Inhalt ist sehr giftig! Aus diesem Grund verwenden ihn manche im Kampf und verschaffen sich so einen kleinen Vorteil.",
 			"portable_love": "Liebe verleiht Flügel... Dein Dinoz ist in der Lage, Gegner im Flug anzugreifen.",
-			"danger_detector": "Cet objet permet de protéger une fois votre Dinoz contre un effet indirect entrainant la perte de plus de 10 PV.",
+			"danger_detector": "Dieser Gegenstand schützt dein Dinoz einmal vor einem indirekten Effekt, der mehr als 10 Lebenspunkte kostet.",
 			"pirhanoz_in_bag": "Ein Piranhoz, der in einer Tüte verschlossen ist. Er ist sofort für den Kampf einsetzbar, wenn man ihn braucht!",
 			"devil_ointment": "Eine dunkelfarbige, teigige, extrem stinkende Salbe, die sehr mächtig ist. Man muss sich damit den Körper einreiben, um bestimmte Flüche aufzuheben!",
-			"land_of_ashes": "Cet objet plonge la zone de combat dans une fournaise suffocante. Tous les Dinoz n'ayant pas au moins 10 points en élément feu n'utilisent plus de compétences A et E pendant les 3 prochains tours du lanceur.",
-			"abyss": "Cet objet plonge la zone de combat dans les abysses. **Tous les Dinoz** n'ayant pas **au moins 10 points en élément Eau** voient la puissance de leurs **assauts** diminuer de 25% pendant les 3 prochains tours du lanceur.",
-			"amazon": "Cet objet plonge la zone de combat en pleine jungle tropicale. Tous les Dinoz n'ayant pas au moins 10 points en élément bois s'endorment durant les 3 prochains tours du lanceur à moins qu'ils subissent une attaque faisant perdre plus de 10 PV.",
-			"st_elmas_fire": "Cet objet plonge la zone de combat dans un champ magnétique puissant. Tous les Dinoz n'ayant pas au moins 10 points en élément foudre subissent 5% PV pendant les 3 prochains tours du lanceur.",
-			"uvavu": "Cet objet plonge la zone de combat dans un ouragan dévastateur. Tous les Dinoz n'ayant pas au moins 10 points en élément air voient leur vitesse diminuer de 50% pendant les 3 prochains tours du lanceur.",
+			"land_of_ashes": "Dieser Gegenstand verwandelt das Kampffeld in einen erstickenden Glutofen. Alle Dinoz mit weniger als 10 Punkten im Feuerelement können während der nächsten 3 Züge des Anwenders keine Fähigkeiten vom Typ A oder E einsetzen.",
+			"abyss": "Dieser Gegenstand stürzt das Kampffeld in die Tiefsee. **Alle Dinoz**, die nicht **mindestens 10 Punkte im Wasserelement** besitzen, verlieren während der nächsten 3 Züge des Anwenders 25% der Stärke ihrer **Standardangriffe**.",
+			"amazon": "Dieser Gegenstand verwandelt das Kampffeld in einen tropischen Dschungel. Alle Dinoz mit weniger als 10 Punkten im Holzelement schlafen während der nächsten 3 Züge des Anwenders ein, sofern sie nicht durch einen Angriff mehr als 10 Lebenspunkte verlieren.",
+			"st_elmas_fire": "Dieser Gegenstand hüllt das Kampffeld in ein starkes Magnetfeld. Alle Dinoz mit weniger als 10 Punkten im Blitzelement verlieren während der nächsten 3 Züge des Anwenders jeweils 5% ihrer Lebenspunkte.",
+			"uvavu": "Dieser Gegenstand stürzt das Kampffeld in einen verheerenden Orkan. Alle Dinoz mit weniger als 10 Punkten im Luftelement verlieren während der nächsten 3 Züge des Anwenders 50% ihrer Geschwindigkeit.",
 			"strong_tea": "Dieser ultrakonzentrierte Tee wurde von Chen selbst zubereitet und erlaubt deinen Dinoz den Effekt von Bier zu ignorieren.",
 			"temporal_stabiliser": "Dorogontechnologie hat zu der Erfindung dieses Objekts geführt welches im Stande ist den Zeitlichen Manipulator zu umgehen. Leider geht es nach erster Verwendung kaputt und kann kein zweites Mal eingesetzt werden.",
-			"elixir": "Un remède surpuissant utilisé par les plus puissants maîtres Dinoz pour guérir leurs fidèles compagnons. Un élixir va rendre 200 points de vie.",
-			"elixir_of_life": "Un remède capable de soigner le Vénérable du mal qui le ronge. Obtenu grâce à l’extrait de sève d’une plante que l’on ne trouve que sur l'Île Céleste, il est désormais presque impossible d’en trouver un autre exemplaire.",
+			"elixir": "Ein äußerst wirksames Heilmittel, mit dem die mächtigsten Dinoz-Meister ihre treuen Begleiter heilen. Ein Elixier stellt 200 Lebenspunkte wieder her.",
+			"elixir_of_life": "Ein Heilmittel gegen das Leiden des Ehrwürdigen. Es wurde aus dem Saft einer Pflanze gewonnen, die nur auf der Himmelsinsel wächst. Heute ist es nahezu unmöglich, ein weiteres Exemplar zu finden.",
 			"banishement": "Hindert alle Dinoz, während des Kampfes Verstärkung zu holen.",
 			"battering_ram": "Wenn es deinen Dinoz gelingt alle Verteidiger zu töten, greifen sie das gegnerische Schloss zwei Mal an.",
-			"ember": "Augmente les **assauts** de Feu de tous les combattants de 30%.",
+			"ember": "Erhöht die **Feuer-Standardangriffe** aller Kämpfer um 30%.",
 			"scale": "Ein Dinoz wird getötet, wenn dein Dinoz während des Kampfes stirbt.",
 			"scale_discharged": "Ein Dinoz wird getötet, wenn dein Dinoz während des Kampfes stirbt.",
 			"beer": "Hindert alle Dinoz, während des Kampfes Lebenspunkte zurückzubekommen.",
 			"encyclopedia": "Erhöht den Zugewinn an Erfahrungspunkten am Ende eines Kampfes um 15%.",
 			"antichromatic": "Hebt die Wirkung eines durch den Gegner verwendeten Monochromatischen auf.",
-			"antidote": "Immunise le Dinoz au Poison de façon permanente.",
+			"antidote": "Macht das Dinoz dauerhaft immun gegen Gift.",
 			"time_manipulator": "Die Dinoz können keine Fähigkeiten des Typs Event mehr benutzen.",
 			"dimensional_powder": "Sobald ein Dinoz weniger als 10 LP hat, wird er von einem schwarzen Loch aufgesaugt und verlässt den Kampf.",
-			"sorcerers_stick": "Diminue les points de vie d'un Dinoz au hasard de 30% au lieu d'effectuer un assaut, la baguette ne fonctionne pas contre les monstres.",
-			"friendly_whistle": "Quand votre Dinoz effectue un assaut contre un autre Dinoz, ses amis viennent lui prêter main-forte.",
+			"sorcerers_stick": "Anstelle eines Standardangriffs reduziert der Stab die Lebenspunkte eines zufälligen Dinoz um 30%. Gegen Monster wirkt er nicht.",
+			"friendly_whistle": "Wenn dein Dinoz einen Standardangriff gegen ein anderes Dinoz ausführt, kommen ihm seine Freunde zu Hilfe.",
 			"dinoz_cube": "Der Spieler kann bei jedem Levelup bis Level 10 die Elemente-Wahl einmal neu starten.",
 			"temporal_reduction": "Verringert jeden Bonus/Malus auf Initiative des Trägers um 50%.",
-			"tear_of_life": "Donne aux clones 10% de la vie du Dinoz lanceur.",
+			"tear_of_life": "Gibt den Klonen 10% der Lebenspunkte des beschwörenden Dinoz.",
 			"cuzcussian_mask": "Immunisiert alle Teammitglieder des Trägers gegen Hypnotisierung.",
 			"anti_grave_suit": "Immunisiert den Träger und alle Teammitgleider gegen Schwarzes Loch.",
-			"enchanted_steroid": "Protège le porteur contre tous les malus d'endurance.",
+			"enchanted_steroid": "Schützt den Träger vor allen Ausdauermali.",
 			"curse_locker": "Ein zufälliger gegnerischer Dino wird gezwungen, die nächsten 3 Züge, mit seinem schwächsten Element anzugreifen.",
 			"fear_factor": "Ein Dinoz mit der Fähigkeit Haudegen der diesen Gegenstand trägt, kann anderen Dinoz folgen, wenn beide dasselbe Schlüsselelement haben.",
-			"life_stealer": "Lorsque le Dinoz passe en dessous des 20 points de vie, il vole 30 points de vie à un adversaire aléatoire et se les attribue.",
+			"life_stealer": "Sobald das Dinoz unter 20 Lebenspunkte fällt, stiehlt es einem zufälligen Gegner 30 Lebenspunkte und heilt sich damit.",
 			"fire_sphere": "Mit einer Elementarsphäre kann dein Dinoz direkt eine sphärische Fähigkeit erlernen!",
 			"wood_sphere": "Mit einer Elementarsphäre kann dein Dinoz direkt eine sphärische Fähigkeit erlernen!",
 			"water_sphere": "Mit einer Elementarsphäre kann dein Dinoz direkt eine sphärische Fähigkeit erlernen!",
@@ -2351,69 +2351,69 @@
 			"air_sphere": "Mit einer Elementarsphäre kann dein Dinoz direkt eine sphärische Fähigkeit erlernen!",
 			"void_sphere": "Mit einer Elementarsphäre kann dein Dinoz direkt eine sphärische Fähigkeit erlernen!",
 			"demon_ticket": "Dämonentickets erhältst du, indem du in der Dämonenboutique einen oder mehrere Dinoz opferst. Sobald du genügend Dämonentickets hast, kannst du sie gegen Dämonendinoz tauschen.",
-			"moueffe_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"moueffe_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"pigmou_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"pigmou_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"winks_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"winks_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"planaille_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"planaille_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"castivore_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"castivore_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"rocky_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"rocky_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"pteroz_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"nuagoz_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"nuagoz_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"sirain_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"sirain_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"hippoclamp_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"gorilloz_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"gorilloz_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"wanwan_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"wanwan_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
+			"moueffe_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"moueffe_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"pigmou_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"pigmou_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"winks_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"winks_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"planaille_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"planaille_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"castivore_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"castivore_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"rocky_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"rocky_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"pteroz_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"nuagoz_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"nuagoz_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"sirain_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"sirain_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"hippoclamp_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"gorilloz_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"gorilloz_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"wanwan_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"wanwan_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
 			"wanwan_baby_rare": "Dieses seltsame Ei macht den Eindruck, als ob es sich gleich in einen hübschen Dinoz verwandeln würde...",
-			"santaz_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"santaz_egg_rare": "Cet œuf de Santaz n'est pas comme les autres, à quoi va-t'il bien pouvoir ressembler ?",
-			"feross_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"feross_egg_rare": "Cet œuf de Feross n'est pas comme les autres, ce Dinoz semble taillé pour la guerre !",
-			"feross_egg_christmas": "Cet œuf de Feross n'est pas comme les autres, tout droit sorti de l'équipe du Père Noël, il semble capable de distribuer autre chose que des paquets cadeaux !",
-			"kabuki_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"kabuki_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel...",
+			"santaz_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"santaz_egg_rare": "Dieses Santaz-Ei ist anders als die anderen. Wie mag das Dinoz wohl aussehen?",
+			"feross_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"feross_egg_rare": "Dieses Feross-Ei ist anders als die anderen. Das Dinoz scheint wie für den Krieg geschaffen!",
+			"feross_egg_christmas": "Dieses Feross-Ei ist anders als die anderen. Direkt aus dem Team des Weihnachtsmanns scheint es bereit zu sein, mehr als nur Geschenke zu verteilen!",
+			"kabuki_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"kabuki_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln...",
 			"mahamuti_egg": "Durch die dicke Eisschicht erblickst du eine kleine zuckende Kugel, die aus lauter gekrümmten Haaren besteht?!",
 			"mahamuti_egg_rare": "Durch die dicke Eisschicht erblickst du eine kleine zuckende Kugel, die aus lauter gekrümmten Haaren besteht?!",
-			"souffet_egg": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel...",
+			"souffet_egg": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln...",
 			"toufufu_baby": "Dieses kleine Tofufu Baby strampelt wie wild um sich. Vielleicht solltest du ihn mal in die Kampfarena führen...",
-			"toufufu_baby_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel...",
-			"quetzu_egg": "Cet œuf étrange semble tout près de se transformer en un joli Dinoz.",
-			"quetzu_egg_rare": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel...",
-			"smog_egg": "Cet œuf étrange semble tout près de se transormer en un Dinoz exceptionnel...",
-			"smog_egg_anniversary": "Cet œuf bien étrange semble tout près de se transformer en un Dinoz exceptionnel...",
-			"smog_egg_christmas_blue": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel...",
-			"smog_egg_christmas_green": "Cet œuf de Smog n'est pas comme les autres, tout droit sorti de l'équipe du Père Noël, il semble capable de distribuer autre chose que des paquets cadeaux !",
-			"triceragnon_baby": "Cet œuf étrange semble tout près de se transformer en un Dinoz exceptionnel !",
-			"christmas_egg": "Cet oeuf de Noël vous réserve la surprise de se transformer soit en Santaz soit en Tricéragnon. Ce sera la surprise !",
-			"amnesic_rice": "Cette variété très rare de riz rend amnésique. En le mangeant, un Dinoz oublie son nom et perd aussi l'expérience accumulée depuis son dernier niveau…&&&&//Certaines rumeurs disent que ce riz pourrait aussi affecter la destinée des jeunes Dinoz…//",
+			"toufufu_baby_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln...",
+			"quetzu_egg": "Dieses seltsame Ei scheint sich bald in ein hübsches Dinoz zu verwandeln.",
+			"quetzu_egg_rare": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln...",
+			"smog_egg": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln...",
+			"smog_egg_anniversary": "Dieses äußerst seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln...",
+			"smog_egg_christmas_blue": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln...",
+			"smog_egg_christmas_green": "Dieses Smog-Ei ist anders als die anderen. Direkt aus dem Team des Weihnachtsmanns scheint es bereit zu sein, mehr als nur Geschenke zu verteilen!",
+			"triceragnon_baby": "Dieses seltsame Ei scheint sich bald in ein außergewöhnliches Dinoz zu verwandeln!",
+			"christmas_egg": "Dieses Weihnachtsei verwandelt sich entweder in ein Santaz oder ein Triceragnon. Lass dich überraschen!",
+			"amnesic_rice": "Diese äußerst seltene Reissorte verursacht Gedächtnisverlust. Wenn ein Dinoz davon isst, vergisst es seinen Namen und verliert auch die seit dem letzten Levelaufstieg gesammelte Erfahrung…&&&&//Gerüchten zufolge könnte dieser Reis auch das Schicksal junger Dinoz beeinflussen…//",
 			"tik_bracelet": "Dieser mit Caushemesh-Technologie hergestellte Gegenstand gibt dem Dinoz, der ihn trägt, jeden Tag bis zu 10 Lebenspunkte zurück!",
 			"magic_star": "Diese geheimnisvollen Sterne sind überall im Dinoland verstreut. Wirst du es schaffen, alle 7 Sterne zu finden und einzusammeln?",
 			"golden_napodino": "Napodinoz sind massive Goldmünzen, die von einer prä-dinoländischen Zivilisation verwendet wurden. Sie haben einen großen Wert unter Sammlern und man erzählt sich, dass sie den Dinoz, die sie mit sich tragen, Glück bringen würden.",
 			"bamboo_friend": "Ein Bambooz-Freund kommt dir während eines Kampfes zur Hilfe!",
 			"candle_card": "Mit dieser Geburtstagskarte kannst du am Sandschlossspiel am Predigerhafen teilnehmen!",
-			"christmas_ticket": "Permet de jouer au jeu du Chasse-Neige et gagner 1.000 d'or, 5.000 d'or ou le Santaz.",
+			"christmas_ticket": "Damit kannst du am Schneeräumspiel teilnehmen und 1.000 Gold, 5.000 Gold oder ein Santaz gewinnen.",
 			"tictac_ticket": "Mit den Tack Tickets kannst du in Papy Joes Garten graben und versuchen, den verlorenen Schatz seines Ur-Ur-Ur-Großvaters zu finden.",
 			"anniversary_ticket": "Mit dieser Geburtstagskarte kannst du am Sandschlossspiel am Predigerhafen teilnehmen!",
-			"easter_egg": "Un oeuf d'Urma permet d'obtenir un objet parmi tous ceux qui existent à Dinoland. Objet Rare ou commun, la chance sera-t-elle de votre côté ?",
-			"fire_cracker": "Ce pétard vous permet de déclencher un feu d'artifice à Dinoville pour gagner des trésors !",
+			"easter_egg": "Ein Urma-Ei enthält einen beliebigen Gegenstand aus Dinoland. Selten oder gewöhnlich – ist das Glück auf deiner Seite?",
+			"fire_cracker": "Mit diesem Knallkörper kannst du in Dinoville ein Feuerwerk auslösen und Schätze gewinnen!",
 			"special_potion_irma": "Der berühmte Trank von Madame Irma ermöglicht dem Dinoz, der ihn trinkt, *sofort eine neue Aktion auszuführen*, ohne bis zum nächsten Tag warten zu müssen. Du kannst nicht mehr als 3 Spezial-Tränke bei dir haben.",
 			"gold1": "Goldstücke",
-			"daily_ticket": "Ce ticket vous permet d'ouvrir une case quotidienne à l'université.",
-			"box_common": "Cette boîte semble contenir des objets assez communs.",
-			"box_rare": "Cette boîte brillante semble contenir des objets rares.",
-			"box_epic": "Cette magnifique boîte semble contenir quelque chose d'extraordinaire.",
-			"box_legendary": "Cette boîte légendaire contiendrait-elle une légende ?",
-			"empty": "Il n'y a aucun objet dans cette case.",
-			"undefined": "Cet objet est inconnu, c'est très rare et cela intéressera fortement les développeurs de connaître son existence."
+			"daily_ticket": "Mit diesem Ticket kannst du täglich ein Feld an der Universität öffnen.",
+			"box_common": "Diese Kiste scheint recht gewöhnliche Gegenstände zu enthalten.",
+			"box_rare": "Diese glänzende Kiste scheint seltene Gegenstände zu enthalten.",
+			"box_epic": "Diese prächtige Kiste scheint etwas Außergewöhnliches zu enthalten.",
+			"box_legendary": "Verbarg sich in dieser legendären Kiste etwa eine Legende?",
+			"empty": "Dieses Feld enthält keinen Gegenstand.",
+			"undefined": "Dieser Gegenstand ist unbekannt. Das ist sehr selten und die Entwickler würden sicher gerne von seiner Existenz erfahren."
 		},
 		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
 		"scaleDischargedNotice": "//Dieser Gegenstand ist derzeit entladen. Er lädt sich automatisch um Mitternacht wieder auf.//",
@@ -2722,9 +2722,9 @@
 			"dktow2": "Die Mauern sehen alle gleich aus und scheinen alles zu verschlingen. Fast hast du Angst, dich in ihnen zu verlieren. Zum Glück gibt es nur einen einzigen Weg nach oben.",
 			"dktow3": "La longue ascension continue, cette Tour peu hospitalière héberge des habitants peu disposés à vous laisser tranquillement aller au sommet.",
 			"dktow4": "Die letzte Etage im Dunklen Turm. Müsste der Wächter nicht ganz in der Nähe sein?",
-			"dktowa": "Deuxième donjon de la tour sombre, son accès vient de se révèler, le monde sombre est toujours en constante évolution...",
-			"dktowb": "Troisième donjon de la tour sombre, son accès vient de se révèler, le monde sombre est toujours en constante évolution...",
-			"dktows": "Dernier donjon de la tour sombre, son accès vient de se révèler, le monde sombre est toujours en constante évolution...",
+			"dktowa": "Der zweite Dungeon des Dunklen Turms, dessen Zugang gerade entdeckt wurde. Die Dunkle Welt verändert sich ständig...",
+			"dktowb": "Der dritte Dungeon des Dunklen Turms, dessen Zugang gerade entdeckt wurde. Die Dunkle Welt verändert sich ständig...",
+			"dktows": "Der letzte Dungeon des Dunklen Turms, dessen Zugang gerade entdeckt wurde. Die Dunkle Welt verändert sich ständig...",
 			"fake": "Eine einsame Insel, von allen nur die Insel der Verdammten genannt, auf der einige gequälte Seelen umherstreifen. Es ist komplett dunkel hier...",
 			"fake2": "Une île déserte communément appelé l'île des feu-follets, ces esprits errants sèment le désespoir et la mort. Il fait particulièrement sombre par ici...",
 			"rechut": "Dank des Steins von den dunklen Welt kannst du an die Oberfläche zurückkehren. Das allgegenwärtige Licht blendet dich für einige Minuten. Es wäre besser, nicht zu viel Zeit in der dunklen Welt zu verbringen.",
@@ -2757,61 +2757,61 @@
 			"title": "Marchand : ",
 			"price": "Prix :",
 			"flying": {
-				"name": "Boutique volante de Dinoland",
-				"description": "La Boutique volante de Dinoland est accessible à tout endroit et permet à tout moment à votre Dinoz de se procurer des objets de base. En général, il suffit de siffler très fort pour qu'elle arrive. Il existe aussi de nombreuses autres Boutiques dans Dinoland, qui vendent chacune des objets spéciaux."
+				"name": "Fliegendes Geschäft des Dinolands",
+				"description": "Das fliegende Geschäft des Dinolands kann von überall aus und zu jeder Zeit genutzt werden. Dein Dinoz kann sich dort mit grundlegenden Gegenständen eindecken. Im allgemeinen reicht es aus laut zu pfeifen, damit es herbeigeflogen kommt. Es gibt daneben auch zahlreiche andere Geschäfte im Dinoland, wobei jedes einzelne spezielle Gegenstände verkauft."
 			},
 			"forge": {
-				"name": "Boutique des Forges",
-				"description": "La Boutique des Forges est le lieu où sont vendus les objets construits grâce au feu du Grand Tout Chaud. On y trouve de nombreux objets utiles pour le Combat."
+				"name": "Geschäft der Schmieden",
+				"description": "Das Geschäft der Schmieden ist der Ort, an dem Gegenstände verkauft werden, die mit dem Feuer der \"Großen Dauerhitze\" hergestellt wurden. Man findet dort zahlreiche nützliche Gegenstände, die dem Kampf dienen."
 			},
 			"magic": {
-				"name": "Boutique Magique",
+				"name": "Magisches Geschäft",
 				"description": "Au cœur d'une petite ruelle de Dinoville, les aventuriers se perdent parfois et trouvent alors la Boutique Magique... Les objets extrêmement rares et puissants qu'elle vend ne peuvent être achetés avec de vulgaires pièces d'or. Par contre, ces objets sont ensorcelés : une fois équipés sur un Dinoz, ils ne peuvent plus être enlevés avant plusieurs jours !"
 			},
 			"cursed": {
-				"name": "Boutique Maudite",
+				"name": "Verfluchtes Geschäft",
 				"description": "La Boutique Maudite vend des objets rarissimes introuvables ailleurs. Comme on raconte que quiconque y rentre est maudit à vie, seuls ceux qui le sont déjà osent s'y aventurer..."
 			},
 			"fruity": {
-				"name": "Boutique Fruitée",
-				"description": "« Si vous laissez de l'or dans le seau pendu au vieil arbre, un fruit tombera ! »"
+				"name": "Fruchtiges Geschäft",
+				"description": "\"Wenn du etwas Gold in den am alten Baum hängenden Eimer wirfst, fällt eine Frucht herunter!\""
 			},
 			"razad": {
-				"name": "Chez Razad",
-				"description": "Razad est un vieux nomade ayant fui les steppes occidentales, devenues trop dangereuses pour son commerce. Aujourd'hui, sa boutique est bien plus modeste qu'avant, mais au moins il est installé en sécurité à l'Avant-Poste Rocky."
+				"name": "Bei Razad",
+				"description": "Razad ist ein alter Nomade, der aus den westlichen Steppen geflohen ist ist, weil es ihm dort zu gefährlich geworden war. Sein Geschäft ist heute weit bescheidener, aber wenigstens ist er am Rocky Vorposten jetzt in Sicherheit."
 			},
 			"souk": {
 				"name": "Souk \"Ventes Éclair\"",
-				"description": "Le souk est installé un peu à l'écart des Pylônes de Magnétite, offrant une très jolie vue sur les arcs électriques qui se forment régulièrement dans cette région. Malheureusement, la boutique n'est pas hors d'atteinte de ces éclairs, ce qui pose quelques soucis évidents..."
+				"description": "Der Basar befindet sich ein wenig abseits der Magnetitpylonen. Er bietet eine sehr schöne Sicht auf die Lichtbögen, die regelmäßig in dieser Gegen gebildet werden. Leider befindet sich der Laden in Einschlagsreichweite dieser Blitze, was offensichtlich einige Sorgen bereitet..."
 			},
 			"neerhel": {
-				"name": "Pourvoyeur de Toutemba",
-				"description": "La petite boutique du Pourvoyeur est cachée au fin fond des canyons de Toutemba dans une crique bien protégée. Normal quand on connaît les dangers que recelle la région..."
+				"name": "Beschaffer von Ganzdortunten",
+				"description": "Das kleine Geschäft des Beschaffers ist ganz am Ende der Ganzdortunten Canyons in einer gut geschützen Felsenbucht versteckt. Wenn man die Gefahren dieser Region kennt, ist dies nur allzu verständlich..."
 			},
 			"barbarian": {
 				"name": "Barbare Troqueur",
 				"description": "« Prix pas négociables. Vous pas toucher marchandises. PAS TOUCHER J'AI DIT ! Si vous toucher, moi BROYER vous !»"
 			},
 			"secret": {
-				"name": "Boutique Secrète",
+				"name": "Geheimer Laden",
 				"description": "« La boutique secrète de la Team-W contient tous les objets des Steppes Magnétiques en un seul endroit, et surtout à prix très raisonnable ! »"
 			},
 			"elit": {
-				"name": "Boutique d'Elit",
-				"description": "Vous trouverez dans cette Boutique divers objets que les forces spéciales Végétox utilisent souvent au cours de leurs dangereuses missions."
+				"name": "Elitegeschäft",
+				"description": "Ihr findet in diesem Geschäft verschiedene Gegenstände, die die Elitestreitkräfte der Vegotox bei ihren gefährlichen Missionen verwendet haben."
 			},
 			"chens": {
-				"name": "Boutique de Chen",
-				"description": "Chen met à votre disposition des compétences consommables, elles sont tellement puissantes qu'elles se détruisent après utilisation. Elles sont à utiliser avec parcimonie."
+				"name": "Chens Laden",
+				"description": "Chen hat dir Zugang zu ihren Tränken gewährt, die dich vorübergehend außerordentlich mächtig machen. Die Tränke sind nur einmal anwendbar. Verwende sie also mit Bedacht!"
 			},
 			"merchant": {
-				"name": "Marchand Ambulant",
+				"name": "Straßenhändler",
 				"description": "Le Marchand Ambulant se promène dans tout Dinoland et achète les Ingrédients des Maîtres Dinoz : il offre beaucoup d'or !",
 				"dimanche": "Le Marchand Ambulant a pris son jour de congé, il faudra patienter jusqu'à demain pour pouvoir vendre de nouveau vos ingrédients. Bien sûr, le Marchand Ambulant se sera déplacé à un lieu différent, il faudra donc le trouver avant de pouvoir vendre vos ingrédients."
 			},
 			"filou": {
-				"name": "Homme Louche",
-				"description": "C'est assez cher, mais a priori, il n'existe pas d'autre façon d'en avoir facilement..."
+				"name": "Zwielichtiger Mann",
+				"description": "Es ist ziemlich teuer, aber es ist zunächst einmal die einzige Art und Weise, um unkompliziert an welches zu heranzukommen...."
 			}
 		}
 	},
@@ -3046,7 +3046,7 @@
 			"scorp": "Vous avez expulsé le puissant Winks infernal Scorpus. Il est reparti dans les profondeurs du Monde Sombre.",
 			"msg": "Mit diesem unbegrenzten Vorrat an offiziellen Briefmarken der Dinoz Post AG kannst du private Nachrichten versenden.",
 			"magnet": "Dieser Splitter aus negativem Magnetit wurde dir vom König der Rockys höchstpersönlich übergeben! Wer weiß was für mysteriöse Kräfte er in sich birgt....",
-			"plume": "Cette plume, cadeau de quelqu'un venu de très loin, permet d'éditer la présentation de la fiche joueur.",
+			"plume": "Diese Feder ist ein Geschenk von jemandem, der von seeeehr weit her gekommen ist. Mit ihr kannst du das Spielerprofil bearbeiten und in den \"Roleplay\"-Bereich gelangen, der sich im Forum befindet.",
 			"kaura": "Mit dieser Aura kannst du auf die Toteminsel gehen und dort - vielleicht - Kabukis antreffen, die die Große Naturkatastrophe überlebt haben!",
 			"demon": "Diese alte Pergamentrolle gewährt dir Zugang zur Dämonenboutique, die sich am Friedhof des Sonnenuntergangs befindet.",
 			"pmi": "Das illustrierte Missionsbuch zeigt dir alle Missionen, die deine Dinoz bereits abgeschlossen oder noch vor sich haben.",
@@ -3264,52 +3264,52 @@
 			"noAction": "Dieses Dinoz kann gerade nicht handeln. Stelle seine Aktion wieder her, um mitzuhelfen.",
 			"working": "Beitrag wird ausgeführt…"
 		},
-		"popupConfirm": "Confirmez-vous l'action {action} pour votre Dinoz ?",
+		"popupConfirm": "Bestätigst du die Aktion {action} für dein Dinoz?",
 		"confirm": {
 			"stop_concen": "Dein Dinoz kann jederzeit versuchen, seine Konzentration zu beenden.",
-			"enter_portal": "Préparez-vous bien, personne ne sait quels dangers vous guettent de l'autre côté !",
-			"tower_attack": "Prendre le contrôle de la Dévoreuse nécessite de combattre ses défenseurs actuels. Voulez-vous continuer ?",
-			"stop_defend_tower": "Vos dinoz vont cesser de défendre la Dévoreuse. Quelqu'un d'autre pourrait en prendre le contrôle ! Etes-vous sûr de vouloir continuer ?"
+			"enter_portal": "Bereite dich gut vor, niemand weiß, welche Gefahren auf der anderen Seite lauern!",
+			"tower_attack": "Um die Kontrolle über die Verschlingerin zu erlangen, musst du ihre derzeitigen Verteidiger bekämpfen. Möchtest du fortfahren?",
+			"stop_defend_tower": "Deine Dinoz werden die Verschlingerin nicht mehr verteidigen. Jemand anderes könnte die Kontrolle übernehmen! Möchtest du wirklich fortfahren?"
 		},
 		"description": {
-			"fight": "Recherchez un monstre à combattre à cet endroit.",
+			"fight": "Suche an diesem Ort ein Monster zum Kämpfen.",
 			"follow": "Dein Dinoz kann einem deiner anderen Dinoz **folgen**, wenn du das wünschst. In diesem Fall werden sie sich gemeinsam fortbewegen und sich in kämpfen gegenseitig helfen.",
-			"unfollow": "Votre Dinoz suit actuellement un autre de vos Dinoz. Cliquez sur cette action pour qu'il arrête de le suivre.",
+			"unfollow": "Dein Dinoz folgt gerade einem anderen deiner Dinoz. Klicke auf diese Aktion, damit es ihm nicht mehr folgt.",
 			"levelup": "Dein Dinoz hat genügend Erfahrung gesammelt und ist ein Level aufgestiegen. Klicke hier, um die Fähigkeiten deines Dinoz zu verbessern.",
 			"resurrect": "Dein Dinoz ist gestorben. Du musst ihn wiederbeleben bevor du erneut kämpfen kannst.",
 			"dig": "Dein Dinoz kann an dieser Stelle mit der Schaufel **graben** und so vielleicht einen Schatz finden.",
 			"cueille": "Dein Dinoz kann an diesem Ort Pflanzen **sammeln**. Einige sind giftig, er sollte sie deswegen besser nicht essen!",
 			"anniv": "Benutze deine Geburtstagstickets, um seltene Schätze zu finden. Mit etwas Glück kannst du auch ein paar Eier finden!",
-			"fish": "Votre Dinoz peut **pêcher** de nombreux poissons en ce lieu. Attention au grand requin noir maléfique des abysses pestilentiels !",
+			"fish": "Dein Dinoz kann hier viele Fische **fangen**. Hüte dich vor dem großen bösen schwarzen Hai aus den übel riechenden Tiefen!",
 			"hunt": "Jage mit deinem Dinoz **wilde Tiere** jagen, die sich in der Umgebung aufhalten und sammle wertvolle Zutaten ein.",
 			"seek": "Dein Dinoz kann an dieser Stelle nach **alten Artefakten** suchen. Sie sind äußerst wertvoll und selten!",
 			"energy": "Der Ort ist voll mächtiger elementarer Energien. Dein Dinoz kann sie hier absorbieren.",
-			"xmas": "Vous pouvez jouer au Chasse-Neige en utilisant vos Tickets de Noël, et gagner de nombreux cadeaux !",
+			"xmas": "Mit deinen Weihnachtstickets kannst du am Schneeräumspiel teilnehmen und viele Geschenke gewinnen!",
 			"tictac": "Benutze deine Tack Tickets, um einen sehr seltenen Schatz zu finden!",
 			"labo": "Suche das Gegengift im Labor des Erzdorogon, um den Ehrwürdigen zu heilen.",
-			"party": "Utilisez vos pétards magiques pour déclencher un grand feu d'artifice et gagner des trésors par dizaines !",
+			"party": "Verwende deine magischen Knallkörper, um ein großes Feuerwerk auszulösen und Dutzende Schätze zu gewinnen!",
 			"concentrate": "Dein Dinoz hört mit dem Meditieren auf.",
-			"market": "Bienvenue au Marché des éleveurs ! Ici, vous pouvez acheter et vendre des Dinoz, des ingrédients et quelques objets rares provenant de tout Dinoland !",
-			"disband": "Ordonne à vos autres Dinoz de ne plus suivre ce Dinoz.",
-			"daily": "Vous pouvez utiliser ici votre ticket quotidien de connexion afin d'obtenir des récompenses spéciales !",
-			"irma": "Votre Dinoz a déjà combattu ou s'est déjà déplacé aujourd'hui. Vous pouvez utiliser une *Potion de Madame Irma* pour faire une action supplémentaire immédiatement.",
-			"irmas": "Votre groupe de Dinoz a déjà combattu ou s'est déjà déplacé aujourd'hui. Vous pouvez utiliser une *Potion de Madame Irma par Dinoz* pour faire une action supplémentaire immédiatement.&&Si des actions gratuites sont disponibles pour un des Dinoz, elles seront consommées en priorité.",
-			"action": "Votre Dinoz a encore des actions gratuites à effectuer.",
+			"market": "Willkommen auf dem Dinozzüchtermarkt! Hier kannst du Dinoz, Zutaten und einige seltene Gegenstände aus ganz Dinoland kaufen und verkaufen!",
+			"disband": "Befiehl deinen anderen Dinoz, diesem Dinoz nicht mehr zu folgen.",
+			"daily": "Hier kannst du dein tägliches Anmeldeticket nutzen, um besondere Belohnungen zu erhalten!",
+			"irma": "Dein Dinoz hat heute bereits gekämpft oder sich fortbewegt. Mit einem *Trank von Madame Irma* kannst du sofort eine zusätzliche Aktion ausführen.",
+			"irmas": "Deine Dinoz-Gruppe hat heute bereits gekämpft oder sich fortbewegt. Mit *einem Trank von Madame Irma pro Dinoz* kannst du sofort eine zusätzliche Aktion ausführen.&&Falls für eines der Dinoz kostenlose Aktionen verfügbar sind, werden diese zuerst verbraucht.",
+			"action": "Dein Dinoz hat noch kostenlose Aktionen übrig.",
 			"congel": "Erlaubt deinem Dinoz in der Grotte der Relativen Null zu vereisen.",
 			"stop_congel": "Du kannst deinen Dinoz auftauen lassen, damit er sich wieder bewegen und kämpfen kann.",
 			"rest": "Dein Dinoz möchte **sich ausruhen** um so ein paar Lebenspunkte zurückzugewinnen. Während dieser Zeit kann er keine weitere Aktion durchführen.",
 			"stop_rest": "Dein Dinoz ruht sich gerade aus. Du kannst die Ruhepause beenden, damit er sich wieder bewegen oder kämpfen kann.",
-			"itinerant_shop": "Vous pouvez vendre vos ingrédients au Marchand Ambulant.",
-			"reincarnation": "Votre Dinoz peut se réincarner ! Choisissez de conserver votre destinée élémentaire actuelle ou d'en tirer une nouvelle au hasard.",
-			"change_leader": "Votre Dinoz peut devenir le nouveau leader du groupe.",
+			"itinerant_shop": "Du kannst deine Zutaten beim Straßenhändler verkaufen.",
+			"reincarnation": "Dein Dinoz kann wiedergeboren werden! Wähle, ob es sein aktuelles Elementarschicksal beibehalten oder ein neues zufällig erhalten soll.",
+			"change_leader": "Dein Dinoz kann der neue Gruppenführer werden.",
 			"fb_tournament": "Das Turnier von Rohkraft betreten.",
 			"CEF": "Lieber Kunde, herzlich willkommen im Trainingszentrum von Lavaloch!",
 			"stop_concen": "Dein Dinoz hört mit dem Meditieren auf.",
-			"enter_portal": "Le portail vers le Monde sombre est ouvert. Votre Dinoz peut désormais le franchir.",
-			"tower_attack": "Un autre joueur contrôle déjà la Dévoreuse. Vous devrez combattre pour pouvoir en prendre le contrôle et récolter ses précieuses graînes.",
-			"tower_defend": "Personne n'a actuellement le contrôle de la dévoreuse. Profitez-en pour en prendre le contrôle !",
+			"enter_portal": "Das Tor zur Dunklen Welt ist geöffnet. Dein Dinoz kann es jetzt durchqueren.",
+			"tower_attack": "Ein anderer Spieler kontrolliert bereits die Verschlingerin. Du musst kämpfen, um die Kontrolle zu übernehmen und ihre wertvollen Samen zu sammeln.",
+			"tower_defend": "Momentan kontrolliert niemand die Verschlingerin. Nutze die Gelegenheit, um die Kontrolle zu übernehmen!",
 			"stop_defend_tower": "Wenn du die Kontrolle über die Verschlingerin abgibst, wirst du nochmal kämpfen müssen um sie wieder zu erlangen. Andere Spieler warten sicherlich auf diese Gelegenheit um ihrerseits die Kontrolle zu erlangen!",
-			"build_dojo": "Construire votre Dojo",
+			"build_dojo": "Baue dein Dojo",
 			"dungeon_enter": "Du kannst diesen Ort erkunden, aber pass auf, dass du dich nicht verirrst!",
 			"dungeon": "Den aktuellen Erkundungsfortschritt ansehen...",
 			"dungeon_status": "Dein Dinoz erkundet gerade ein Gebiet..."
@@ -3317,7 +3317,7 @@
 		"name": {
 			"fight": "Kämpfen",
 			"follow": "Folgen",
-			"unfollow": "Ne plus suivre",
+			"unfollow": "Nicht mehr folgen",
 			"levelup": "Nächstes Level erreicht!",
 			"resurrect": "Wiederbelebung",
 			"dig": "Graben",
@@ -3334,7 +3334,7 @@
 			"concentrate": "Mit dem Meditieren aufhören",
 			"market": "Dinozzüchtermarkt",
 			"disband": "Gruppe auflösen",
-			"daily": "Ticket quotidien",
+			"daily": "Tagesticket",
 			"irma": "Irmas Trank",
 			"irmas": "Irmas Tränke: Gruppe",
 			"action": "Neue Aktion",
@@ -3346,13 +3346,13 @@
 			"reincarnation": "Reinkarnation",
 			"change_leader": "Gruppenführer",
 			"fb_tournament": "Rohkraft-Turnier",
-			"CEF": "Centre d'Entraînement de Fosselave",
+			"CEF": "Trainingszentrum von Lavaloch",
 			"stop_concen": "Mit dem Meditieren aufhören",
 			"enter_portal": "In das Tor eintreten",
 			"tower_attack": "Die Verschlingerin steuern",
 			"tower_defend": "Die Verschlingerin verteidigen",
 			"stop_defend_tower": "Die Kontrolle abgeben",
-			"build_dojo": "Construire le Dojo",
+			"build_dojo": "Dojo bauen",
 			"dungeon_enter": "Betreten",
 			"dungeon": "Karte ansehen"
 		}
@@ -3809,7 +3809,7 @@
 				}
 			}
 		},
-		"description": "Vous pouvez discuter avec cette personne.",
+		"description": "Du kannst mit dieser Person reden.",
 		"leave": "Arrêter la discussion",
 		"openLink": "Ouvrir le lien",
 		"eugene": {
@@ -4192,7 +4192,7 @@
 			}
 		},
 		"venerable": {
-			"name": "Le Vénérable",
+			"name": "Der Ehrwürdige",
 			"intro": {
 				"dialog": {
 					"begin": "GWWWWWWWWAAAAAAARGGGGGGGHHHHHH !!!! Qui oooose venir me dérangerrr pendannt ma siiiessteee ?????",
@@ -4497,7 +4497,7 @@
 			}
 		},
 		"elMaster": {
-			"name": "Maître Elémentaire",
+			"name": "Meister der Elemente",
 			"dialog": {
 				"begin": "Du hast auf deinem Pfad zum Dinozmeister schon oft vom Meister der Elemente gehört. Es handelt sich um einen weithin respektierten Meister, der über großes Wissen über das Wesen und den Umgang mit den Elementen besitzt. Zahlreiche junge Dinozmeister suchen seinen Rat auf, um sich fortzubilden. Er ist jedoch dafür bekannt, spröde und nicht leicht zugänglich zu sein...",
 				"talk": "Hä? Na sieh mal an, noch so ein Einfalts....pinsel, der hier auf....kreuzt, damit ich ihm helfe. So langsam habe ich die N....Na...was will er denn?",
@@ -4797,7 +4797,7 @@
 			}
 		},
 		"teamWCaptain": {
-			"name": "Capitaine",
+			"name": "Kapitän",
 			"dialog": {
 				"magnet6": {
 					"begin": "..... Pourquoi nous as-tu attaqué ? Est-ce pour te venger de notre attaque précédente ? Je pensais pourtant m'être excusé...",
@@ -4956,7 +4956,7 @@
 			"names": {
 				"barPatron": "Kneipengänger",
 				"baoBobFormal": "Hr. Bao Bob",
-				"baoBob": "Baobob",
+				"baoBob": "Bao Bob",
 				"taurus": "Taurus",
 				"unknown": "???"
 			},
@@ -5561,7 +5561,7 @@
 				"name": "Die Archelöwenscheuche",
 				"begin": "Ha, diese Archelöwen-Würste haben mich wieder in Schwung gebracht! Du hast es echt drauf, wie ich sehe! Tue mir noch einen letzten Gefallen, dann gebe ich dir meinen Strategieguide. Die Gegend um die Große Dauerhitze ist ein idealer Lebensraum für Archelöwen jeglicher Größe... Sie sind wild, überhaupt nicht klamm und ständig in Bewegung! Aber wir müssen sie von uns fernhalten, wenn wir nicht als ihr Mittagessen enden wollen... Ich möchte, dass du mir eine Art Archelöwenscheuche herstellst! Dazu brauche ich Geschliffene Klauen.",
 				"kill": {
-					"barche": "Bébé Archélion",
+					"barche": "Baby Archelöwe",
 					"wave": "monstres"
 				},
 				"claws": {
@@ -5583,7 +5583,7 @@
 				"name": "Feuer!",
 				"begin": "Wie du sicherlich bemerkt hast, ist die Gegend hier mit einer unwahrscheinlich großen Anzahl an Flammen bevölkert...Auch wenn ihre Anwesenheit für das große kosmische Gleichgewicht vonnöten ist, steigt ihre Anzahl viel zu schnell, weswegen sie wieder unter Kontrolle gebracht werden muss! Du musst schnell handeln. Begibt dich zum Tunnel unter dem Ast, indem du am Krater entlangt läufst. Ihre Präsenz dort unten ist wirklich kritisch geworden!",
 				"kill": {
-					"flam": "Flammèche"
+					"flam": "Flamme"
 				},
 				"inspectAshes": {
 					"name": "Die Aschehaufen untersuchen",
@@ -5838,7 +5838,7 @@
 			"kilang": {
 				"name": "Aalos in Essig",
 				"begin": "Kennst du das traditionelle Gericht \"Aalos in Essig\"? Es ist wirklich köstlich! Könntest du frische Aalos und Essig besorgen und das Ganze dann meinem Freund im Predigerhafen bringen? Es ist für ein Geschenk!",
-				"kill": "Anguilloz",
+				"kill": "Aalos",
 				"wineMerchant": {
 					"name": "Weinhändler",
 					"text": "Hmm? Du sagst, dass Hr. Bao dich schickt? Und du brauchst Essig? Hier, ich habe hier diesen Chateau Forcebrut, der perfekt zum Kochen geeignet sein müsste."
@@ -6603,7 +6603,7 @@
 					"win": "Vous avez survécu à la Foudre. D'après le livre du Maître Elémentaire, vous comprenez un peu plus comment elle marche..."
 				},
 				"elmaTalk": "Teil 2: Er muss 3 Aalos aus dem Sumpf töten, um die Art und Weise zu erforschen, wie ihre Haut Elektrizität erzeugt!",
-				"killeeloz": "Anguilloz",
+				"killeeloz": "Aalos",
 				"eeloz": {
 					"name": "Die Aaloshaut untersuchen",
 					"text": "Der Meister hatte recht! Als du dir die Aaloshäute etwas genauer anschaust, entdeckst du darauf Hunderte von \"Minilec\": Diese kleinen Insekten erzeugen auf natürliche Art und Weise Strom! Deine Kenntnisse dieses Elements sind inzwischen besser geworden..."
@@ -7062,7 +7062,7 @@
 			"boutik": {
 				"name": "Prenons de l'altitude",
 				"begin": "Tu vas maintenant acheter une potion d'ange à la boutique volante, elle sert à ressuciter ton dinoz s'il vient à succomber aux blessures infligés par les monstres !\nPour ce faire, il faut que tu cliques sur le bouton \"Boutique\" en haut à gauche de l'interface, tu pourras ensuite me donner l'objet que tu auras acheté !",
-				"angel": "Potion d'Ange",
+				"angel": "Engeltrank",
 				"end": "Félicitations ! Tu as su te servir correctement de la boutique, elle est accessible à n'importe quel endroit du jeu, n'hésite pas à l'utiliser en cas de besoin !"
 			}
 		}
@@ -7104,7 +7104,7 @@
 			"name": "Le Parchemin des Aptitudes"
 		},
 		"devourer": {
-			"name": "La Dévoreuse",
+			"name": "Die Verschlingerin",
 			"texts": {
 				"tower_won": "Vous avez remporté le contrôle de la Dévoreuse ! Gardez-le jusqu'à minuit pour obtenir ses précieuses graînes !",
 				"grains_credited": "Félicitations ! Votre contrôle des Dévoreuses vous rapporte <b>::count::</b> graîne(s) qui ont été rajoutées à vos Ingrédients.",
@@ -7155,6 +7155,7 @@
 			"name": "Taurus le Magnifique"
 		},
 		"kabuki": {
+			"name": "Der geheimnisvolle Punk",
 			"texts": {
 				"totemLost": "Wie erwartet verirrt sich dein Dinoz auf dem Weg zur Toteminsel. Yakuzi und seine beiden Kabukis kommen zur Hilfe!",
 				"totemFinalStart": "Endlich erreichst du die Toteminsel ... aber was geschieht hier?",
