@@ -514,6 +514,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 		}
 		// 3) Fallback 500
 		const errorId = randomUUID();
+		reply.code(500);
 		req.log.error({ err, errorId }, 'Unhandled server error');
 		appDiscordClient.sendError(err, {
 			scope: 'server.errorHandler',
@@ -521,7 +522,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 			req,
 			reply
 		});
-		return reply.code(500).send({
+		return reply.send({
 			code: 'server.internalError',
 			message: 'Internal Server Error',
 			errorId
