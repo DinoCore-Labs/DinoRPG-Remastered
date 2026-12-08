@@ -133,19 +133,174 @@ describe('Anna Tomie — cosmetic surgery', () => {
 		expect((await prisma.dinoz.findUniqueOrThrow({ where: { id: dinoz.id } })).display).toBe(surgery.newDisplay);
 	});
 
-	it('enforces thirty days on the same Dinoz; does not affect other Dinoz', async () => {
+	it('enforces a thirty-day surgery cooldown across all player Dinoz', async () => {
 		const user = await createTestUser({ withTutorial: false });
 		await setup(user.id);
 		const first = await eligibleDinoz(user.id);
 		const second = await eligibleDinoz(user.id);
-		await prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id));
-		const surgery = await prisma.dinozSurgery.findUniqueOrThrow({ where: { dinozId: first.id } });
+		const now = new Date();
+		await prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id, now));
+		const scenario = await prisma.userScenario.findUniqueOrThrow({
+			where: {
+				scenarioKey_userId: {
+					scenarioKey: 'clinic_surgery',
+					userId: user.id
+				}
+			}
+		});
+		expect(scenario.progression).toBe(1);
+		expect(scenario.updatedAt).toEqual(now);
+		const surgery = await prisma.dinozSurgery.findUniqueOrThrow({
+			where: { dinozId: first.id }
+		});
 		await prisma.$transaction(tx => finishClinicSurgeryIfReady(tx, user.id, first.id, surgery.readyAt));
-		await expect(prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id))).rejects.toThrow();
-		await prisma.$transaction(tx => beginClinicSurgery(tx, user.id, second.id));
-		const afterMonth = new Date(surgery.startedAt.getTime() + CLINIC_SURGERY_COOLDOWN_MS + 1);
-		await prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id, afterMonth));
-		expect((await prisma.dinozSurgery.findUniqueOrThrow({ where: { dinozId: first.id } })).finishedAt).toBeNull();
+		// The first Dinoz cannot undergo another surgery.
+		await expect(
+			prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id, surgery.readyAt))
+		).rejects.toMatchObject({
+			code: 'clinic.surgeryCooldown',
+			statusCode: 409
+		});
+		// The second Dinoz is also blocked.
+		await expect(
+			prisma.$transaction(tx => beginClinicSurgery(tx, user.id, second.id, surgery.readyAt))
+		).rejects.toMatchObject({
+			code: 'clinic.surgeryCooldown',
+			statusCode: 409
+		});
+		// Exactly thirty days after the previous operation.
+		const availableAt = new Date(now.getTime() + CLINIC_SURGERY_COOLDOWN_MS);
+		await prisma.$transaction(tx => beginClinicSurgery(tx, user.id, second.id, availableAt));
+		const newSurgery = await prisma.dinozSurgery.findUniqueOrThrow({
+			where: { dinozId: second.id }
+		});
+		expect(newSurgery.finishedAt).toBeNull();
+		const updatedScenario = await prisma.userScenario.findUniqueOrThrow({
+			where: {
+				scenarioKey_userId: {
+					scenarioKey: 'clinic_surgery',
+					userId: user.id
+				}
+			}
+		});
+		expect(updatedScenario.progression).toBe(1);
+		expect(updatedScenario.updatedAt).toEqual(availableAt);
+	});
+
+	it('hides surgery for all player Dinoz until the cooldown expires', async () => {
+		const user = await createTestUser({ withTutorial: false });
+		await setup(user.id);
+		const first = await eligibleDinoz(user.id);
+		const second = await eligibleDinoz(user.id);
+		const dialogId = 'clinic_anna_services';
+		const initialDialog = await startDialog({
+			userId: user.id,
+			dinozId: first.id,
+			dialogId
+		});
+		expect(initialDialog.links.some(link => link.id === 'ope')).toBe(true);
+		await operateViaAnna(user.id, first.id);
+		const surgery = await prisma.dinozSurgery.findUniqueOrThrow({
+			where: { dinozId: first.id }
+		});
+		await prisma.$transaction(tx => finishClinicSurgeryIfReady(tx, user.id, first.id, surgery.readyAt));
+		// Both Dinoz must have the surgery option hidden.
+		for (const dinoz of [first, second]) {
+			const dialog = await startDialog({
+				userId: user.id,
+				dinozId: dinoz.id,
+				dialogId,
+				now: surgery.readyAt
+			});
+			expect(dialog.links.some(link => link.id === 'ope')).toBe(false);
+			// Other clinic services remain accessible.
+			expect(dialog.links.some(link => link.id === 'liste')).toBe(true);
+			expect(dialog.links.some(link => link.id === 'offre')).toBe(true);
+		}
+		// A stale confirmation cannot bypass the account cooldown.
+		await expect(
+			selectDialogLink({
+				userId: user.id,
+				dinozId: second.id,
+				dialogId,
+				phaseId: 'ope',
+				linkId: 'oui',
+				now: surgery.readyAt
+			})
+		).rejects.toMatchObject({
+			code: 'clinic.surgeryCooldown',
+			statusCode: 409
+		});
+		const availableAt = new Date(surgery.startedAt.getTime() + CLINIC_SURGERY_COOLDOWN_MS);
+		const beforeExpiry = await startDialog({
+			userId: user.id,
+			dinozId: second.id,
+			dialogId,
+			now: new Date(availableAt.getTime() - 1)
+		});
+		expect(beforeExpiry.links.some(link => link.id === 'ope')).toBe(false);
+		const availableDialog = await startDialog({
+			userId: user.id,
+			dinozId: second.id,
+			dialogId,
+			now: availableAt
+		});
+		expect(availableDialog.links.some(link => link.id === 'ope')).toBe(true);
+		const scenario = await prisma.userScenario.findUniqueOrThrow({
+			where: {
+				scenarioKey_userId: {
+					scenarioKey: 'clinic_surgery',
+					userId: user.id
+				}
+			}
+		});
+		expect(scenario.progression).toBe(0);
+	});
+
+	it('prevents simultaneous surgeries on different Dinoz of the same account', async () => {
+		const user = await createTestUser({ withTutorial: false });
+		await setup(user.id);
+		const first = await eligibleDinoz(user.id);
+		const second = await eligibleDinoz(user.id);
+		const now = new Date();
+		const outcomes = await Promise.allSettled([
+			prisma.$transaction(tx => beginClinicSurgery(tx, user.id, first.id, now), { maxWait: 5_000, timeout: 30_000 }),
+			prisma.$transaction(tx => beginClinicSurgery(tx, user.id, second.id, now), { maxWait: 5_000, timeout: 30_000 })
+		]);
+		expect(outcomes.filter(result => result.status === 'fulfilled')).toHaveLength(1);
+		expect(outcomes.filter(result => result.status === 'rejected')).toHaveLength(1);
+		const surgeries = await prisma.dinozSurgery.count({
+			where: { userId: user.id }
+		});
+		expect(surgeries).toBe(1);
+	});
+
+	it('does not share the surgery cooldown between different accounts', async () => {
+		const firstUser = await createTestUser({ withTutorial: false });
+		const secondUser = await createTestUser({ withTutorial: false });
+		await setup(firstUser.id);
+		await setup(secondUser.id);
+		const first = await eligibleDinoz(firstUser.id);
+		const second = await eligibleDinoz(secondUser.id);
+		const now = new Date();
+		await prisma.$transaction(tx => beginClinicSurgery(tx, firstUser.id, first.id, now));
+		const dialog = await startDialog({
+			userId: secondUser.id,
+			dinozId: second.id,
+			dialogId: 'clinic_anna_services',
+			now
+		});
+		expect(dialog.links.some(link => link.id === 'ope')).toBe(true);
+		await prisma.$transaction(tx => beginClinicSurgery(tx, secondUser.id, second.id, now));
+		expect(
+			await prisma.dinozSurgery.count({
+				where: {
+					userId: {
+						in: [firstUser.id, secondUser.id]
+					}
+				}
+			})
+		).toBe(2);
 	});
 
 	it('refuses unbuilt clinic, foreign ownership and unavailable Dinoz', async () => {

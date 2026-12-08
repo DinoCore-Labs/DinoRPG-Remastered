@@ -1,9 +1,15 @@
+import { canStartClinicSurgeryAgain } from '@dinorpg/core/models/clinic/clinicSurgery.js';
 import { RuntimeDialog } from '@dinorpg/core/models/dialogs/dialogRuntime.js';
 import { rewardKeyById } from '@dinorpg/core/models/rewards/rewardsKeyMap.js';
+import {
+	CLINIC_SURGERY_SCENARIO_KEY,
+	CLINIC_SURGERY_SCENARIO_STEPS
+} from '@dinorpg/core/models/scenarios/data/clinicSurgeryScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { Prisma, Role } from '../../../../prisma/index.js';
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
+import { resetExpiredClinicSurgeryScenario } from '../../Clinic/Service/clinicSurgery.service.js';
 import gameConfig from '../../config/game.config.js';
 import { getUrmaEdition, getUrmaTrackingKey } from '../../Events/Service/easterUrma.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
@@ -248,17 +254,19 @@ export async function buildDialogContext(
 			rewardId: true
 		}
 	});
-	const userScenarios = await tx.userScenario.findMany({
-		where: {
-			userId: params.userId
-		},
-		select: {
-			scenarioKey: true,
-			progression: true,
-			tracking: true,
-			updatedAt: true
-		}
-	});
+	const loadUserScenarios = () =>
+		tx.userScenario.findMany({
+			where: {
+				userId: params.userId
+			},
+			select: {
+				scenarioKey: true,
+				progression: true,
+				tracking: true,
+				updatedAt: true
+			}
+		});
+	let userScenarios = await loadUserScenarios();
 	const userStats = await tx.userTracking.findMany({
 		where: {
 			userId: params.userId
@@ -334,6 +342,15 @@ export async function buildDialogContext(
 	}
 	const completedClanActionKeys = await getCompletedClanActionKeys(tx, params.userId);
 	const now = params.now ?? new Date();
+	const surgeryScenario = userScenarios.find(scenario => scenario.scenarioKey === CLINIC_SURGERY_SCENARIO_KEY);
+	if (
+		surgeryScenario?.progression === CLINIC_SURGERY_SCENARIO_STEPS.COOLDOWN &&
+		canStartClinicSurgeryAgain(surgeryScenario.updatedAt, now)
+	) {
+		await resetExpiredClinicSurgeryScenario(tx, params.userId, now);
+		// Reload the scenarios after the reset.
+		userScenarios = await loadUserScenarios();
+	}
 	const urmaEdition = getUrmaEdition(now);
 	const urmaTracking = await tx.userEventTracking.findUnique({
 		where: {

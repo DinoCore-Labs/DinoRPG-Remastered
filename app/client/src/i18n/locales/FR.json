@@ -7082,6 +7082,9 @@
 	},
 	"scenarios": {
 		"clinik": { "name": "Clinique de Dinoland" },
+		"clinic_surgery": {
+			"name": "Chirurgie esthétique"
+		},
 		"star": {
 			"name": "La Plume Sidérale",
 			"texts": {

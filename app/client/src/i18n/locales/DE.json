@@ -7084,6 +7084,9 @@
 		"clinik": {
 			"name": "Klinik von Dinoland"
 		},
+		"clinic_surgery": {
+			"name": "Schönheitsoperation"
+		},
 		"star": {
 			"name": "La Plume Sidérale",
 			"texts": {

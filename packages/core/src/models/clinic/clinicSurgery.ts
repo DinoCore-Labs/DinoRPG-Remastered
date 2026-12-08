@@ -2,8 +2,8 @@ import { parseDinozDisplay } from '../dinoz/dinozDisplayGenerator.js';
 import type { DinozRace } from '../dinoz/dinozRace.js';
 
 /**
- * Original Anna Tomie dialog: one cosmetic operation per month, one hour of immobilisation.
- * We model the monthly limit as a rolling 30-day period per Dinoz.
+ * One cosmetic operation every 30 days per player account.
+ * The selected Dinoz is immobilised for one hour.
  */
 export const CLINIC_SURGERY_DURATION_MS = 60 * 60 * 1000;
 export const CLINIC_SURGERY_COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000;

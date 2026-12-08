@@ -2,6 +2,7 @@ import { getClanActionDefinition } from '@dinorpg/core/models/clan/clanActions.j
 import {
 	canStartClinicSurgeryAgain,
 	chooseClinicSurgeryVisualTraits,
+	CLINIC_SURGERY_COOLDOWN_MS,
 	clinicSurgeryIsReady,
 	clinicSurgeryReadyAt
 } from '@dinorpg/core/models/clinic/clinicSurgery.js';
@@ -9,6 +10,10 @@ import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 import { CLINIC_SCENARIO_KEY, CLINIC_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/clinicScenario.js';
+import {
+	CLINIC_SURGERY_SCENARIO_KEY,
+	CLINIC_SURGERY_SCENARIO_STEPS
+} from '@dinorpg/core/models/scenarios/data/clinicSurgeryScenario.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState, Prisma } from '../../../../prisma/index.js';
@@ -28,6 +33,34 @@ async function lockPlayer(tx: Prisma.TransactionClient, userId: string): Promise
 	await tx.$executeRaw`
 		SELECT pg_advisory_xact_lock(hashtextextended(${`gameplay:${userId}`}, 0::bigint))
 	`;
+}
+
+/**
+ * Resets the player's surgery scenario once the
+ * 30-day cooldown has expired.
+ */
+export async function resetExpiredClinicSurgeryScenario(
+	tx: Prisma.TransactionClient,
+	userId: string,
+	now = new Date()
+): Promise<boolean> {
+	await lockPlayer(tx, userId);
+	const cooldownLimit = new Date(now.getTime() - CLINIC_SURGERY_COOLDOWN_MS);
+	const result = await tx.userScenario.updateMany({
+		where: {
+			userId,
+			scenarioKey: CLINIC_SURGERY_SCENARIO_KEY,
+			progression: CLINIC_SURGERY_SCENARIO_STEPS.COOLDOWN,
+			updatedAt: {
+				lte: cooldownLimit
+			}
+		},
+		data: {
+			progression: CLINIC_SURGERY_SCENARIO_STEPS.AVAILABLE,
+			updatedAt: now
+		}
+	});
+	return result.count > 0;
 }
 
 /** Called only by the confirmed « oui » phase of Anna Tomie's dialog. */
@@ -86,12 +119,35 @@ export async function beginClinicSurgery(
 	if (concentration || dungeon || defender) {
 		throw new ExpectedError('clinic.surgeryDinozUnavailable', { statusCode: 409 });
 	}
-	const previous = await tx.dinozSurgery.findUnique({ where: { dinozId } });
+	// Prevent an already pending operation on this Dinoz.
+	const previous = await tx.dinozSurgery.findUnique({
+		where: { dinozId }
+	});
 	if (previous?.finishedAt === null) {
-		throw new ExpectedError('clinic.surgeryInProgress', { statusCode: 409 });
+		throw new ExpectedError('clinic.surgeryInProgress', {
+			statusCode: 409
+		});
 	}
-	if (!canStartClinicSurgeryAgain(previous?.startedAt, now)) {
-		throw new ExpectedError('clinic.surgeryCooldown', { statusCode: 409 });
+	// Surgery cooldown is shared by the entire player account.
+	const surgeryScenario = await tx.userScenario.findUnique({
+		where: {
+			scenarioKey_userId: {
+				scenarioKey: CLINIC_SURGERY_SCENARIO_KEY,
+				userId
+			}
+		},
+		select: {
+			progression: true,
+			updatedAt: true
+		}
+	});
+	if (
+		surgeryScenario?.progression === CLINIC_SURGERY_SCENARIO_STEPS.COOLDOWN &&
+		!canStartClinicSurgeryAgain(surgeryScenario.updatedAt, now)
+	) {
+		throw new ExpectedError('clinic.surgeryCooldown', {
+			statusCode: 409
+		});
 	}
 	const race = raceList[dinoz.raceId as RaceEnum];
 	if (!race) throw new ExpectedError('clinic.surgeryDinozUnavailable', { statusCode: 409 });
@@ -129,7 +185,29 @@ export async function beginClinicSurgery(
 		create: { dinozId, userId, startedAt: now, readyAt, finishedAt: null, oldDisplay: dinoz.display, newDisplay },
 		update: { userId, startedAt: now, readyAt, finishedAt: null, oldDisplay: dinoz.display, newDisplay }
 	});
-	return { dinozId, readyAt: readyAt.toISOString() };
+	await tx.userScenario.upsert({
+		where: {
+			scenarioKey_userId: {
+				scenarioKey: CLINIC_SURGERY_SCENARIO_KEY,
+				userId
+			}
+		},
+		create: {
+			userId,
+			scenarioKey: CLINIC_SURGERY_SCENARIO_KEY,
+			progression: CLINIC_SURGERY_SCENARIO_STEPS.COOLDOWN,
+			startedAt: now,
+			updatedAt: now
+		},
+		update: {
+			progression: CLINIC_SURGERY_SCENARIO_STEPS.COOLDOWN,
+			updatedAt: now
+		}
+	});
+	return {
+		dinozId,
+		readyAt: readyAt.toISOString()
+	};
 }
 
 /** Lazy completion on fiche/menu, after the full hour has elapsed. */

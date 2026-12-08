@@ -96,12 +96,14 @@ export const clinicAnnaServicesDialog = defineDialog({
 		ope: {
 			id: 'ope',
 			text: 'npc.clinic.choice.services.ope',
-			target: 'ope'
+			target: 'ope',
+			cond: parseCondition('scenario(clinic_surgery,0)')
 		},
 		oui: {
 			id: 'oui',
 			text: 'npc.clinic.choice.services.oui',
 			target: 'oui',
+			cond: parseCondition('scenario(clinic_surgery,0)'),
 			confirm: true
 		},
 		non: {
