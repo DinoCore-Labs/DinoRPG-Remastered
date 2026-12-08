@@ -1951,7 +1951,7 @@
 			"ReceptacleTesla": "Hebt kugelförmige Blitzfähigkeiten vom Typ A und E eines Dinoz auf.",
 			"VitaliteMarine": "Erhöht die maximalen Lebenspunkte um 80.",
 			"StimulationCardiaque": "Erhöht die Regenerationsfähigkeit des Dinoz um 20%.",
-			"MorsureDuSoleil": "Éblouit le Dinoz adverse pour une durée moyenne. Ses **assauts** auront une chance sur 3 de toucher leur cible.",
+			"MorsureDuSoleil": "Blendet einen gegnerischen Dinoz für eine mittlere Dauer. Seine **Angriffe** treffen ihr Ziel nur in einem von 3 Fällen.",
 			"BatterieSupplementaire": "Erhöht die maximalen Lebenspunkte um 50 und senkt die Initiative um 15.",
 			"Einstein": "Ermöglicht dem Dinoz, auf einem zusätzlichen Feld Energie zu sammeln.",
 			"ReceptacleAerien": "Hebt kugelförmige Luftfähigkeiten vom Typ A und E eines Dinoz auf.",
@@ -2147,13 +2147,13 @@
 		}
 	},
 	"items": {
-		"disclaimer": "Ici, sont regroupés tous les objets que vous avez pu obtenir au cours de vos aventures.",
+		"disclaimer": "Hier findest du alle Gegenstände, die du im Laufe deiner Abenteuer erhalten hast.",
 		"name": {
 			"gold": "Goldstücke",
 			"potion_irma": "Madame Irmas Trank",
 			"potion_angel": "Engeltrank",
 			"cloud_burger": "Wolkenburger",
-			"hot_bread": "Pain Chaud",
+			"hot_bread": "Warmes Brot",
 			"meat_pie": "Fleischtorte",
 			"fight_ration": "Kampfration",
 			"surviving_ration": "Überlebensration",
@@ -2182,8 +2182,8 @@
 			"uvavu": "Uranos",
 			"strong_tea": "Starker Tee",
 			"temporal_stabiliser": "Temporärer Stabilisator",
-			"elixir": "Élixir",
-			"elixir_of_life": "Élixir de Vie",
+			"elixir": "Elixier",
+			"elixir_of_life": "Lebenselixier",
 			"banishement": "Verbannung",
 			"battering_ram": "Rammbock",
 			"ember": "Glut",
@@ -2200,62 +2200,62 @@
 			"dinoz_cube": "Dinoz-Würfel",
 			"temporal_reduction": "Zeitlicher Dämpfer",
 			"tear_of_life": "Träne des Lebens",
-			"cuzcussian_mask": "Masque de Cuzcous",
+			"cuzcussian_mask": "Maske von Cuzcous",
 			"anti_grave_suit": "Antigravitationsanzug",
 			"enchanted_steroid": "Verzaubertes Steroid",
 			"curse_locker": "Verfluchtes Schloss",
 			"fear_factor": "Gruselfaktor",
-			"life_stealer": "Voleur de Vie",
+			"life_stealer": "Lebensräuber",
 			"fire_sphere": "Feuersphäre",
 			"wood_sphere": "Holzsphäre",
 			"water_sphere": "Wassersphäre",
 			"lightning_sphere": "Blitzsphäre",
 			"air_sphere": "Luftsphäre",
-			"void_sphere": "Sphère de Vide",
+			"void_sphere": "Sphäre der Leere",
 			"demon_ticket": "Dämonenticket",
-			"moueffe_egg": "Oeuf de Moueffe",
-			"moueffe_egg_rare": "Oeuf de Moueffe Rare",
-			"pigmou_egg": "Oeuf de Pigmou",
+			"moueffe_egg": "Moueffe-Ei",
+			"moueffe_egg_rare": "Seltenes Moueffe-Ei",
+			"pigmou_egg": "Pigmou-Ei",
 			"pigmou_egg_rare": "Seltenes Pigmou-Ei",
-			"winks_egg": "Oeuf de Winks",
+			"winks_egg": "Winks-Ei",
 			"winks_egg_rare": "Seltenens Winks-Ei",
-			"planaille_egg": "Oeuf de Planaille",
-			"planaille_egg_rare": "Oeuf de Planaille Rare",
-			"castivore_egg": "Oeuf de Castivore",
+			"planaille_egg": "Planaille-Ei",
+			"planaille_egg_rare": "Seltenes Planaille-Ei",
+			"castivore_egg": "Castivore-Ei",
 			"castivore_egg_rare": "Seltenes Castivor-Ei",
-			"rocky_egg": "Oeuf de Rocky",
+			"rocky_egg": "Rocky-Ei",
 			"rocky_egg_rare": "Seltenes Rocky-Ei",
-			"pteroz_egg": "Oeuf de Pteroz",
-			"nuagoz_egg": "Oeuf de Nuagoz",
+			"pteroz_egg": "Pteroz-Ei",
+			"nuagoz_egg": "Nuagoz-Ei",
 			"nuagoz_egg_rare": "Seltenes Wolkoz-Ei",
-			"sirain_egg": "Oeuf de Sirain",
+			"sirain_egg": "Sirain-Ei",
 			"sirain_egg_rare": "Seltenes Sirän-Ei",
-			"hippoclamp_egg": "Oeuf d'Hippoclamp",
-			"gorilloz_egg": "Oeuf de Gorilloz",
-			"gorilloz_egg_rare": "Oeuf de Gorilloz Rare",
-			"wanwan_egg": "Oeuf de Wanwan",
-			"wanwan_egg_rare": "Oeuf de Wanwan rare",
-			"wanwan_baby_rare": "Bébé Wanwan Rare",
+			"hippoclamp_egg": "Hippoklampus-Ei",
+			"gorilloz_egg": "Gorilloz-Ei",
+			"gorilloz_egg_rare": "Seltenes Gorilloz-Ei",
+			"wanwan_egg": "Wanwan-Ei",
+			"wanwan_egg_rare": "Seltenes Wanwan-Ei",
+			"wanwan_baby_rare": "Seltenes Wanwan-Baby",
 			"santaz_egg": "Santaz-Ei",
 			"santaz_egg_rare": "Seltenes Santaz-Ei",
 			"feross_egg": "Feross-Ei",
 			"feross_egg_rare": "Seltenes Feross-Ei",
-			"feross_egg_christmas": "Oeuf de Feross de Noël",
+			"feross_egg_christmas": "Weihnachts-Feross-Ei",
 			"kabuki_egg": "Kabuki-Ei",
 			"kabuki_egg_rare": "Seltenes Kabuki-Ei",
-			"mahamuti_egg": "Oeuf de Mahamuti",
-			"mahamuti_egg_rare": "Oeuf de Mahamuti Rare",
+			"mahamuti_egg": "Mahamuti-Ei",
+			"mahamuti_egg_rare": "Seltenes Mahamuti-Ei",
 			"souffet_egg": "Ei der Ätherwespe",
 			"toufufu_baby": "Tofufu Baby",
-			"toufufu_baby_rare": "Bébé Toufufu Rare",
-			"quetzu_egg": "Oeuf de Quetzu",
+			"toufufu_baby_rare": "Seltenes Toufufu-Baby",
+			"quetzu_egg": "Quetzu-Ei",
 			"quetzu_egg_rare": "Seltenes Quetzu Ei",
 			"smog_egg": "Smog Egg",
-			"smog_egg_anniversary": "Oeuf de Smog Anniversaire",
+			"smog_egg_anniversary": "Jubiläums-Smog-Ei",
 			"smog_egg_christmas_blue": "Weinachten Smog Ei",
 			"smog_egg_christmas_green": "Weinachten Smog Ei",
-			"triceragnon_baby": "Bébé Tricéragnon",
-			"christmas_egg": "Oeuf de Noël",
+			"triceragnon_baby": "Tricéragnon-Baby",
+			"christmas_egg": "Weihnachtsei",
 			"amnesic_rice": "Amnesischer Reis",
 			"tik_bracelet": "Tik-Armband",
 			"magic_star": "Magischer Stern",
@@ -2264,26 +2264,26 @@
 			"candle_card": "Geburtstagskerze",
 			"christmas_ticket": "Weihnachtsticket",
 			"tictac_ticket": "Ticket Taque",
-			"anniversary_ticket": "Ticket d'Anniversaire",
+			"anniversary_ticket": "Jubiläumsticket",
 			"easter_egg": "Ei von Madame Urma",
 			"fire_cracker": "Magischer Knaller",
 			"special_potion_irma": "Madame Irmas Spezial-Trank",
-			"gold100": "Pièces d'or (x100)",
-			"gold500": "Pièces d'or (x500)",
-			"gold1000": "Pièces d'or (x1000)",
-			"gold2000": "Pièces d'or (x2000)",
-			"gold2500": "Pièces d'or (x2500)",
-			"gold3000": "Pièces d'or (x3000)",
-			"gold5000": "Pièces d'or (x5000)",
-			"gold10000": "Pièces d'or (x10000)",
-			"gold20000": "Pièces d'or (x20000)",
-			"gold50000": "Pièces d'or (x50000)",
-			"daily_ticket": "Ticket Quotidien",
-			"empty": "Vide",
-			"box_common": "Boîte commune",
-			"box_rare": "Boîte rare",
-			"box_epic": "Boîte épique",
-			"box_legendary": "Boîte légendaire",
+			"gold100": "Goldmünzen (x100)",
+			"gold500": "Goldmünzen (x500)",
+			"gold1000": "Goldmünzen (x1000)",
+			"gold2000": "Goldmünzen (x2000)",
+			"gold2500": "Goldmünzen (x2500)",
+			"gold3000": "Goldmünzen (x3000)",
+			"gold5000": "Goldmünzen (x5000)",
+			"gold10000": "Goldmünzen (x10000)",
+			"gold20000": "Goldmünzen (x20000)",
+			"gold50000": "Goldmünzen (x50000)",
+			"daily_ticket": "Tagesticket",
+			"empty": "Leer",
+			"box_common": "Gewöhnliche Truhe",
+			"box_rare": "Seltene Truhe",
+			"box_epic": "Epische Truhe",
+			"box_legendary": "Legendäre Truhe",
 			"undefined": "Unbekannt"
 		},
 		"description": {
@@ -2415,12 +2415,12 @@
 			"empty": "Dieses Feld enthält keinen Gegenstand.",
 			"undefined": "Dieser Gegenstand ist unbekannt. Das ist sehr selten und die Entwickler würden sicher gerne von seiner Existenz erfahren."
 		},
-		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
+		"empty": "Dieser Platz ist leer. Wähle einen Gegenstand aus dem Inventar aus, um ihn auszurüsten.&&//Dein Dinoz kann ausgerüstete Gegenstände im Kampf verwenden.//",
 		"scaleDischargedNotice": "//Dieser Gegenstand ist derzeit entladen. Er lädt sich automatisch um Mitternacht wieder auf.//",
-		"magicItemHomesickTooltip": "//Cet Objet Magique souffre du mal du pays. Il doit encore s'habituer à son porteur avant de pouvoir être retiré.//&&**Temps restant : {time}**"
+		"magicItemHomesickTooltip": "//Dieser magische Gegenstand hat Heimweh. Er muss sich noch an seinen Träger gewöhnen, bevor er abgelegt werden kann.//&&**Verbleibende Zeit: {time}**"
 	},
 	"ingredients": {
-		"disclaimer": "Cette page rassemble les ingrédients que vous avez récupérés lors de vos différentes actions de Collecte.",
+		"disclaimer": "Auf dieser Seite findest du alle Zutaten, die du bei deinen Sammelaktionen erhalten hast.",
 		"categories": {
 			"energies": "Energien",
 			"plants": "Pflücken",
@@ -2443,7 +2443,7 @@
 			"globulos": "Globolus",
 			"super_poisson": "Superfisch",
 			"touffe_de_fourrure": "Pelzbüschel",
-			"roche_radio_active": "Roche radio-active",
+			"roche_radio_active": "Radioaktiver Fels",
 			"griffes_acerees": "Geschärfte Klauen",
 			"corne_en_chocolat": "Schokoladenhorn",
 			"oeil_visqueux": "Schleimiges Auge",
@@ -2466,7 +2466,7 @@
 			"racine_de_figonicia": "Wurzeln der Figonicia",
 			"sadiquae_mordicus": "Sadiquae Mordicus",
 			"flaureole": "Kranzblume",
-			"spore_etheral": "Spore éthéral",
+			"spore_etheral": "Ätherische Spore",
 			"pousse_sombre": "Dark Shoot",
 			"graine_de_devoreuse": "Samen der Verschlingerin",
 			"dent_de_dorogon": "Drachenzahn",
@@ -2476,10 +2476,10 @@
 			"merou_lujidane": "Es handelt sich um eine Art, die in den Gewässern des Dinolandes weit verbreitet ist. Der Fisch wird für seinen karamelisierten Geschmack geschätzt.",
 			"poisson_vengeur": "Er bestiehlt die Reichen, um es den Armen zu geben.",
 			"an_guili_guilille": "Während die Mehrzahl der Aale Stromstöße von sich gibt, friert diese Art hier ein. Er wird oft dazu verwendet Getränke zu kühlen, aber man kann auch Lebensmittel kalt lagern, wenn man sie mit mehreren Aal-aalen bedeckt.",
-			"globulos": "Le Globulos est particulièrement visqueux et mou mais il rebondit étonnamment bien si on le projette contre un mur. Cette propriété amusante en fait un jouet très apprécié !",
+			"globulos": "Der Globulos ist besonders zähflüssig und weich, springt aber erstaunlich gut zurück, wenn man ihn gegen eine Wand wirft. Diese lustige Eigenschaft macht ihn zu einem sehr beliebten Spielzeug!",
 			"super_poisson": "Er ist der Verteidiger der Zackenbarsche und Globoli! Niemand kennt die wahre Identität des Superfisches. Im Grunde genommen hat sich auch nie jemand dafür interessiert... Superfisch ist ein recht unbekannter Held.",
 			"touffe_de_fourrure": "Ein ganze Handvoll Pelze in ziemlich guter Qualität! Nichts womit man sich einen Mantel machen lassen kann, aber immerhin etwas...",
-			"roche_radio_active": "Cette roche, extraite d'un Groulem ayant mué, a subi l'influence de l'éther et possède désormais une fluorescence étrange, il est déconseillé de la porter plus d'une journée sur soi au risque de perdre ses cheveux.",
+			"roche_radio_active": "Dieser Stein stammt von einem Groulem, der sich gehäutet hat. Unter dem Einfluss des Äthers hat er eine seltsame Fluoreszenz entwickelt. Man sollte ihn nicht länger als einen Tag bei sich tragen, sonst droht Haarausfall.",
 			"griffes_acerees": "Diese an einem Faden aufgefädelten Klauen sind weit weniger furchterregend als wenn sie an einer behaarten Pfote wären! Sei dennoch vorsichtig und stich dich nicht.",
 			"corne_en_chocolat": "Auch wenn es ein sehr seltenes Phänomen ist, so kann es passieren, dass manche Tiere mit einem Schokoladenhorn geboren werden (dunkel oder mit Nüssen, das kommt darauf an). Im allgemeinen ist die Lebensdauer dieser Tiere nicht sehr lang. Dafür sind sie allzu sehr Objekte der Begierde.",
 			"oeil_visqueux": "Dieses Auge macht ein wirklich ekelerregendes Geräusch in deinem Beutel...",
@@ -2502,8 +2502,8 @@
 			"racine_de_figonicia": "Die Figonicia ist eine mürrische Pflanze, die einen absolut ungenießbar Charakter hat. Um zu verhindern dass sie sich ausbreitet, werden ihre Wurzeln häufig ausgerissen und dies ist der Grund, warum ihre Wurzeln sehr selten sind.",
 			"sadiquae_mordicus": "Der Sadiquae Mordicus ist, wenn er ausgewachsen ist, eine sehr gefährliche Pflanze! Er wird normalerweise mehrere Meter groß und ist in der Lage einen Menschen in ein paar Stunden zu verdauen. Im Wachstumsstadium kann er jedoch allerhöchstens einen Finger verschlucken.",
 			"flaureole": "Die Kranzblume kann nur auf Nimbao gefunden werden. Sie ist sehr schwer zu pflücken. Bei der kleinsten falschen Bewegung fliegt sie in den Himmel...",
-			"spore_etheral": "Le spore éthéral pousse sur les îlots Caushemeshens grâce à l'ether qui traverse leur roche. Immangeable, il dégage cependant une agréable odeur s'il est correctement préparé.",
-			"pousse_sombre": "La pousse sombre se nourrit des ténèbres du monde sombre pour se développer, une fois en contact avec les rayons du soleil, elle s'évapore très vite, mieux vaut en prendre soin et ne pas l'exposer à la lumière du jour. Une fois séchée, elle peut être conservée de nombreuses années.",
+			"spore_etheral": "Die ätherische Spore wächst auf den Inselchen von Caushemesh dank des Äthers, der ihr Gestein durchdringt. Sie ist ungenießbar, verströmt jedoch einen angenehmen Duft, wenn sie richtig zubereitet wird.",
+			"pousse_sombre": "Der dunkle Spross ernährt sich von der Finsternis der Schattenwelt, um zu wachsen. Sobald er mit Sonnenstrahlen in Kontakt kommt, verdampft er sehr schnell. Man sollte ihn daher gut pflegen und nicht dem Tageslicht aussetzen. Getrocknet lässt er sich viele Jahre aufbewahren.",
 			"graine_de_devoreuse": "Die Samenkörner der Verschlingerin sind sehr seltene Zutaten, die man nur in den Magnetischen Steppen erhalten kann. Außer ihrer großen Seltenheit werden sie von den feinsten Feinschmeckern hochgeschätzt. Dies verleiht ihnen einen unschätzbaren Wert.",
 			"dent_de_dorogon": "Nur sehr wenige Dinozzüchter kommen in den Genuss dieser äußerst seltenen Jagdtrophäe! Dieser Drachzahn dürfte dir einen sagenhaften Verkaufspreis einbringen.",
 			"bras_mecanique": "Dieses Artefakt sieht wie eine abgerissene Hand aus...gehörte sind etwa zu einem Roboter? Sieht nach vergessener Spitzentechnologie aus, vielleicht sogar außerdinozisisch. Vielleicht ist es keine schlechte Idee, diesen Arm zu behalten."
@@ -3584,8 +3584,8 @@
 		"qa": "Fragen / Antworten:"
 	},
 	"guide": {
-		"title": "Guide du Jeu :",
-		"stop": "Arrêter le guide"
+		"title": "Spielführer:",
+		"stop": "Spielführer beenden"
 	},
 	"gameRules": {
 		"title": "Spielregeln von DinoRPG Remastered",
@@ -3636,10 +3636,10 @@
 		}
 	},
 	"skillTrees": {
-		"title": "Arbres de compétences",
-		"description": "Retrouve ici toutes les compétences découvertes par tes Dinoz.",
-		"empty": "Aucune compétence découverte pour le moment.",
-		"level": "Niveau {level}"
+		"title": "Fähigkeitenbäume",
+		"description": "Hier findest du alle Fähigkeiten, die deine Dinoz entdeckt haben.",
+		"empty": "Bislang wurde keine Fähigkeit entdeckt.",
+		"level": "Stufe {level}"
 	},
 	"bank": {
 		"title": "Bank von Dinoland",
@@ -3810,8 +3810,8 @@
 			}
 		},
 		"description": "Du kannst mit dieser Person reden.",
-		"leave": "Arrêter la discussion",
-		"openLink": "Ouvrir le lien",
+		"leave": "Gespräch beenden",
+		"openLink": "Link öffnen",
 		"eugene": {
 			"name": "Professor Eugen",
 			"dialog": {
@@ -5088,8 +5088,8 @@
 			}
 		},
 		"dialog": {
-			"exit": "À bientôt.",
-			"leave": "Quitter"
+			"exit": "Bis bald.",
+			"leave": "Verlassen"
 		},
 		"yakuzi": {
 			"names": {
@@ -5402,34 +5402,34 @@
 				}
 			}
 		},
-		"header": "Liste des missions",
+		"header": "Missionsliste",
 		"th": {
-			"status": "Statut"
+			"status": "Status"
 		},
 		"status": {
-			"available": "Disponible",
-			"unavailable": "Indisponible",
-			"ongoing": "En cours",
-			"finished": "Terminée"
+			"available": "Verfügbar",
+			"unavailable": "Nicht verfügbar",
+			"ongoing": "Läuft",
+			"finished": "Abgeschlossen"
 		},
 		"unavailable": {
-			"title": "Mission Bloquée",
-			"description": "Cette Mission ne vous est pas accessible pour l'instant, il vous faudra revenir plus tard."
+			"title": "Gesperrte Mission",
+			"description": "Diese Mission ist momentan nicht verfügbar. Du musst später wiederkommen."
 		},
-		"accept": "Accepter la mission",
-		"giveUp": "Abandonner",
-		"already": "Une mission est déjà en cours, il vous faudra la terminer avant d'en accepter une autre.",
-		"lastDialog": "Dernière étape validée",
+		"accept": "Mission annehmen",
+		"giveUp": "Mission aufgeben",
+		"already": "Eine Mission läuft bereits. Du musst sie abschließen, bevor du eine weitere annehmen kannst.",
+		"lastDialog": "Letzter abgeschlossener Schritt",
 		"goals": {
-			"atPlace": "Se rendre à : {place}",
-			"atHidden": "Trouver le bon lieu",
-			"talk": "Parler à {nameKey}",
+			"atPlace": "Begib dich nach: {place}",
+			"atHidden": "Den richtigen Ort finden",
+			"talk": "Mit {nameKey} sprechen",
 			"named": "{nameKey}",
-			"kill": "Tuer {current}/{count} {nameKey}",
-			"wait": "Attendre",
-			"validate": "Retourner voir {nameKey} pour valider la mission"
+			"kill": "{current}/{count} {nameKey} besiegen",
+			"wait": "Warten",
+			"validate": "Zu {nameKey} zurückkehren, um die Mission abzuschließen"
 		},
-		"validate": "Valider la mission",
+		"validate": "Mission abschließen",
 		"papy": {
 			"fish": {
 				"name": "Frischer Fisch",
@@ -7088,71 +7088,71 @@
 			"name": "Schönheitsoperation"
 		},
 		"star": {
-			"name": "La Plume Sidérale",
+			"name": "Die Sternenfeder",
 			"texts": {
-				"fightMegawolf": "Au moment où vous approchez, un immense loup apparait !",
-				"fightStarFound": "A la fin du combat, vous apercevez un objet brillant : il s'agit d'une des 7 étoiles magiques !",
-				"eatStarFound": "Après avoir avalé la Tarte, votre Dinoz aperçoit quelque chose qui brille à quelques mètres... Félicitations ! Vous avez trouvé l'une des 7 étoiles magiques !",
-				"digStarFound": "Au premier coup de pelle, vous entendez un bruit étrange. En creusant un peu vous trouvez l'une des 7 étoiles magiques ! Félicitations !",
-				"resurrectStarFound": "Alors qu'il se réveille à Dinoville, votre Dinoz s'aperçoit que quelqu'un lui a confié la dernière étoile magique ! Ses souvenirs sont troubles, mais il se rappelle de Dinoz étranges, inconnus jusque là, à l'allure de singes au pelage multicolore... Ce sont eux qui lui ont confié la 7ème étoile, mais qui sont-ils ?!?"
+				"fightMegawolf": "Als du dich näherst, erscheint ein riesiger Wolf!",
+				"fightStarFound": "Am Ende des Kampfes entdeckst du einen glänzenden Gegenstand: Es ist einer der 7 magischen Sterne!",
+				"eatStarFound": "Nachdem dein Dinoz den Kuchen verschlungen hat, sieht er ein paar Meter entfernt etwas glitzern... Glückwunsch! Du hast einen der 7 magischen Sterne gefunden!",
+				"digStarFound": "Beim ersten Spatenstich hörst du ein seltsames Geräusch. Als du ein wenig weitergräbst, findest du einen der 7 magischen Sterne! Glückwunsch!",
+				"resurrectStarFound": "Als dein Dinoz in Dinoville erwacht, bemerkt er, dass ihm jemand den letzten magischen Stern anvertraut hat! Seine Erinnerungen sind verschwommen, doch er erinnert sich an seltsame, bislang unbekannte Dinoz, die Affen mit buntem Fell ähneln... Sie haben ihm den 7. Stern anvertraut, aber wer sind sie?!?"
 			}
 		},
 		"merguez": {
-			"name": "L'overdose de Merguez"
+			"name": "Die Merguez-Überdosis"
 		},
 		"pac": {
-			"name": "Le Parchemin des Aptitudes"
+			"name": "Die Schriftrolle der Fähigkeiten"
 		},
 		"devourer": {
 			"name": "Die Verschlingerin",
 			"texts": {
-				"tower_won": "Vous avez remporté le contrôle de la Dévoreuse ! Gardez-le jusqu'à minuit pour obtenir ses précieuses graînes !",
-				"grains_credited": "Félicitations ! Votre contrôle des Dévoreuses vous rapporte <b>::count::</b> graîne(s) qui ont été rajoutées à vos Ingrédients.",
-				"stop_defend_tower": "Vous avez relaché le contrôle de la Dévoreuse."
+				"tower_won": "Du hast die Kontrolle über die Verschlingerin erlangt! Behalte sie bis Mitternacht, um ihre wertvollen Samen zu erhalten!",
+				"grains_credited": "Herzlichen Glückwunsch! Deine Kontrolle über die Verschlingerinnen hat dir <b>::count::</b> Samen eingebracht. Diese wurden deinen Zutaten hinzugefügt.",
+				"stop_defend_tower": "Du hast die Kontrolle über die Verschlingerin aufgegeben."
 			},
 			"journal": {
-				"tabLabel": "Journal",
-				"date": "Date",
-				"defense": "Défense",
+				"tabLabel": "Protokoll",
+				"date": "Datum",
+				"defense": "Verteidigung",
 				"attack": "Angriff",
-				"action": "Action",
-				"watchFight": "Voir le combat",
-				"copyLink": "Copier le lien",
-				"linkCopied": "Le lien du replay a été copié dans le presse-papier."
+				"action": "Aktion",
+				"watchFight": "Kampf ansehen",
+				"copyLink": "Link kopieren",
+				"linkCopied": "Der Wiederholungslink wurde in die Zwischenablage kopiert."
 			},
 			"shareFight": {
-				"title": "Replay Dévoreuse"
+				"title": "Verschlingerin-Kampfwiederholung"
 			}
 		},
 		"magnet": {
-			"name": "La Magnétite",
+			"name": "Der Magnetit",
 			"texts": {
-				"initialAmbush": "Alors que vous approchez du Syphon Siffleur, trois membres de la Team W surgissent et attaquent votre groupe !",
-				"initialAmbushRescue": "Attendez ! Ce Dinoz est bien trop faible pour faire partie des troupes d'élite du Roi Rocky... Nous avons dû faire une erreur sur notre adversaire, excusez nous !",
-				"initialAmbushRegeneration": "Electrosoins",
-				"fightWTeamStart": "Alors que vous approchez, un Dinoz de la Team-W apparaît... vous l'attaquez !",
-				"fightWTeamLost": "Vous ne passerez pas !",
-				"fightWTeamWon1": "Pourquoi vous attaquez-nous ? Nous saurons nous venger !",
-				"fightWTeamWon2": "Vous êtes surement des espions du Roi Rocky ! Vous ne perdez rien pour attendre !",
-				"fightWTeamWon3": "Vous voulez nous exterminer ?!? Vite ! Refugions-nous au camp du sud !",
-				"fightWTeamEnd": "Attends ! Groubourin n'est pas dans son état normal... Puisque tu nous as suivi jusqu'ici, arrêtons de combattre un instant et parlons entre gens civilisés...",
-				"fightDarkDinoz": "Alors que vous arrivez dans les Steppes Magnétiques, d'étranges ombres vous entourent tout à coup. Il semblerait que vous veniez de tomber dans une embuscade...",
-				"fightPotionStolen": "C'est une catastrophe ! Ces drôles de Goupignons enragés se sont emparés de votre Potion Anti-Sehd !",
-				"fightSkingStart": "Vous reconnaissez le Wanwan Grobourin de la Team-W... Il semble être contrôlé par les Goupignons sombres... mais sont-ils suffisamment intelligents pour faire cela seuls ???",
-				"fightCaptainHelp": "Il semble que vous ayez besoin d'un peu d'aide... Team-W : à l'attaaaaaaque !",
-				"fightSkingEnd1": "Après le combat, vous retrouvez sur le sol la Potion Anti-Sehd que vous aviez confectionnée. Vous l'utilisez sur Grobourin afin qu'il retrouve ses esprits...",
-				"fightSkingEnd2": "Le Roi des Rockys et le Capitaine vous attendent pour vous remercier de votre vaillant combat...",
-				"syphonDeath": "Alors que votre Dinoz tente de franchir le Syphon, une violente décharge magnétique le frappe de plein fouet. Sans protection, il s'effondre instantanément..."
+				"initialAmbush": "Als du dich dem pfeifenden Siphon näherst, tauchen drei Mitglieder des Teams W auf und greifen deine Gruppe an!",
+				"initialAmbushRescue": "Wartet! Dieser Dinoz ist viel zu schwach, um den Elitetruppen von König Rocky anzugehören... Wir haben uns wohl im Gegner geirrt. Entschuldigt uns!",
+				"initialAmbushRegeneration": "Elektroheilung",
+				"fightWTeamStart": "Als du dich näherst, taucht ein Dinoz des Teams W auf... Du greifst ihn an!",
+				"fightWTeamLost": "Ihr kommt hier nicht durch!",
+				"fightWTeamWon1": "Warum greift ihr uns an? Wir werden uns rächen!",
+				"fightWTeamWon2": "Ihr seid bestimmt Spione von König Rocky! Das werdet ihr noch bereuen!",
+				"fightWTeamWon3": "Wollt ihr uns vernichten?!? Schnell! Ziehen wir uns ins südliche Lager zurück!",
+				"fightWTeamEnd": "Warte! Groubourin ist nicht in seinem normalen Zustand... Da du uns bis hierher gefolgt bist, hören wir doch einen Moment auf zu kämpfen und reden wie zivilisierte Leute...",
+				"fightDarkDinoz": "Als du die Magnetischen Steppen erreichst, umgeben dich plötzlich seltsame Schatten. Anscheinend bist du in einen Hinterhalt geraten...",
+				"fightPotionStolen": "Eine Katastrophe! Diese seltsamen wütenden Goupignons haben deinen Anti-Sehd-Trank gestohlen!",
+				"fightSkingStart": "Du erkennst Grobourin, den Wanwan des Teams W... Er scheint von den dunklen Goupignons kontrolliert zu werden... Doch sind sie wirklich schlau genug, das allein zu tun???",
+				"fightCaptainHelp": "Anscheinend könnt ihr etwas Hilfe gebrauchen... Team W, zum Angriiiiff!",
+				"fightSkingEnd1": "Nach dem Kampf findest du den Anti-Sehd-Trank, den du hergestellt hast, auf dem Boden wieder. Du setzt ihn bei Grobourin ein, damit er wieder zu sich kommt...",
+				"fightSkingEnd2": "Der König der Rockys und der Hauptmann erwarten euch, um euch für euren tapferen Kampf zu danken...",
+				"syphonDeath": "Als dein Dinoz versucht, den Siphon zu überqueren, trifft ihn eine gewaltige magnetische Entladung mit voller Wucht. Ohne Schutz bricht er augenblicklich zusammen..."
 			}
 		},
 		"jeromeTrader": {
-			"name": "L'affaire Warp Street"
+			"name": "Das Warp-Street-Geschäft"
 		},
 		"dojo": {
 			"name": "Dojo"
 		},
 		"intro": {
-			"name": "Taurus le Magnifique"
+			"name": "Taurus der Prächtige"
 		},
 		"kabuki": {
 			"name": "Der geheimnisvolle Punk",
@@ -7324,8 +7324,8 @@
 	"event": {
 		"christmas": {
 			"reward": {
-				"title": "Récompenses de Noël",
-				"content": "Félicitations pour votre participation à l'événement de Noël ! En guise de remerciement pour vos exploits face aux Piglous, vous avez reçu vos récompenses directement dans votre inventaire.\n\n{items}\n\nMerci de votre participation, le Père Joël."
+				"title": "Weihnachtsbelohnungen",
+				"content": "Herzlichen Glückwunsch zu deiner Teilnahme am Weihnachtsevent! Als Dank für deine Heldentaten gegen die Piglous wurden dir deine Belohnungen direkt ins Inventar gelegt.\n\n{items}\n\nDanke für deine Teilnahme, dein Weihnachtsmann Joël."
 			}
 		},
 		"monsterHunt": {
@@ -7349,11 +7349,11 @@
 	"events": {
 		"announcePopup": {
 			"text1": "Brrr... ",
-			"text2": "Le vent se lève, ",
-			"text3": "les neiges éternelles descendent de la montagne et de petites boules de poils blanches font leur apparition dans certaines ruelles... ",
-			"text4": "Ça y est !",
-			"title": "Les Piglous sont de retour dans Dinoville !",
-			"viewEvent": "Voir l'Event"
+			"text2": "Der Wind frischt auf, ",
+			"text3": "der ewige Schnee kommt von den Bergen herab und in manchen Gassen tauchen kleine weiße Fellknäuel auf... ",
+			"text4": "Es ist so weit!",
+			"title": "Die Piglous sind zurück in Dinoville!",
+			"viewEvent": "Event ansehen"
 		}
 	},
 	"dungeon": {
