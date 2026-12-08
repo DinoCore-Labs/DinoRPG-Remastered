@@ -7153,6 +7153,7 @@
 			"name": "Taurus le Magnifique"
 		},
 		"kabuki": {
+			"name": "Le Punk Mystérieux",
 			"texts": {
 				"totemLost": "Comme prévu, votre Dinoz s'est perdu sur la route de l'île du Totem. Yakuzi et ses deux Kabukis viennent à sa rescousse !",
 				"totemFinalStart": "Vous arrivez enfin à l'Ile du Totem... mais qu'est-ce qui peut bien se passer ici ?",
@@ -7161,6 +7162,13 @@
 				"igorFinalAttack": "Aaa l'aatttaaqquuee !!!",
 				"yakuziFinalWait": "Attends !",
 				"yakuziFinalHelp": "Nous allons t'aider !!!"
+			},
+			"igorKabuki": {
+				"fight": "À l'attaque mes Dinoz adorés !",
+				"Barbara": "Barbara !",
+				"Choupette": "Choupette !",
+				"Poupoule": "Poupoule !",
+				"leave": "Après vous avoir combattu, Igor s'éloigne accompagné de ses fidèles Dinoz, en direction de l'Ile du Totem..."
 			}
 		}
 	},

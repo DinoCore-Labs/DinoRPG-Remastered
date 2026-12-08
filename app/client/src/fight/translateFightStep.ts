@@ -318,6 +318,8 @@ const getTranslatedString = (fightStep: FightStep, t: TFunction) => {
 					fighter: getFighterName(fightStep.fid, t)
 				})
 			];
+		case 'fightText':
+			return [t(fightStep.text.text)];
 		default:
 			return [JSON.stringify(fightStep)];
 	}

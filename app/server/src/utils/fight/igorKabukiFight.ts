@@ -5,10 +5,9 @@ import { LifeEffect } from '@dinorpg/core/models/fight/transpiler.js';
 
 import type { DetailedFight } from './generateFight.js';
 
-/** MT sources: src/fight/Scenario.hx (kabuki phase 19), xml/fr/scenarios.xml. */
 export const IGOR_KABUKI_TEXT = {
-	fight: "A l'attaque mes Dinoz adorés !",
-	leave: "Après vous avoir écrasé, Igor s'éloigne accompagné de ses fidèles Dinoz, en direction de l'Ile du Totem..."
+	fight: 'fight.scenario.kabuki.igorKabuki.fight',
+	leave: 'fight.scenario.kabuki.igorKabuki.leave'
 } as const;
 const COMPANION_NAMES = ['Barbara', 'Choupette', 'Poupoule'] as const;
 
@@ -48,7 +47,14 @@ export function releaseIgorKabukiCompanions(
 	if (!igor) throw new Error('Igor disappeared before reinforcement entry');
 	fight.steps.push({ action: 'fightText', text: { type: 'talk', text: IGOR_KABUKI_TEXT.fight, speakerFid: igor.id } });
 	for (const fighter of waiting) {
-		fight.steps.push({ action: 'fightText', text: { type: 'talk', text: `${fighter.name} !`, speakerFid: igor.id } });
+		fight.steps.push({
+			action: 'fightText',
+			text: {
+				type: 'talk',
+				text: `fight.scenario.kabuki.igorKabuki.${fighter.name}`,
+				speakerFid: igor.id
+			}
+		});
 		fight.fighters.push(fighter);
 		registerStat(fight, fighter, 'startingHp', fighter.startingHp);
 		fight.steps.push({ action: 'arrive', fid: fighter.id });
