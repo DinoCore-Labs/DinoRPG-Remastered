@@ -1,5 +1,4 @@
 import type { FastifyInstance } from 'fastify';
-import z from 'zod';
 
 import {
 	getAdminGameLogDailyStatsHandler,
@@ -9,7 +8,6 @@ import {
 } from '../../Gamelog/Service/adminGamelog.service.js';
 import { getAllSecrets, getSpecificSecret } from '../../jobs/controller/getSpecificSecret.js';
 import { setSpecificSecret } from '../../jobs/controller/setSpecificSecret.js';
-import { getMaintenanceMode, setMaintenanceMode } from '../../Maintenance/Controller/maintenance.controller.js';
 import { newsIdParamsSchema } from '../../News/Schema/news.schema.js';
 import { prisma } from '../../prisma.js';
 import { updateRoadmapBodySchema } from '../../Roadmap/Schema/roadmap.schema.js';
@@ -22,10 +20,8 @@ import {
 	adminSecretKeyParamsSchema,
 	adminSecretListSchema,
 	adminSecretSchema,
-	maintenanceStatusSchema,
 	notFoundErrorSchema,
-	updateAdminSecretBodySchema,
-	updateMaintenanceBodySchema
+	updateAdminSecretBodySchema
 } from '../Schema/admin.schema.js';
 import {
 	clearAdminClanPageHandler,
@@ -593,35 +589,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		getAdminGameLogSummaryHandler
 	);
-	// Maintenance
-	app.get(
-		'/maintenance',
-		{
-			preHandler: [app.authenticate, app.admin],
-			schema: {
-				response: {
-					200: maintenanceStatusSchema
-				}
-			}
-		},
-		getMaintenanceMode
-	);
-	app.patch(
-		'/maintenance',
-		{
-			preHandler: [app.authenticate, app.admin],
-			schema: {
-				body: updateMaintenanceBodySchema,
-				response: {
-					200: maintenanceStatusSchema
-				}
-			}
-		},
-		async req => {
-			const body = req.body as z.infer<typeof updateMaintenanceBodySchema>;
-			return setMaintenanceMode(body.enabled);
-		}
-	);
 	// --- Event Management ---
 	app.post('/events/:eventId/news/start', { preHandler: [app.authenticate, app.admin] }, adminPublishStartNewsHandler);
 	app.post('/events/:eventId/news/end', { preHandler: [app.authenticate, app.admin] }, adminPublishEndNewsHandler);
@@ -632,7 +599,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		adminDistributeRewardsHandler
 	);
 	// --- Monster Hunt Management ---
-
 	app.get(
 		'/monster-hunts',
 		{
@@ -643,7 +609,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		getAdminMonsterHuntsHandler
 	);
-
 	app.post(
 		'/monster-hunts',
 		{
@@ -654,7 +619,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		createAdminMonsterHuntHandler
 	);
-
 	app.post(
 		'/monster-hunts/lifecycle/run',
 		{
@@ -665,7 +629,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		runAdminMonsterHuntLifecycleHandler
 	);
-
 	app.post(
 		'/monster-hunts/:id/start-now',
 		{
@@ -676,7 +639,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		startAdminMonsterHuntNowHandler
 	);
-
 	app.post(
 		'/monster-hunts/:id/end-now',
 		{
@@ -687,7 +649,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		endAdminMonsterHuntNowHandler
 	);
-
 	app.post(
 		'/monster-hunts/:id/news/start',
 		{
@@ -698,7 +659,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		publishAdminMonsterHuntStartNewsHandler
 	);
-
 	app.post(
 		'/monster-hunts/:id/news/end',
 		{
@@ -709,7 +669,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		publishAdminMonsterHuntEndNewsHandler
 	);
-
 	app.post(
 		'/monster-hunts/:id/rewards/distribute',
 		{
@@ -720,7 +679,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		distributeAdminMonsterHuntRewardsHandler
 	);
-
 	app.delete(
 		'/monster-hunts/:id',
 		{
@@ -731,9 +689,7 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		deleteAdminMonsterHuntHandler
 	);
-
 	// --- Tournament Management ---
-
 	app.get(
 		'/tournament',
 		{
@@ -744,7 +700,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		getAdminTournamentOverviewHandler
 	);
-
 	app.post(
 		'/tournament',
 		{
@@ -755,7 +710,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		createAdminTournamentHandler
 	);
-
 	app.post(
 		'/tournament/next-step',
 		{
@@ -766,7 +720,6 @@ export async function adminRoutes(app: FastifyInstance) {
 		},
 		runAdminTournamentNextStepHandler
 	);
-
 	app.post(
 		'/tournament/step/:key',
 		{

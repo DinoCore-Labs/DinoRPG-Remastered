@@ -10,7 +10,6 @@ import AdminEventPage from '../pages/Admin/AdminEventPage.vue';
 import AdminForcebrutPage from '../pages/Admin/AdminForcebrutPage.vue';
 import AdminJobsPage from '../pages/Admin/AdminJobsPage.vue';
 import AdminLogsPage from '../pages/Admin/AdminLogsPage.vue';
-import AdminMaintenancePage from '../pages/Admin/AdminMaintenancePage.vue';
 import AdminMonsterHuntPage from '../pages/Admin/AdminMonsterHuntPage.vue';
 import AdminNewsEditPage from '../pages/Admin/AdminNewsEditPage.vue';
 import AdminNewsPage from '../pages/Admin/AdminNewsPage.vue';
@@ -38,7 +37,6 @@ import Inventory from '../pages/Inventory.vue';
 import LegalNoticePage from '../pages/LegalNoticePage.vue';
 import LevelUpPage from '../pages/LevelUpPage.vue';
 import MainPage from '../pages/MainPage.vue';
-import MaintenancePage from '../pages/MaintenancePage.vue';
 import ManageDinoz from '../pages/ManageDinoz.vue';
 import MarketPage from '../pages/MarketPage.vue';
 import MissionsPage from '../pages/MissionsPage.vue';
@@ -76,12 +74,6 @@ const routes: RouteRecord[] = [
 				name: 'NewsPage',
 				component: NewsPage,
 				meta: { public: true, showLeftPanel: false }
-			},
-			{
-				path: '/maintenance',
-				name: 'MaintenancePage',
-				component: MaintenancePage,
-				meta: { public: true, showLeftPanel: false, rulesExempt: true }
 			},
 			{
 				path: '/rules',
@@ -601,12 +593,6 @@ const routes: RouteRecord[] = [
 						meta: { auth: true, roles: ['ADMIN', 'SUPER_ADMIN'] }
 					},
 					{
-						path: '/admin/maintenance',
-						name: 'AdminMaintenance',
-						component: AdminMaintenancePage,
-						meta: { auth: true, roles: ['ADMIN', 'SUPER_ADMIN'] }
-					},
-					{
 						path: '/admin/secrets',
 						name: 'AdminSecrets',
 						component: AdminSecretsPage,
@@ -697,20 +683,6 @@ const router = createRouter({
 });
 
 let sessionHydrated = false;
-let maintenanceStatusCache: boolean | null = null;
-let maintenanceStatusFetchedAt = 0;
-
-async function isMaintenanceEnabled() {
-	const now = Date.now();
-	if (maintenanceStatusCache !== null && now - maintenanceStatusFetchedAt < 10_000) {
-		return maintenanceStatusCache;
-	}
-	const { MaintenanceService } = await import('../services/maintenance.service.js');
-	const status = await MaintenanceService.getStatus().catch(() => ({ enabled: false }));
-	maintenanceStatusCache = status.enabled;
-	maintenanceStatusFetchedAt = now;
-	return status.enabled;
-}
 
 router.beforeEach(async to => {
 	const user = userStore();
@@ -750,22 +722,7 @@ router.beforeEach(async to => {
 			}
 		};
 	};
-	const isMaintenancePage = to.name === 'MaintenancePage';
-	const isHomePage = to.name === 'HomePage';
-	const isAdminLoginBypass = isHomePage && to.query.admin === '1';
 
-	if (!isMaintenancePage && !isAdminLoginBypass) {
-		const maintenanceEnabled = await isMaintenanceEnabled();
-		if (maintenanceEnabled) {
-			const ok = await tryHydrate();
-			const canBypassMaintenance = ok && (user.role === 'ADMIN' || user.role === 'SUPER_ADMIN');
-			if (!canBypassMaintenance) {
-				return {
-					name: 'MaintenancePage'
-				};
-			}
-		}
-	}
 	// ✅ Pages publiques
 	if (to.meta.public) {
 		// si on arrive sur la home publique (ou toute page publique) et que la session est valide,

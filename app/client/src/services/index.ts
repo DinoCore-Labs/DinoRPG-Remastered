@@ -20,7 +20,6 @@ export * from './forum.services.js';
 export * from './gather.service.js';
 export * from './inventory.service.js';
 export * from './level.service.js';
-export * from './maintenance.service.js';
 export * from './market.service.js';
 export * from './messaging.service.js';
 export * from './mission.service.js';
