@@ -100,6 +100,7 @@ export interface FightResult {
 export interface FighterRecap {
 	id: number;
 	type: FighterType;
+	cloneOfType?: FighterType;
 	name: string;
 	display: string | undefined;
 	attacker: boolean;

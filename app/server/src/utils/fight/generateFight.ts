@@ -609,6 +609,7 @@ const generateFight = (config: FightConfiguration, place: PlaceEnum, rng: Seeded
 			return {
 				id: f.id,
 				type: f.type,
+				cloneOfType: f.cloneOfType,
 				name: f.name,
 				display: f.display,
 				costume: f.costume?.skin,

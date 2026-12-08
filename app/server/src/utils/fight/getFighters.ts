@@ -295,14 +295,20 @@ export const initializeDinoz = (
 export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight, preserveElementWheel = false) => {
 	const has_tear = dinoz.items.some(item => item.itemId === Item.TEAR_OF_LIFE);
 	const clone_id = -1 - fightData.fighters.filter(f => f.type !== FighterType.DINOZ).length;
-
+	const cloneOfType = dinoz.cloneOfType ?? dinoz.type;
+	const size =
+		dinoz.type === FighterType.DINOZ
+			? dinoz.maxHp
+			: (dinoz.size ?? (cloneOfType === FighterType.DINOZ ? dinoz.maxHp : 100));
 	const clone: DetailedFighter = {
 		id: clone_id,
 		userId: dinoz.userId,
 		display: dinoz.display,
+		size,
 		name: dinoz.name,
 		level: dinoz.level,
 		type: FighterType.CLONE,
+		cloneOfType,
 		attacker: dinoz.attacker,
 		maxHp: dinoz.maxHp,
 		startingHp: has_tear ? dinoz.maxHp * 0.1 : 1,
@@ -399,6 +405,17 @@ export const cloneDinoz = (dinoz: DetailedFighter, fightData: DetailedFight, pre
 	clone.elements = elements.map(element => element.element);
 	clone.element = clone.elements[0];
 
+	return clone;
+};
+
+export const createYakuziClone = (fighter: DetailedFighter, fightData: DetailedFight): DetailedFighter => {
+	const clone = cloneDinoz(fighter, fightData, true);
+	clone.level = 1;
+	clone.hp = 1;
+	clone.startingHp = 1;
+	clone.maxHp = 1;
+	clone.master = fighter.id;
+	clone.time = fighter.time;
 	return clone;
 };
 

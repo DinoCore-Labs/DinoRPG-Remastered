@@ -6,8 +6,8 @@ import { LifeEffect } from '@dinorpg/core/models/fight/transpiler.js';
 import type { DetailedFight } from './generateFight.js';
 
 export const IGOR_KABUKI_TEXT = {
-	fight: 'fight.scenario.kabuki.igorKabuki.fight',
-	leave: 'fight.scenario.kabuki.igorKabuki.leave'
+	fight: 'scenarios.kabuki.igorKabuki.fight',
+	leave: 'scenarios.kabuki.igorKabuki.leave'
 } as const;
 const COMPANION_NAMES = ['Barbara', 'Choupette', 'Poupoule'] as const;
 
@@ -51,7 +51,7 @@ export function releaseIgorKabukiCompanions(
 			action: 'fightText',
 			text: {
 				type: 'talk',
-				text: `fight.scenario.kabuki.igorKabuki.${fighter.name}`,
+				text: `scenarios.kabuki.igorKabuki.${fighter.name}`,
 				speakerFid: igor.id
 			}
 		});
