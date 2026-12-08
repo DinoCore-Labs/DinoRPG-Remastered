@@ -6280,7 +6280,7 @@
 				},
 				"aaa": {
 					"name": "Réunion des A.A.A.",
-					"begin": "Alors que votre Dinoz s'approche, certaines Anguilloz se rendent compte de sa présence et l'attaquent !",
+					"begin": "Als du gerade dabei bist, dich der Gruppe zu nähern, wirst du von einigen Aalos entdeckt. Sie greifen dich sofort an!",
 					"win": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest..."
 				},
 				"fisherman": {
@@ -6290,7 +6290,7 @@
 				},
 				"piranhozBay": {
 					"name": "Baie aux Piranhoz",
-					"begin": "A peine vous entrez dans la baie que de nombreux Piranhoz se précipitent pour vous mordiller... Qui peut bien avoir envie de venir pêcher ici ???",
+					"begin": "Kaum kommst du in der Piranhoz-Bucht an, da stürzen sich auch schon zahlreiche Piranhoz auf dich, um dich anzuknabbern... Wer hat denn Lust hier zu fischen???",
 					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
 				},
 				"swampSign": {
@@ -6329,7 +6329,7 @@
 				},
 				"visitRuins": {
 					"name": "Visiter les Ruines",
-					"begin": "Que le pouvoir du Bambooz soit avec moi ! Sus aux infidèles !",
+					"begin": "Möge die Macht des Bambooz mit mir sein! Nieder mit den Ungläubigen!",
 					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
 				},
 				"suspiciousBoat": {
@@ -6338,7 +6338,7 @@
 				},
 				"enterBoat": {
 					"name": "Entrer dans le Bateau",
-					"begin": "Que le pouvoir du Bambooz soit avec moi ! Je vengerais mon frère !!!",
+					"begin": "Möge die Macht des Bambooz mit mir sein! Ich werde meinen Bruder rächen!!!",
 					"win": "Après avoir vaincu les Bandits, vous libérez un homme ligoté dans le bateau..."
 				},
 				"freedMan": {
@@ -6396,7 +6396,7 @@
 				},
 				"trap": {
 					"name": "Piège !",
-					"begin": "Un Gluon avait été glissé dans la malette, sans doute dans le but d'attaquer Madame X !",
+					"begin": "Ein Gluon wurde in den Koffer gesteckt, zweifelsohne mit der Absicht, Madame X anzugreifen!",
 					"win": "Madame X est ravie que vous ayez déminé la malette a sa place !"
 				},
 				"end": "Danke für deine wertvolle Hilfe. Hier ist deine Belohnung!"
@@ -6433,7 +6433,7 @@
 				},
 				"investigate": {
 					"name": "Enquêter",
-					"begin": "Alors que vous cherchiez des indices, des marchands en colère trouvent et attaquent votre Dinoz !",
+					"begin": "Während du dabei bist nach Hinweisen zu suchen, erspähen aufgebrachte Händler deinen Dinoz und greifen ihn sofort an!",
 					"win": "La situation va devenir complexe à expliquer... mieux vaut peut-être en informer Madame X ?"
 				},
 				"madameX": {
@@ -6463,7 +6463,7 @@
 				},
 				"fight": {
 					"name": "Les Neutraliser",
-					"begin": "Aarrg !! Un Borg ! Je pense qu'il vaudrait mieux combattre ensemble pour cette fois !!",
+					"begin": "Aaarghh!! Ein Borg! Ich glaube, dieses Mal ist es besser wenn wir zusammen kämpfen!!",
 					"win": "Après votre victoire commune, il semblerait que les trois délinquants veuillent discuter avec vous..."
 				},
 				"jeanH1": {
@@ -6625,7 +6625,7 @@
 				"elmaTalk5": "Als nächstes wird er die Pignuit-Brüder in den Aschpuckruinen aufsuchen müssen. Vor einigen Jahren haben sie sich meine Superpaprika der Unbesiegbarkeit ausgeliehen und seitdem wollen sie sie mir nicht zurückgeben... Er soll sie vernichten und mir schnellstmöglich meine Superpaprika bringen!",
 				"pignfight": {
 					"name": "Combattre les Frères Pignuit",
-					"begin": "Les Frères Pignuit sont des jumeaux Pigmous, particulièrement doués dans leur maîtrise du Feu...",
+					"begin": "Bei den Pignuit-Brüdern handelt es sich um Pigmou-Zwillingsbrüder, die sehr begabt im Umgang mit Feuer sind...",
 					"win": "Vous avez vaincu les Frères Pignuit ! Leur caverne vous est grande-ouverte..."
 				},
 				"search": {
@@ -6647,7 +6647,7 @@
 				"elmaTalk4": "Was sagt er da?? Selbstverständlich weiß ich, dass sie hier vorbeigekommen sind! Diese kleinen dreckigen Korgonen haben mir meinen Stab aus verfluchtem Holz geklaut. Ich weiß nicht was sie damit vorhaben, aber ich muss mir den Stab um jeden Preis so schnell wie möglich wiederholen! Er soll sich darum kümmern, sie sind in Richtung Süden geflohen!",
 				"fight1": {
 					"name": "Combattre les Korgons Vengeurs",
-					"begin": "Alors que vous vous approchez, les cinq Korgons vengeurs se séparent en deux groupes : deux s'enfuient et trois restent sur place pour combattre...",
+					"begin": "Als du dich den fünf Korgonen näherst, teilen sie sich in zwei Gruppen: Zwei ergreifen die Flucht. Drei bleiben an Ort und Stelle, um sich dem Kampf zu stellen...",
 					"win": "Où a bien pu s'enfuir le reste du Groupe..."
 				},
 				"korven": {
@@ -6656,7 +6656,7 @@
 				},
 				"fight2": {
 					"name": "Combattre les Korgons Vengeurs",
-					"begin": "Vous avez enfin rattrapé le chef des Korgons-Vengeurs : le Korgon Masqué !",
+					"begin": "Dir ist es endlich gelungen, den Anführer der Korgonenrächer einzuholen. Es ist der maskierte Korgone!",
 					"win": "Vous avez vaincu les Korgons-Vengeurs !!!"
 				},
 				"wand": {
@@ -6676,18 +6676,18 @@
 				},
 				"fight1": {
 					"name": "Donner les Parchemins",
-					"begin": "Alors que vous alliez apporter les parchemins chez le Maître Elémentaire, vous tombez dans une embuscade !",
+					"begin": "Als du dich gerade auf dem Weg befindest, um dem Meister der Elemente die Pergamentrollen zu übergeben, tappst du in einen Hinterhalt!",
 					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
 				},
 				"elmaTalk3": "Wie bitte?!? Er hat sich das, was ich ihn beauftragt hatte zu holen, stehlen lassen?!? Wie inkompetent!! Er weiß nicht einmal wie wertvoll diese Pergamentrollen sind! Er soll sie mir so schnell wie möglich wiederbringen! Die Diebe können nicht weit sein...",
 				"fight2": {
 					"name": "Voleurs de Parchemins",
-					"begin": "Vous trouvez un des complices des voleurs des Parchemins...",
+					"begin": "Du stößt auf einen der Pergamentrollendiebe...",
 					"win": "Vous avez récupéré une page des Parchemins... Où peuvent bien se trouver les autres ?!?"
 				},
 				"fight3": {
 					"name": "Voleurs de Parchemins",
-					"begin": "Vous trouvez le cerveau des voleurs des Parchemins...",
+					"begin": "Du stößt auf den Kopf der Pergamentrollendiebe...",
 					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
 				},
 				"elmaTalk4": "Er möge mir ein paar Augenblicke gewähren, um diese Pergamente hier näher zu untersuchen...",
