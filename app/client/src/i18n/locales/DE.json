@@ -4155,14 +4155,14 @@
 					"next2": "Na gut, ich halte mein Versprechen. Hier eine Belohnung, die dich von der Überlegenheit der Caushemesh-Technologie überzeugen wird. Ich habe nur ein Exemplar, gehe deshalb achtsam damit um... Es handelt sich um ein Tik-Armreif. Damit kannst du einen Dinoz deiner Wahl ausstatten."
 				},
 				"magnet2": {
-					"begin": "......... uhmm, aurais-je été repéré ??? .....",
-					"view": "Avant que vous ayez pu vous approcher, le Rôdeur a mystérieusement disparu. Que peut-il bien manigancer ici..."
+					"begin": "......... hmm, hat man mich etwa entdeckt??? .....",
+					"view": "Bevor du dich ihm nähern konntest, war er auch schon weg. Was der hier wohl ausgeheckt hat... ?"
 				},
 				"magnet12": {
-					"begin": "Alors c'était donc toi.......",
+					"begin": "Dann warst das also du...",
 					"ask": "Oui ! En plus de faire échouer mon plan, tu me poursuis et comptes peut-être pouvoir m'arrêter ?",
-					"euh": "Sache que je n'oublierai rien de ta participation ! Je dois maintenant retourner faire mon rapport aux maîtres de Caushemesh... Tu as de la chance, je suis pressé, mais la prochaine fois que nous nous rencontrerons, je te ferai payer tes actions !",
-					"end": "Le Rôdeur a mystérieusement disparu... Il semblait très en colère contre vous..."
+					"euh": "Sei dir bewusst, dass ich dich nicht vergessen werde! Ich muss jetzt zu den Caushemesh-Meistern zurückkehren, um Bericht zu erstatten. Du hast wirklich Glück, dass ich es so eilig habe. Das nächste Mal bist du aber dran!",
+					"end": "Der Herumtreiber ist auf mysteriöse Art verschwunden... er scheint sehr wütend auf dich gewesen zu sein..."
 				},
 				"afterSpy": {
 					"begin": "Maintenant libéré de sa mission d'espionnage, le rôdeur s'est installé tranquillement non loin de dinoplaza. Les doigts de pied en éventail, il se détend au soleil... Mieux vaut le voir ici qu'en train de manigancer quelque chose de louche..."
@@ -4308,7 +4308,7 @@
 				"no": "Ah bon ? Bon, ben tant pis pour toi alors... *boude*."
 			},
 			"choice": {
-				"ok": "Euh... oui",
+				"ok": "Äh... ja?",
 				"wah": "Waaahh !!",
 				"yes": "Ok !",
 				"no": "Non merci",
@@ -4600,47 +4600,47 @@
 		"strangeBeing": {
 			"name": "Être Étrange",
 			"choice": {
-				"yes": "Euh... oui ?",
+				"yes": "Äh... ja?",
 				"no": "Pas question",
 				"nothing": "De rien...",
-				"dom": "Effectivement, quel dommage !",
+				"dom": "In der Tat, wie schade!",
 				"star": "Des étoiles ?",
-				"how": "Et comment trouver ces étoiles ?",
+				"how": "Und wie finde ich diese Sterne?",
 				"ah": "\"Ah\" ?",
 				"et": "Et ?",
 				"listen": "Écouter",
 				"end": "...",
-				"giveStars": "Donner les 7 Étoiles",
+				"giveStars": "Die 7 Sterne überreichen.",
 				"ok": "..."
 			},
 			"dialog": {
 				"intro": {
-					"begin": ". . . . . moi . . . perdu . . . . . sans puissance . . étoiles . . . . jamais . . . . pouvoir rentrer maison . . . . aider moi ?",
-					"no": "Effectivement, il vaut mieux éviter de s'attirer des problèmes avec des gens bizarres !",
+					"begin": ". . . . . Ich . . . verloren . . . . . ohne Kraft . . Sterne. . . . niemals . . . . nach Hause zurückkehren . . . . mich helfen?",
+					"no": "In der Tat, bei diesen bizarren Leuten, ist es besser, sich keine Probleme einzuhandeln!",
 					"yes": ". . . . . Thank you . . . . very . . . Bziiiiiiiiiiiiiiiiiiit ! Ah ! Voilà ! Mon traducteur simultané est réparé !",
 					"nothing": "C'est tout à votre honneur du poil ! Comme j'essayais de vous le dire à l'instant, j'ai un petit problème technicologique.",
 					"dom": "Voilà, j'aurais donc besoin de votre gentille aide pour pouvoir retrouver pour moi des crystaux de (TcEtCiNo)...",
 					"star": "Oui, tout à fait ! Si vous m'en ramenez exactement sept d'entre elles, je pourrais reprendre ma traversée.",
 					"how": "C'est relativement simple. Il va falloir vous résoudre un certain nombre de spectaculaires divinations.",
-					"ah": "Oui, donc, voilà ! Je vais chercher le Guide du Touriste, ne quittez pas je reviens dans un instant..."
+					"ah": "Ja, also, so ist es! Ich geh mal kurz den Touristenreiseführer holen. Gehen Sie nicht weg, ich bin gleich wieder zurück..."
 				},
 				"megawolfHint": {
-					"begin": "Le Guide a dit : \"Un mégaloup t'attends dans la capitale !\"",
-					"et": "Et ? C'est tout ! Il va falloir vous débroussailler tout seul maintenant, désolé d'être aussi éclectique !"
+					"begin": "Der Führer hat gesagt: \"Ein Megawolf wartet auf dich in der Hauptstadt!\"",
+					"et": "Wie \"und\"? Das ist alles! Sie müssen sich nun ganz allein zuschlechtfinden. Tut mir leid, dass ich so fantasielos bin!"
 				},
 				"progressHint": {
-					"begin": "Ah ! Je vois que tu avances dans ta quête ! Voyons voir ce que le Guide du Touriste nous raconte ensuite...",
-					"star2": "Je lis dans le Guide : \"le graisseux enthousiaste appréciera un nuage transporté\"... ça te dit quelque chose ?",
-					"star3": "Guide du Touriste, page 879 alinéa b : \"quand on est englué jusqu'au cou, rien ne vaut un bon gâteau\". C'est clair, non ?",
-					"star4": "Je cite : \"L'appel au trou sombre te servira\" ... tu as une idée ??",
+					"begin": "Ah! Wie ich sehe, kommen Sie in ihrer Mission voran! Mal sehen, was uns der Touristenführer jetzt sagt...",
+					"star2": "Ich lese im Führer: \"Der fettige Enthusiast wird eine mitgeführte Wolke zu schätzen wissen\"... sagt Ihnen das was?",
+					"star3": "Touristenführer, Seite 879, Absatz b: \"Wenn man bis zum Hals in klebriger Masse steckt, ist nichts besser als ein Kuchen.\" - Alles klar, oder?",
+					"star4": "Ich zitiere: \"Der Appel an das schwarze Loch wird dir helfen\"... haben Sie eine Idee??",
 					"star5": "Les vieux os apprécient parait-il la vue d'un ... capsicum.",
 					"star6": "Annexe B du Guide du Touriste : \"Visite l'homme-dieu quand il sera midi à Pek-1\".",
 					"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\".",
-					"end": "Votre langage local est tout de même bizarre... en tout cas, moi, je n'y comprends rien !"
+					"end": "Ihre lokale Sprache ist trotzdem ziemlich komisch...ich zumindest verstehe jedenfalls nichts davon!"
 				},
 				"final": {
 					"begin": ".... Ouiiiiii !!! Merci ! merci ! merci ! Grâce à toi je vais enfin pouvoir retourner sur (PuOsEniLa) !",
-					"ok": "Pourrais-tu me donner les étoiles, je te donnerai - comme promis - un (CiLoJuAeDa) en échange ainsi qu'une babiole que j'ai trouvé dans ton monde !",
+					"ok": "Könntest du mir die Sterne geben und ich werde dir dann im Gegenzug - wie versprochen - einen (CiLoJuAeDa) geben. Zusätzlich bekommst du noch eine Kleinigkeit, die ich in deiner Welt gefunden habe.",
 					"give": "L'Être Étrange court dans une sorte de petite maison, puis un grand éclair se produit et la maison disparait..."
 				}
 			}
@@ -4652,9 +4652,9 @@
 				"star": "Ah ?"
 			},
 			"dialog": {
-				"begin": "Ohhh je vois que ton Dinoz transporte un nuage burger ! Savais-tu que cela était très mauvais pour la santé ? A moins que tu ne veuilles que ton Dinoz ne devienne aussi gros qu'un Sumo ?!?",
-				"ok": "Enlève-moi ce vilain Burger et viens plutôt goûter mes merguez à la place ! Tiens, je te donne en cadeau de fidélité ce truc que j'ai trouvé par terre !",
-				"star": "Chouette ! Le vendeur de merguez vous a confié l'une des sept étoiles magiques !"
+				"begin": "Ohhh, wie ich sehe, trägt dein Dinoz einen Wolkenburger mit sich! Wusstest du, dass der sehr schlecht für die Gesundheit ist? Oder möchtest du etwa, dass dein Dinoz so dick wie ein Sumoringer wird?!?",
+				"ok": "Lass diesen hässlichen Burger verschwinden und probiere stattdessen lieber meine Würstchen! Hier, als Treuegeschenk erhältst du dieses Dingsbums, das ich am Boden gefunden habe!",
+				"star": "Fabelhaft! Der Würstchenverkäufer hat dir einen der sieben magischen Sterne überreicht!"
 			}
 		},
 		"skullyQuest": {
@@ -4664,9 +4664,9 @@
 				"star": "Ah ?"
 			},
 			"dialog": {
-				"begin": "Oh oh oh oh oh oh oh oh oh oh oh oh oh oh !! Mais que vois-je là !!! N'est-ce pas un magnifique exemplaire de \"Capsicum annuum\" ! Quelle couleur, quelle odeur, c'est ma-gni-fi-que !",
-				"ok": "Je te remercie vraiment ! oh oh oh ! En échange pour m'avoir offert cette vision splendide, je vais te donner un truc que j'ai trouvé en cherchant un os que j'avais perdu ! Tiens !",
-				"star": "Félicitations ! Grâce à Skully, vous avez récupéré la 5ème étoile magique ! Plus que deux !"
+				"begin": "Oh oh oh oh oh oh oh oh oh oh oh oh oh oh !! Ja, was sehe ich denn da! Ist das nicht ein wunderbares Exemplar eines \"Capsicum annuum\"?! Was für eine Farbe, welch ein Duft, das ist wun-der-bar!",
+				"ok": "Ich danke dir wirklich sehr! Oh oh oh! Dafür dass du mir diesen prächtigen Anblick geboten hast, werde ich dir etwas geben, die ich bei der Suche nach einem verloren gegangenen Knochen gefunden habe! Hier!",
+				"star": "Herzlichen Glückwunsch! Dank Skully hast du den fünften magischen Stern gefunden! Jetzt sind es nur noch zwei!"
 			}
 		},
 		"baobobQuest": {
@@ -4676,9 +4676,9 @@
 				"star": "???"
 			},
 			"dialog": {
-				"begin": "Que viens-tu faire à cette heure si matinale chez moi ?",
-				"ok": "Ah ! Oui, je suis encore dans les vappes, je n'avais pas réalisé. Tiens, je l'avais gardé pour toi, j'espère en tout cas qu'elle ne t'attirera pas trop d'ennuis...",
-				"star": "Sur ces mots étranges, Bao Bob vous confie la 6ème étoile magique ! Plus qu'une dernière !!!"
+				"begin": "Was machst du zu dieser frühen Stunde bei mir?",
+				"ok": "Ah! Ja, ich bin noch ganz benebelt, das hatte ich gar nicht bemerkt. Hier, das hatte ich für dich aufgehoben. Ich hoffe jedenfalls, dass dir das nicht zu viele Probleme einbrockt...",
+				"star": "Mit diesen seltsamen Worten überreicht dir Bao Bob den sechsten magischen Stern! Jetzt fehlt nur noch der letzte!!!"
 			}
 		},
 		"forcebrutOrganizer": {
@@ -4699,23 +4699,23 @@
 			"name": "Garde de la Citadelle",
 			"dialog": {
 				"magnet0": {
-					"begin": "Bonjour étranger... Le Roi est bien trop occupé actuellement avec cette tentative de vol de la Magnétite, il ne pourra pas te recevoir pour l'instant !"
+					"begin": "Guten Tag, Fremder... Der König ist momentan viel zu sehr mit diesem Magnetitvorfall beschäftigt. Er kann dich derzeit nicht empfangen!"
 				},
 				"magnet10": {
-					"begin": "Étranger !! Vite ! Le Roi est attaqué par de puissantes créatures, elles essaient de l'empoisonner et de prendre le contrôle de la Pierre Royale !!! Peux-tu nous aider à les battre ?",
+					"begin": "Fremder!! Schnell! Der König wird von mächtigen Kreaturen angegriffen! Sie versuchen, ihn zu vergiften und in den Besitz des Königlichen Steins zu gelangen!!! Kannst du uns helfen, sie zu bekämpfen?",
 					"fight": "Vous vous précipitez au secours du Roi des Rockys...",
-					"no": "Faites vite ! La situation est critique !"
+					"no": "Beeilen Sie sich! Die Situation ist kritisch!"
 				}
 			},
 			"choice": {
 				"magnet10": {
 					"fight": "À l'attaque !",
-					"no": "J'ai besoin de me préparer un peu avant..."
+					"no": "Ich muss mich vorher kurz vorbereiten..."
 				}
 			}
 		},
 		"rockyKing": {
-			"name": "Roi des Rockys",
+			"name": "König der Rockys",
 			"dialog": {
 				"magnet1": {
 					"begin": "Du erzählst, dass du von den wilden Wanwans angegriffen wurdest... Nachdem dich die Wachen verhört haben, gewähren sie dir schließlich eine Audienz beim König, seine Eminenz Rocky IV.",
@@ -4787,8 +4787,8 @@
 					"bye": "Partir"
 				},
 				"magnet12": {
-					"not": "Ce n'était rien...",
-					"not2": "Ce n'était rien...",
+					"not": "Ach, das war doch nichts...",
+					"not2": "Ach, das war doch nichts...",
 					"plan": "In der Tat...",
 					"ok": "....",
 					"accept": "Ich nehme es an (cool!).",
@@ -4800,8 +4800,8 @@
 			"name": "Kapitän",
 			"dialog": {
 				"magnet6": {
-					"begin": "..... Pourquoi nous as-tu attaqué ? Est-ce pour te venger de notre attaque précédente ? Je pensais pourtant m'être excusé...",
-					"who": "Oui, je ne me suis pas présenté, je suis Mulder, le capitaine de la Team-W... Qui t'envoie et pourquoi nous as-tu attaqué ?",
+					"begin": "..... Warum hast du uns angegriffen? Wolltest du dich etwa für unseren vorangegangenen Angriff rächen? Ich dachte, ich hätte mich entschuldigt...",
+					"who": "Ja, ich habe mich nicht vorgestellt. Ich bin Mulder, der Anführer des W-Teams... Wer schickt dich zu uns und warum hast du uns angegriffen?",
 					"dont": "Je vois... tu ne veux pas parler... Tu dois donc être un de SES espions ! Je te le demande une dernière fois : qui t'envoie ? Et pourquoi sommes-nous pris pour cible par le Roi ?",
 					"dont2": "Bien... je vois... Puisque tu n'as rien à me dire pour excuser tes actions, va-t'en ! Sache qu'ici nous pouvons tenir des mois face aux attaques du Roi, et que rien ne nous fera abandonner notre mission !",
 					"tell": "Pendant l'heure qui suit, vous racontez au Capitaine tout ce qui vous est arrivé depuis votre entrée dans les Steppes Magnétiques : l'attaque de sa Team-W, puis l'entretien avec le Roi et, bien entendu, le complot pour s'emparer de la Magnétite...",
@@ -4810,39 +4810,39 @@
 					"hist3": "... mais je peux te jurer qu'à aucun moment nous n'avons eu pour projet de nous emparer de la Magnétite. Cette pierre n'a aucune signification pour nous, les nomades, car nous trouvons déjà dans les steppes tout ce qui suffit à nous rendre heureux...",
 					"hist4": "On nous traite souvent de voleurs, mais c'est parce qu'on nous confond avec ces Brigands de l'extrême-occident ! Nous les combattons régulièrement lorsque nous les trouvons... Ils nous détestent, mais les habitants nous aident, car le Roi n'envoie jamais aucun soldat ici... Ils ont bien trop peur du Grand Ver... Les nomades ont été abandonnés par le Roi...",
 					"hist5": "Voilà... je t'ai tout raconté. Souhaites-tu que je répète ?",
-					"ask": "... je suis désolé de ce qu'il s'est passé... mais tu dois comprendre : nous devons absolument soigner Grobourin. Il faiblit de jour en jour et nous craignons le pire... Tu es en contact avec le Roi : pourrais-tu nous aider en plaidant notre cause ? Il s'agit d'un malentendu, et il est possible qu'il puisse nous aider à trouver la cause de l'empoisonnement...",
+					"ask": "Was vorgefallen ist, tut uns wirklich leid, aber du musst verstehen, dass wir Großrüpel unbedingt heilen müssen... er wird von Tag zu Tag schwächer und wir befürchten das Schlimmste... Stehst du in Kontakt mit dem König? Könntest du uns helfen, indem du mit ihm sprichst? Es handelt sich um ein Missverständnis und ich denke, dass uns der König bei dieser Vergiftung helfen kann...",
 					"no": "Je comprends... Après tout, nous sommes des inconnus et tu n'es pas obligé de nous croire... Reviens me voir si tu changes d'avis.",
 					"yes": "... vraiment ? Tu feras cela pour nous, alors que nous t'avons attaqué ? Que le Grand Ver veille sur toi ! Fais attention aux Brigands sur ta route... Nous attendons avec impatience de tes nouvelles !"
 				},
 				"magnet7": {
-					"begin": "Tu as vu le Roi ? Tu sais comment soigner Grobourin ? Nous comptons tous sur toi, reviens nous voir avec de bonnes nouvelles !"
+					"begin": "Hast du den König getroffen? Weiß du wie man Großrüpel heilen kann? ...wir zählen auf dich. Komm wieder mit guten Nachrichten vorbei!"
 				},
 				"magnet11": {
 					"begin": "Merci pour votre aide... Après votre départ, ces Goupignons sombres se sont emparés de Grobourin. Il semblait que le poison qu'ils utilisaient permettait de le contrôler...",
 					"ok": "Ils ont ensuite utilisé la puissance de Grobourin pour attaquer la Citadelle Royale et tenter de s'emparer de la Magnétite... Heureusement, nous sommes arrivés à temps...",
-					"thanks": "Oui, mais c'était naturel, nous ne pouvions pas laisser Grobourin tout détruire de cette façon. Et c'est grâce à votre Potion que le contrôle a pu être rompu...",
+					"thanks": "Ja, das ist doch selbverständlich! Wir konnten nicht zulassen, dass Großrüpel auf diese Weise alles zerstört. Dank deines Zaubertrankes konnten wir ihn wieder zur Vernunft bringen...",
 					"how": "Nous l'avons rapatrié à notre campement. Il est bien amoché, mais il s'en sortira... grâce à vous...",
-					"not": "C'était déjà beaucoup. Le Grand Ver vous a protégé, semble-t-il... Venez nous voir quand vous le voulez au campement, nous vous donnerons accès à notre Boutique secrète...",
-					"thanks2": "Le Capitaine est reparti vers le campement de la Team-W..."
+					"not": "Ne, ne, so ganz ohne war das Ganze nicht... Der Große Wurm scheint dich beschützt zu haben... Besuch uns doch in unserem Lager! Wir werden dir selbstverständlich Zutritt zu unserem Geheimen Geschäft gewähren....",
+					"thanks2": "Der Anführer ist wieder ins Lager des W-Teams aufgebrochen..."
 				}
 			},
 			"choice": {
 				"continue": "Continuer",
 				"magnet6": {
-					"who": "Qui êtes-vous ?",
+					"who": "Wer sind Sie?",
 					"dont": "Ne rien raconter",
 					"tell": "Raconter que le Roi des Rockys vous envoie",
 					"dont2": "Se taire",
-					"ask": "Non merci, j'ai tout compris !",
-					"again": "Je n'ai pas tout suivi...",
+					"ask": "Nein danke! Ich habe alles verstanden!",
+					"again": "Ich bin nicht ganz mitgekommen...",
 					"yes": "Ja",
 					"no": "Nein"
 				},
 				"magnet11": {
 					"ok": "Je comprends...",
 					"thanks": "Merci de votre aide en combat !",
-					"how": "Comment va-t-il ?",
-					"not": "Ce n'était vraiment rien...",
+					"how": "Und wie geht es ihm jetzt?",
+					"not": "Das war doch nicht der Rede wert...",
 					"thanks2": "À bientôt !"
 				}
 			}
@@ -4884,7 +4884,7 @@
 					"ask3": "Warp Street ?",
 					"deriv": "Des... quoi ?",
 					"deriv2": "Comme vous ?",
-					"ask4": "Que s'est-il passé ?",
+					"ask4": "Was ist denn passiert?",
 					"ask5": "Vous voulez dire immobilière, non ?",
 					"ask6": "La crise mobilière, donc...",
 					"ask7": "Vous avez perdu combien ?",
@@ -4965,10 +4965,10 @@
 					"begin": "Qu'est ce qui nous veut l'marmot ?\nIl veut pas nous laisser tranquillement boire un petit coup ?",
 					"poivrot": "Hahaha, si c'est pas mignon !\nOn en voit beaucoup des comme toi, plein de fougue, plein d'espoir, ça me fait bien marrer.\nPas vrai Bao ?",
 					"bao": "Tout le monde a droit à sa chance dans notre monde de Dinoland.\nIl y a suffisamment de place pour tous les maîtres dinoz, surtout les plus valeureux d'entre eux.\nOn ne sait jamais quand sera déclaré la prochaine grande guerre contre les monstres sombres...!",
-					"guerre": "Effectivement, les terres de Dinoland ont beau être magnifiques, elles n'en restent pas moins dangeureuses.",
+					"guerre": "[In der Tat, die Gegenden von Dinoland sind wunderschön. Aber sie sind deswegen noch lange nicht ungefährlich.]",
 					"boit": "Haha, wenn du das ernst meinst, bist du verrückt. Total gaga! Du Spaßvogel!... *hicks*",
 					"glop": "Non, c'est évident, il ne faut pas !\n...\n...\n_(cache sa chope)_\nAlors, maître dinoz, qu'attends-tu pour partir à l'aventure ?",
-					"raison": "T'as bien raison, moi aussi je l'attends héhé, d'ailleurs ça fait bien 10 ans que je l'attends, c'est ma régulière qui doit pas être contente, huhuhu !",
+					"raison": "[Hört, hört! Das möchte ich auch, hehe. Mittlerweile warte ich aber schon 10 Jahre darauf, huhuhu!]",
 					"gloups": "L'aventure arrive toujours au moment où on l'attend le moins !\n...\n_(CLassssH KABOUMmmmm, FOUIIiiiicshhhhhhHHHH, VRacccc...)_",
 					"explo": "Oh, ça ?\nC'est juste la brêche des chutes mutantes qui a sauté...\nHa, mais au fait, c'est moi qui suis sensé surveiller cette brêche !\nMême pas le temps de boire un petit coup, c'est bien triste, je retiens mon maître, lui et son cadeau empoisonné...",
 					"fightWin": "Voilà qui est facheux, les monstres sombres ne sont pas supposés être si puissant...\nJ'espère qu'un des anciens n'a pas décidé de mettre le nez dans notre monde, ce serait gravissime...",
@@ -5013,7 +5013,7 @@
 			},
 			"swamp": {
 				"dialog": {
-					"begin": "Je te vois m'observer avec attention, tu dois te poser des questions sur les combats !",
+					"begin": "[Ich sehe, dass du mich aufmerksam beobachtest. Hast du vielleicht eine Frage zum Kämpfen?]",
 					"baston": "Tous les assauts de ton dinoz font des dégats élémentaires, à chaque fois, l'élément change, si ton dinoz est fort en feu, il frappera au maximum de sa force à son premier assaut.\nFeu, bois, eau, foudre, et enfin air, chaque élément y passe, il est donc tout à fait normal que tu ne frappes pas à chaque fois avec la même puissance.\nSeuls les montres ne possédant pas d'affinité élémentaire frappe toujours de la même puissance.",
 					"battle": "Jetzt, wo du das verstanden hast, versuche, den dunklen Dinoz hinter dir zu besiegen...",
 					"fightWin": "Haha, heureusement que je suis là !\nA ton retour à Dinoville, je te conseille d'aller voir Maître Zenith.",
@@ -5033,7 +5033,7 @@
 					"begin": "Ca va ? Tu arrives à suivre ?\nPrend la vie du bon côté, je suis sûr que le shaman Mou pourra te montrer comment économiser tes forces.\nC'est un grand spécialiste...",
 					"shaman": "Héritier de l'ancienne tribu des \"Flemaches\", le shaman possède des pouvoirs uniques.\nSeulement pour pouvoir prétendre à obtenir son aide, il te faudra être très fort psychologiquement pour venir à bout de son célèbre sortilège du \"langage assommant\".",
 					"gard": "Tu n'imagines pas tous les olibrius qui habitent ce monde.\nEnfin, nous voilà tout proche de la faille, en temps normal, un sceau empêche les monstres sombres de parvenir à la surface. En revanche, il est possible qu'un puissant démon réussisse à forcer cette barrière.\nDans ces cas là, je dois intervenir en ma qualité de gardien de Dinoland !",
-					"aura": "Oui, prépare-toi, une pression de cette intensité ne peut provenir que d'un monstre terriblement puissant."
+					"aura": "[Ja, mach dich bereit! Hinter einer so intensiven Aura kann nur ein wahrhaft furchtbares Monster stecken!]"
 				},
 				"choice": {
 					"shaman": "Der Lässige Schamane?",
@@ -5045,7 +5045,7 @@
 				"dialog": {
 					"begin": "Ein gigantisches Monster, das aussieht wie ein riesiger Moueffe direkt aus der Hölle. Eine giftige Aura umgibt seinen dunklen Körper!",
 					"taurus": "Enfin le soleil, rien ne vaut la lumière du monde de la surface...\nGufufufu....",
-					"vade": "Laisse moi faire, celui-là, il est coriace !",
+					"vade": "Lass mich das übernehmen, dieser Knabe ist wirklich zäh!",
 					"fightWin": "Keuf... Groumph...\nNe pense pas t'être débarassé du grand Taurus, le moueffe infernal, je reviendrais... et à ce moment là...\nVotre monde sera plongé dans un cauchemar permanent.\nJe me retire pour le moment...",
 					"ouf": "Bon débarras !...\nIl te reste encore bien du chemin à parcourir, mais un jour, je n'en doute pas, tu seras plus fort que moi,\net à ce moment, ce seras toi qui sauvera le monde de Dinoland, en attendant, deviens plus fort !",
 					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé..."
