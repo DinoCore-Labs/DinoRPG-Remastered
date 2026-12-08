@@ -19,7 +19,6 @@
 				<a v-html="renderDialogText(choice.text)" @click.prevent="chooseStep(choice.id, choice.confirm)" />
 			</li>
 		</ul>
-		<p v-if="error" class="error">{{ error }}</p>
 		<p v-if="dialogState?.actions.url" class="extra-action">
 			<a :href="dialogState.actions.url" target="_blank" rel="noopener">
 				{{ $t('npc.openLink') }}
@@ -30,7 +29,7 @@
 
 <script setup lang="ts">
 import type { DialogPhaseResponse } from '@dinorpg/core/models/dialogs/dialogResponse.js';
-import { computed, ref, watch } from 'vue';
+import { computed, getCurrentInstance, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 
@@ -45,15 +44,16 @@ import { sessionStore } from '../store/sessionStore';
 import { userStore } from '../store/userStore';
 import { useTutorialStore } from '../store/tutorialStore';
 import { localStore as useLocalStore } from '../store/localStore';
+import { errorHandler } from '../utils/errorHandler.js';
 
 const route = useRoute();
 const router = useRouter();
 const { t, te } = useI18n();
+const toast = getCurrentInstance()!.appContext.config.globalProperties.$toast;
 
 const dialogState = ref<DialogPhaseResponse | null>(null);
 const loaded = ref(false);
 const loading = ref(false);
-const error = ref<string | null>(null);
 const missionCompleted = ref(false);
 
 const sStore = sessionStore();
@@ -203,13 +203,12 @@ async function handlePhaseActions(phase: DialogPhaseResponse) {
 
 async function loadDialog() {
 	if (!Number.isFinite(dinozId.value) || dinozId.value <= 0) {
-		error.value = 'Dialogue invalide';
 		dialogState.value = null;
 		loaded.value = false;
+		errorHandler.handle(new Error('Dialogue invalide'), toast);
 		return;
 	}
 	loading.value = true;
-	error.value = null;
 	loaded.value = false;
 	dialogState.value = null;
 	missionCompleted.value = false;
@@ -237,7 +236,7 @@ async function loadDialog() {
 			await handlePhaseActions(dialogState.value);
 		}
 	} catch (err) {
-		error.value = err instanceof Error ? err.message : 'Impossible de charger le dialogue';
+		errorHandler.handle(err, toast);
 	} finally {
 		loading.value = false;
 	}
@@ -252,14 +251,13 @@ async function refreshTutorialState(): Promise<void> {
 }
 
 async function chooseStep(linkId: string, confirmChoice: boolean) {
-	if (!dialogState.value) {
+	if (!dialogState.value || loading.value) {
 		return;
 	}
 	if (confirmChoice && !window.confirm('Confirmer cette action ?')) {
 		return;
 	}
 	loading.value = true;
-	error.value = null;
 	try {
 		dialogState.value = await DialogService.selectDialogLink(
 			dinozId.value,
@@ -276,7 +274,7 @@ async function chooseStep(linkId: string, confirmChoice: boolean) {
 			await handlePhaseActions(dialogState.value);
 		}
 	} catch (err) {
-		error.value = err instanceof Error ? err.message : 'Impossible de continuer le dialogue';
+		errorHandler.handle(err, toast);
 	} finally {
 		loading.value = false;
 	}
@@ -289,13 +287,12 @@ async function refreshUserData(): Promise<void> {
 
 async function stop() {
 	loading.value = true;
-	error.value = null;
 	try {
 		await completeMissionIfNeeded();
 		await refreshUserData();
 		await navigateBackToDinoz();
 	} catch (err) {
-		error.value = err instanceof Error ? err.message : 'Impossible de quitter le dialogue';
+		errorHandler.handle(err, toast);
 	} finally {
 		loading.value = false;
 	}
@@ -403,10 +400,6 @@ watch(
 			background-color: #fdd58a;
 		}
 	}
-}
-.error {
-	margin-top: 10px;
-	color: #a40000;
 }
 .extra-action {
 	margin-top: 10px;

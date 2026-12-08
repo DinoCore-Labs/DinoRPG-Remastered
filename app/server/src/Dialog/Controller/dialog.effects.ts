@@ -143,15 +143,8 @@ async function removeUserItem(tx: DialogTransaction, context: DialogContext, ite
 			}
 		}
 	});
-
 	if (consumed.count !== 1) {
-		const current = await tx.userItems.findUnique({
-			where: getUserItemWhere(context.user.id, itemId),
-			select: {
-				quantity: true
-			}
-		});
-		throw new ExpectedError(`Not enough item ${itemId}: required ${count}, current ${current?.quantity ?? 0}`);
+		throw new ExpectedError('notEnoughItems');
 	}
 	const updated = await tx.userItems.findUnique({
 		where: getUserItemWhere(context.user.id, itemId),
@@ -213,15 +206,7 @@ async function removeUserIngredient(
 		}
 	});
 	if (consumed.count !== 1) {
-		const current = await tx.userIngredients.findUnique({
-			where: getUserIngredientWhere(context.user.id, ingredientId),
-			select: {
-				quantity: true
-			}
-		});
-		throw new ExpectedError(
-			`Not enough ingredient ${ingredientId}: required ${count}, current ${current?.quantity ?? 0}`
-		);
+		throw new ExpectedError('notEnoughIngredients');
 	}
 	const updated = await tx.userIngredients.findUnique({
 		where: getUserIngredientWhere(context.user.id, ingredientId),
@@ -286,18 +271,7 @@ async function removeUserGold(tx: DialogTransaction, context: DialogContext, amo
 		}
 	});
 	if (consumed.count !== 1) {
-		const wallet = await tx.userWallet.findUnique({
-			where: {
-				userId_type: {
-					userId: context.user.id,
-					type: 'GOLD'
-				}
-			},
-			select: {
-				amount: true
-			}
-		});
-		throw new ExpectedError(`Not enough gold: required ${amount}, current ${wallet?.amount ?? 0}`);
+		throw new ExpectedError('notEnoughGold');
 	}
 	const wallet = await tx.userWallet.findUniqueOrThrow({
 		where: {

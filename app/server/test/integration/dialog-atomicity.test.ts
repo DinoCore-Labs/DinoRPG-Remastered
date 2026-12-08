@@ -143,4 +143,66 @@ describe('dialog atomicity', () => {
 		});
 		expect(scenario.progression).toBe(JEROME_TRADER_SCENARIO_STEPS.STOCK_DELIVERED);
 	});
+
+	it.each([0, 4])('rejects Igor ingredient donation when the user has only %i leaves', async quantity => {
+		const user = await createTestUser({
+			withTutorial: false
+		});
+		const dinoz = await createTestDinoz({
+			userId: user.id,
+			placeId: PlaceEnum.UNIVERSITE
+		});
+		await prisma.userScenario.create({
+			data: {
+				userId: user.id,
+				scenarioKey: 'kabuki',
+				progression: 12
+			}
+		});
+		const ingredientId = Ingredient.FEUILLES_DE_PELINAE;
+		if (quantity > 0) {
+			await prisma.userIngredients.create({
+				data: {
+					userId: user.id,
+					ingredientId,
+					quantity
+				}
+			});
+		}
+		await startDialog({
+			userId: user.id,
+			dinozId: dinoz.id,
+			dialogId: 'igor_kabuki_ingredients'
+		});
+		await expect(
+			selectDialogLink({
+				userId: user.id,
+				dinozId: dinoz.id,
+				dialogId: 'igor_kabuki_ingredients',
+				phaseId: 'begin',
+				linkId: 'i2'
+			})
+		).rejects.toMatchObject({
+			code: 'notEnoughIngredients',
+			statusCode: 400
+		});
+		const ingredient = await prisma.userIngredients.findUnique({
+			where: {
+				ingredientId_userId: {
+					userId: user.id,
+					ingredientId
+				}
+			}
+		});
+		expect(ingredient?.quantity ?? 0).toBe(quantity);
+		const scenario = await prisma.userScenario.findUniqueOrThrow({
+			where: {
+				scenarioKey_userId: {
+					userId: user.id,
+					scenarioKey: 'kabuki'
+				}
+			}
+		});
+		expect(scenario.progression).toBe(12);
+	});
 });
