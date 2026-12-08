@@ -7306,6 +7306,7 @@
 				"begin": "Did you know that you can access all your details by going to the <strong>My Account</strong> page? In the right-hand menu, you will see a <strong>My Account</strong> which allows you to see all your public information, your dinoz, your titles and your Epic Rewards!",
 				"end": "Don't forget that you can edit all your information by clicking on the <strong>Modify my Information</strong> button!",
 				"helpers": {
+					"menu": "Open the menu to access your account!",
 					"account": "It's here!"
 				}
 			},

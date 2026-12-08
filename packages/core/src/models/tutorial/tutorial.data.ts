@@ -401,6 +401,10 @@ export const tutorialObjectives: Record<TutorialObjectiveKey, TutorialObjective>
 		end: {},
 		helpers: [
 			{
+				id: 'menu',
+				selector: 'body:not(:has([data-tutorial-menu-open="true"])) [data-tutorial="menu"]'
+			},
+			{
 				id: 'account',
 				selector: '[data-tutorial="account"]'
 			}

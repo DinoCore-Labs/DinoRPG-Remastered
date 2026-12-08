@@ -40,7 +40,7 @@
 			<div class="boxRoot">
 				<DZLocale />
 				<hr class="separator" />
-				<button @click="openUserMenu" class="playerBadge">
+				<button @click="openUserMenu" class="playerBadge" data-tutorial="menu">
 					{{ $t('topBar.menu') }}
 					<span v-if="nStore.hasNotifications" class="notifications">
 						{{ nStore.badgeLabel }}

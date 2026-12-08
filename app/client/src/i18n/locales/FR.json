@@ -7307,6 +7307,7 @@
 				"begin": "Sais-tu que tu peux accéder aux informations de ton compte à travers la page <strong>Mon Compte</strong> ? Tu pourras y voir tes informations publiques, tes Dinoz, tes titres et tes récompenses épiques !",
 				"end": "N'oublie pas que tu peux éditer tes informations personnelles depuis cette page !",
 				"helpers": {
+					"menu": "Ouvre le menu pour accéder à ton compte !",
 					"account": "C'est ici !"
 				}
 			},

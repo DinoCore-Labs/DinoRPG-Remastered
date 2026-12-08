@@ -16,7 +16,7 @@
 		<div v-show="menuCalled" class="backDrop" @click="close()"></div>
 	</Transition>
 	<Transition name="slide">
-		<div v-show="menuCalled" class="root">
+		<div v-show="menuCalled" class="root" :data-tutorial-menu-open="menuCalled ? 'true' : 'false'">
 			<div class="player">
 				<div class="close">
 					<button @click="close" class="burgerClose">
