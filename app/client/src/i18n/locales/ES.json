@@ -2740,22 +2740,22 @@
 	},
 	"shop": {
 		"dinoz": {
-			"header": "Enclos des Dinoz",
-			"help": "Bienvenue dans l'enclos à Dinoz ! Ici, **chaque jour**,  vous pouvez découvrir les différents Dinoz disponibles à l'adoption. Choisissez celui qui vous convient le plus."
+			"header": "Recinto de Dinos",
+			"help": "¡Bienvenido al recinto de Dinos! Aquí podrás descubrir **cada día** los diferentes Dinos disponibles para adoptar. Elige el que más te guste."
 		},
 		"confirm": {
-			"classic": "Désirez-vous acheter {quantity} {item} pour un total de {value} or ?",
-			"filou": "Désirez-vous acheter {quantity} bons pour un total de {sold} {item} ?",
-			"magic": "Désirez-vous acheter {item} pour un total de {sold} napodinos ?"
+			"classic": "¿Quieres comprar {quantity} {item} por un total de {value} de oro?",
+			"filou": "¿Quieres comprar {quantity} vales por un total de {sold} {item}?",
+			"magic": "¿Quieres comprar {item} por un total de {sold} napodinos?"
 		},
 		"item": {
-			"help": "Cliquez sur un objet dans la liste pour l'examiner...",
-			"advice": "**Conseil du jour :**",
-			"advice_1": "Envie de se déplacer à nouveau mais pas du tout envie d'attendre le lendemain ? La potion de Madame Irma : l'essayer, c'est l'adopter !",
-			"buy": "Acheter",
-			"sell": "Vendre pour {sell} :gold:",
-			"title": "Marchand : ",
-			"price": "Prix :",
+			"help": "Haz clic en un objeto de la lista para examinarlo...",
+			"advice": "**Consejo del día:**",
+			"advice_1": "¿Quieres volver a desplazarte sin esperar al día siguiente? Prueba la poción de Madame Irma: ¡si la pruebas, no podrás vivir sin ella!",
+			"buy": "Comprar",
+			"sell": "Vender por {sell} :gold:",
+			"title": "Comerciante: ",
+			"price": "Precio:",
 			"flying": {
 				"name": "Tienda voladora de Dinoland",
 				"description": "La Tienda voladora de Dinoland es accesible desde cualquier lugar y permite en cualquier momento abastecerse con los objetos básicos. En general, es suficiente con silbar muy fuerte para que aparezca. Hay otras muchas tiendas en Dinoland con diferentes objetos especiales."
@@ -2766,11 +2766,11 @@
 			},
 			"magic": {
 				"name": "Tienda Mágica",
-				"description": "Au cœur d'une petite ruelle de Dinoville, les aventuriers se perdent parfois et trouvent alors la Boutique Magique... Les objets extrêmement rares et puissants qu'elle vend ne peuvent être achetés avec de vulgaires pièces d'or. Par contre, ces objets sont ensorcelés : une fois équipés sur un Dinoz, ils ne peuvent plus être enlevés avant plusieurs jours !"
+				"description": "En un pequeño callejón de Dinoville, los aventureros se pierden a veces y descubren la Tienda Mágica... Los objetos extremadamente raros y poderosos que vende no pueden comprarse con simples monedas de oro. Además, están hechizados: una vez equipados en un Dino, ¡no pueden retirarse hasta pasados varios días!"
 			},
 			"cursed": {
 				"name": "Tienda Maldita",
-				"description": "La Boutique Maudite vend des objets rarissimes introuvables ailleurs. Comme on raconte que quiconque y rentre est maudit à vie, seuls ceux qui le sont déjà osent s'y aventurer..."
+				"description": "La Tienda Maldita vende objetos rarísimos que no se encuentran en ningún otro lugar. Como se dice que quien entra queda maldito de por vida, solo los que ya están malditos se atreven a aventurarse en ella..."
 			},
 			"fruity": {
 				"name": "Frutería",
@@ -2781,7 +2781,7 @@
 				"description": "Razad es un viejo nómada que ha huido de las estepas occidentales, actualmente demasiado peligrosas para su negocio. Hoy en día su tienda es mucho más modesta que antes, pero al menos está segura y bien instalada en el Puesto Avanzado Rokky."
 			},
 			"souk": {
-				"name": "Souk \"Ventes Éclair\"",
+				"name": "Zoco «Ventas relámpago»",
 				"description": "El zoco está instalado un poco alejado de los Pilares de Magnetita. Desde el zoco se puede observar una bonita vista de las descargas eléctricas. Desafortunadamente, la tienda no está fuera del peligro de las tormentas eléctricas..."
 			},
 			"neerhel": {
@@ -2789,12 +2789,12 @@
 				"description": "La pequeña tienda del Proveedor está escondida en el fondo de los cañones de Tutumba en una cala bien protegida. No es de extrañar vistos los peligros de esta región..."
 			},
 			"barbarian": {
-				"name": "Barbare Troqueur",
-				"description": "« Prix pas négociables. Vous pas toucher marchandises. PAS TOUCHER J'AI DIT ! Si vous toucher, moi BROYER vous !»"
+				"name": "Bárbaro comerciante",
+				"description": "«Precios no negociables. Tú no tocar mercancía. ¡HE DICHO NO TOCAR! ¡Si tú tocar, yo APLASTAR a ti!»"
 			},
 			"secret": {
 				"name": "Tienda secreta",
-				"description": "« La boutique secrète de la Team-W contient tous les objets des Steppes Magnétiques en un seul endroit, et surtout à prix très raisonnable ! »"
+				"description": "«¡La tienda secreta del Equipo-W reúne todos los objetos de las Estepas Magnéticas en un solo lugar, y a precios muy razonables!»"
 			},
 			"elit": {
 				"name": "Tienda de Élite",
@@ -2806,8 +2806,8 @@
 			},
 			"merchant": {
 				"name": "Mercader ambulante",
-				"description": "Le Marchand Ambulant se promène dans tout Dinoland et achète les Ingrédients des Maîtres Dinoz : il offre beaucoup d'or !",
-				"dimanche": "Le Marchand Ambulant a pris son jour de congé, il faudra patienter jusqu'à demain pour pouvoir vendre de nouveau vos ingrédients. Bien sûr, le Marchand Ambulant se sera déplacé à un lieu différent, il faudra donc le trouver avant de pouvoir vendre vos ingrédients."
+				"description": "El Mercader Ambulante recorre Dinoland y compra los ingredientes de los Maestros de Dinos: ¡ofrece mucho oro!",
+				"dimanche": "El Mercader Ambulante se ha tomado el día libre. Tendrás que esperar hasta mañana para volver a vender tus ingredientes. Por supuesto, se habrá trasladado a otro lugar, así que tendrás que encontrarlo antes de poder vender tus ingredientes."
 			},
 			"filou": {
 				"name": "Hombre Sospechoso",
@@ -7205,24 +7205,24 @@
 		"reportingForumMessage": "Estás denunciando un mensaje de"
 	},
 	"tutorial": {
-		"objective": "Objectif : {title}",
-		"close": "Masquer",
-		"finish": "Terminer le tutoriel",
+		"objective": "Objetivo: {title}",
+		"close": "Ocultar",
+		"finish": "Terminar el tutorial",
 		"objectives": {
 			"dinoz": {
 				"title": "Adoptar un Dino",
-				"begin": "Bienvenue sur DinoRPG. Je serai ton guide pour ces premières étapes. Tout d'abord, il te faut adopter un Dinoz ! Prends ton temps pour le choisir, il sera ton compagnon pour un bon moment.",
+				"begin": "¡Bienvenido a DinoRPG! Seré tu guía durante estos primeros pasos. ¡Lo primero es adoptar un Dino! Tómate tu tiempo para elegirlo, será tu compañero durante mucho tiempo.",
 				"end": "¡Felicidades! Ya estás inmerso en un universo inmenso que seguiremos mostrándote.",
 				"helpers": {
 					"shopDinoz": "¡Aquí!",
-					"compare": "Compare les caractéristiques de chaque race !",
-					"name": "Très bon choix ! Maintenant, donne un nom à ce Dinoz !"
+					"compare": "¡Compara las características de cada raza!",
+					"name": "¡Muy buena elección! ¡Ahora ponle un nombre a tu Dino!"
 				}
 			},
 			"speak": {
 				"title": "Primera conversación",
-				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parler avec les personnages du jeu ! <strong>Si tu es bloqué, appuie sur le bouton Nouvelle Action !</strong><br>Appuie sur <strong>Leguide Michel</strong> (c'est moi !) dans la partie <strong>actions</strong>, que tu trouveras en dessous de ton Dinoz.",
-				"end": "Tu viens de parler à l'un des premiers habitants de Dinoland. Tu rencontreras encore beaucoup de personnages tout au long de ton aventure !",
+				"begin": "¡Bienvenido a Dinoland! Voy a enseñarte a hablar con los personajes del juego. <strong>Si te quedas atascado, pulsa el botón Nueva Acción.</strong><br>Pulsa <strong>El guía Michel</strong> (¡soy yo!) en la sección <strong>acciones</strong> que encontrarás debajo de tu Dino.",
+				"end": "¡Acabas de hablar con uno de los primeros habitantes de Dinoland! Conocerás a muchos más personajes a lo largo de tu aventura.",
 				"helpers": {
 					"dinoz": "¡Aquí!",
 					"answers": "¡Aquí!",
@@ -7230,26 +7230,26 @@
 				}
 			},
 			"move": {
-				"title": "À l'aube d'une grande aventure",
-				"begin": "Il est temps maintenant de découvrir les autres lieux. <strong>Si tu es bloqué, appuie sur le bouton Nouvelle Action !</strong><br>Dans la section <strong>Carte</strong>, appuie sur la destination de ton choix en cliquant sur un <strong>des lieux clignotants</strong>, et pars à l'aventure !<br>Je te conseille de te diriger vers la Fontaine de Jouvence dans un premier temps.",
-				"end": "Félicitations, te voilà arrivé dans un nouveau lieu de Dinoland ! Il existe de nombreux lieux à découvrir, tu les verras tous un jour, l'âme d'un aventurier sommeille en toi !",
+				"title": "El comienzo de una gran aventura",
+				"begin": "Ha llegado el momento de descubrir otros lugares. <strong>Si te quedas atascado, pulsa el botón Nueva Acción.</strong><br>En la sección <strong>Mapa</strong>, elige tu destino haciendo clic en uno de <strong>los lugares que parpadean</strong> y ¡lánzate a la aventura!<br>Te aconsejo que primero te dirijas a la Fuente de la Juventud.",
+				"end": "¡Felicidades, has llegado a un nuevo lugar de Dinoland! Hay muchos lugares por descubrir. Algún día los conocerás todos: ¡llevas un aventurero dentro!",
 				"helpers": {
-					"map": "Direction : La Fontaine de Jouvence !",
-					"combat": "Lorsque tu te déplaces, tu rencontreras différents monstres. Ton Dinoz va combattre seul, ton but sera de le dresser pour lui faire apprendre des techniques plus puissantes !"
+					"map": "¡Rumbo a la Fuente de la Juventud!",
+					"combat": "Al desplazarte te encontrarás con distintos monstruos. Tu Dino luchará solo; tu objetivo será entrenarlo para que aprenda técnicas más poderosas."
 				}
 			},
 			"port": {
-				"title": "Aller au Port de Prêche",
-				"begin": "Ton Dinoz a retrouvé ses forces, et il va lui en falloir pour traverser les terres du Royaume de Dinoville. Dirige-toi vers le Port de Prêche. Tu pourras discuter avec les autochtones locaux et peut-être en savoir plus sur le monde dans lequel tu viens d'arriver !",
-				"end": "Te voilà arrivé à bon port ! (oui oui...)",
+				"title": "Ir al Puerto de Santa Moría",
+				"begin": "Tu Dino ha recuperado sus fuerzas y las necesitará para atravesar las tierras del Reino de Dinoville. Dirígete al Puerto de Santa Moría. Podrás hablar con los habitantes y quizá descubrir más sobre este mundo al que acabas de llegar.",
+				"end": "¡Has llegado a buen puerto! (¡sí, literalmente!)",
 				"helpers": {
-					"map": "Direction : Le Port de Prêche !"
+					"map": "¡Rumbo al Puerto de Santa Moría!"
 				}
 			},
 			"pub": {
 				"title": "Vivir una aventura",
-				"begin": "Discute avec les autochtones locaux pour peut-être en savoir plus sur le monde dans lequel tu viens d'arriver !",
-				"end": "Suis Baobob vers cette nouvelle aventure, il t'apprendra sûrement beaucoup de choses...",
+				"begin": "¡Habla con los habitantes para descubrir más sobre el mundo al que acabas de llegar!",
+				"end": "Sigue a Baobob en esta nueva aventura; seguro que te enseñará muchas cosas...",
 				"helpers": {
 					"pilier": "¡Es él!"
 				}
@@ -7257,32 +7257,32 @@
 			"baobob": {
 				"title": "Sigue a Bao Bob",
 				"begin": "",
-				"end": "Suis Baobob vers cette nouvelle aventure, il t'apprendra sûrement beaucoup de choses...",
+				"end": "Sigue a Baobob en esta nueva aventura; seguro que te enseñará muchas cosas...",
 				"helpers": {
 					"intro4": "¡Aquí!",
 					"intro5": "¡Aquí!",
 					"intro6": "¡Aquí!",
 					"intro7": "Glups...",
 					"levelup": "¡Bravo!",
-					"skill": "Tu viens de gagner un niveau ! Il est maintenant temps de choisir une compétence à faire apprendre à ton Dinoz. Choisis bien ! Ces choix caractérisent le futur de ton compagnon.",
+					"skill": "¡Acabas de subir de nivel! Ahora es el momento de elegir una habilidad para tu Dino. ¡Elige bien! Estas decisiones determinarán el futuro de tu compañero.",
 					"heal": "Usa una Nube-Hamburguesa para recuperar energías."
 				}
 			},
 			"papy": {
 				"title": "Hacer un favor a un personaje",
-				"begin": "L'heure est venue de réaliser ta première mission. Va voir Papy Joe dans sa maison en passant par l'Université, il aura sûrement des missions à te proposer.<br>Rejoins la maison de Papy Joe et accepte ta première mission ! Au-dessus de tes actions, tu retrouveras les étapes de ta mission pour ne pas oublier où tu en es !",
-				"end": "Félicitations, tu as accepté ta première mission. Réaliser des missions est important pour progresser dans le jeu.<br>En plus des missions, certains personnages t'entraîneront dans leurs aventures : des <strong>quêtes</strong> incroyables qui te feront visiter de nouveaux lieux et combattre des monstres terrifiants !",
+				"begin": "Ha llegado la hora de realizar tu primera misión. Ve a visitar a Papy Jose en su casa pasando por la Universidad; seguro que tendrá misiones para ti.<br>¡Llega a su casa y acepta tu primera misión! Encima de tus acciones encontrarás las etapas de tu misión para no perder el hilo.",
+				"end": "¡Felicidades, has aceptado tu primera misión! Cumplir misiones es importante para progresar en el juego.<br>Además, algunos personajes te llevarán a vivir sus propias aventuras: increíbles <strong>aventuras</strong> en las que visitarás nuevos lugares y lucharás contra monstruos aterradores.",
 				"helpers": {
 					"dinoz": "¡Aquí!",
 					"map": "Destino: La casa de Papy Jose. ¡Allá vamos!",
 					"papy": "Hablar con Papy Jose",
-					"mission": "Choisis une mission parmi celles disponibles."
+					"mission": "Elige una de las misiones disponibles."
 				}
 			},
 			"shop": {
 				"title": "Las compras",
-				"begin": "Une fois tous tes objets consommés, il faudra en racheter dans la boutique grâce à l'or que tu auras gagné lors des combats !<br>Appuie sur le bouton <strong>Boutique</strong> en haut à gauche, juste en dessous de ta réserve d'or. Tu découvriras la boutique, il ne te reste plus qu'à choisir <strong>un Nuage Burger</strong> par exemple !",
-				"end": "Bien, ton achat figure désormais dans ton inventaire !",
+				"begin": "Cuando hayas consumido todos tus objetos, tendrás que comprar más en la tienda con el oro que hayas ganado en los combates.<br>Pulsa el botón <strong>Tienda</strong> arriba a la izquierda, justo debajo de tu reserva de oro. Descubrirás la tienda; ¡ahora solo tienes que elegir, por ejemplo, <strong>una Nube-Hamburguesa</strong>!",
+				"end": "¡Bien! Tu compra ya está en tu inventario.",
 				"helpers": {
 					"shop": "¡Aquí!",
 					"burger": "¡Aquí!"
@@ -7290,33 +7290,33 @@
 			},
 			"burger": {
 				"title": "Hambre",
-				"begin": "Durant les combats, ton Dinoz perd des points de vie. Pour le guérir, il te faut utiliser des objets. Utilise par exemple un <strong>Nuage Burger</strong> sur ton Dinoz pour lui redonner de la vie.",
-				"end": "Bien, tu as redonné de la vie à ton Dinoz, ton périple peut continuer.",
+				"begin": "Durante los combates, tu Dino pierde puntos de vida. Para curarlo, debes usar objetos. Utiliza, por ejemplo, <strong>una Nube-Hamburguesa</strong> para devolverle puntos de vida.",
+				"end": "¡Bien! Has recuperado los puntos de vida de tu Dino y tu viaje puede continuar.",
 				"helpers": {
 					"burger": "Haz clic aquí para utilizar el objeto."
 				}
 			},
 			"clan": {
 				"title": "Los poderosos clanes",
-				"begin": "Tu es bientôt prêt à partir à l'aventure. Si tu te sens seul et ne sais pas trop où aller, je te conseille de rejoindre un clan pour discuter et échanger des astuces avec d'autres Maîtres Dinoz.<br>Dans le menu, tu trouveras un bouton <strong>Clans</strong> qui te permettra de découvrir les clans de Dinoland.",
-				"end": "Tu trouveras de nombreux Maîtres Dinoz dans les clans qui se livrent des batailles farouches lors des terrifiantes Guerres de Clans et autres Championnats.",
+				"begin": "Ya casi estás listo para lanzarte a la aventura. Si te sientes solo y no sabes adónde ir, te aconsejo que te unas a un clan para hablar e intercambiar consejos con otros Maestros de Dinos.<br>En el menú encontrarás el botón <strong>Clanes</strong>, que te permitirá descubrir los clanes de Dinoland.",
+				"end": "En los clanes encontrarás a muchos Maestros de Dinos que libran feroces batallas durante las temibles Guerras de Clanes y otros Campeonatos.",
 				"helpers": {
 					"clan": "¡Aquí!"
 				}
 			},
 			"user": {
 				"title": "Conocerse a sí mismo",
-				"begin": "Sais-tu que tu peux accéder aux informations de ton compte à travers la page <strong>Mon Compte</strong> ? Tu pourras y voir tes informations publiques, tes Dinoz, tes titres et tes récompenses épiques !",
-				"end": "N'oublie pas que tu peux éditer tes informations personnelles depuis cette page !",
+				"begin": "¿Sabías que puedes acceder a la información de tu cuenta desde la página <strong>Mi Cuenta</strong>? ¡Allí podrás ver tu información pública, tus Dinos, tus títulos y tus recompensas épicas!",
+				"end": "¡No olvides que puedes editar tus datos personales desde esta página!",
 				"helpers": {
 					"menu": "¡Abre el menú para acceder a tu cuenta!",
 					"account": "¡Aquí!"
 				}
 			},
 			"end": {
-				"title": "Fin",
-				"begin": "Voilà, je vais maintenant te laisser partir à l'aventure. Si tu as encore besoin de moi, tu peux venir me parler à Dinoville, je serai toujours là pour te conseiller.",
-				"end": "Nous te souhaitons une excellente et longue aventure sur les terres de Dinoland ! Bon courage Maître Dinoz !",
+				"title": "Fin del tutorial",
+				"begin": "Ahora voy a dejarte partir a la aventura. Si vuelves a necesitarme, puedes venir a hablar conmigo en Dinoville. Siempre estaré aquí para aconsejarte.",
+				"end": "¡Te deseamos una larga y maravillosa aventura por las tierras de Dinoland! ¡Buena suerte, Maestro de Dinos!",
 				"helpers": {}
 			}
 		}
