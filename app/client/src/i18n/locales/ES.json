@@ -6290,7 +6290,7 @@
 				},
 				"piranhozBay": {
 					"name": "Baie aux Piranhoz",
-					"begin": "A peine vous entrez dans la baie que de nombreux Piranhoz se précipitent pour vous mordiller... Qui peut bien avoir envie de venir pêcher ici ???",
+					"begin": "Apenas entras en la bahía y numerosos monstruos se precipitan sobre ti para morderte... ¿Quién puede tener ganas de venir a pescar aquí?",
 					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
 				},
 				"swampSign": {
@@ -6320,7 +6320,7 @@
 				"end": "¡Oh oh oh oh oh! ¡Ya tenemos la solución para mi bonedicción! Ten, toma eso, de esta manera no olvidarás el camino al Cementerio, ¡ni a tu querida Calaveri!"
 			},
 			"skul4": {
-				"name": "Les touristes gênants",
+				"name": "Los turistas que molestan",
 				"begin": "\"Únete a mí donde encontré el amor. Muldero.\" ¡Oh oh oh oh! Mi Muldero tiene un corazón de orooooo. No olvidaré nunca ese bonito lugar donde nos llevó, cuando aún éramos bien jóvenes... ¡y ese mágico momento en el que me dio una salchicha y me pidió que me casara con él!",
 				"merguezSeller": {
 					"name": "Vendeur de Merguez",
@@ -6329,7 +6329,7 @@
 				},
 				"visitRuins": {
 					"name": "Visiter les Ruines",
-					"begin": "Que le pouvoir du Bambooz soit avec moi ! Sus aux infidèles !",
+					"begin": "¡Que el poder del Bambú esté conmigo! ¡A por los infieles!",
 					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
 				},
 				"suspiciousBoat": {
@@ -6338,7 +6338,7 @@
 				},
 				"enterBoat": {
 					"name": "Entrer dans le Bateau",
-					"begin": "Que le pouvoir du Bambooz soit avec moi ! Je vengerais mon frère !!!",
+					"begin": "¡Que el poder del Bambú esté conmigo! ¡¡Me vengaré de mi hermano!!",
 					"win": "Après avoir vaincu les Bandits, vous libérez un homme ligoté dans le bateau..."
 				},
 				"freedMan": {
@@ -6349,7 +6349,7 @@
 			},
 			"skul5": {
 				"name": "Gambas al Napalm",
-				"begin": "Des \"Crevettes au Napalm\" ? Oh oh oh oh ! Quel doux souvenir que ce plat délicieux ! Bien, il va falloir que tu me rapportes un certain nombre d'ingrédients pour que je puisse préparer tout cela...",
+				"begin": "¿\"Gambas al Napalm\"? ¡Oh oh oh oh! ¡Qué buenos recuerdos de ese delicioso plato! Bien, tendrás que traerme un cierto número de ingredientes para que pueda preparar este plato.",
 				"skully": {
 					"text": "En primer lugar, hacen falta unas buenas gambas. Podrás encontrarlas en el Mercado de Sulaflota. Ve, ¡rápido!",
 					"text2": "¡Oh oh oh! ¡Mag-ní-fi-co! ¡Estas gambas son muy frescas! Bueno, pasemos a lo siguiente. Segundo ingrediente indispensable: Napalm. Para fabricarlo, necesitamos lava de buena calidad...",
@@ -6396,7 +6396,7 @@
 				},
 				"trap": {
 					"name": "Piège !",
-					"begin": "Un Gluon avait été glissé dans la malette, sans doute dans le but d'attaquer Madame X !",
+					"begin": "Un Gluón se había escurrido en el maletín. ¡Sin duda para atacar a la Señora X!",
 					"win": "Madame X est ravie que vous ayez déminé la malette a sa place !"
 				},
 				"end": "Gracias por tu preciada ayuda. Toma, ¡una recompensa para ti!"
@@ -6463,7 +6463,7 @@
 				},
 				"fight": {
 					"name": "Les Neutraliser",
-					"begin": "Aarrg !! Un Borg ! Je pense qu'il vaudrait mieux combattre ensemble pour cette fois !!",
+					"begin": "¡¡Aarrg!! ¡Un Borg! ¡Creo que por esta vez tendremos que luchar todos juntos!",
 					"win": "Après votre victoire commune, il semblerait que les trois délinquants veuillent discuter avec vous..."
 				},
 				"jeanH1": {
@@ -6625,7 +6625,7 @@
 				"elmaTalk5": "En el siguiente paso, debe ir a ver a los Hermanos Pignuit de las Ruinas Ashpuk. Hace algunos años me tomaron prestado mi Super-Poder-Pimiento-de-Invencibilidad, y ahora no quieren devolvérmelo. ¡Que los aplaste y me traiga lo más rápido posible mi Poder!",
 				"pignfight": {
 					"name": "Combattre les Frères Pignuit",
-					"begin": "Les Frères Pignuit sont des jumeaux Pigmous, particulièrement doués dans leur maîtrise du Feu...",
+					"begin": "Los Hermanos Pignuit son gemelos Pigmous especialmente dotados en el control del Fuego.",
 					"win": "Vous avez vaincu les Frères Pignuit ! Leur caverne vous est grande-ouverte..."
 				},
 				"search": {
@@ -6647,7 +6647,7 @@
 				"elmaTalk4": "¿¿Qué dice?? Pues claro que sabía que habían pasado por aquí. Esas criaturas inmundas me han robado mi Varita de Madera Maldita. No sé qué quieren hacer con ella, pero más vale que él la recupere lo antes posible. Que se ocupe de ellos, ¡rápido! ¡Han huido hacia el Sur!",
 				"fight1": {
 					"name": "Combattre les Korgons Vengeurs",
-					"begin": "Alors que vous vous approchez, les cinq Korgons vengeurs se séparent en deux groupes : deux s'enfuient et trois restent sur place pour combattre...",
+					"begin": "Cuando te acercas, los Korgones se separan en dos grupos: dos huyen y tres se quedan para luchar contra ti.",
 					"win": "Où a bien pu s'enfuir le reste du Groupe..."
 				},
 				"korven": {
@@ -6656,7 +6656,7 @@
 				},
 				"fight2": {
 					"name": "Combattre les Korgons Vengeurs",
-					"begin": "Vous avez enfin rattrapé le chef des Korgons-Vengeurs : le Korgon Masqué !",
+					"begin": "Al fin has atrapado al jefe de los Korgones-Vengadores: ¡El Korgón enmascarado!",
 					"win": "Vous avez vaincu les Korgons-Vengeurs !!!"
 				},
 				"wand": {
@@ -6676,18 +6676,18 @@
 				},
 				"fight1": {
 					"name": "Donner les Parchemins",
-					"begin": "Alors que vous alliez apporter les parchemins chez le Maître Elémentaire, vous tombez dans une embuscade !",
+					"begin": "Mientras te disponías a llevarle los pergaminos al Maestro Elemental, ¡eres sorprendido por una repentina emboscada!",
 					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
 				},
 				"elmaTalk3": "¡¿Cómo?! ¡¿Le han robado lo que le pedí?! ¡¡Menudo incompetente!! ¡Él no tiene ni idea de hasta qué punto esos pergaminos son importantes! ¡Que él me los traiga lo antes posible! Los ladrones no han podido ir demasiado lejos...",
 				"fight2": {
 					"name": "Voleurs de Parchemins",
-					"begin": "Vous trouvez un des complices des voleurs des Parchemins...",
+					"begin": "Has encontrado a uno de los cómplices del robo...",
 					"win": "Vous avez récupéré une page des Parchemins... Où peuvent bien se trouver les autres ?!?"
 				},
 				"fight3": {
 					"name": "Voleurs de Parchemins",
-					"begin": "Vous trouvez le cerveau des voleurs des Parchemins...",
+					"begin": "Acabas de encontrar al líder de los ladrones de Pergaminos...",
 					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
 				},
 				"elmaTalk4": "Que me deje algunos instantes para estudiar estos pergaminos...",
