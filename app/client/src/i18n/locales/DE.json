@@ -195,7 +195,7 @@
 			"defenses": "Verteidigung",
 			"defensesHelp": "Die **Verteidigungswerte** verringern die Stärke gegnerischer Angriffe und Fähigkeiten vor der Schadensberechnung.&&Jeder Verteidigungswert hängt vom Elementzyklus ab: Deine starken Elemente schützen dich besser als deine schwachen Elemente.&&Die **neutrale Verteidigung** :neutre: ist der Durchschnitt deiner Verteidigungswerte und wird gegen Angriffe des Elements Leere eingesetzt.&&&&**Schadensformel:**&&• Klassisches PvE: (Angriff − Verteidigung)&&• PvP & Bosse: (Angriff − Verteidigung)^0.6",
 			"specials": "Sonstiges",
-			"base": "Base",
+			"base": "Basis",
 			"skill": "Fähigkeit",
 			"fireAssault": "Feuerangriff",
 			"woodAssault": "Holzangriff",
@@ -262,7 +262,7 @@
 		"moderation": "DinoRPG [ Moderation ]",
 		"clan": "DinoRPG [ Clan: {clan} ]",
 		"createClan": "DinoRPG [ Clan erstellen ]",
-		"clansList": "DinoRPG [ Clans ]",
+		"clansList": "DinoRPG [ Klans ]",
 		"dojo": "DinoRPG [ Dojo ]",
 		"forum": "DinoRPG [ Forum ]",
 		"missions": "Missions"
@@ -330,7 +330,7 @@
 			"eventRank": "Eventrangliste"
 		},
 		"header": {
-			"title": "Clan: {name}",
+			"title": "Klan: {name}",
 			"infos": "Informationen zum Clan",
 			"creation_date": "Gegründet am {date}"
 		},
@@ -967,9 +967,9 @@
 		"egg": "Ein {value} ist aus dem Ei geschlüpft!",
 		"dinozAlreadySelling": "Dein Dinoz steht bereits zum Verkauf.",
 		"cannotEquipSellingDinoz": "Du kannst einen zum Verkauf stehenden Dinoz nicht mit Gegenständen ausrüsten.",
-		"noPDA": "Tu as besoin de la Pierre en Diamantite Agglomérée pour accéder à cette page.",
-		"noPMI": "Tu as besoin du Petit Missionnaire Illustré pour accéder à cette page.",
-		"noPAC": "Tu as besoin du Parchemin des Aptitudes Compilées pour accéder à cette page.",
+		"noPDA": "Du benötigst den Stein aus agglomeriertem Diamantit, um auf diese Seite zuzugreifen.",
+		"noPMI": "Du benötigst das kleine illustrierte Missionsbuch, um auf diese Seite zuzugreifen.",
+		"noPAC": "Du benötigst die Schriftrolle der gesammelten Fähigkeiten, um auf diese Seite zuzugreifen.",
 		"dinozListMissing": "Dinoz-Liste fehlt.",
 		"viewFight": "Du hast diesen Kampf bereits angesehen.",
 		"dinozDataMissing": "Dinoz-Daten nicht gefunden.",
@@ -2263,7 +2263,7 @@
 			"bamboo_friend": "Bambooz-Freund",
 			"candle_card": "Geburtstagskerze",
 			"christmas_ticket": "Weihnachtsticket",
-			"tictac_ticket": "Ticket Taque",
+			"tictac_ticket": "Tack-Ticket",
 			"anniversary_ticket": "Jubiläumsticket",
 			"easter_egg": "Ei von Madame Urma",
 			"fire_cracker": "Magischer Knaller",
