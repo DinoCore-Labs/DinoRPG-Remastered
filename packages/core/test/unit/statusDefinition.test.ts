@@ -41,9 +41,9 @@ describe('Dinoz status definitions', () => {
 		});
 	});
 
-	it('keeps technical scenario statuses outside the admin selector', () => {
+	it('keeps technical scenario statuses hidden from players', () => {
 		for (const id of [DinozStatusId.FRETURN, DinozStatusId.MAGNETITE_RANGER_SEEN]) {
-			expect(getDinozStatus(id)).toMatchObject({ displayed: false, adminEditable: false, icon: null });
+			expect(getDinozStatus(id)).toMatchObject({ displayed: false, icon: null });
 		}
 	});
 });

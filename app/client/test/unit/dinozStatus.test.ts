@@ -60,10 +60,22 @@ describe('Dinoz status presentation', () => {
 	});
 
 	it('uses a stable fallback for hidden and unknown statuses', () => {
-		const { getStatus, getAdminStatuses } = useDinozStatus();
+		const { getStatus } = useDinozStatus();
 		expect(getStatus('freturn')).toMatchObject({ name: 'freturn', description: '', icon: null });
 		expect(getStatus(99999)).toBeUndefined();
-		expect(getAdminStatuses().some(status => status.id === DinozStatusId.FRETURN)).toBe(false);
+	});
+
+	it('exposes all statuses to admins without changing player visibility', () => {
+		const { getAdminStatuses, getDisplayedStatuses } = useDinozStatus();
+		const adminIds = getAdminStatuses().map(status => status.id);
+		const displayedIds = getDisplayedStatuses().map(status => status.id);
+
+		expect(adminIds).toEqual(DINOZ_STATUSES.map(status => status.id));
+		expect(displayedIds).toEqual(DINOZ_STATUSES.filter(status => status.displayed).map(status => status.id));
+		for (const id of [DinozStatusId.FRETURN, DinozStatusId.MAGNETITE_RANGER_SEEN, DinozStatusId.ZENBRO]) {
+			expect(adminIds).toContain(id);
+			expect(displayedIds).not.toContain(id);
+		}
 	});
 
 	it('preserves legacy editor shortcuts', () => {

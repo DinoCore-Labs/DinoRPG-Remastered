@@ -4,7 +4,6 @@ export interface DinozStatusDefinition {
 	readonly key: string;
 	readonly icon: string | null;
 	readonly displayed: boolean;
-	readonly adminEditable: boolean;
 }
 
 export interface DinozStatusInfo extends DinozStatusDefinition {
@@ -14,15 +13,13 @@ export interface DinozStatusInfo extends DinozStatusDefinition {
 const visible = (key: string, icon = key): DinozStatusDefinition => ({
 	key,
 	icon: `fx_${icon}`,
-	displayed: true,
-	adminEditable: true
+	displayed: true
 });
 
-const hidden = (key: string, adminEditable = true): DinozStatusDefinition => ({
+const hidden = (key: string): DinozStatusDefinition => ({
 	key,
 	icon: null,
-	displayed: false,
-	adminEditable
+	displayed: false
 });
 
 export const DINOZ_STATUS_DEFINITIONS: Readonly<Record<DinozStatusId, DinozStatusDefinition>> = {
@@ -95,8 +92,8 @@ export const DINOZ_STATUS_DEFINITIONS: Readonly<Record<DinozStatusId, DinozStatu
 	[DinozStatusId.CATCHING_GLOVE]: visible('mcapt'),
 	[DinozStatusId.JOVEBOZE]: hidden('joze'),
 	[DinozStatusId.SPHERE]: hidden('sphere'),
-	[DinozStatusId.FRETURN]: hidden('freturn', false),
-	[DinozStatusId.MAGNETITE_RANGER_SEEN]: hidden('rodtmp', false)
+	[DinozStatusId.FRETURN]: hidden('freturn'),
+	[DinozStatusId.MAGNETITE_RANGER_SEEN]: hidden('rodtmp')
 };
 
 export const DINOZ_STATUSES: readonly DinozStatusInfo[] = Object.entries(DINOZ_STATUS_DEFINITIONS).map(
