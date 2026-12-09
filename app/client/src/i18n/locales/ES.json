@@ -4615,13 +4615,13 @@
 			},
 			"dialog": {
 				"intro": {
-					"begin": ". . . . . moi . . . perdu . . . . . sans puissance . . étoiles . . . . jamais . . . . pouvoir rentrer maison . . . . aider moi ?",
+					"begin": ". . . . . yo . . . perdido . . . . . sin potencia . . estrellas . . . . nunca . . . . poder volver casa . . . . ayudar yo?",
 					"no": "Es verdad, ¡más vale evitarse problemas con gente rara!",
-					"yes": ". . . . . Thank you . . . . very . . . Bziiiiiiiiiiiiiiiiiiit ! Ah ! Voilà ! Mon traducteur simultané est réparé !",
-					"nothing": "C'est tout à votre honneur du poil ! Comme j'essayais de vous le dire à l'instant, j'ai un petit problème technicologique.",
-					"dom": "Voilà, j'aurais donc besoin de votre gentille aide pour pouvoir retrouver pour moi des crystaux de (TcEtCiNo)...",
-					"star": "Oui, tout à fait ! Si vous m'en ramenez exactement sept d'entre elles, je pourrais reprendre ma traversée.",
-					"how": "C'est relativement simple. Il va falloir vous résoudre un certain nombre de spectaculaires divinations.",
+					"yes": ". . . . . Thank you . . . . very . . . ¡Bziiiiiiiiiiiiiiiiiiit! ¡Ah! ¡Ya está! ¡Mi traductor simultáneo está reparado!",
+					"nothing": "¡Es todo un honor de vuestro pelo! Como intentaba decirte hace un instante, tengo un pequeño problema tecnicológico.",
+					"dom": "Así que necesitaría tu amable ayuda para encontrar unos cristales de (TcEtCiNo)...",
+					"star": "¡Sí, exactamente! Si me traes exactamente siete de ellas, podré reanudar mi travesía.",
+					"how": "Es relativamente sencillo. Tendrás que resolver unas cuantas adivinaciones espectaculares.",
 					"ah": "Si, eso, ¡ya te digo! Voy a buscar la Guía del Turista, no te vayas ahora vuelvo..."
 				},
 				"megawolfHint": {
@@ -4635,13 +4635,13 @@
 					"star4": "Cito: \"Hacer un agujero en el agujero no es cosa de tonto\" ... ¿¿tienes alguna idea??",
 					"star5": "Al parecer, a los huesos viejos les gusta ver un... capsicum.",
 					"star6": "Anexo B de la Guía del Turista: \"Visita al hombre-dios cuando sea mediodía en Pek-1\".",
-					"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\".",
+					"star7": "¡Es la última estrella que falta! La Guía dice: \"en el país de Saru volverás de entre los muertos sin artificio\".",
 					"end": "Tu lenguaje local es bien raro... ¡la verdad es que no te entiendo nada!"
 				},
 				"final": {
-					"begin": ".... Ouiiiiii !!! Merci ! merci ! merci ! Grâce à toi je vais enfin pouvoir retourner sur (PuOsEniLa) !",
+					"begin": ".... ¡Sííííííí! ¡Gracias, gracias, gracias! ¡Gracias a ti por fin podré volver a (PuOsEniLa)!",
 					"ok": "¿Podrías darme las estrellas? Te daré como te prometí un (CiLoJuAeDa) a cambio. ¡También te ofrezco una babiola que encontré en tu mundo!",
-					"give": "L'Être Étrange court dans une sorte de petite maison, puis un grand éclair se produit et la maison disparait..."
+					"give": "El Ser Extraño corre hacia una especie de casita. Entonces se produce un gran destello y la casa desaparece..."
 				}
 			}
 		},
@@ -4686,7 +4686,7 @@
 			"dialog": {
 				"begin": "¡Hola! ¡Oh mi gran Maestro Dinoz! El Gran Torneo de Fuerzabruta está abierto a todos los que quieran medir las fuerzas de sus Dinoz contra las de los Dinoz de los otros jugadores. ¿Te inscribo?",
 				"yes": "Desafortunadamente, como precisa el reglamento interno, párrafo 15.48, el acceso al Torneo está abierto únicamente a los Dinoz que tengan en su posesión una reliquia de una civilización antigua. Es la única condición para participar... No dudes en volver cuando tu Dinoz encuentre una. ¡Que tengas un buen día! ¡Disfruta de tu estancia en Fuerzabruta!",
-				"ok": "Oh ! Je vois que votre Dinoz possède un Totem Ashpouk ! Très bien, je l'inscris donc sur la liste des participants au Tournoi, il pourra donc désormais y accéder directement. Bonne journée monsieur le Maître Dinoz !",
+				"ok": "¡Oh! ¡Veo que tu Dino posee un Tótem Ashpuk! Muy bien, lo inscribiré en la lista de participantes del torneo y a partir de ahora podrá acceder directamente. ¡Que tengas un buen día, señor Maestro de Dinos!",
 				"no": "Muy bien. No pasa nada. No estás obligado a inscribirte, sobre todo si crees que tus Dinoz no están listos todavía para enfrentarse a poderosos adversarios. Es cierto que el Torneo puede resultar peligroso para los Dinoz inexperimentados. ¡Hasta pronto y buena estancia en Fuerzabruta!"
 			},
 			"choice": {
@@ -4747,12 +4747,12 @@
 					"bye": "Te marchas en busca de nuevas aventuras..."
 				},
 				"magnet12": {
-					"begin": "Cher ami ! Nous sommes très heureux du dénouement de cet affrontement... Nous voulons vous remercier pour les nombreux services que vous avez rendus à la famille Royale, allant même jusqu'à risquer votre vie...",
+					"begin": "¡Querido amigo! Estamos muy satisfechos con el desenlace de este enfrentamiento... Queremos agradecerte los numerosos servicios que has prestado a la familia real, incluso arriesgando tu vida...",
 					"not": "Gracias a todo lo que ha ocurrido, hemos podido reconciliarnos con los nómadas del extremo-occidente... A partir de ahora prestaremos más atención a nuestro alrededor. Parece que nuestro juicio fue demasiado prematuro.",
-					"not2": "Si, nous insistons pour vous récompenser correctement. Grâce à vous, nous avons pu capturer ces infâmes Goupignons Sombres qui semblent avoir tramé la tentative de vol de la Magnétite, la fabrication du Sehd Actif, l'empoisonnement de Grobourin et l'attaque de la Citadelle... Quel plan machiavélique !!",
-					"plan": "Mais ne vous inquiétez pas, tous les suspects ont été enfermés dans nos geôles les plus profondes et ils ne sont pas près d'en sortir, vous avez notre parole Royale...",
+					"not2": "Sí, insistimos en recompensarte debidamente. Gracias a ti hemos capturado a esos infames Goupignon oscuros, que parecen haber tramado el intento de robo de la magnetita, la fabricación del Sehd Activo, el envenenamiento de Brutote y el ataque a la ciudadela... ¡¡Qué plan maquiavélico!!",
+					"plan": "Pero no te preocupes: todos los sospechosos están encerrados en nuestras mazmorras más profundas y no saldrán de allí pronto. Tienes nuestra palabra real...",
 					"ok": "Bien, bien, por todos tus servicios hemos previsto una recompensa... ¡real! Espero que la aceptes...",
-					"accept": "Voilà pour vous... Nous vous confions cet Éclat de Magnétite Négative. Il a pour propriété d'annuler les effets de la Magnétite en certains endroits. C'est un objet extrêmement rare et nous souhaitons qu'il vous aide dans vos futurs voyages...",
+					"accept": "Esto es para ti... Te confiamos este fragmento de magnetita negativa. Tiene la propiedad de anular los efectos de la magnetita en ciertos lugares. Es un objeto extremadamente raro y deseamos que te ayude en tus futuros viajes...",
 					"thanks": "El Rey de los Rokkys te ha dado el objeto de colección: \"Esquirla de Magnetita Negativa\". Pero, ¿para qué servirá?"
 				}
 			},
@@ -4802,17 +4802,17 @@
 				"magnet6": {
 					"begin": "..... ¿Por qué nos has atacado? ¿Es para vengarte de nuestro anterior ataque? Creía que me había excusado...",
 					"who": "Cierto, no me he presentado. Soy Mulder, el capitán del Equipo-W... ¿Quién te envía y por qué nos has atacado?",
-					"dont": "Je vois... tu ne veux pas parler... Tu dois donc être un de SES espions ! Je te le demande une dernière fois : qui t'envoie ? Et pourquoi sommes-nous pris pour cible par le Roi ?",
-					"dont2": "Bien... je vois... Puisque tu n'as rien à me dire pour excuser tes actions, va-t'en ! Sache qu'ici nous pouvons tenir des mois face aux attaques du Roi, et que rien ne nous fera abandonner notre mission !",
-					"tell": "Pendant l'heure qui suit, vous racontez au Capitaine tout ce qui vous est arrivé depuis votre entrée dans les Steppes Magnétiques : l'attaque de sa Team-W, puis l'entretien avec le Roi et, bien entendu, le complot pour s'emparer de la Magnétite...",
-					"hist1": "...... Je comprends maintenant... Il y a quelques jours, notre Wanwan le plus puissant — Grobourin — que tu as tenté de combattre dehors, a été empoisonné par une étrange substance...",
-					"hist2": "Nous avons bien entendu enquêté pour savoir qui avait pu commettre un tel acte, et une piste nous a menés jusqu'à la Citadelle du Roi des Rockys. C'est pour cette raison que nous l'observions de près : nous cherchions un moyen de guérir Grobourin...",
-					"hist3": "... mais je peux te jurer qu'à aucun moment nous n'avons eu pour projet de nous emparer de la Magnétite. Cette pierre n'a aucune signification pour nous, les nomades, car nous trouvons déjà dans les steppes tout ce qui suffit à nous rendre heureux...",
-					"hist4": "On nous traite souvent de voleurs, mais c'est parce qu'on nous confond avec ces Brigands de l'extrême-occident ! Nous les combattons régulièrement lorsque nous les trouvons... Ils nous détestent, mais les habitants nous aident, car le Roi n'envoie jamais aucun soldat ici... Ils ont bien trop peur du Grand Ver... Les nomades ont été abandonnés par le Roi...",
+					"dont": "Ya veo... no quieres hablar... ¡Entonces debes de ser uno de SUS espías! Te lo pregunto por última vez: ¿quién te envía? ¿Y por qué somos el objetivo del Rey?",
+					"dont2": "Bien... ya veo... Como no tienes nada que decir para justificar tus actos, ¡vete! Que sepas que aquí podemos resistir durante meses los ataques del Rey y nada nos hará abandonar nuestra misión.",
+					"tell": "Durante la siguiente hora le cuentas al capitán todo lo que te ha ocurrido desde que entraste en las Estepas Magnéticas: el ataque de su Team-W, tu audiencia con el Rey y, por supuesto, la conspiración para apoderarse de la magnetita...",
+					"hist1": "...... Ahora lo entiendo... Hace unos días, nuestro Wanwan más poderoso, Brutote, al que intentaste combatir fuera, fue envenenado con una sustancia extraña...",
+					"hist2": "Por supuesto, investigamos para descubrir quién pudo cometer semejante acto, y una pista nos llevó hasta la ciudadela del rey de los Rokkys. Por eso la vigilábamos de cerca: buscábamos una forma de curar a Brutote...",
+					"hist3": "... pero te juro que jamás planeamos apoderarnos de la magnetita. Esa piedra no significa nada para nosotros, los nómadas, porque en las estepas ya encontramos todo lo necesario para ser felices...",
+					"hist4": "A menudo nos llaman ladrones, pero es porque nos confunden con los bandidos del extremo occidente. Luchamos contra ellos cada vez que los encontramos... Nos odian, pero los habitantes nos ayudan, porque el Rey nunca envía soldados aquí... Le tienen demasiado miedo al Gran Gusano... El Rey ha abandonado a los nómadas...",
 					"hist5": "Ya está... te lo he contado todo. ¿Quieres que lo repita?",
 					"ask": "... siento por todo lo ocurrido... pero comprende que tenemos que curar a Groburín... se debilita cada vez más y tememos lo peor... Tú estás en contacto con el Rey: ¿podrías ayudarnos a defender nuestra causa? Se trata de un malentendido, es posible que pueda ayudarnos a encontrar la causa del veneno...",
-					"no": "Je comprends... Après tout, nous sommes des inconnus et tu n'es pas obligé de nous croire... Reviens me voir si tu changes d'avis.",
-					"yes": "... vraiment ? Tu feras cela pour nous, alors que nous t'avons attaqué ? Que le Grand Ver veille sur toi ! Fais attention aux Brigands sur ta route... Nous attendons avec impatience de tes nouvelles !"
+					"no": "Lo entiendo... Al fin y al cabo somos desconocidos y no tienes por qué creernos... Vuelve a verme si cambias de opinión.",
+					"yes": "... ¿De verdad? ¿Harías eso por nosotros, aunque te hayamos atacado? ¡Que el Gran Gusano vele por ti! Ten cuidado con los bandidos en tu camino... ¡Esperamos impacientes tus noticias!"
 				},
 				"magnet7": {
 					"begin": "¿Has visto al Rey? ¿Sabes cómo curar a Groburín? .... contamos todos contigo, ¡vuelve a vernos con buenas noticias!"
@@ -4821,7 +4821,7 @@
 					"begin": "Gracias por tu ayuda... Tras tu partida, los Gupiones sombra habían tomado el control de Groburín. Parece que el veneno que usaban permitía controlarlo...",
 					"ok": "Después han utilizado el poder de Groburín para atacar la Ciudadela Real e intentar obtener la Magnetita... Afortunadamente hemos llegado a tiempo...",
 					"thanks": "Sí, pero fue natural. No podíamos dejar a Groburín destruirlo todo de esta manera. Además es gracias a tu Poción que el control ha sido roto...",
-					"how": "Nous l'avons rapatrié à notre campement. Il est bien amoché, mais il s'en sortira... grâce à vous...",
+					"how": "Lo hemos llevado de vuelta a nuestro campamento. Está bastante maltrecho, pero se recuperará... gracias a ti...",
 					"not": "El Gran Ver nos ha protegido... Ven a vernos cuando quieras al campamento, te daremos el acceso a nuestra Tienda secreta.",
 					"thanks2": "El Capitán regresa al campamento del Equipo-W..."
 				}
