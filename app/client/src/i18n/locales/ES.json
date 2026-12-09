@@ -5445,7 +5445,7 @@
 				},
 				"validation": {
 					"name": "Papy Joe",
-					"text": "Retourner voir Papy Joe pour valider la mission."
+					"text": "Volver a ver a Papy Joe para completar la misión."
 				}
 			},
 			"dog": {
@@ -5472,7 +5472,7 @@
 				"name": "La caza de lobos",
 				"begin": "Últimamente los paisanos tienen muchos problemas con los grupos de Lobos que atacan sus cabras. ¿Podrías dar una vuelta y matar unos cuantos para alejarlos?",
 				"end": "¡Bien hecho! ¡Eso les mantendrá alejados por un tiempo!",
-				"kill": "Loups"
+				"kill": "Lobos"
 			},
 			"fflow": {
 				"name": "El rosal en peligro",
@@ -5492,7 +5492,7 @@
 				"begin": "He recibido de nuevo una solicitud de la radiante Doña Seyche. Le gustaría consultar un libro de recetas que se encuentra en la Universidad. ¿Podrías buscárselo?",
 				"end": "Estupendo. Gracias a ti Doña Seyche me ha enviado un plato de Korgón asado. ¡Una auténtica delicia!",
 				"recipeBook": {
-					"name": "Livre de recettes",
+					"name": "Libro de recetas",
 					"description": "Obtienes \"100 Maneras de cocinar un Korgon\", escrito e ilustrado por Gorak el Tuerto"
 				},
 				"madameSeyche": {
@@ -5529,7 +5529,7 @@
 				"name": "Los Gigantes",
 				"begin": "No sé si te has dado cuenta, pero el Reino de Dinovilla ha sido invadido por unos inmensos Gigantes Verdes que se alimentan de verduras. ¿Puedes eliminar una docena? Son órdenes del Rey, ¡así que hay que ser rápido!",
 				"end": "¡Uf! ¡Por poquito! Gracias por tu ayuda, voy a hablar de esta hazaña al Rey mañana mismo en nuestra partida de golf.",
-				"kill": "Géants Verts"
+				"kill": "Gigantes verdes"
 			},
 			"kilcoq": {
 				"name": "El desafío del mes",
@@ -5547,7 +5547,7 @@
 					"text": "Eh... ¿y tú entiende' a'go? Yo no pillo nada... Si tuviéramo' un diccionario..."
 				},
 				"dictionary": {
-					"title": "Trouver le dictionnaire",
+					"title": "Encontrar el diccionario",
 					"name": "Diccionario Ashpukiano",
 					"text": "Encuentras un viejo diccionario lleno de verdina y hongos en un estante de la biblioteca. Lleva el título \"Ashpuk-Dinociano, Ediciones Lamousse\"."
 				},
@@ -5561,8 +5561,8 @@
 				"name": "El espanta-arqueliano",
 				"begin": "Ja, ¡esta' salchichas de Arquelión me han dado energía! ¡Veo que ere' alguien con talent'! Por favor, hazme un último favor y te daré mi Guía de Estrategia. La región del Gran Señor-Todo-Quema es un hábitat ideal para los arquelianos de todos los tamaños y colores... ¡Salvaje, seco y en perpetua erupción! Pero hay que saber mantener alejados a los Arquelianos si no queremos ser su cena... ¡Quiero que me fabrique' un espanta-arquelianos! Necesitaré las Garras Talladas.",
 				"kill": {
-					"barche": "Bébé Archélion",
-					"wave": "monstres"
+					"barche": "Bebé Archelión",
+					"wave": "monstruos"
 				},
 				"claws": {
 					"name": "Coger las garras",
@@ -5583,7 +5583,7 @@
 				"name": "¡Fuego!",
 				"begin": "Como ya te habrás dado cuenta, la región está llena de Flamachas... Incluso si su presencia es necesaria para el equilibrio cósmico, ¡esto empieza a descontrolarse! Hay que actuar rápido: anda a lo largo del cráter para llegar al Túnel situado bajo la Rama. ¡Allí sí que hay!",
 				"kill": {
-					"flam": "Flammèche"
+					"flam": "Llamita"
 				},
 				"inspectAshes": {
 					"name": "Examinar las cenizas",
@@ -5658,7 +5658,7 @@
 					"text2": "¡Gracias por la ayuda, soldado! He visto varios de estos monstruos refugiarse en las Pendientes, ¡hay que perseguirlos y eliminarlos de una vez por todas!",
 					"text3": "¡Buen trabajo, soldado! La victoria es nuestra gracias a tu intervención heroica. Dale esta carta de recomendación al Chamán Lacio, él sabrá recompensarte. ¡¡ROMPED FILAS!!"
 				},
-				"kill": "monstres",
+				"kill": "monstruos",
 				"scout": {
 					"name": "Explorador de las Fraguas",
 					"text": "Se esconden en las cavernas que rodean las Pendientes de Basalto, señor. ¡Va a tener que ir a por ellos uno a uno!"
@@ -5679,7 +5679,7 @@
 					"text3": "Vi a algunos dirigirse al norte... encuéntralos, ¡nos veremos en Fosalava cuando encuentres la mercancía!",
 					"text4": "Ah, ¡encontraste la valiosa mercancía! ¡Genial! No sé cómo agradecértelo... ¡Hablaré muy bien de ti al Chamán!"
 				},
-				"kill": "Gobelins",
+				"kill": "Goblins",
 				"package": {
 					"name": "Coger el paquete",
 					"text": "Encuentras el paquete junto a un goblin... ¡Desafortunadamente está vacío! Habrá que ver dónde ha acabado su contenido..."
@@ -5714,7 +5714,7 @@
 					"name": "Coger las instrucciones",
 					"text": "Has cogido la carta de la Congregación. Las instrucciones indican que hay que empezar por vencer un goblin en un combate un poco particular..."
 				},
-				"kill": "Gobelins",
+				"kill": "Goblins",
 				"read": {
 					"name": "Seguir leyendo las instrucciones",
 					"text": "La carta indica que hay que gritar (bien fuerte): \"¡CHAMANA MANÁ!\""
@@ -5824,7 +5824,7 @@
 					"text": "¡¡S.u.p.e.r.!! ¡Estoy hipercontento! Mira esos rostros, ¡es una gran composición ar-tís-ti-ca! ¿Qué dices? ¿que es un rollo? ¡Tú que sabes! No entiendes el arte. Por cierto, mi obra vale tanto como una caravana de camping. ¡Te lo cambio!"
 				},
 				"oldLady": {
-					"name": "Une Vieille Dame",
+					"name": "Una anciana",
 					"text": "He oído que buscabas un perchero. Te lo cambio por lo que quieras... ¿qué se supone que es eso? ¿caras?... bueno, no creo que valga mucho. Picassi no es para nada conocido. Anda venga, ¡toma este perchero a cambio!"
 				},
 				"end": "¿Has encontrado mi perchero? ¡Espero que en este viaje hayas aprendido cuán efímeras son las grandes riquezas!"
@@ -5860,7 +5860,7 @@
 			"bigpch": {
 				"name": "La Gran Caza",
 				"begin": "Estoy un poco molesto. Prometí al Archisabio de Sulaflota que exterminaría 150 monstruos en las Islas Atlanteidas en apenas 10 días, pero me rompí el brazo y no puedo desplazarme. ¿Podrías matarme 30 para mí? ¡Me las arreglaré solo para el resto!",
-				"kill": "monstres",
+				"kill": "monstruos",
 				"end": "¡Super! Finalmente he exterminado el resto yo mismo. ¡Sólo con mis pies! Gracias por tu ayuda: aquí tienes."
 			},
 			"rally1": {
@@ -5946,7 +5946,7 @@
 				"kill": "Korgones del sur",
 				"trophy": {
 					"name": "Encontrar un trofeo",
-					"description": "Vous récupérez quelques Griffes de Korgons pour servir de trophée aux Korgons du nord..."
+					"description": "Recoges unas garras de korgón que servirán de trofeo para los korgones del norte..."
 				}
 			},
 			"kfood": {
@@ -5957,7 +5957,7 @@
 					"name": "Árbol extraño",
 					"description": "Te llama la atención un árbol de hojas grises que huele a tabaco frío... ¡Seguramente se trata de un Fikoïa Cenizo! Cuando intentas coger varias ramas, oyes unos ruidos provenientes de la maleza..."
 				},
-				"kill": "Monstres attirés par le Fikoïa",
+				"kill": "Monstruos atraídos por el Fikoïa",
 				"branches": {
 					"name": "Coger algunas ramas",
 					"description": "Más vale no quedarse mucho tiempo por aquí: coges la madera y te alejas lo más rápido que puedes..."
@@ -6005,7 +6005,7 @@
 				"name": "El camino del gran peligro",
 				"begin": "Para penetrar en la jungla, hay que sobrepasar en primer lugar un lugar llamado el Camino Tenebroso... Es una ruta peligrosa que va hacia el norte. ¿Podrías hacer un poco de limpieza para mí?",
 				"end": "Ya no se oyen más rugidos por allí... ¡es buena señal!",
-				"kill": "Monstres du Chemin Glauque"
+				"kill": "Monstruos del Camino Tenebroso"
 			},
 			"toxic": {
 				"name": "Alergias",
@@ -6030,13 +6030,13 @@
 				"end": "¡No parece del todo mal! Voy a estudiarlo con detenimiento para preparar mi expedición extrema.",
 				"kill": "Ratón-fiera traviesa",
 				"highPoint": {
-					"title": "Trouver un point élevé"
+					"title": "Encontrar un punto elevado"
 				},
 				"findBat": {
-					"title": "Retrouver la Fauve-Souris"
+					"title": "Encontrar al ratón fiera"
 				},
 				"back": {
-					"title": "Retourner aux Collines Hantées"
+					"title": "Volver a las Colinas Encantadas"
 				},
 				"draw": {
 					"name": "Dibujar un mapa",
@@ -6072,7 +6072,7 @@
 					"text": "Coges las plantas tóxicas de Nicolás Mulot. Se diría que intentó hacer una infusión con ellas...."
 				},
 				"monk": {
-					"name": "Moine médecin",
+					"name": "Monje médico",
 					"text": "¿Le habías dado la Figonicia Forúncula? ¿y también la Purulenta Negra? ¡¡Una Viscosa de Barro!! ay, ay, ay... ¡más vale no perder más tiempo! Tráeme un poco de polvo de coral para empezar.",
 					"text2": "Bien. Ahora tráeme algunos colmillos de korgones del Camino Tenebroso y un par de ratones-fiera del norte.",
 					"text3": "¡Perfecto! Voy a poder prepararme un delicioso cocido... ¿Perdón? ¿Venías a por el remedio? Ah sí, es verdad. Ya tenía una caja llena, a decir verdad. Sírvete. ¿Quieres un poco de cocido?"
@@ -6082,16 +6082,16 @@
 					"text": "Coges un trozo de coral roto: ¡debería servir!"
 				},
 				"backCoral": {
-					"title": "Ramener le corail au moine"
+					"title": "Llevar el coral al monje"
 				},
 				"backIngredients": {
-					"title": "Ramener les ingrédients aux Chutes"
+					"title": "Llevar los ingredientes a las Cataratas"
 				},
 				"korgon": {
-					"kill": "Korgons du Chemin Glauque"
+					"kill": "Korgones del Camino Tenebroso"
 				},
 				"bat": {
-					"kill": "Fauve-Souris du nord"
+					"kill": "Ratones fiera del norte"
 				},
 				"fangs": {
 					"name": "Coger colmillos",
@@ -6144,7 +6144,7 @@
 					"kill": "Cocduros enrabiados"
 				},
 				"backDinoville": {
-					"title": "Faire votre rapport à Dinoville"
+					"title": "Presentar tu informe en Dinovilla"
 				}
 			}
 		},
@@ -6162,7 +6162,7 @@
 					"description": "Añades en la cantimplora del viejo árbol un poco de agua del Pantano Pegajoso. Huele muy mal..."
 				},
 				"pureWater": {
-					"name": "Eau rafraîchissante",
+					"name": "Agua refrescante",
 					"description": "Añades a la cantimplora del viejo árbol agua clara de la Fuente y aprovechas para refrescarte."
 				},
 				"boilingWater": {
@@ -6231,14 +6231,14 @@
 			"newplt": {
 				"name": "Una ayuda para el bosque",
 				"begin": "Une longue bande de tissu est enroulée autour du vieil arbre :&&« Nos efforts pour développer les forêts autour du Grand Tout-Chaud ont récemment été compromis par un important éboulement près des Ruines Ashpouk. Prenez ce cric pour vous aider à dégager les plantes des amas rocheux. »&&Aussitôt, un lourd cric en fer s'écrase juste à côté de vous.",
-				"end": "Deux gros fruits se décrochent et tombent dans un buisson près de vous...",
+				"end": "Dos frutos grandes se desprenden y caen en un arbusto cerca de ti...",
 				"volunteer": {
-					"name": "Bénévole « Paix Verte »",
+					"name": "Voluntario de « Paz Verde »",
 					"text": "¡Hola! ¿Tú también vienes a despejar la zona? La verdad es ahora tengo un buen problema... hay monstruos por todos lados y me impiden trabajar... ¿Podrías hacer algo?",
 					"text2": "¡No hay que perder un segundo, sigamos!",
 					"text3": "Voy a quedarme aquí para regar las siguientes plantas. ¡Hazme un informe para enviárselo al Guardián de la Jungla!"
 				},
-				"killAny": "Monstres en tous genres",
+				"killAny": "Monstruos de todo tipo",
 				"liftRocks": {
 					"name": "Levantar las rocas",
 					"description": "Instalas la herramienta y empiezas a levantar y empujar las rocas caídas en el bosque... Sin embargo, cuando crees que todo empieza a volver a la normalidad, oyes un inquietante gruñido detrás de ti...",
@@ -6264,7 +6264,7 @@
 					"text": "¿Tío Muldero? Oh sí, ya hace años que no oía nada sobre él... ¡Si quieres saber más, tráeme 3 salchichas del Gran Señor-Todo-Quema!",
 					"text2": "¡Gracias! (crunch crunch) Todo lo que sé es que el tío Muldero amaba mucho a su mujer y le dejó un mensaje grabado en la Fuente de la Juventud."
 				},
-				"giveMerguez": "Donner 3 Merguez",
+				"giveMerguez": "Dar 3 salchichas",
 				"message": {
 					"name": "Leer el mensaje",
 					"description": "Entre las muchas palabras grabadas en la Fuente de la Juventud, se puede leer el mensaje siguiente: \"Te buscaré en el lugar donde nos conocimos\"."
@@ -6272,14 +6272,14 @@
 				"end": "¡Gracias por tan preciada información! ¡Mi Muldero querido no debe de estar muy lejos, pronto estaremos juntos!"
 			},
 			"skul2": {
-				"name": "Sur les traces de Mouldeur",
+				"name": "Tras las huellas de Mouldeur",
 				"begin": "\"Te buscaré en el lugar donde nos conocimos\" ¡Oh oh oh oh! ¡Es tan romáaaaantico mi Muldero querido! ¡Espero que siga esperándome allí! Rápido, ve a aquel magnífico lugar de dulces olores de nenúfares donde nos conocimos y tráeme a mi amor.",
 				"stuckTourist": {
 					"name": "Turista Atascado",
 					"text": "Estoy HARTO de este pantano pegajoso de ... Ya van 3 las veces que nuestra caravana se queda aquí atascada... menuda idea la de venir aquí a pasar las vacaciones. ¿Qué? ¿Que si he visto un tal Muldero? ¡Ah! sí, se fue a una reunión de Amigos de los Anguilos Anónimos. Si vas para allá, ten cuidado con ellos y su humor sensible..."
 				},
 				"aaa": {
-					"name": "Réunion des A.A.A.",
+					"name": "Reunión de los A.A.A.",
 					"begin": "Alors que votre Dinoz s'approche, certaines Anguilloz se rendent compte de sa présence et l'attaquent !",
 					"win": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest..."
 				},
@@ -6289,7 +6289,7 @@
 					"text2": "¿Muldero? Dijo que se iba al pantano a esperar a su mujer... Pobre chico, ya hace años que no la ha visto... Aunque yo en su lugar, estaría contento..."
 				},
 				"piranhozBay": {
-					"name": "Baie aux Piranhoz",
+					"name": "Bahía de los Piranhoz",
 					"begin": "Apenas entras en la bahía y numerosos monstruos se precipitan sobre ti para morderte... ¿Quién puede tener ganas de venir a pescar aquí?",
 					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
 				},
@@ -6316,30 +6316,30 @@
 					"text2": "¡Ya está! ¡Terminé! Lo he vencido sin problemas. ¡Me encanta cabrearlo! Se pone tan mono cuando sus fosas nasales empiezan a soplar vapor. Bueno, ¿no querías pedirme consejo?",
 					"text3": ".......... ¿Oh? ¿de veras? ..... La solución a este tipo de bonedicción es muy simple: es suficiente con que alguien guarde una parte de Calaveri con él para no olvidar nada... ¡Hasta pronto amigo!"
 				},
-				"goblinKill": "Gobelins",
+				"goblinKill": "Goblins",
 				"end": "¡Oh oh oh oh oh! ¡Ya tenemos la solución para mi bonedicción! Ten, toma eso, de esta manera no olvidarás el camino al Cementerio, ¡ni a tu querida Calaveri!"
 			},
 			"skul4": {
 				"name": "Los turistas que molestan",
 				"begin": "\"Únete a mí donde encontré el amor. Muldero.\" ¡Oh oh oh oh! Mi Muldero tiene un corazón de orooooo. No olvidaré nunca ese bonito lugar donde nos llevó, cuando aún éramos bien jóvenes... ¡y ese mágico momento en el que me dio una salchicha y me pidió que me casara con él!",
 				"merguezSeller": {
-					"name": "Vendeur de Merguez",
+					"name": "Vendedor de salchichas",
 					"text": "¿Un cliente raro? Sí, hubo uno, canijillo, que vino a comerse unas salchichas suspirando nostálgicamente... Se fue a dar una vuelta a las ruinas. Presta atención, hay unos turistas muy pesados en este momento...",
 					"text2": "¿Salvaste a Jose Carlos? ¡¡Ah!! Muchas gracias. Estos bandidos de las Estepas molestaban mucho al turismo en las ruinas. ¡No sé cómo agradecértelo! .... ¿Muldero? Prometió que volvería si le hacía gambas al Napalm, pero no conozco la receta..."
 				},
 				"visitRuins": {
-					"name": "Visiter les Ruines",
+					"name": "Visitar las ruinas",
 					"begin": "¡Que el poder del Bambú esté conmigo! ¡A por los infieles!",
 					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
 				},
 				"suspiciousBoat": {
-					"name": "Chercher un Bateau louche",
+					"name": "Buscar un barco sospechoso",
 					"description": "Tras alguna que otra búsqueda, observas un barco muy raro en el puerto."
 				},
 				"enterBoat": {
-					"name": "Entrer dans le Bateau",
+					"name": "Entrar en el barco",
 					"begin": "¡Que el poder del Bambú esté conmigo! ¡¡Me vengaré de mi hermano!!",
-					"win": "Après avoir vaincu les Bandits, vous libérez un homme ligoté dans le bateau..."
+					"win": "Tras vencer a los bandidos, liberas a un hombre atado dentro del barco..."
 				},
 				"freedMan": {
 					"name": "Hombre liberado",
@@ -6357,18 +6357,18 @@
 					"text4": "¡Oh oh oh oh! Removemos, removemos... ¡ya está! ¡un magnífico plato de Gambas al Napalm!"
 				},
 				"shrimpMerchant": {
-					"name": "Marchand de Crevettes",
+					"name": "Mercader de gambas",
 					"text": "Lo siento pero debido a los fraudes ya no acepto ninguna moneda de oro como pago de mis gambas. Vas a tener que traerme 3 Bonos del tesoro...",
 					"text2": "Gracias, aquí tienes tus gambas. ¡Buen provecho!"
 				},
-				"giveTreasureTickets": "Donner 3 Bons du Trésor",
+				"giveTreasureTickets": "Dar 3 vales del tesoro",
 				"shamanMou": {
 					"text": "¿Napalm? Uhmm... vas a necesitar una mezcla mitad Lava - mitad Flamachas. Por aquí no falta de nada, así que tráeme 5 Cajas de Flamachas para que te prepare la mezcla...",
 					"text2": "¡A glu! ¡A glu! ¡A gadagagu glu! Y ya está, el Napalm a baja densidad, perfecto para ti...."
 				},
-				"giveFlames": "Donner 5 Flammèches",
+				"giveFlames": "Dar 5 llamitas",
 				"korgonSearch": {
-					"name": "Chercher un Korgon",
+					"name": "Buscar un korgón",
 					"begin": "Kwwiiiiiiik !",
 					"win": "Vous avez capturé un Korgon bien gras... en espérant qu'il n'était pas destiné au diner de quelqu'un !"
 				},
@@ -6378,7 +6378,7 @@
 				"name": "El reencuentro",
 				"begin": "Tu misión se acerca al final... llévale este plato de gambas al Napalm a mi querido Muldero. Reconocerá mi cocina y regresará a por mí. ¡Oh oh oh!",
 				"merguezSeller": "¡¡Ooooohh!! ¡¿Se trata de las famosas gambas al Napalm?! Veamos... uhmm.... le falta un poco de grasa pero resulta un bocado bastante suculento. No hay duda de que Muldero no debe tardar en aparecer... Pero mira, ¡ahí está!",
-				"lock": "Discuter avec Mouldeur",
+				"lock": "Hablar con Mouldeur",
 				"end": "¡OOooooooh! ¡oh! ¡oh oh oh! ¡¡¡Muldero ha vuelto!!! ¡¡Muchas gracias!!"
 			}
 		},
@@ -6395,9 +6395,9 @@
 					"text": "Qué raro... Este maletín... ¡es una TRAMPA!"
 				},
 				"trap": {
-					"name": "Piège !",
+					"name": "¡Trampa!",
 					"begin": "Un Gluón se había escurrido en el maletín. ¡Sin duda para atacar a la Señora X!",
-					"win": "Madame X est ravie que vous ayez déminé la malette a sa place !"
+					"win": "¡La señora X está encantada de que hayas desactivado el maletín en su lugar!"
 				},
 				"end": "Gracias por tu preciada ayuda. Toma, ¡una recompensa para ti!"
 			},
@@ -6409,18 +6409,18 @@
 					"text": "Has encontrado un mercader sospechoso que corresponde a la descripción de la Señora X..."
 				},
 				"attack1": {
-					"name": "A l'Attaaaaque !",
-					"begin": "Au secourrrss !!!",
-					"win": "Après vérification, ce Marchand était innocent ! Le pauvre..."
+					"name": "¡Al ataqueeeee!",
+					"begin": "¡¡¡Socorroooo!!!",
+					"win": "Tras comprobarlo, ¡este mercader era inocente! Pobre hombre..."
 				},
 				"search2": {
 					"name": "Buscar al Mercader",
 					"text": "Al fin encuentras al Mercader. Se corresponde exactamente con la descripción de la Señora X... No debe de haber error en esta ocasión (en principio)."
 				},
 				"attack2": {
-					"name": "A l'Attaaaaque !",
-					"begin": "Aarrrgg !!!",
-					"win": "Vous avez capturé le marchand ! Il va falloir le ramener à Madame X"
+					"name": "¡Al ataqueeeee!",
+					"begin": "¡¡¡Aaarrggg!!!",
+					"win": "¡Has capturado al mercader! Tendrás que llevarlo ante la señora X."
 				},
 				"end": "Gracias por haber traído este traidor al Reino. No te preocupes, ya sé yo cómo hacerle hablar. Espero que no te hayas equivocado de persona..."
 			},
@@ -6433,8 +6433,8 @@
 				},
 				"investigate": {
 					"name": "Investigar",
-					"begin": "Alors que vous cherchiez des indices, des marchands en colère trouvent et attaquent votre Dinoz !",
-					"win": "La situation va devenir complexe à expliquer... mieux vaut peut-être en informer Madame X ?"
+					"begin": "Mientras buscabas pistas, unos mercaderes furiosos encuentran y atacan a tu Dino.",
+					"win": "La situación será difícil de explicar... ¿Quizá sea mejor informar a la señora X?"
 				},
 				"madameX": {
 					"name": "Señora X",
@@ -6462,7 +6462,7 @@
 					"text": "El olor, bastante fuerte, y los sonidos del yembe que se oyen desde muy lejos, te permiten fácilmente localizar una banda de individuos de aspecto desaliñado."
 				},
 				"fight": {
-					"name": "Les Neutraliser",
+					"name": "Neutralizarlos",
 					"begin": "¡¡Aarrg!! ¡Un Borg! ¡Creo que por esta vez tendremos que luchar todos juntos!",
 					"win": "Après votre victoire commune, il semblerait que les trois délinquants veuillent discuter avec vous..."
 				},
@@ -6504,11 +6504,11 @@
 				"name": "El Complot Ashpuk",
 				"begin": "Parece ser que hay un tráfico de falsas reliquias de la civilización Ashpuk. Además, hay \"peces gordos\" implicados. Tenemos que enviar un agente para investigar. Para esto es necesario que tu Dinoz pueda desplazarse al Gran-Señor-Todo-Quema.",
 				"informer": {
-					"name": "L'Indic",
+					"name": "El informante",
 					"text": "Hola. Soy responsable de la recolección de información para la Señora X en este barrio. Nos han dicho que ocurren cosas extrañas durante la noche en las Ruinas Ashpuk."
 				},
 				"hide1": {
-					"name": "Se Planquer",
+					"name": "Esconderse",
 					"text": "Votre Dinoz prend la planque, et se prépare à prendre en filature les suspects qui viennent trafiquer dans le coin."
 				},
 				"suspects1": {
@@ -6528,7 +6528,7 @@
 					"text": "¡Acabas de reconocer a uno de los sospechosos en una calle de Fosalava!"
 				},
 				"challenge": {
-					"name": "Lui foncer dessus !"
+					"name": "¡Lanzarse contra él!"
 				},
 				"search": {
 					"name": "Cachear",
@@ -6539,7 +6539,7 @@
 					"text": "¿El Señor Don Fuego? Qué coincidencia... es un mercader que está en boca de todos en Fosalava. Dispone de numerosos apoyos en la Corte. ¡Para hacerle caer habrá que encontrar pruebas que lo impliquen directamente!"
 				},
 				"hide2": {
-					"name": "Se Planquer",
+					"name": "Esconderse",
 					"text": "\"Los zulos son siempre la parte más aburrida en la profesión...\" Es lo que siempre contaba el abuelo Der'hik. Sabes lo que quiero decir..."
 				},
 				"suspects3": {
@@ -6555,7 +6555,7 @@
 					"text": "Reconoces a los tres sospechosos en una calle de Fosalava."
 				},
 				"challenge2": {
-					"name": "Leur foncer dessus !",
+					"name": "¡Lanzarse contra ellos!",
 					"win": "Après avoir vaincu les suspects, ils vous avouent fabriquer des fausses reliques à l'aide de la terre des Ruines Ashpouk ! Il vaut mieux les amener à Madame X..."
 				},
 				"end": "¡Excelente! Estos tipos no tienen muchas luces, ¡me las arreglaré para que testifiquen contra Don Fuego! Qué bien me ha venido esto. Empezaba justamente a hacerse demasiado rico y era demasiado popular como para poder deshacerse de él por los medios clásicos... ¡Gracias por la ayuda!"
@@ -6599,7 +6599,7 @@
 					"text": "La mayoría de los libros sobre el tema han sido escritos por el mismo Maestro Elemental. Para comprender el Rayo, su consejo para los estudiantes se encuentra en la cima del Gran Señor-Todo-Quema durante un día de tormenta. Experiencia directa... de supervivencia..."
 				},
 				"experiment": {
-					"name": "Expérimenter la Foudre",
+					"name": "Experimentar con el rayo",
 					"win": "Vous avez survécu à la Foudre. D'après le livre du Maître Elémentaire, vous comprenez un peu plus comment elle marche..."
 				},
 				"elmaTalk": "Segunda parte: él tiene que ir a matar 3 Anguilos del Pantano para estudiar la manera en que su piel genera electricidad.",
@@ -6615,18 +6615,18 @@
 				"begin": "El Fuego... ¡un elemento que siempre ha fascinado al ser humano! Y eso que es uno de los más simples.",
 				"elmaTalk1": "Estamos en el lugar perfecto para aprender el Fuego. Para empezar, él tiene que ir a matar al Venerable. Ya hablaremos del Fuego más tarde...",
 				"venerable": {
-					"name": "Tuer le Venerable",
+					"name": "Matar al Venerable",
 					"text": "Cuando te encuentras a punto de atacar y dejarte la piel de tu Dinoz en el intento, recibes un mensaje del Maestro Elemental en el que te pide que regreses."
 				},
 				"elmaTalk2": "Entonces, si le dijéramos que saltara de un precipicio, ¿lo haría él? ¡Qué estupidez! Así habrá aprendido a no jugar con el Fuego. Por cierto, ahora que hablamos de eso... Diría que un buen entrenamiento consistiría en preparar una compota de Flamachas...",
-				"killflam": "Flammèches",
+				"killflam": "Llamitas",
 				"elmaTalk3": "Las Flamachas son la personificación del elemento Fuego. Paradójicamente, se alimentan del Aire y tienen la capacidad de dividirse en varias Flamachas independientes. Cuando no se le conoce, el Fuego puede hacer grandes daños en combate. Pero si se aprende a manejarlo, se vuelve inofensivo. Exactamente igual que las Flamachas.",
 				"elmaTalk4": "Que no se haga ilusiones, ¡eh! Lo de las Flamachas no era más que un calentamiento. Ahora va a comenzar los verdaderos ejercicios... No creo que algún día llegue a crear ni chispas, pero bueno, nada le impide intentarlo y dejarse la vida en el intento... ji, ji, ji.",
 				"elmaTalk5": "En el siguiente paso, debe ir a ver a los Hermanos Pignuit de las Ruinas Ashpuk. Hace algunos años me tomaron prestado mi Super-Poder-Pimiento-de-Invencibilidad, y ahora no quieren devolvérmelo. ¡Que los aplaste y me traiga lo más rápido posible mi Poder!",
 				"pignfight": {
-					"name": "Combattre les Frères Pignuit",
+					"name": "Combatir a los hermanos Pignuit",
 					"begin": "Los Hermanos Pignuit son gemelos Pigmous especialmente dotados en el control del Fuego.",
-					"win": "Vous avez vaincu les Frères Pignuit ! Leur caverne vous est grande-ouverte..."
+					"win": "¡Has vencido a los hermanos Pignuit! Su cueva está abierta de par en par..."
 				},
 				"search": {
 					"name": "Explorar la Caverna",
@@ -6646,18 +6646,18 @@
 				},
 				"elmaTalk4": "¿¿Qué dice?? Pues claro que sabía que habían pasado por aquí. Esas criaturas inmundas me han robado mi Varita de Madera Maldita. No sé qué quieren hacer con ella, pero más vale que él la recupere lo antes posible. Que se ocupe de ellos, ¡rápido! ¡Han huido hacia el Sur!",
 				"fight1": {
-					"name": "Combattre les Korgons Vengeurs",
+					"name": "Combatir a los korgones vengadores",
 					"begin": "Cuando te acercas, los Korgones se separan en dos grupos: dos huyen y tres se quedan para luchar contra ti.",
-					"win": "Où a bien pu s'enfuir le reste du Groupe..."
+					"win": "Adónde habrá huido el resto del grupo..."
 				},
 				"korven": {
 					"name": "Korgones Vengadores",
 					"text": "Un habitante de la Isla asegura haber visto dos Korgones. Huían a toda velocidad en dirección oeste, y llevaban consigo una extraña Varita de madera..."
 				},
 				"fight2": {
-					"name": "Combattre les Korgons Vengeurs",
+					"name": "Combatir a los korgones vengadores",
 					"begin": "Al fin has atrapado al jefe de los Korgones-Vengadores: ¡El Korgón enmascarado!",
-					"win": "Vous avez vaincu les Korgons-Vengeurs !!!"
+					"win": "¡¡¡Has vencido a los korgones vengadores!!!"
 				},
 				"wand": {
 					"name": "Coger la Varita de Madera",
@@ -6675,18 +6675,18 @@
 					"text": "Te explican que estos pergaminos han sido encontrados en unas excavaciones recientes. Sin embargo, solo existe un maestro capaz de descifrarlos..."
 				},
 				"fight1": {
-					"name": "Donner les Parchemins",
+					"name": "Dar los pergaminos",
 					"begin": "Mientras te disponías a llevarle los pergaminos al Maestro Elemental, ¡eres sorprendido por una repentina emboscada!",
 					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
 				},
 				"elmaTalk3": "¡¿Cómo?! ¡¿Le han robado lo que le pedí?! ¡¡Menudo incompetente!! ¡Él no tiene ni idea de hasta qué punto esos pergaminos son importantes! ¡Que él me los traiga lo antes posible! Los ladrones no han podido ir demasiado lejos...",
 				"fight2": {
-					"name": "Voleurs de Parchemins",
+					"name": "Ladrones de pergaminos",
 					"begin": "Has encontrado a uno de los cómplices del robo...",
-					"win": "Vous avez récupéré une page des Parchemins... Où peuvent bien se trouver les autres ?!?"
+					"win": "Has recuperado una página de los pergaminos... ¿Dónde estarán las demás?"
 				},
 				"fight3": {
-					"name": "Voleurs de Parchemins",
+					"name": "Ladrones de pergaminos",
 					"begin": "Acabas de encontrar al líder de los ladrones de Pergaminos...",
 					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
 				},
@@ -6695,9 +6695,9 @@
 				"elmaTalk6": "Si estos pergaminos son auténticos, eso quiere decir que la Isla del Dragón realmente existe. Esto es extraño, la explicación sobre cómo llegar hasta ella se paran bruscamente aquí. Es como si le faltara una página...",
 				"elmaTalk7": "No podremos saber nada más a menos que encontremos nuevas pruebas... ¡Qué lástima! ¡Me habría encantado explorar esta nueva isla!",
 				"elmaTalk8": "No perdamos más el tiempo con todas estas historias. Volvamos a nuestra lección sobre el elemento Aire. ¡Que me traiga 2 Energías de Aire lo más rápido posible!",
-				"giveAirEnergy1": "Donner 2 énergie air",
+				"giveAirEnergy1": "Dar 2 energías de aire",
 				"elmaTalk9": "¿Cómo? ¿Eso es todo? Le había dicho a él que trajera 5 Energías de Aire. ¡Venga, a buscar tres más!",
-				"giveAirEnergy2": "Donner 3 énergie air et Valider la Mission",
+				"giveAirEnergy2": "Dar 3 energías de aire y completar la misión",
 				"end": "Bien, bien, bien. Lo consigue todo cuando quiere el listillo. ¡Qué pena que le salga todo a la primera!"
 			},
 			"elmawater": {
@@ -6725,7 +6725,7 @@
 					"name": "Explorador Ali Labah"
 				},
 				"guard": {
-					"name": "Garde en faction"
+					"name": "Guardia de servicio"
 				}
 			},
 			"dexplo": {
@@ -6744,7 +6744,7 @@
 					"description": "Con un gran esfuerzo, consigues subir hasta el altiplano de Tulaho. ¡La vista es magnífica!"
 				},
 				"takeMoreNotes": {
-					"name": "Prendre d'autres notes",
+					"name": "Tomar más notas",
 					"begin": "Mientras te instalas para tomar más notas desde esta posición estratégica, una banda de ladrones te hacen una emboscada y se lanza sobre ti.",
 					"win": "Uf, ¡ha estado cerca! Hay que señalar su presencia al Puesto Avanzado..."
 				},
@@ -6777,7 +6777,7 @@
 					"description": "¡El peso de las cajas se vuelve cada vez más difícil! Haces una pequeña pausa para recuperar el aliento."
 				},
 				"suspiciousNoise": {
-					"name": "Bruit suspect",
+					"name": "Ruido sospechoso",
 					"begin": "Las cajas se rompen repentina y estrepitosamente. ¡Una marea de Korgones muy enfadados salen de las cajas gritando!",
 					"win": "Parece ser que este reparto escondía un tráfico de Korgones... Tendrás que decírselo al Intendente.",
 					"lost": "Los Korgones se han escapado. Habrá que encontrarlos de nuevo..."
@@ -6794,12 +6794,12 @@
 					"text": "¿Dardos? ¿Otra vez? Deberías ir hacia la Devorosa del Este. Hay Scorpwinks en las rocas de por allí."
 				},
 				"searchScorpwink": {
-					"name": "Chercher un scorpwink",
+					"name": "Buscar un scorpwink",
 					"begin": "No pasa mucho tiempo hasta que te cruzas con un Scorpwink...",
 					"win": "Desafortunadamente, el Dardo de este Scorpwink no ha soportado el golpe del combate. Habrá que encontrar otro en mejor estado..."
 				},
 				"searchFurther": {
-					"name": "Chercher plus loin",
+					"name": "Más allá",
 					"begin": "Al fin te las arreglas para subir el montón de rocas... ¡sin embargo caes de bruces frente a un Scorpwink en pleno combate contra un Longbrik! ¡Se vuelven hacia ti y te atacan!"
 				},
 				"collectStinger": {
@@ -6829,16 +6829,16 @@
 					"endText": "Vaya, vaya. Ya nada es lo de antes. Entran, salen, gritan, aquí la gente hace lo que quiere. Bueno, gracias de todos modos. Tu paga te espera en el puesto avanzado Rokky."
 				},
 				"enterStoreroom": {
-					"name": "Aller dans les réserves",
+					"name": "Ir al almacén",
 					"description": "No hay nadie aquí. Decides esconder a tu Dino en la oscuridad..."
 				},
 				"waitInShadows": {
-					"name": "Attendre dans les ombres",
+					"name": "Esperar en las sombras",
 					"begin": "Tras varios minutos, oyes unos pasos acercarse... ¡Se trata de un Scorpwink! ¡Lleva comida en sus pinzas!",
 					"win": "El Scorpwink ha huido en los laberintos de la Ciudadela!"
 				},
 				"chaseScorpwink": {
-					"name": "Poursuivre le scorpwink",
+					"name": "Perseguir al scorpwink",
 					"begin": "¿Por qué vuelves sin nada? ... Eh... ¡Mira allí! ¡Un intruso!"
 				},
 				"end": "Un agente de la Oficina de Servicios te espera con una sonrisa y te da tu prima por este trabajo."
@@ -6862,9 +6862,9 @@
 					"holeText": "Gracias por la ayuda. Pero... ¡¿Qué es ese ruido?! ¡Mira! ¡Hay un agujero enorme en el suelo!",
 					"endText": "Creía que dejaríamos nuestras vidas... Gracias por tu ayuda, ¡la empresa Caravías te recompensará! ¡hasta pronto!"
 				},
-				"longbriksToEliminate": "Longbriks à éliminer",
+				"longbriksToEliminate": "Longbriks por eliminar",
 				"jumpIntoHole": {
-					"name": "Sauter dans le trou",
+					"name": "Saltar al agujero",
 					"begin": "¡Argh! ¡Una Matriarca Longbrik!"
 				},
 				"returnToFadoua": "Volver a ver a Fadua Al-Hepluvit",
@@ -6884,12 +6884,12 @@
 					"description": "Observas varios objetos amontonados en la entrada de una oscura caverna. Parecen robados. ... Quizás los culpables se escondan en el interior."
 				},
 				"enterHideout": {
-					"name": "Entrer dans le repaire",
+					"name": "Entrar en el escondite",
 					"begin": "¡Intruso! ¡ALEEEEEEERTA!",
 					"win": "Has eliminado la patrulla de la entrada."
 				},
 				"exploreHideout": {
-					"name": "Explorer le repaire",
+					"name": "Explorar el escondite",
 					"begin": "Ja, ja... Mira quién nos ha seguido hasta aquí... ¡cogedle!",
 					"win": "¡Has vencido a Sahalami el Cortador!"
 				},
@@ -6946,7 +6946,7 @@
 					"description": "No puedes más con el cansancio. Ya no sabes qué hacer..."
 				},
 				"waitLonger": {
-					"name": "Attendre un peu plus...",
+					"name": "Esperar un poco más...",
 					"begin": "Venga chicos, robadme ese muñeco de ahí.",
 					"win": "Ves al fin a Tripú, escondido tras sus hombres a pocos pasos de ti..."
 				},
@@ -6955,11 +6955,11 @@
 					"taunt": "¡No pesas lo suficiente! ¡Márchate!"
 				},
 				"henchmen": {
-					"name": "Hommes de main",
+					"name": "Secuaces",
 					"begin": "¡No debe pasar!"
 				},
 				"chargeTripou": {
-					"name": "Foncer sur Tripou !",
+					"name": "¡Atacar a Tripou!",
 					"begin": "Eres valiente, pero eso no te servirá... ¡acabemos con él!",
 					"win": "¡Has vencido a Tripú el saqueador blandengue de las noches sin luna!"
 				},
@@ -6973,7 +6973,7 @@
 				"name": "Se busca: Bukané el inmatable",
 				"begin": "«SE BUSCA: Bukané, el inmatable torturador de los abismos insondables. Se encuentra en su guarida en el Extremo Occidente, ¡es una misión altamente peligrosa!»",
 				"findBoukane": {
-					"name": "Trouver Boukané",
+					"name": "Encontrar a Boukané",
 					"begin": "¡Aaah! ¡Yo no soy Bukané! ¡Que yo no soy, te digo! Si buscas a Bukané, se fue con la banda a la Ciudadela... Piedad, ¡déjame partir!",
 					"win": "Hmmm... Este ladroncillo ha hablado de la Ciudadela... Iré a echar un vistazo por allí."
 				},
@@ -6983,15 +6983,15 @@
 					"endText": "Fíjate... Bukané.. en nuestra propia casa... ¡Menos mal que estabas aquí!"
 				},
 				"searchHall": {
-					"name": "Fouiller le hall",
+					"name": "Registrar el vestíbulo",
 					"description": "Se diría que no hay nadie en la ciudadela..."
 				},
 				"searchRoof": {
-					"name": "Monter sur le toit",
+					"name": "Subir al tejado",
 					"description": "¡Bonita vista! Pero Bukané no está por aquí tampoco... Continuemos registrando la Ciudadela."
 				},
 				"enterCellar": {
-					"name": "Descendre à la cave",
+					"name": "Bajar al sótano",
 					"begin": "Ssss, alguien viene... ¡Oh, nos han pillado! ¡No les dejemos huir!",
 					"win": "¡Has vencido a Bukané y sus hombres!"
 				},
@@ -7014,12 +7014,12 @@
 					"description": "Avanzas prudentemente hasta el lugar de donde provienen los ruidos y descubres un pequeño grupo de ladronzuelos jugueteando en la orilla del lago de arena-magnetita... ¡Aprovechemos el momento!"
 				},
 				"attackCamp": {
-					"name": "Attaquer le campement",
+					"name": "Atacar el campamento",
 					"begin": "¡Cielos!",
 					"win": "Ninguna pista de Cervelah... Tiene que estar por aquí..."
 				},
 				"circleSyphon": {
-					"name": "Faire le tour du Syphon",
+					"name": "Rodear el sifón",
 					"begin": "Retén a ese Dino, ¡voy a prevenir a Cervelah!",
 					"win": "Hay que encontrar a ese bribón, ¡a cualquier precio!"
 				},
@@ -7029,7 +7029,7 @@
 				},
 				"findFugitive": "Ir a ver dónde está el fugitivo",
 				"climb": {
-					"name": "Grimper",
+					"name": "Trepar",
 					"begin": "¡Jefe! ¡Jefe! ¡Ahí está! Nos ha encontrado... ¡matémoslo!",
 					"win": "¡Menudo combate! Has vencido a Cervelah el envenenador y a su fiel Pikuz."
 				},
