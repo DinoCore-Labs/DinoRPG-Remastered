@@ -3891,38 +3891,38 @@
 		"atlanteGuard": {
 			"name": "Garde Atlante",
 			"dialog": {
-				"begin": "L'accès au Dôme Soulaflotte n'est possible qu'en utilisant un Rascaphandre.",
-				"rasca": "Un Rascaphandre est un gros poisson avec des arêtes creuses. Il est capable de stocker une grande quantité d'oxygène et ainsi d'emmener son maître jusqu'aux profondeurs où se situe le Dôme Soulaflotte, sans que celui-ci ne meure asphyxié.",
-				"where": "Les Rascaphandres sont nombreux dans les eaux des alentours, il faut juste savoir les appeler.",
-				"call": "(soupir)... En fait, il faut un objet particulier : un appeau à Rascaphandre. C'est une petite flûte que l'on plonge dans l'eau et qui imite les ondes du grand requin noir maléfique des abysses pestilentielles, le repas préféré des Rascaphandres. Ils se précipitent alors et vous pouvez en utiliser un pour vous rendre au Dôme.",
-				"appeau": "Oui. L'appeau à Rascaphandre est fabriqué avec des arêtes de vieux Rascaphandre. Mais plus ils sont vieux, plus ils ont mauvais caractère et ils deviennent alors très dangereux...",
-				"old": "J'ai un ami pêcheur au Port de Prêche, si vous n'avez pas peur du danger, je peux lui demander de vous emmener chasser le vieux Rascaphandre géant... Allez le voir de ma part, il s'appelle Jovébozé.",
-				"thanks": "Je vous souhaite un bon séjour sur les Iles Atlantéinées."
+				"begin": "Der Zutritt zum Unterwasserdom ist nur mit Hilfe eines Rascaphanders möglich.",
+				"rasca": "Ein Rascaphander ist ein großer Fisch mit hohlen Gräten. Er ist imstande, große Mengen an Sauerstoff zu speichern und so seinen Meister in die Tiefen mitzunehmen, in denen sich der Unterwasserdom befindet. Durch die Sauerstoffversorgung muss sein Meister sich nicht fürchten zu ertrinken.",
+				"where": "Rascaphander kommen zahlreich in den umliegenden Gewässern vor. Du musst nur wissen, wie du sie anrufen musst.",
+				"call": "(seufz)...Eigentlich brauchst du dazu einen besonderen Gegenstand: Eine Rascaphander-Lockpfeife. Das ist eine kleine Flöte, die du ins Wasser tauchst, die die Wellenbewegungen des großen schwarzen unheilvollen Hais aus den pestartigen Tiefen nachmacht. Er ist das Lieblingsgericht des Rascaphanders. Sobald er das hört, stürzt er auf dich zu und du kannst dir einen schnappen, um zum Unterwassendom zu gelangen.",
+				"appeau": "Ja. Die Rascaphander-Lockpfeife wird aus alten Rascaphandergräten hergestellt. Aber je älter die Rascaphander sind, desto mürrischer werden sie. Sie können dann sehr gefährlich werden....",
+				"old": "Ich habe im Predigerhafen einen Fischer zum Freund. Wenn du keine Angst vor der Gefahr hast, kann ich ihn fragen, dich auf die Jagd des riesigen alten Rascaphanders mitzunehmen...Besuch ihn und sag ihm, dass ich dich geschickt hätte. Er heißt \"Jové Bozé\".",
+				"thanks": "Ich wünsche dir noch einen angenehmen Aufenthalt auf den Atlantinischen Inseln."
 			},
 			"choice": {
-				"rasca": "Un quoi ?!?",
-				"thanks": "Ok, merci !",
-				"where": "Vous savez où je peux en trouver un ?",
-				"call": "Super !... Heu... vous avez leur numéro ?",
-				"appeau": "Un Appeau...",
-				"old": "Uhm..."
+				"rasca": "Ein was?!?",
+				"thanks": "Ok, danke!",
+				"where": "Weißt Du wo ich einen finden kann?",
+				"call": "Super!...Äh... Hast du vielleicht ihre Nummer?",
+				"appeau": "Eine Lockpfeife...",
+				"old": "Hmm..."
 			}
 		},
 		"joveboze": {
 			"name": "Jovezboze",
 			"dialog": {
-				"begin": "Ol'a el chti ga ! Té vi laté du viou Rasca ?",
-				"trad": "Personne ici ne semble comprendre ce que dit Jovébozé. D'après les informations que vous avez recueillies, il s'agirait d'un dialecte local de Prêcheurs, voire d'un dialecte spécifique à Jovébozé...",
-				"sry": "Sité popré ven pa, sino mot'dan lobatou, k ?",
-				"go": "Jovébozé vous emmène en mer dans un coin que les bateaux semblent éviter... En vous approchant, vous voyez ce qui semble être un énorme Rascaphandre à quelques dizaines de mètres de la barque. Si vous continuez dans cette direction et si le Garde Atlante disait vrai, vous serez surement attaqué... Il faut faire vite !!!",
-				"attack": "Bien entendu, Jovébozé n'a rien compris a vos instructions... <br> Après votre fier combat, il vous ramène au Port de Prêche. Il n'a pas décroché un mot depuis l'attaque du Rascaphandre mais il vous observe du coin de l'oeil, l'air satisfait. Au moment de vous séparer, il vous serre la main vivement, en guise d'encouragement pour la suite de vos aventures. Il vous confie un Appeau a Rascaphandre qu'il a sculpté..."
+				"begin": "Moin mien Jung! Hest dor även een Rasca verjackst?",
+				"trad": "Niemand hier scheint zu verstehen, was Jové Bozé sagt. Nach allem, was du bisher in Erfahrung bringen konntest, handelt es sich um einen lokalen Dialekt der Prediger, wenn nicht sogar um einen eigenen Dialekt des Herrn Bozé...",
+				"sry": "Wenn Du nich praat büst, denn kom nich. Sünsten stieg in dat Boot, klaar?",
+				"go": "Jové Bozé nimmt dich mit aufs Meer, an eine Stelle, die von Schiffen scheinbar gemieden wird...Als du dich der Stelle näherst, erblickst du in etwa dreißig Meter Entfernung etwas, das wie ein riesiger Rascaphander aussieht. Wenn du weiterhin in diese Richtung steuerst und wenn der Atlantinische Wächter recht hatte, wirst du sicherlich gleich angegriffen werden...du musst dich beeilen!!!",
+				"attack": "Jové Bozé hat deine Anweisung natürlich nicht verstanden... <br> Nach deinem mächtigem Kampf fährt er dich zum Predigerhafen zurück. Er hat seit der Attacke nicht ein Sterbenswörtchen gesagt, aber er beobachtet dich mit zufriedenem Gesichtsausdruck aus den Augenwinkeln. Just als ihr im Begriff seid euch zu trennen, drückt er dir herzlich die Hand, ganz als ob er dir viel Glück für deine weiteren Abenteuer wünschen wollte. Er überreicht dir schließlich eine Rascaphander-Lockpfeife, die er für dich geschnitzt hat..."
 			},
 			"choice": {
-				"sry": "... pardon ?!?",
-				"trad": "Aller chercher un traducteur",
-				"go": "Suivre Jovébozé",
-				"attack": "Continuer",
-				"back": "RECULER !!!"
+				"sry": "...Wie bitte?!?",
+				"trad": "Einen Übersetzer suchen gehen.",
+				"go": "Jové Bozé folgen.",
+				"attack": "Weiterfahren.",
+				"back": "ABDREHEN!!!"
 			}
 		},
 		"hydargol": {
