@@ -5440,12 +5440,12 @@
 					"text": "Hallo mein Kleiner, du bist gekommen, um Fisch zu holen, stimmt's? Hier, bring ihn so schnell wie möglich nach Dinoville."
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
+					"name": "Frau Seyche",
 					"text": "Ooooohhhh, danke mein Kleiner! Dank dir wird das ein sehr gelungenes Abendessen! Kehre schnell zu Papy Joe zurück, um dir deine Belohnung abzuholen..."
 				},
 				"validation": {
 					"name": "Papy Joe",
-					"text": "Retourner voir Papy Joe pour valider la mission."
+					"text": "Kehre zu Papy Joe zurück, um die Mission abzuschließen."
 				}
 			},
 			"dog": {
@@ -5472,7 +5472,7 @@
 				"name": "Die Wolfsjagd",
 				"begin": "Die Bauern haben seit kurzem viele Probleme mit einer Gruppe von Wölfen, die ihre Ziegen angreifen. Könntest du mal hier, mal dort vorbeischauen, eine Runde drehen und ein paar umbringen? Es geht nur darum sie zu verscheuchen.",
 				"end": "Bravo, gut gemacht! Jetzt dürften sie sich einige Zeit lang nicht mehr den Ziegen nähern.",
-				"kill": "Loups"
+				"kill": "Wölfe"
 			},
 			"fflow": {
 				"name": "Rosenstock in Gefahr",
@@ -5483,7 +5483,7 @@
 					"description": "Du erhälst Reines Wasser, das insbesondere zum Blumengießen empfohlen wird..."
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
+					"name": "Frau Seyche",
 					"text": "Ooohhh, danke mein Kleiner! Dank dir wird mein Rosenstock wieder in den prächtigsten Farben aufblühen! Kehre schnell zu Papy Joe zurück, er wird dir deine Belohnung geben..."
 				}
 			},
@@ -5496,7 +5496,7 @@
 					"description": "Du erhälst \"100 Arten einen Korgonen zu kochen\", Text und Bilder von Gorak, dem Einäugigen."
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
+					"name": "Frau Seyche",
 					"text": "Ooooh, danke mein Kleiner! Jetzt kann ich verschiedene Korgonenrezepte ausprobieren! Du bist herzlich eingeladen vorbeizukommen, um etwas zu probieren!"
 				}
 			},
@@ -5515,7 +5515,7 @@
 				"begin": "Hhmm...Dieses Mal wirst du für mich, Papy Joe, arbeiten...Ich bräuchte dich, damit du für mich diesen Brief DRINGEND einer Person in Dinoville bringst. Du musst dich vor allem beeilen!",
 				"end": "Hmm! Ähm...Eine Antwort?! Jetzt schon?!? Das ist GENIAL! Sie hat meine Einladung zum Abendessen angenommen. Das wäre gebongt: Trotz meines hohen Alters wird das eine heiße Nacht werden!",
 				"madameSeyche": {
-					"name": "Madame Seyche",
+					"name": "Frau Seyche",
 					"text": "Oohhhh mein Kleiner, was bringst du mir denn dieses Mal? Ein Brief von Papy?.... .... Bring ihm schnell diese Antwort!"
 				}
 			},
@@ -5529,7 +5529,7 @@
 				"name": "Die Riesen",
 				"begin": "Ich weiß nicht, ob du es bemerkt hast, aber das Königreich von Dinoville ist von enormen Grünen Riesen bevölkert, die sich nicht von Gemüse zu ernähren scheinen! Könntest du so schnell wie möglich ein gutes Dutzend umbringen? Es handelt sich um einen Befehl des König, deshalb musst du dich beeilen!",
 				"end": "Uff! Das war knapp! Danke, du hast mir sehr geholfen. Ich werde dem König morgen von deiner Heldentat erzählen, wenn wir wieder Golf spielen.",
-				"kill": "Géants Verts"
+				"kill": "Grüne Riesen"
 			},
 			"kilcoq": {
 				"name": "Heldentat des Monats",
@@ -5547,7 +5547,7 @@
 					"text": "Äh...verstehst du da was? Also ich check da nix...Wenn wir ein Wörterbuch hätten bekämen wir es sicher hin..."
 				},
 				"dictionary": {
-					"title": "Trouver le dictionnaire",
+					"title": "Das Wörterbuch finden",
 					"name": "Aschpuckisches Wörterbuch",
 					"text": "Du findest eine altes, schimmlig grünes Wörterbuch in den Bücherregalen der Bibliothek. Es hat den Namen: \"Aschpuck-Dinozisch\" und ist vom Duben Verlag herausgegeben worden."
 				},
@@ -5562,7 +5562,7 @@
 				"begin": "Ha, diese Archelöwen-Würste haben mich wieder in Schwung gebracht! Du hast es echt drauf, wie ich sehe! Tue mir noch einen letzten Gefallen, dann gebe ich dir meinen Strategieguide. Die Gegend um die Große Dauerhitze ist ein idealer Lebensraum für Archelöwen jeglicher Größe... Sie sind wild, überhaupt nicht klamm und ständig in Bewegung! Aber wir müssen sie von uns fernhalten, wenn wir nicht als ihr Mittagessen enden wollen... Ich möchte, dass du mir eine Art Archelöwenscheuche herstellst! Dazu brauche ich Geschliffene Klauen.",
 				"kill": {
 					"barche": "Baby Archelöwe",
-					"wave": "monstres"
+					"wave": "Monster"
 				},
 				"claws": {
 					"name": "Klauen einsammeln",
@@ -5658,7 +5658,7 @@
 					"text2": "Danke für die Hilfe, Soldat! Ich habe gesehen, wie mehrere dieser Monster zu den Hängen geflüchtet sind. Sie müssen verfolgt und ein für alle Mal vernichtet werden!",
 					"text3": "Gute Arbeit, Soldat! Dank deines heldenhaftes Einsatzes ist unser Sieg zum Greifen nahe. Bring dieses Empfehlungsschreiben dem Lässigen Schamanen, er wird dich zu belohnen wissen. AUFBRUCH!!"
 				},
-				"kill": "monstres",
+				"kill": "Monster",
 				"scout": {
 					"name": "Aufklärer der Schmieden",
 					"text": "Sie verstecken sich in den Höhlen, die die Basalthänge säumen, mein Herr! Sie werden sie alle einzeln da rausholen müssen!"
@@ -5679,7 +5679,7 @@
 					"text3": "Ich habe mehrere von ihnen gen Norden flüchten gesehen...Finde sie und stoße in Lavaloch wieder zu mir, sobald du die Ware wieder gefunden hast!",
 					"text4": "Ah, du hast die wertvolle Ware wiedergefunden! Genial! Ich weiß nicht, wie ich dir danken soll...Ich werde dem Schamanen nur Gutes von dir erzählen!"
 				},
-				"kill": "Gobelins",
+				"kill": "Goblins",
 				"package": {
 					"name": "Das Paket aufheben",
 					"text": "Neben einem Goblin findest du das Paket...Leider ist es leer! Ich muss herausfinden, wohin sie den Inhalt gebracht haben..."
@@ -5714,7 +5714,7 @@
 					"name": "Die Anleitung herausnehmen",
 					"text": "Du nimmst den Brief der Kongregation an dich. Die Anleitung beginnt damit, dass man einen Goblin im Einzelkampf besiegen muss..."
 				},
-				"kill": "Gobelins",
+				"kill": "Goblins",
 				"read": {
 					"name": "Die Fortsetzung der Anleitung lesen",
 					"text": "Der Brief besagt, dass man ganz laut rufen muss: \"SHAMANA MANA!\""
@@ -5824,7 +5824,7 @@
 					"text": "Wun-der-bar!! Ich bin sehrrr zufrieden! Siehst du diese Gesichter? Das ist eine vir-tu-ose Komposition! Was soll denn das heißen: \"Das sieht ja nach nichts aus.\"? Du verstehst doch gar nichts von Kunst, von DER Kunst! Und überhaupt, mein Kunstwerk ist gut und gern einen Campingwagen wert. Voila, der Tausch ist gültig!"
 				},
 				"oldLady": {
-					"name": "Une Vieille Dame",
+					"name": "Eine alte Dame",
 					"text": "Ich habe gehört, du suchst einen Kleiderständer? Ich tausche ihn dir gegen was immer du willst...Was ist denn das? Gesichter? Das sieht nach nichts aus...aber gut, das wird nicht viel wert sein, dieser Herr Picassi ist total unbekannt. Nun gut, nimm diesen Kleiderständer dafür!"
 				},
 				"end": "Hast du meinen Kleiderständer auftreiben können? Ich hoffe, dass dir diese kleine Reise beigebracht hat, dass die größten Reichtümer vergänglich sind!"
@@ -5848,7 +5848,7 @@
 					"text": "Du suchst Herrn Baos Freund? Es scheint so, als ob er nach Dinoville gegangen sei, um Madame Seyche einen Besuch abzustatten."
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
+					"name": "Frau Seyche",
 					"text": "Ooohh, dieser kleine, putzige Dinoz!! Wie bitte? Du suchst Herrn Baos Freund? Er ist zum guten alten Papy Joe aufgebrochen. Es schien, als hätten sie sich ein paar Männergeschichten zu erzählen!"
 				},
 				"adamNature": {
@@ -5860,7 +5860,7 @@
 			"bigpch": {
 				"name": "Die große Jagd",
 				"begin": "Ich bin ein kleines bisschen gelangweilt. Ich habe dem Altweisen vom Unterwasserdom versprochen, dass ich 150 Monster der Atlantinischen Inseln in weniger als 10 Tagen umbringen würde, aber ich habe mir den Arm gebrochen und kann mich deshalb nicht allzu gut bewegen. Kannst du für mich vielleicht so um die dreißig töten? Für die restlichen wird mir schon etwas einfallen!",
-				"kill": "monstres",
+				"kill": "Monster",
 				"end": "Super! Ich habe die restlichen Monster schließlich selbst fertig gemacht und zwar ausschließlich mit meinen Füßen! Aber ich danke dir trotzdem für deine Hilfe."
 			},
 			"rally1": {
@@ -5946,7 +5946,7 @@
 				"kill": "Korgonen des Südens",
 				"trophy": {
 					"name": "Eine Trophäe finden",
-					"description": "Vous récupérez quelques Griffes de Korgons pour servir de trophée aux Korgons du nord..."
+					"description": "Du sammelst einige Korgonenklauen als Trophäe für die Korgonen des Nordens..."
 				}
 			},
 			"kfood": {
@@ -5957,7 +5957,7 @@
 					"name": "Komischer Baum",
 					"description": "Du entdeckst einen komischen Baum mit grauen Blätter, der nach abgestandenem Tabakrauch riecht...Das ist bestimmt ein Aschfarbener Fikoia! Aber während du im Begriff bist, ein paar Äste abzubrechen, hörst du Geräusche aus dem Gestrüpp hinter dir..."
 				},
-				"kill": "Monstres attirés par le Fikoïa",
+				"kill": "Vom Fikoia angelockte Monster",
 				"branches": {
 					"name": "Ein paar Äste mitnehmen",
 					"description": "Es ist besser hier nicht länger als nötig zu verweilen. Du schnürst ein großes Holzbündel und entfernst dich von den Gebüschen..."
@@ -6005,7 +6005,7 @@
 				"name": "Die Route der großen Gefahr",
 				"begin": "Um in den Dschungel vordringen zu können, muss man zunächst einen Ort durchqueren, der der Graugrüne Pfad genannt wird...Es handelt sich um eine gefährliche Route, die in den Norden führt! Könntest du da bitte ein bisschen für mich aufräumen?",
 				"end": "Man hört von dort kein Gebrüll mehr...Das ist ein gutes Zeichen, oder?",
-				"kill": "Monstres du Chemin Glauque"
+				"kill": "Monster des Graugrünen Wegs"
 			},
 			"toxic": {
 				"name": "Allergien",
@@ -6030,13 +6030,13 @@
 				"end": "Das sieht wirklich gut aus! Ich werde mir das mal etwas genauer ansehen, um mich gut auf meine Extremexpedition vorzubereiten.",
 				"kill": "Schelmische Raubtierfledermaus töten",
 				"highPoint": {
-					"title": "Trouver un point élevé"
+					"title": "Einen erhöhten Punkt finden"
 				},
 				"findBat": {
-					"title": "Retrouver la Fauve-Souris"
+					"title": "Die Raubtierfledermaus wiederfinden"
 				},
 				"back": {
-					"title": "Retourner aux Collines Hantées"
+					"title": "Zu den Verfluchten Hügeln zurückkehren"
 				},
 				"draw": {
 					"name": "Eine Karte zeichnen",
@@ -6082,16 +6082,16 @@
 					"text": "Du sammelst ein Stück abgebrochene Koralle ein: Das wird ihm wohl bekommen!"
 				},
 				"backCoral": {
-					"title": "Ramener le corail au moine"
+					"title": "Die Koralle zum Mönch bringen"
 				},
 				"backIngredients": {
-					"title": "Ramener les ingrédients aux Chutes"
+					"title": "Die Zutaten zu den Sturzfluten bringen"
 				},
 				"korgon": {
-					"kill": "Korgons du Chemin Glauque"
+					"kill": "Korgonen des Graugrünen Wegs"
 				},
 				"bat": {
-					"kill": "Fauve-Souris du nord"
+					"kill": "Raubtierfledermäuse des Nordens"
 				},
 				"fangs": {
 					"name": "Die Zähne einsammeln",
@@ -6144,7 +6144,7 @@
 					"kill": "Verbissene Hartschalen umbringen"
 				},
 				"backDinoville": {
-					"title": "Faire votre rapport à Dinoville"
+					"title": "In Dinoville Bericht erstatten"
 				}
 			}
 		},
@@ -6238,7 +6238,7 @@
 					"text2": "Du darfst keine Sekunde mehr verlieren, auf geht`s, weiter!",
 					"text3": "Ich werde hier bleiben, um die überlebenden Pflanzen zu gießen. Geh du für mich bitte zum Waldwächter und erstatte ihm Bericht!"
 				},
-				"killAny": "Monstres en tous genres",
+				"killAny": "Monster aller Art",
 				"liftRocks": {
 					"name": "Die Felsen hochheben",
 					"description": "Du bringst die Hebebühne an und beginnst damit, die auf den Wald gefallenen Felsen hochzuheben und wegzudrücken... Doch während du denkst, endlich in Ruhe arbeiten zu können, hörst du hinter dir ein beunruhigendes Fauchen...",
@@ -6264,7 +6264,7 @@
 					"text": "Onkel Moulder? Ach du meine Güte, das ist schon Jahre her, dass ich nichts mehr von ihm gehört habe... Wenn du mehr darüber wissen willst, dann bringe mir drei Würstchen von der Großen Dauerhitze!",
 					"text2": "Danke!... (mampf, mampf)... Alles was ich weiß ist, dass Onkel Moulder seine Frau sehr liebte. Und dass er eine in den Jungbrunnen eingravierte Nachricht für sie hinterlassen hat."
 				},
-				"giveMerguez": "Donner 3 Merguez",
+				"giveMerguez": "3 Merguez geben",
 				"message": {
 					"name": "Die Nachricht lesen",
 					"description": "In einer der zahlreichen Gravuren des Jungbrunnens kann man folgende Nachricht lesen: \"Ich warte an dem Ort auf dich, wo wir uns das erste Mal begegnet sind.\""
@@ -6279,7 +6279,7 @@
 					"text": "Ich habe die NASE GESTRICHEN VOLL von diesem Sch.... Sumpf!!!! Das ist jetzt schon das dritte Mal, dass unser Campingwagen steckenbleibt. Was für eine besch..... Idee, seinen URLAUB IN EINEM SUMPF zu verbringen!!! Was?! Ob ich jemanden gesehen habe, der Moulder heißt? Ah! Ja, der ist losgezogen, um an einer Sitzung des Freundeskreises der Anonymen Aalos teilzunehmen! Pass auf dich auf, wenn du dorthin gehen solltest, denn sie sind etwas empfindlich..."
 				},
 				"aaa": {
-					"name": "Réunion des A.A.A.",
+					"name": "Treffen der A.A.A.",
 					"begin": "Als du gerade dabei bist, dich der Gruppe zu nähern, wirst du von einigen Aalos entdeckt. Sie greifen dich sofort an!",
 					"win": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest..."
 				},
@@ -6289,7 +6289,7 @@
 					"text2": "Moulder? Er hat gesagt, dass er zum Sumpf zurück wolle, um auf seine Frau zu warten...Armer Schlucker, er hat sie schon seit Jahren nicht mehr gesehen...Ich an seiner Stelle wäre eher froh..."
 				},
 				"piranhozBay": {
-					"name": "Baie aux Piranhoz",
+					"name": "Piranhoz-Bucht",
 					"begin": "Kaum kommst du in der Piranhoz-Bucht an, da stürzen sich auch schon zahlreiche Piranhoz auf dich, um dich anzuknabbern... Wer hat denn Lust hier zu fischen???",
 					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
 				},
@@ -6300,14 +6300,14 @@
 				"end": "Ooohh oh oh oh oh! Moulder, mein Liebling! Ich fühl mich dir so nah wie nie zuvor!"
 			},
 			"skul3": {
-				"name": "Mademoiselle Bao",
+				"name": "Fräulein Bao",
 				"begin": "Oh oh oh! Mir ist gerade etwas durch den Kopf gegangen... etwas Problematisches. Selbst wenn ich Moulder finde wird er unsere Begegnung wieder vergessen und erneut weggehen, um irgendwo auf mich zu warten. Du musst unbedingt eine Lösung für dieses Problem finden, bevor du Moulder aufsuchst. Besuche mal dieses liebe Fräulein Bao. Sie hat bestimmt eine Lösung!",
 				"baoBob": {
-					"name": "Mademoiselle Bao ???",
+					"name": "Fräulein Bao ???",
 					"text": "Quoi ??? Mademoiselle Bao ?? Non mais... tu me prends pour qui au juste ? .......... Si tu cherches ma soeur, et bien elle se trouve en ce moment auprès du petit fils de l'ArchiDorogon : \"le Vénérable\" comme il aime se faire appeler maintenant... D'ailleurs si un jour son père l'apprend, il va passer un sale quart-d'heure..."
 				},
 				"baoBabe": {
-					"name": "Mademoiselle Bao",
+					"name": "Fräulein Bao",
 					"text": "Wie bitte?!! Fräulein Bao?? Na gut... das ist jetzt schon eine Ewigkeit, dass man mich nicht mehr so genannt hat. Ich bitte dich, junger Mann, nenn mich doch einfach beim Vornamen: \"Babe\"..."
 				},
 				"baoBabe2": {
@@ -6316,7 +6316,7 @@
 					"text2": "Nun denn! Ich bin fertig! Ich habe ihn vernichtend geschlagen hi hi hi! Ich liiiebe es, wenn er sich aufregt! Er ist so süß, wenn seine Nasenflügel vom Wasserdampf zu beben beginnen! Aber du wolltest mich doch um Rat fragen?",
 					"text3": "..........Ach? Wirklich? ..... Die Lösung für diese Art von Fluch ist ganz einfach: Es genügt, dass jemand immer etwas von Skully bei sich trägt, um sie nicht zu vergessen... Bis bald, junger Mann!"
 				},
-				"goblinKill": "Gobelins",
+				"goblinKill": "Goblins",
 				"end": "Oh oh oh oh oh! Das ist ja mal eine gute Lösung für meinen positiven Fluch! Hier, nimm das. So wirst du weder den Weg zum Friedhof noch deine geliebte Skully vergessen oh oh oh!"
 			},
 			"skul4": {
@@ -6328,7 +6328,7 @@
 					"text2": "Du hast Jean-Claude gerettet? Ah! Vielen Dank. Diese Banditen aus der Steppe haben den Touristenaufschwung in den Ruinen wirklich gestört. Ich weiß nicht, wie ich Ihnen danken soll!...Moulder? Er hat mir versprochen zurückzukehren, wenn ich ihm ein paar Napalm-Garnelen zubereite, aber ich kenne das Rezept nicht..."
 				},
 				"visitRuins": {
-					"name": "Visiter les Ruines",
+					"name": "Die Ruinen besuchen",
 					"begin": "Möge die Macht des Bambooz mit mir sein! Nieder mit den Ungläubigen!",
 					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
 				},
@@ -6337,9 +6337,9 @@
 					"description": "Nach einigem Suchen findest du ein Boot am Kai, das definitiv komisch aussieht."
 				},
 				"enterBoat": {
-					"name": "Entrer dans le Bateau",
+					"name": "Das Boot betreten",
 					"begin": "Möge die Macht des Bambooz mit mir sein! Ich werde meinen Bruder rächen!!!",
-					"win": "Après avoir vaincu les Bandits, vous libérez un homme ligoté dans le bateau..."
+					"win": "Nachdem du die Banditen besiegt hast, befreist du einen gefesselten Mann im Boot..."
 				},
 				"freedMan": {
 					"name": "Befreiter Mann",
@@ -6361,14 +6361,14 @@
 					"text": "Es tut mir Leid, aber aufgrund mehrerer Betrügereien nehme ich keine Goldmünzen für meine Garnelen mehr an. Sie müssen mir 3 Schatzgutscheine bringen...",
 					"text2": "Dankeschön. Hier sind Ihre Garnelen! Guten Appetit!"
 				},
-				"giveTreasureTickets": "Donner 3 Bons du Trésor",
+				"giveTreasureTickets": "3 Schatzgutscheine geben",
 				"shamanMou": {
 					"text": "Napalm? Hhmm... Dafür brauchst du eine Mischung halb Lava, halb Flamme. An Lava mangelt es hier nicht, darum bring mir 5 Dosen Flammen, damit ich die Mischung für dich herstellen kann...",
 					"text2": "A glu! A glu! A gadagagu glu! Hier hast du es, noch ganz warmes und nicht zu dickflüssiges Napalm für dich..."
 				},
-				"giveFlames": "Donner 5 Flammèches",
+				"giveFlames": "5 Flammen geben",
 				"korgonSearch": {
-					"name": "Chercher un Korgon",
+					"name": "Einen Korgonen suchen",
 					"begin": "Kwwiiiiiiik !",
 					"win": "Vous avez capturé un Korgon bien gras... en espérant qu'il n'était pas destiné au diner de quelqu'un !"
 				},
@@ -6378,7 +6378,7 @@
 				"name": "Das Stelldichein",
 				"begin": "Deine Mission nähert sich ihrem Ende... Bring dieses Napalm Garnelen-Gericht meinem lieben Moulder. Er wird meine Kochkunst wiedererkennen und zu mir zurückkommen! Oh oh oh!",
 				"merguezSeller": "Ooooohh!! Das sind also die berühmten Napalm-Garnelen?!? Lass mal kosten... hhmm... da fehlt etwas Fett, aber es ist sehr köstlich Keine Frage, Moulder wird bald hier aufkreuzen... Na, da ist er ja schon!",
-				"lock": "Discuter avec Mouldeur",
+				"lock": "Mit Mouldeur sprechen",
 				"end": "Ooooooooh! Oh! Oh oh oh! Moulder ist zurückgekehrt!!! Vielen Dank!!"
 			}
 		},
@@ -6391,13 +6391,13 @@
 					"text": "Du hast den Schwarzen Aktenkoffer von einem Mann mit langem Regenmantel erhalten. Diese Mission ist wirklich einfach!"
 				},
 				"madameX": {
-					"name": "Madame X",
+					"name": "Frau X",
 					"text": "Das ist komisch...Dieser Koffer hier...IST MIT EINER FALLE VERSEHEN WORDEN!"
 				},
 				"trap": {
-					"name": "Piège !",
+					"name": "Falle!",
 					"begin": "Ein Gluon wurde in den Koffer gesteckt, zweifelsohne mit der Absicht, Madame X anzugreifen!",
-					"win": "Madame X est ravie que vous ayez déminé la malette a sa place !"
+					"win": "Frau X freut sich, dass du den Koffer an ihrer Stelle entschärft hast!"
 				},
 				"end": "Danke für deine wertvolle Hilfe. Hier ist deine Belohnung!"
 			},
@@ -6409,18 +6409,18 @@
 					"text": "Du hast einen äußerst zwielichtigen Händler gefunden, der auf die Beschreibung zu passen scheint..."
 				},
 				"attack1": {
-					"name": "A l'Attaaaaque !",
-					"begin": "Au secourrrss !!!",
-					"win": "Après vérification, ce Marchand était innocent ! Le pauvre..."
+					"name": "Angriiiff!",
+					"begin": "Hiiilfe!!!",
+					"win": "Wie sich herausstellt, war dieser Händler unschuldig! Der Arme..."
 				},
 				"search2": {
 					"name": "Den Händler suchen",
 					"text": "Du hast genau DEN Händler gefunden, der exakt auf die Beschreibung passt...Daran kann es diesmal keinen Zweifel geben! (auf den ersten Blick)"
 				},
 				"attack2": {
-					"name": "A l'Attaaaaque !",
-					"begin": "Aarrrgg !!!",
-					"win": "Vous avez capturé le marchand ! Il va falloir le ramener à Madame X"
+					"name": "Angriiiff!",
+					"begin": "Aaarrggg!!!",
+					"win": "Du hast den Händler gefangen! Jetzt musst du ihn zu Frau X bringen."
 				},
 				"end": "Danke, dass du mir diesen Landesverräter gebracht hast! Mach dir keine Gedanken, ich weiß schon, wie ich ihn zum sprechen bringen werde! Ich hoffe jedoch, dass du dich nicht in der Person getäuscht hast..."
 			},
@@ -6432,12 +6432,12 @@
 					"text": "Das Phantombild des beschuldigten Dinoz sieht seltsamerweise deinem Dinoz ähnlich. Ist das reiner Zufall oder eine Verschwörung?"
 				},
 				"investigate": {
-					"name": "Enquêter",
+					"name": "Ermitteln",
 					"begin": "Während du dabei bist nach Hinweisen zu suchen, erspähen aufgebrachte Händler deinen Dinoz und greifen ihn sofort an!",
-					"win": "La situation va devenir complexe à expliquer... mieux vaut peut-être en informer Madame X ?"
+					"win": "Die Lage wird schwer zu erklären sein... Vielleicht solltest du Frau X informieren?"
 				},
 				"madameX": {
-					"name": "Madame X",
+					"name": "Frau X",
 					"text": ".... (vous expliquez toute l'histoire) ... Quoi ! Alors c'était vraiment ton Dinoz qu'ils recherchaient ?!? hmm... je comprends. Il va me falloir du temps pour faire enterrer cette affaire. En attendant, va te planquer aux Collines Escarpées !"
 				},
 				"wait": {
@@ -6462,7 +6462,7 @@
 					"text": "Ein ziemlich starker Geruch und die Klänge der Djembe, die man schon von weitem hört, machen es dir leicht, eine kriminelle Bande mit langen, fettigen Haaren ausfindig zu machen."
 				},
 				"fight": {
-					"name": "Les Neutraliser",
+					"name": "Sie überwältigen",
 					"begin": "Aaarghh!! Ein Borg! Ich glaube, dieses Mal ist es besser wenn wir zusammen kämpfen!!",
 					"win": "Après votre victoire commune, il semblerait que les trois délinquants veuillent discuter avec vous..."
 				},
@@ -6479,11 +6479,11 @@
 					"text": "Meine beiden Partner wollten nur ihre Dankbarkeit zum Ausdruck bringen und Sie demütig fragen, ob wir nicht eine Abmachung treffen könnten, um einer Gefängnisstrafe zu entgehen. Wir möchten das, was alle großen Dichter gemeinhin \"die besten Lebensjahre\" nennen, nicht sinnlos vergeuden. Vielen Dank für ihr Verständnis."
 				},
 				"madameX1": {
-					"name": "Madame X",
+					"name": "Frau X",
 					"text": "Was? Du hast mit diesen Gesetzesbrechern sympathisiert?...Ich bin mir nicht sicher, ob du einen guten Agenten abgibst... Sie haben gegen Gesetze verstoßen und selbst wenn sie sehr freundlich sind, heißt das noch lange nicht, dass wir sie deswegen freisprechen können!"
 				},
 				"madameX2": {
-					"name": "Madame X",
+					"name": "Frau X",
 					"text": "Da du darauf bestehst, werde ich es einrichten, dass ihnen mildernde Umstände zugebilligt werden. Nichstdestotrotz werden sie gemeinnützige Arbeit verrichten müssen. Sie könnten zum Beispiel die Universitätsbibliothek aufräumen! Und da du sie so gern hast, wirst du ihnen dabei helfen!"
 				},
 				"louisS2": {
@@ -6508,7 +6508,7 @@
 					"text": "Ich bin der Kontaktmann von Madame X und zuständig für die Informationsbeschaffung in diesem Viertel. Man hat uns gemeldet, dass sich nachts seltsame Dinge in den Aschpuck-Ruinen abspielen würden..."
 				},
 				"hide1": {
-					"name": "Se Planquer",
+					"name": "Sich verstecken",
 					"text": "Votre Dinoz prend la planque, et se prépare à prendre en filature les suspects qui viennent trafiquer dans le coin."
 				},
 				"suspects1": {
@@ -6528,18 +6528,18 @@
 					"text": "Du erkennst einen der Verdächtigen auf einer Straße in Lavaloch wieder!"
 				},
 				"challenge": {
-					"name": "Lui foncer dessus !"
+					"name": "Auf ihn losstürmen!"
 				},
 				"search": {
 					"name": "Durchsuchen",
 					"text": "Nachdem du den Verdächtigen besiegt hast, findest du mehrere mit Erde gefüllte Beutel bei ihm, die aus den Ruinen stammen. Zudem findest du eine Visitenkarte mit dem Namen \"El Señor Don Fuego\". Es ist höchste Zeit, Madame X Bericht zu erstatten!"
 				},
 				"madameX": {
-					"name": "Madame X",
+					"name": "Frau X",
 					"text": "El Señor Don Fuego, sagst du? Das kann ja wohl nicht wahr sein! Don Fuego ist einer der bekanntesten Händler in Lavaloch. Er verfügt über exzellente Kontakte zum Hofe. Wenn du den auffliegen lassen möchtest, brauchst du Beweise, die seine Beteiligung an diesem Handel eindeutig belegen!"
 				},
 				"hide2": {
-					"name": "Se Planquer",
+					"name": "Sich verstecken",
 					"text": "\"Das Auflauern ist immer der langweiligste Teil dieses Berufs...\". Das pflegte Großvater Derrick immer zu sagen. Jetzt weißt du, was er damit meinte..."
 				},
 				"suspects3": {
@@ -6555,7 +6555,7 @@
 					"text": "Du erkennst die drei Verdächtigen auf einer Straße in Lavaloch wieder!"
 				},
 				"challenge2": {
-					"name": "Leur foncer dessus !",
+					"name": "Auf sie losstürmen!",
 					"win": "Après avoir vaincu les suspects, ils vous avouent fabriquer des fausses reliques à l'aide de la terre des Ruines Ashpouk ! Il vaut mieux les amener à Madame X..."
 				},
 				"end": "Super, ein paar Komplizen! Ich werde dafür sorgen, dass sie gegen Don Fuego aussagen. Das trifft sich gut. Der hat in letzter Zeit viel zu viel Geld verdient und durch seine Popularität am Hofe hätten wir uns seiner durch klassische Methoden nicht entledigen können...Danke für deine Hilfe!"
@@ -6599,7 +6599,7 @@
 					"text": "Die meisten Bücher zu diesem Thema wurden vom Meister der Elemente geschrieben! Um den Blitz zu verstehen, rät der Meister, an einem gewittrigen Tag, auf die Spitze der Großen Dauerhitze zu steigen und dort direkt zu experimentieren... Dabei sollte man jedoch auch überleben..."
 				},
 				"experiment": {
-					"name": "Expérimenter la Foudre",
+					"name": "Mit dem Blitz experimentieren",
 					"win": "Vous avez survécu à la Foudre. D'après le livre du Maître Elémentaire, vous comprenez un peu plus comment elle marche..."
 				},
 				"elmaTalk": "Teil 2: Er muss 3 Aalos aus dem Sumpf töten, um die Art und Weise zu erforschen, wie ihre Haut Elektrizität erzeugt!",
@@ -6619,14 +6619,14 @@
 					"text": "Während du gerade im Begriff bist anzugreifen - wohlwissend, dass dein Dinoz dabei draufgehen wird - erreicht dich eine Nachricht, in der dich der Meister dazu auffordert, wieder zurückzukommen."
 				},
 				"elmaTalk2": "Angenommen man würde ihn dazu auffordern, von einem Felsen zu springen, würde er es dann tun? Was für ein Narr! Hoffentlich hat er wenigstens gelernt, nicht mit dem Feuer zu spielen! Wenn wir schon dabei sind... Ich denke, dass es eine gute Übung sein könnte, ein Flammenkompott zuzubereiten...",
-				"killflam": "Flammèches",
+				"killflam": "Flammen",
 				"elmaTalk3": "Die Flammen sind das Feuer in Person. Paradoxerweise ernähren sie sich von Luft und haben die Fähigkeit, sich in mehrere unabhängige Flammen zu teilen. Wenn man nicht weiß, wie man damit umgehen soll, kann das Feuer im Kampf großen Schaden anrichten. Aber wenn man weiß, wie es zu handhaben ist, ist es ungefährlich. Genau so ist es mit den Flammen...",
 				"elmaTalk4": "Na gut, er darf sich da nicht täuschen: Die Flammen waren nur ein kleines Heißlaufen. Jetzt kommen die richtigen Übungen... Ich glaube nicht mal, dass er imstande ist, auch nur ein paar Funken zu erzeugen. Nur gut, dass er vor nichts Angst zu haben scheint...",
 				"elmaTalk5": "Als nächstes wird er die Pignuit-Brüder in den Aschpuckruinen aufsuchen müssen. Vor einigen Jahren haben sie sich meine Superpaprika der Unbesiegbarkeit ausgeliehen und seitdem wollen sie sie mir nicht zurückgeben... Er soll sie vernichten und mir schnellstmöglich meine Superpaprika bringen!",
 				"pignfight": {
-					"name": "Combattre les Frères Pignuit",
+					"name": "Gegen die Pignuit-Brüder kämpfen",
 					"begin": "Bei den Pignuit-Brüdern handelt es sich um Pigmou-Zwillingsbrüder, die sehr begabt im Umgang mit Feuer sind...",
-					"win": "Vous avez vaincu les Frères Pignuit ! Leur caverne vous est grande-ouverte..."
+					"win": "Du hast die Pignuit-Brüder besiegt! Ihre Höhle steht dir nun offen..."
 				},
 				"search": {
 					"name": "Die Höhle durchsuchen",
@@ -6646,18 +6646,18 @@
 				},
 				"elmaTalk4": "Was sagt er da?? Selbstverständlich weiß ich, dass sie hier vorbeigekommen sind! Diese kleinen dreckigen Korgonen haben mir meinen Stab aus verfluchtem Holz geklaut. Ich weiß nicht was sie damit vorhaben, aber ich muss mir den Stab um jeden Preis so schnell wie möglich wiederholen! Er soll sich darum kümmern, sie sind in Richtung Süden geflohen!",
 				"fight1": {
-					"name": "Combattre les Korgons Vengeurs",
+					"name": "Gegen die Korgonenrächer kämpfen",
 					"begin": "Als du dich den fünf Korgonen näherst, teilen sie sich in zwei Gruppen: Zwei ergreifen die Flucht. Drei bleiben an Ort und Stelle, um sich dem Kampf zu stellen...",
-					"win": "Où a bien pu s'enfuir le reste du Groupe..."
+					"win": "Wohin ist wohl der Rest der Gruppe geflohen..."
 				},
 				"korven": {
 					"name": "Korgonenrächer",
 					"text": "Ein Inselbewohner beteuert, die zwei übrig gebliebenen Korgonenrächer gesehen zu haben. Sie schienen in einem Affentempo gen Westen zu flüchten und trugen einen seltsamen Holzstab bei sich..."
 				},
 				"fight2": {
-					"name": "Combattre les Korgons Vengeurs",
+					"name": "Gegen die Korgonenrächer kämpfen",
 					"begin": "Dir ist es endlich gelungen, den Anführer der Korgonenrächer einzuholen. Es ist der maskierte Korgone!",
-					"win": "Vous avez vaincu les Korgons-Vengeurs !!!"
+					"win": "Du hast die Korgonenrächer besiegt!!!"
 				},
 				"wand": {
 					"name": "Zauberstab aufheben",
@@ -6675,18 +6675,18 @@
 					"text": "Man erklärt dir, dass diese Pergamentrollen vor kurzem bei Ausgrabungen gefunden wurden. Nur ein Meister sei in der Lage sie zu entziffern..."
 				},
 				"fight1": {
-					"name": "Donner les Parchemins",
+					"name": "Die Schriftrollen übergeben",
 					"begin": "Als du dich gerade auf dem Weg befindest, um dem Meister der Elemente die Pergamentrollen zu übergeben, tappst du in einen Hinterhalt!",
 					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
 				},
 				"elmaTalk3": "Wie bitte?!? Er hat sich das, was ich ihn beauftragt hatte zu holen, stehlen lassen?!? Wie inkompetent!! Er weiß nicht einmal wie wertvoll diese Pergamentrollen sind! Er soll sie mir so schnell wie möglich wiederbringen! Die Diebe können nicht weit sein...",
 				"fight2": {
-					"name": "Voleurs de Parchemins",
+					"name": "Schriftrollendiebe",
 					"begin": "Du stößt auf einen der Pergamentrollendiebe...",
-					"win": "Vous avez récupéré une page des Parchemins... Où peuvent bien se trouver les autres ?!?"
+					"win": "Du hast eine Seite der Schriftrollen wiedergefunden... Wo sind wohl die anderen?!?"
 				},
 				"fight3": {
-					"name": "Voleurs de Parchemins",
+					"name": "Schriftrollendiebe",
 					"begin": "Du stößt auf den Kopf der Pergamentrollendiebe...",
 					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
 				},
@@ -6695,9 +6695,9 @@
 				"elmaTalk6": "Wenn diese Pergamente echt sind, dann würde das bedeuten, dass die Dracheninsel wirklich existiert... Eins ist jedoch seltsam... Die Erklärungen, die Aufschluss darüber geben, wie man diese Insel erreichen kann, brechen schlagartig ab, ganz so, als ob eine Seite fehlen würde...",
 				"elmaTalk7": "Wir werden bestimmt nicht mehr darüber herausfinden, solange wir keine neuen Beweise haben... Das ist wirklich schade. Ich hätte nur allzu gerne diese neue Insel erkundet!",
 				"elmaTalk8": "Doch zurück zu unserer Lektion über das Luftelement... Wir verlieren Zeit mit diesen ganzen Geschichten! Er soll mir so schnell wie möglich 2 Luftenergien bringen!",
-				"giveAirEnergy1": "Donner 2 énergie air",
+				"giveAirEnergy1": "2 Luftenergie geben",
 				"elmaTalk9": "Was? Das ist alles? Ich hatte ihm doch gesagt, dass er mir 5 Luftenergien bringen möge! Jetzt aber dalli, noch 3 weitere!!",
-				"giveAirEnergy2": "Donner 3 énergie air et Valider la Mission",
+				"giveAirEnergy2": "3 Luftenergie geben und die Mission abschließen",
 				"end": "Fein, fein, er schafft es schon, wenn er Lust hat. Es ist nur schade, dass man ständig alles wiederholen muss!"
 			},
 			"elmawater": {
@@ -6744,7 +6744,7 @@
 					"description": "Nur mit großer Mühe erklimmst du das Plateau von Ganzdortoben. Die Aussicht ist herrlich!"
 				},
 				"takeMoreNotes": {
-					"name": "Prendre d'autres notes",
+					"name": "Weitere Notizen machen",
 					"begin": "Als du dich gerade niederlässt, um an dieser strategisch wichtigen Stelle ein paar Notizen zu machen, wirst du von einer Räuberbande angegriffen, die hier auf der Lauer lag!",
 					"win": "Uff, das war knapp! Ich muss ihre Position unbedingt dem Vorposten melden..."
 				},
@@ -6777,7 +6777,7 @@
 					"description": "Das Gewicht der Kisten wird immer schwerer! Du legst eine kleine Pause ein, um mal ein bisschen durchzuschnaufen."
 				},
 				"suspiciousNoise": {
-					"name": "Bruit suspect",
+					"name": "Verdächtiges Geräusch",
 					"begin": "Plötzlich zerspringen die Kisten mit einem lauten Krach! Dabei schleudert es haufenweise genervte und brüllende Korgonen heraus!",
 					"win": "Sieht so aus, als handle es sich bei dieser Lieferung um einen verdeckten Korgonenhandel ...Du solltest das dem Büroleiter melden.",
 					"lost": "Die Korgonen sind geflüchtet! Du musst sie wieder finden..."
@@ -6794,12 +6794,12 @@
 					"text": "Einen Stachel? Schon wieder? Schau dich mal bei der Verschlingerin im Ostens um. In den Felsen dort wimmelt es nur so von Scorpwinks."
 				},
 				"searchScorpwink": {
-					"name": "Chercher un scorpwink",
+					"name": "Einen Scorpwink suchen",
 					"begin": "Es vergeht kaum Zeit, da begegnest du schon einem Scorpwink...",
 					"win": "Leider hat der Stachel dieses Scorpwinks den Schock des Kampfes nicht überstanden. Du musst dir einen neuen suchen, der in einem besseren Zustand ist..."
 				},
 				"searchFurther": {
-					"name": "Chercher plus loin",
+					"name": "Weiter suchen",
 					"begin": "Nicht ohne Mühe gelangst du auf die Spitze eines Steinhaufens... und stößt dort auf einen Scorpwink, der sich gerade mitten im Kampf miteinem Langstein befindet! Beide drehen sich in deine Richtung und stürzen auf dich los."
 				},
 				"collectStinger": {
@@ -6829,16 +6829,16 @@
 					"endText": "Herrje. Sie ist wirklich nicht mehr so wie sie einmal war, unsere gute alte Zitadelle. Jeder kommt und geht, wann es ihm gerade passt, es wird geschrien, man schlägt sich die Köpfe ein...Nun gut, danke trotzdem. Hole dir deinen Lohn am Rocky Vorposten ab."
 				},
 				"enterStoreroom": {
-					"name": "Aller dans les réserves",
+					"name": "Zum Vorratsraum gehen",
 					"description": "Niemand hier. Du beschließt deinen Dinoz in der Dunkelheit zu verstecken..."
 				},
 				"waitInShadows": {
-					"name": "Attendre dans les ombres",
+					"name": "Im Schatten warten",
 					"begin": "Nach nur wenigen Minuten hörst du ein näher kommendes Geräusch...es ist ein Scorpwink! Er hält Lebensmittel zwischen seinen Zangen!",
 					"win": "Der Scorpwink ist in die verzweigten Gänge der Zitadelle geflüchtet!"
 				},
 				"chaseScorpwink": {
-					"name": "Poursuivre le scorpwink",
+					"name": "Den Scorpwink verfolgen",
 					"begin": "Warum kommt er mit leeren Händen zurück?... Hey...Schaut mal da hinten! Ein Eindringling!"
 				},
 				"end": "Du wirst von einem Angestellten des Arbeitsamts steif und humorlos empfangen. Wortlos überreicht er dir deine Prämie."
@@ -6862,9 +6862,9 @@
 					"holeText": "Danke für deine Hilfe! Aber...Was ist denn das für ein Geräusch?! Schau! Ein riesiges Loch hat sich am Boden aufgetan!",
 					"endText": "Ich dachte schon, dass wir für immer da bleiben würden... Danke für deine Hilfe! Karawanenwege wir dich zu entlohnen wissen! Bis bald!"
 				},
-				"longbriksToEliminate": "Longbriks à éliminer",
+				"longbriksToEliminate": "Zu beseitigende Langsteine",
 				"jumpIntoHole": {
-					"name": "Sauter dans le trou",
+					"name": "In das Loch springen",
 					"begin": "Argh! Eine Langstein Matriarchin!"
 				},
 				"returnToFadoua": "Polier La'af Schnella wieder aufsuchen",
@@ -6884,12 +6884,12 @@
 					"description": "Du entdeckst am Eingang einer düsteren Höhle einen Haufen Gegenstände, bei denen es sich offensichtlich um Diebesgut handelt... Vielleicht verstecken sich die Täter ja im Inneren?"
 				},
 				"enterHideout": {
-					"name": "Entrer dans le repaire",
+					"name": "Das Versteck betreten",
 					"begin": "ALAAAARM! Ein Eindringling!",
 					"win": "Du hast die Wachtruppe ausgeschaltet."
 				},
 				"exploreHideout": {
-					"name": "Explorer le repaire",
+					"name": "Das Versteck erkunden",
 					"begin": "Na sieh mal einer an...Schaut her, wer uns bis hierher gefolgt ist...Greift ihn!",
 					"win": "Du hast Sahalami den Abschneider besiegt!"
 				},
@@ -6946,7 +6946,7 @@
 					"description": "Müdigkeit übermannt dich. Das ist auch schon das Einzige was passiert..."
 				},
 				"waitLonger": {
-					"name": "Attendre un peu plus...",
+					"name": "Noch etwas warten...",
 					"begin": "Los Jungs, nehmt mir diesen Kasperl aus!",
 					"win": "Du bemerkst wie Gederm sich hinter seinen Männern zu verstecken versucht!"
 				},
@@ -6955,11 +6955,11 @@
 					"taunt": "Du kommst gegen mich nicht an! Hau ab!"
 				},
 				"henchmen": {
-					"name": "Hommes de main",
+					"name": "Handlanger",
 					"begin": "Er darf hier nicht vorbei!"
 				},
 				"chargeTripou": {
-					"name": "Foncer sur Tripou !",
+					"name": "Auf Tripou losstürmen!",
 					"begin": "Du bist mutig, aber das wird nicht reichen!...Bringen wir es hinter uns!",
 					"win": "Du hast Gederm, den weichen Plünderer der mondlosen Nächte besiegt!"
 				},
@@ -6973,7 +6973,7 @@
 				"name": "Gesucht wird: Bukan der Unbesiegbare",
 				"begin": "\"GESUCHT WIRD: Bukan, der unbesiegbare Folterknecht der unergründlichen Tiefen! Er hat sich in seiner Höhle im Äußersten Westen eingegraben. Es handelt sich um eine hochgefährliche Mission!\"",
 				"findBoukane": {
-					"name": "Trouver Boukané",
+					"name": "Boukané finden",
 					"begin": "Aah! Ich bin es nicht! Ich bin es nicht! Wenn Du Bukan suchst, er is mit seiner Bande zur Zitadelle aufgebrochen...Hab Erbarmen und lass mich gehen!",
 					"win": "Hmmm... Dieser Dieb sprach von der Zitadelle... Ich sollte da mal hingehen und selbst nachsehen."
 				},
@@ -6983,15 +6983,15 @@
 					"endText": "Na sowas...Bukan...bei uns...Zum Glück warst du da!"
 				},
 				"searchHall": {
-					"name": "Fouiller le hall",
+					"name": "Die Halle durchsuchen",
 					"description": "Sieht so aus, als ob hier niemand wäre..."
 				},
 				"searchRoof": {
-					"name": "Monter sur le toit",
+					"name": "Auf das Dach steigen",
 					"description": "Hübsche Aussicht! Aber Bukan ist auch hier nicht...Suchen wir weiter die Zitadelle ab."
 				},
 				"enterCellar": {
-					"name": "Descendre à la cave",
+					"name": "In den Keller hinabsteigen",
 					"begin": "Pst, da kommt jemand... Aah, man hat uns entdeckt! Wir dürfen ihn nicht entkommen lassen!",
 					"win": "Du hast Bukan, den Unbesiegbaren und seine Männer besiegt!"
 				},
@@ -7014,12 +7014,12 @@
 					"description": "Du näherst dich vorsichtig der Geräuschquelle und entdeckst eine kleine Gruppe von Plünderern, die gerade festlich am Rande des Magnetitsandsees speist...Das lassen wir uns nicht entgehen!"
 				},
 				"attackCamp": {
-					"name": "Attaquer le campement",
+					"name": "Das Lager angreifen",
 					"begin": "Gütiger Himmel!",
 					"win": "Keine Spur von Zervelat... aber er muss sich hier irgendwo in der Gegend aufhalten..."
 				},
 				"circleSyphon": {
-					"name": "Faire le tour du Syphon",
+					"name": "Den Siphon umrunden",
 					"begin": "Halte diesen Dinoz auf, ich lauf schnell, um Zervelat zu warnen!",
 					"win": "Du musst unbedingt diesen Räuber wiederfinden."
 				},
@@ -7029,7 +7029,7 @@
 				},
 				"findFugitive": "Die Spur des Flüchtenden aufnehmen",
 				"climb": {
-					"name": "Grimper",
+					"name": "Klettern",
 					"begin": "Chef! Chef! Er ist da! Er hat uns gefunden...Bringen wir ihn um!",
 					"win": "Was für ein Kampf! Du hast Zervelat den Giftmischer und seinen treuen Piksoz getötet."
 				},
@@ -7042,25 +7042,25 @@
 		},
 		"michel": {
 			"move": {
-				"name": "Découvert bucolique",
+				"name": "Ländliche Entdeckung",
 				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parcourir les vertes contrées de notre monde, tiens-toi prêt... Essaie d'aller à l'université et parle moi là-bas !",
 				"end": "LeGuide Michel semble satisfait, il te donne une potion d'irma en cadeau, tu pourras te déplacer une fois de plus !",
 				"guideMichel": {
 					"text": "Bravo, tu as réussi à venir jusqu'ici, il ne te reste plus qu'à valider la mission en revenant me voir à Dinoville"
 				},
 				"madameSeyche": {
-					"name": "Madame Seyche",
-					"text": "Bien joué ! On peut passer à la suite."
+					"name": "Frau Seyche",
+					"text": "Gut gemacht! Wir können weitermachen."
 				}
 			},
 			"atk": {
-				"name": "Bataille dangeureuse",
+				"name": "Gefährlicher Kampf",
 				"begin": "Tu as du combattre précédemment pour atteindre l'Université, maintenant, tu vas déclencher un combat ici-même !",
-				"kill": "Monstres sauvages",
+				"kill": "Wilde Monster",
 				"end": "Bravo, tu as battu des monstres à toi seul ! Tu feras de nombreuses rencontres lors de tes aventures, plus tu combattras, plus tu deviendras fort !"
 			},
 			"boutik": {
-				"name": "Prenons de l'altitude",
+				"name": "Hoch hinaus",
 				"begin": "Tu vas maintenant acheter une potion d'ange à la boutique volante, elle sert à ressuciter ton dinoz s'il vient à succomber aux blessures infligés par les monstres !\nPour ce faire, il faut que tu cliques sur le bouton \"Boutique\" en haut à gauche de l'interface, tu pourras ensuite me donner l'objet que tu auras acheté !",
 				"angel": "Engeltrank",
 				"end": "Félicitations ! Tu as su te servir correctement de la boutique, elle est accessible à n'importe quel endroit du jeu, n'hésite pas à l'utiliser en cas de besoin !"
