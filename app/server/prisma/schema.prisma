@@ -1030,6 +1030,8 @@ model User {
   mtDungeonProgress MtDungeonProgress[]
 
   clinicTreatment ClinicTreatment?
+
+  demonShop UserDemonShop[]
 }
 
 
@@ -1053,6 +1055,31 @@ model UserDinozShop {
   user    User?   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@map("user_dinoz_shop")
+}
+
+model UserDemonShop {
+  id                 Int      @id @default(autoincrement())
+  raceId             Int
+  display            String   @db.VarChar
+  seed               String   @db.Uuid
+  level              Int      @default(10)
+  maxLife            Int      @default(100)
+  nbrUpFire          Int
+  nbrUpWood          Int
+  nbrUpWater         Int
+  nbrUpLightning     Int
+  nbrUpAir           Int
+  nextUpElementId    Int
+  nextUpAltElementId Int
+  skills             Int[]    @default([])
+  unlockableSkills   Int[]    @default([])
+  levelUpHistory     Json
+  createdAt          DateTime @default(now()) @db.Timestamptz(3)
+  userId             String   @db.Uuid
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([userId])
+  @@map("user_demon_shop")
 }
 
 
@@ -2194,6 +2221,8 @@ enum MoneyType {
   GOLD
 
   TREASURE_TICKET
+
+  DEMON_TICKET
 
 }
 

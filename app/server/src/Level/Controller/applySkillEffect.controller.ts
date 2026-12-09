@@ -4,7 +4,7 @@ import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { getRace } from '@dinorpg/core/utils/dinozUtils.js';
 
-import { Dinoz } from '../../../../prisma/index.js';
+import { Dinoz, DinozState } from '../../../../prisma/index.js';
 import { getAllDinozFromAccount } from '../../Dinoz/Controller/getAllDinozFromAccount.controller.js';
 import { updateDinoz } from '../../Dinoz/Controller/updateDinoz.controller.js';
 import { prisma } from '../../prisma.js';
@@ -108,8 +108,8 @@ export async function computeUSkillsForUser(userId: string) {
 			}
 		});
 	}
-	// Get player dinoz list
-	const dinozList = await getAllDinozFromAccount(userId);
+	// Get player dinoz list (excluding sacrificed dinoz)
+	const dinozList = (await getAllDinozFromAccount(userId)).filter(dinoz => dinoz.state !== DinozState.sacrificed);
 	const skills = dinozList.flatMap(dinoz => dinoz.skills).map(skill => skill.skillId);
 	// Compute player U skills using dinoz skills
 	computeUSkillEffects(user, skills);

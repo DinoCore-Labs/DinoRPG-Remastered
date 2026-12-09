@@ -169,7 +169,9 @@ export const reincarnateDinoz = (
 	seed: string
 ): Prisma.DinozUpdateInput => {
 	const fullDisplay = [...display];
-	fullDisplay[1] = '0';
+	if (!race.isDemon) {
+		fullDisplay[1] = '0';
+	}
 
 	let fire = 0;
 	let water = 0;

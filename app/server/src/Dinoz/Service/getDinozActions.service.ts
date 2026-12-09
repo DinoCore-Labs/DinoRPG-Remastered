@@ -6,6 +6,7 @@ import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import { ShopType } from '@dinorpg/core/models/enums/ShopType.js';
 import { MissionGoal } from '@dinorpg/core/models/missions/missionGoal.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
+import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import { DOJO_SCENARIO_KEY, DOJO_SCENARIO_STEPS } from '@dinorpg/core/models/scenarios/data/dojoScenario.js';
 import { shopListV2 } from '@dinorpg/core/models/shop/shopListV2.js';
 import { Skill } from '@dinorpg/core/models/skills/skillList.js';
@@ -551,6 +552,14 @@ export async function getAvailableActions(
 		if (isDojoUnlocked) {
 			pushUniqueAction(availableActions, actionList[Action.BUILD_DOJO]);
 		}
+	}
+	if (
+		dinoz.placeId === PlaceEnum.CIMETIERE &&
+		dinoz.life > 0 &&
+		dinoz.state === null &&
+		user.rewards.some(reward => reward.rewardId === Reward.DEMON)
+	) {
+		pushUniqueAction(availableActions, actionList[Action.DEMON_SHOP]);
 	}
 	// The authoritative start endpoint resolves again under the gameplay lock.
 	if (dinoz.leaderId === null && dinoz.life > 0 && dinoz.state === null) {
