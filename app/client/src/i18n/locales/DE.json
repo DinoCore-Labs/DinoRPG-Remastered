@@ -4378,9 +4378,9 @@
 		"forestGuardian": {
 			"name": "Waldwächter",
 			"dialog": {
-				"begin": "Un immense arbre vous fait face... De toute évidence, il est particulièrement âgé et semble empreint d'une grande sagesse. Lentement, très lentement, ses feuilles s'abaissent dans votre direction et bruissent doucement.",
-				"shake": "Tandis que vous le secouez, si tant est qu'on puisse secouer un arbre si grand, vous percevez un étrange et long grognement venant de l'intérieur même de l'écorce ! Quelque chose tombe brusquement du feuillage sur votre tête : poc !",
-				"item": "C'est une sorte de grosse noisette enveloppée dans un parchemin. Et à votre grande surprise, vous constatez qu'il y a quelque chose d'écrit sur ce parchemin !"
+				"begin": "Ein gewaltiger Baum steht vor dir... Offensichtlich ist er besonders alt und strahlt große Weisheit aus. Langsam, ganz langsam senken sich seine Blätter in deine Richtung und rascheln leise.",
+				"shake": "Während du ihn schüttelst, sofern man einen so großen Baum überhaupt schütteln kann, vernimmst du ein seltsames, langes Knurren aus dem Inneren der Rinde! Plötzlich fällt etwas aus dem Laub auf deinen Kopf: Plopp!",
+				"item": "Es ist eine Art große Haselnuss, die in eine Schriftrolle eingewickelt ist. Zu deiner großen Überraschung entdeckst du, dass etwas darauf geschrieben steht!"
 			},
 			"choice": {
 				"missions": "Auf der Missionsliste nachsehen.",
@@ -4399,10 +4399,10 @@
 				"haunt": "Hier rumspuken?!? Sie SCHERZEN wohl?!? Oh oh oh oh oh oh! Wenn ich nur daran denke, bekomme ich Gänsehaut! ICH, ich habe was anderes zu tun, oh oh!",
 				"do": "Hmm... Das ist… TAKTLOS! Oh oh oh oh! .... Aber ich werde es Dir trotzdem erzählen, (einmal mehr, dass es dazu kommt) oh oh…...Weißt du, ich habe... einen LIEBHABER! So würde man es nicht nennen, aber als ich jünger war, hatte ich super Waden!",
 				"uhm": "Und ich erzähl Dir das alles! Oh oh oh! Aber das spielt keine Rolle, denn ich habe eh einen positiven Fluch, der dafür sorgen wird, dass du alles über mich schnell vergisst!",
-				"bonne": "Oui, oh ! oh oh oh ! C'est comme une malédiction mais en mieux ! Je suis protégée par une bonnédiction pour éviter que les gens fassent des cauchemars et pour éloigner les scientifiques. Ils seraient trop ravis d'examiner la façon dont je me nourris, oh oh oh ! Je ne fais même plus attention à mon cholestérol. Bref, peu après m'avoir vue, les gens m'oublient aussitôt !",
+				"bonne": "Ja, ho, ho, ho, ho! Wie ein Fluch, nur besser! Ein Wohlerfluch schützt mich, damit die Leute keine Albträume bekommen und Wissenschaftler fernbleiben. Sie wären nur zu begeistert, meine Ernährungsweise zu untersuchen, ho, ho, ho! Ich achte nicht einmal mehr auf meinen Cholesterinspiegel. Kurz gesagt: Kaum haben mich die Leute gesehen, vergessen sie mich schon wieder!",
 				"next": "Nicht wahr?!!! Deshalb kann ich diesen Ort hier auch nicht verlassen. Wie soll ich denn meinen GELIEBTEN Moulder wiederfinden?!!",
 				"nohelp": "Du kannst mir eh nicht helfen...oh oh oh! Lass mich jetzt bitte allein, ich werde an ihn denken, und vergiss nicht mich zu vergessen...",
-				"forgot": "Il vous a semblé un instant que vous parliez avec quelqu'un, mais vous n'arrivez pas à vous en rappeler les détails...",
+				"forgot": "Einen Augenblick lang schien es dir, als hättest du mit jemandem gesprochen, aber du kannst dich nicht an die Einzelheiten erinnern...",
 				"help": "WIIIRKLICHHH?? OH OH OH OH OH!! Das würdest du für MIIICH tun? Aber das wird ein bisschen schwierig für dich werden, und jedes Mal, wenn wir uns begegnen, wirst du dich an nichts oder fast nichts mehr erinnern können! Bist du dir wirklich sicher, mir helfen zu wollen???",
 				"accept": "OH OH OH OH OH!! Also, bitte, lieber Herr Dinozmeister! Hilf mir, Moulder wieder zu finden und ich werde dich gebührend dafür belohnen!!",
 				"unlocked": "oh oh Oh Oh OH!! Der positive Fluch ist aufgehoben! Jetzt wirst du mir helfen können, Moulder zu finden!",
@@ -4437,15 +4437,15 @@
 		"mouldeur": {
 			"name": "Mouldeur",
 			"dialog": {
-				"begin": "Uhmm.... Quelle délicieuse odeur ces Crevettes au Napalm ! Elles me rappellent la cuisine de ma pauvre femme !",
-				"you": "C'est exact, enchanté ! Saviez-vous que dans ces ruines on peut trouver d'étranges cercles brûlés ? J'étudie ces phénomènes depuis longtemps, et je suis arrivé à la conclusion qu'il existe deux explications quant à ces étranges marques...",
-				"explain": "Tout laisse à penser qu'il pourrait s'agir de créatures étranges venues de l'espace et qui, en venant étudier les humains, se posent dans des endroits discrets... Comme elles crachent le feu, elles laisseraient ces étranges cercles de brûlé en repartant vers leur planète natale ! Et bien entendu, le Roi cache ces informations car il conspire avec elles ! Extraordinaire non ?",
-				"other": "Ah ? ... uhm... L'autre explication me semble beaucoup moins plausible, mais d'après le vendeur de merguez, il s'agirait des traces de feu de camp laissées par les touristes visitant les ruines...",
-				"ok": "Uhm ! Succulentes ces Crevettes au Napalm ! Et dire que je ne reverrai jamais ma charmante femme ! Oh combien nous nous aimions... les petits cris qu'elle poussait quand je revenais d'un apéro bien arrosé avec mes collègues me manquent... Et dire qu'elle est certainement morte...",
-				"ok2": "Quoi ? Nous mais vous rigolez j'espère. Je suis encore dans ma prime jeunesse ! Regardez comme mes os sont lisses : pas une ride ! Ah ah ah ah ah !",
+				"begin": "Uhmm.... Was für ein köstlicher Duft dieser Napalm-Garnelen! Sie erinnern mich an die Kochkünste meiner armen Frau!",
+				"you": "Ganz genau, sehr erfreut! Wusstest du, dass man in diesen Ruinen seltsame Brandkreise finden kann? Ich erforsche diese Phänomene schon lange und bin zu dem Schluss gekommen, dass es zwei Erklärungen für diese merkwürdigen Spuren gibt...",
+				"explain": "Alles deutet darauf hin, dass es sich um seltsame Wesen aus dem All handeln könnte, die zur Erforschung der Menschen an abgelegenen Orten landen... Da sie Feuer speien, hinterlassen sie bei der Rückkehr zu ihrem Heimatplaneten diese merkwürdigen Brandkreise! Und natürlich hält der König diese Informationen geheim, weil er mit ihnen unter einer Decke steckt! Erstaunlich, nicht wahr?",
+				"other": "Ach? ... Hm... Die andere Erklärung erscheint mir viel weniger plausibel, aber laut dem Merguez-Verkäufer sind es die Spuren der Lagerfeuer, die Touristen beim Besuch der Ruinen hinterlassen...",
+				"ok": "Hm! Köstlich, diese Napalm-Garnelen! Und dabei werde ich meine bezaubernde Frau nie wiedersehen! Oh, wie sehr wir uns liebten... Ich vermisse ihre kleinen Schreie, wenn ich nach einem feuchtfröhlichen Abend mit meinen Kollegen heimkam... Und dabei ist sie bestimmt tot...",
+				"ok2": "Was? Also, ich hoffe, du machst Witze. Ich bin noch in der Blüte meiner Jugend! Schau nur, wie glatt meine Knochen sind: keine einzige Falte! Ha, ha, ha, ha, ha!",
 				"skully": "Was? Du kennst Skully?!?",
-				"exp": "............. Merci ! Cela veut dire que mon intuition ne me trompait pas et que j'ai bien fait de ne jamais chercher une autre femme pour la remplacer ! Oooohh ! Merci ! Mille fois merci de nous avoir aidés !",
-				"end": "Si ! C'est un véritable exploit !!! Accompagnez-moi jusqu'à ma femme je vous en prie, il me tarde tellement de pouvoir la contempler yeux-dans-les-yeux !!"
+				"exp": "............. Danke! Das bedeutet, dass mich meine Intuition nicht getäuscht hat und ich recht daran tat, nie eine andere Frau als Ersatz zu suchen! Ooohh! Danke! Tausend Dank, dass du uns geholfen hast!",
+				"end": "Doch! Das ist eine wahre Heldentat!!! Bitte begleite mich zu meiner Frau, ich kann es kaum erwarten, ihr wieder tief in die Augen zu schauen!"
 			},
 			"choice": {
 				"you": "Bist du Mouldeur?",
@@ -4542,12 +4542,12 @@
 				"ouep": "Haha, dein ungestümer Kampfeswille erinnert mich an meine Jugend, als ich in den Steppen jeden Tag ein paar Monster verdroschen habe...",
 				"insol": "Aus deinen Augen lese ich Ungläubigkeit und Zweifel... wenn nicht gar Verdruss! Was für ein Pech für dich.",
 				"hm2": "Schön, du scheinst ein reines Herz zu haben. Bist du bereit deinen eigenen Dojo zu gründen ?",
-				"dojo": "Oui, grâce à moi, tu vas pouvoir construire ton Dojo sur le lieu de ton choix, partout à Dinoland. Ce lieu de méditation et de perfectionnement te permettra de combattre les autres maîtres dinoz qui foulent ces terres. Tu pourras aussi participer au Tournoi Inter-Dojo, cette compétition montrera aux yeux de tous ta valeur et ton courage.",
+				"dojo": "Ja, dank mir kannst du dein Dojo an einem Ort deiner Wahl in ganz Dinoland errichten. An diesem Ort der Meditation und Vervollkommnung kannst du gegen andere Dinoz-Meister kämpfen, die durch diese Lande ziehen. Außerdem kannst du am Inter-Dojo-Turnier teilnehmen, bei dem du allen deinen Wert und deinen Mut beweisen wirst.",
 				"va": "Suche dir einen geeigneten Ort aus und komme anschließend wieder zu mir zurück, um weitere Hilfe zu erhalten. Gehe nun...",
 				"bien": "Furchtlos und entschlossen ziehst du von dannen. Bist du bereit den zukünftigen Herausforderungen entgegen zu treten?",
 				"aide": "Soso, meine Hilfe... Nun, ich respektiere deine Bitte. Wie kann ich dir helfen?",
 				"aideurl": "Lies dir bitte die Spielhilfe durch.",
-				"maitre": "En effet, j'élève moi-même de charmantes créatures que je suis d'ailleurs le seul à avoir apprivoisées. Si ton Dojo devient un des plus célèbres de Dinoland, tu auras prouvé ta valeur, et je te récompenserai en te donnant un de ces dinoz en ma possession.",
+				"maitre": "In der Tat züchte ich selbst einige bezaubernde Wesen, die übrigens nur ich zu zähmen vermochte. Wenn dein Dojo zu einem der berühmtesten in Dinoland wird, hast du deinen Wert bewiesen, und ich werde dich mit einem meiner Dinoz belohnen.",
 				"noaide": "Du verlässt Meister Zenit. Das Dojo ist ab sofort kein Geheimnis mehr für dich.",
 				"dinoz": "Das wirst du bald selbst herausfinden können. Auch wenn du sie noch nicht gesehen hat... es gibt sie!",
 				"sustense": "Der alte Meister schaut dir verschmitzt lächelnd hinterher..."
@@ -4577,13 +4577,13 @@
 				"ah": "Ja, in der Tat! Es ist ein wenig wie das Koloss-E.ON: Mein Cousin hat ein Vermögen durch den Verkauf gebrandeter, tempelförmiger Schlüsselanhänger gemacht. Und hier, das ist beschlossene Sache, werde ich der Erste sein! Auch wenn ich mehrere Jahre warten muss, bis das Geschäft richtig läuft. Es ist ausgeschlossen, dass ich mir diese goldene Gelegenheit entgehen lasse!",
 				"ok": "Na sieh mal einer an! Dein Dinoz sieht ja wirklich dünn aus...Hier, nimm diese Würstchen! Sie sind für dich umsonst, unter der Bedingung, dass du allen deinen Freunden von den Fantastischen Aschpuckruinen erzählst. Du wirst es also nicht vergessen, ok?",
 				"thanks": "Gern geschehen, gern geschehen, ist ja schließlich gut fürs Geschäft!",
-				"ok_card": "Ah, un fidèle client ! Avec ta carte merguez, je peux directement t'en donner 100. Régale-toi !",
+				"ok_card": "Ah, ein treuer Kunde! Mit deiner Merguez-Karte kann ich dir direkt 100 geben. Lass es dir schmecken!",
 				"thanks_card": "Damit kannst du das Schlachtfeld in einen riesigen Grillplatz verwandeln.",
-				"begin_merguez": "Je te lance un défi : utilise mes merguez en combat. Si tu prouves ta fidélité, tu auras une carte très spéciale.",
-				"merguez_step_1": "Alors ? Tu as commencé à utiliser mes merguez ? Il faut que ça grille en combat, pas dans ton sac !",
-				"merguez_step_2": "Pas mal du tout ! Tu commences à comprendre la puissance de la merguez. Continue comme ça, tu n'es plus très loin de la vraie récompense.",
-				"merguez_step_3": "Maintenant, il faut confirmer. Continue à utiliser des merguez en combat, et reviens me voir quand tu seras un vrai habitué.",
-				"merguez_step_4": "Incroyable ! Tu as prouvé ta fidélité à la merguez. Voici ta carte de fidélité : avec elle, je pourrai t'en donner 100 d'un coup !"
+				"begin_merguez": "Ich stelle dir eine Herausforderung: Setze meine Merguez im Kampf ein. Wenn du deine Treue beweist, bekommst du eine ganz besondere Karte.",
+				"merguez_step_1": "Na? Hast du schon angefangen, meine Merguez zu verwenden? Sie sollen im Kampf brutzeln, nicht in deiner Tasche!",
+				"merguez_step_2": "Gar nicht schlecht! Du beginnst, die Macht der Merguez zu verstehen. Weiter so, die eigentliche Belohnung ist nicht mehr weit.",
+				"merguez_step_3": "Jetzt musst du es bestätigen. Verwende weiterhin Merguez im Kampf und komm wieder, wenn du ein echter Stammkunde bist.",
+				"merguez_step_4": "Unglaublich! Du hast deine Treue zur Merguez bewiesen. Hier ist deine Treuekarte: Damit kann ich dir 100 auf einmal geben!"
 			},
 			"choice": {
 				"ah": "Ach....",
