@@ -173,3 +173,77 @@ export async function removeTreasureTicketTx(tx: Prisma.TransactionClient, userI
 export async function removeTreasureTicket(userId: string, money: number) {
 	return prisma.$transaction(tx => removeTreasureTicketTx(tx, userId, money));
 }
+
+export async function addDemonTicketTx(tx: Prisma.TransactionClient, userId: string, amount: number) {
+	return tx.userWallet.upsert({
+		where: {
+			userId_type: {
+				userId,
+				type: MoneyType.DEMON_TICKET
+			}
+		},
+		update: {
+			amount: {
+				increment: amount
+			}
+		},
+		create: {
+			userId,
+			type: MoneyType.DEMON_TICKET,
+			amount
+		}
+	});
+}
+
+export async function addDemonTicket(userId: string, amount: number) {
+	return addDemonTicketTx(prisma, userId, amount);
+}
+
+export async function removeDemonTicketTx(tx: Prisma.TransactionClient, userId: string, amount: number) {
+	const removed = await tx.userWallet.updateMany({
+		where: {
+			userId,
+			type: MoneyType.DEMON_TICKET,
+			amount: {
+				gte: amount
+			}
+		},
+		data: {
+			amount: {
+				decrement: amount
+			}
+		}
+	});
+	if (removed.count !== 1) {
+		const wallet = await tx.userWallet.findUnique({
+			where: {
+				userId_type: {
+					userId,
+					type: MoneyType.DEMON_TICKET
+				}
+			},
+			select: {
+				amount: true
+			}
+		});
+		throw new ExpectedError('notEnoughDemonTickets', {
+			params: {
+				moneyType: MoneyType.DEMON_TICKET,
+				required: amount,
+				current: wallet?.amount ?? 0
+			}
+		});
+	}
+	return tx.userWallet.findUniqueOrThrow({
+		where: {
+			userId_type: {
+				userId,
+				type: MoneyType.DEMON_TICKET
+			}
+		}
+	});
+}
+
+export async function removeDemonTicket(userId: string, amount: number) {
+	return prisma.$transaction(tx => removeDemonTicketTx(tx, userId, amount));
+}

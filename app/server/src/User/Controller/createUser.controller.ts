@@ -37,7 +37,8 @@ export async function createUser(
 			await tx.userWallet.createMany({
 				data: [
 					{ userId, type: 'GOLD', amount: gameConfig.general.initialMoney },
-					{ userId, type: 'TREASURE_TICKET', amount: gameConfig.general.initialTreasureTicket }
+					{ userId, type: 'TREASURE_TICKET', amount: gameConfig.general.initialTreasureTicket },
+					{ userId, type: 'DEMON_TICKET', amount: 0 }
 				]
 			});
 			await tx.ranking.create({ data: { userId } });

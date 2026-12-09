@@ -3,7 +3,7 @@
  * The archive's French definition alone controls the reward; localized XML
  * controls the message only. No HTTP field can specify an item or a result.
  *
- * Unsupported MT scenario collection keys (notably `demon`) remain pending.
+ * Known MT scenario collection keys (including `demon`) are persisted via `rewardIdByKey`.
  * Guardian fights, IGold, IHeal and blocked scenarios remain out of scope.
  */
 import { normalizeMtDungeonLanguage } from '@dinorpg/core/models/dungeon/dungeon.catalog.js';

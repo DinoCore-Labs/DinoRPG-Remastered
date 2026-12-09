@@ -12,6 +12,14 @@ export const itinerantDinozIdParamsSchema = z.object({
 	dinozId: z.coerce.number().int().positive()
 });
 
+export const demonShopDinozIdParamsSchema = z.object({
+	dinozId: z.coerce.number().int().positive()
+});
+
+export const demonShopOfferIdParamsSchema = z.object({
+	offerId: z.coerce.number().int().positive()
+});
+
 export const sellIngredientsBodySchema = z.object({
 	ingredients: z
 		.array(
