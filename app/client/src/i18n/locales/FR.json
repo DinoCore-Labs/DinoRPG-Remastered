@@ -146,10 +146,7 @@
 			"treasureTicket": "Bons du trésor",
 			"demonTicket": "Tickets-Démon"
 		},
-		"dinozCapacity": "Dinoz : {current}/{max}",
-		"resources": {
-			"title": "Ressources"
-		}
+		"dinozCapacity": "Dinoz : {current}/{max}"
 	},
 	"footer": {
 		"dev": "Développeurs :",
@@ -2385,7 +2382,8 @@
 			"box_rare": "Boîte rare",
 			"box_epic": "Boîte épique",
 			"box_legendary": "Boîte légendaire",
-			"undefined": "Inconnu"
+			"undefined": "Inconnu",
+			"treasure_coupon": "Bon du Trésor"
 		},
 		"description": {
 			"gold": "{quantity} pièces d'or.",
@@ -2514,7 +2512,8 @@
 			"box_epic": "Cette magnifique boîte semble contenir quelque chose d'extraordinaire.",
 			"box_legendary": "Cette boîte légendaire contiendrait-elle une légende ?",
 			"empty": "Il n'y a aucun objet dans cette case.",
-			"undefined": "Cet objet est inconnu, c'est très rare et cela intéressera fortement les développeurs de connaître son existence."
+			"undefined": "Cet objet est inconnu, c'est très rare et cela intéressera fortement les développeurs de connaître son existence.",
+			"treasure_coupon": "Un Bon du Trésor vaut **1 000 Pièces d'Or** et permet d'enchérir sur des offres de la Place du Marché. Utilisez-le pour accéder à la Banque et le convertir en pièces."
 		},
 		"empty": "Cet emplacement est vide, choisissez un objet de l'inventaire à équiper.&&//Les objets équipés pourront être utilisés par votre Dinoz en combat.//",
 		"scaleDischargedNotice": "//Cet objet est actuellement déchargé. Il se rechargera automatiquement à minuit.//",
