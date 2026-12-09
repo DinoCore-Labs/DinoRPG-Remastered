@@ -4343,18 +4343,18 @@
 			"name": "Nicolás Mulot",
 			"dialog": {
 				"begin": "Un hombre vestido de safari permanece de pie en la Entrada de la Jungla de Grumhel. Parece que espera algo...",
-				"welcome": "La Jungle de Grumhel ! Cet espace sauvage et encore vierge, protégé de toute agression extérieure par sa faune dangereuse, reste aujourd'hui une terre de mystère et de contraste qui séduit chaque année de nombreux explorateurs. Séquence frisson. \"À la découverte d'un Monde Sauvage\", c'est aujourd'hui, en ma compagnie !",
+				"welcome": "¡La Jungla de Grumhel! Este espacio salvaje y aún virgen, protegido de toda agresión exterior por su peligrosa fauna, sigue siendo una tierra de misterios y contrastes que seduce cada año a numerosos exploradores. Secuencia de escalofríos. \"Al descubrimiento de un Mundo Salvaje\", ¡hoy en mi compañía!",
 				"who": "Un servidor Nicolás Mulot, periodista para la revista Ouïaïa y un enamorado de Dinoland.",
 				"role": "No para un periodista de aventuras extremas como yo. Aquí tengo todo lo que buscaba: un mundo inexplorado, una fauna y una flora ricas. ¡Tantas cosas fabulosas a descubrir a cada paso!",
 				"myst": "Eso lo ignoro... pero... pero estoy convencido de que hay cosas fabulosas escondidas en esta jungla. Solo hay que atreverse y entrar... Secuencia Miedo azul.",
 				"flora": "¡Estos árboles milenarios esconden incontables secretos maravillosos! Sin embargo, el que sabe mirar es capaz de apreciar muchas cosas para el mayor gozo. Olores exóticos, flores multicolores, vegetación frondosa... La Jungla de Grumhel. \"Una Aventura en el país de la Madre Naturaleza\", secuencia Exploración.",
 				"whynot": "Digamos que aquí hay algunas plantas compremetedoras... Como la \"Toxicae Virulenta Negra\" o la \"Salvajina Gigante Devoradora de Hígados\"...",
-				"fauna": "Entre les roncivores, les korgons et les fauve-souris, la Jungle de Grumhel recèle de dangers qui dépassent l'imagination ! À la fois Terre hostile et Terre Promise, cette partie de Dinoland ne se laissera pas si facilement apprivoiser...",
+				"fauna": "Entre los devorazarzas, los korgones y los ratones fiera, la Jungla de Grumhel encierra peligros que superan la imaginación. Tierra hostil y Tierra Prometida a la vez, esta parte de Dinoland no se dejará domesticar tan fácilmente...",
 				"fear": "Eh, cómo decirlo... digamos que se trata de un contratiempo técnico. Sería más prudente planificar en primer lugar una misión de reconocimiento. Antes de introducirse en cuerpo y alma, ¡este tipo de acciones son necesarias!",
-				"explore": "Ça serait une excellente idée ! Il faut dire qu'il n'y a pas beaucoup de passage par ici... Un petit coup de main serait le bienvenu... Séquence action.",
+				"explore": "¡Sería una excelente idea! Hay que decir que por aquí no pasa mucha gente... Una ayudita sería bienvenida... Secuencia de acción.",
 				"other": "¿Tendrías el valor de introducirte en los misterios insondables de la Jungla de Grumhel?",
 				"sick": "Cuando Nicolás Mulot se vuelve para responderte, ¡constatas con horror que tiene la cara hinchada y cubierta de granos!",
-				"problem": "Euh... Bien le bonVour. Ne le prenez pas trop mal, mais Ve crois que les plantes que vous m'avez amené étaient comme dirait... eux toxViques... Ve crois bien que mon allervie aux plantes a pris une Fertaine ampleur... Vous pourriez peut-être m'aider à Drouver un remède ? ...",
+				"problem": "Eh... Buenof día. No te lo tomef a mal, pero creo que laf plantaf que me trajifte eran, digamos... tóxficaf... Creo que mi alergia a laf plantaf ha empeorado baftante... ¿Podríaf ayudarme a encontrar un remedio? ...",
 				"sickstatus": "Entoncef, ¿haf encontrado un remedio?",
 				"better": "¡El remedio que me has traido ha sido muy eficaz! ¡Oh, mil gracias!"
 			},
@@ -4378,9 +4378,9 @@
 		"forestGuardian": {
 			"name": "Guardián de la Jungla",
 			"dialog": {
-				"begin": "Un immense arbre vous fait face... De toute évidence, il est particulièrement âgé et semble empreint d'une grande sagesse. Lentement, très lentement, ses feuilles s'abaissent dans votre direction et bruissent doucement.",
-				"shake": "Tandis que vous le secouez, si tant est qu'on puisse secouer un arbre si grand, vous percevez un étrange et long grognement venant de l'intérieur même de l'écorce ! Quelque chose tombe brusquement du feuillage sur votre tête : poc !",
-				"item": "C'est une sorte de grosse noisette enveloppée dans un parchemin. Et à votre grande surprise, vous constatez qu'il y a quelque chose d'écrit sur ce parchemin !"
+				"begin": "Un árbol inmenso se alza ante ti... Es evidente que es muy anciano y parece impregnado de gran sabiduría. Lentamente, muy lentamente, sus hojas descienden hacia ti y susurran suavemente.",
+				"shake": "Mientras lo sacudes, si es que se puede sacudir un árbol tan grande, percibes un extraño y prolongado gruñido que proviene del interior de la corteza. Algo cae bruscamente de las hojas sobre tu cabeza: ¡poc!",
+				"item": "Es una especie de avellana grande envuelta en un pergamino. ¡Para tu gran sorpresa, descubres que hay algo escrito en él!"
 			},
 			"choice": {
 				"missions": "Consultar la lista de Misiones.",
@@ -4393,18 +4393,18 @@
 			"dialog": {
 				"begin": "¡Oh oh oh oh oh oh oh! ¡Tu Dinoz tiene muy mal aspecto!",
 				"arg": "¿¿¿Un FANTASMA??? ¡¡Aaaahh! ¿Dónde? ¿¿Dónde??",
-				"arg2": "QUOI ?? Moi ??? Mais mais mais mais mais... Un peu de respect voyons ! Sinon vous ne ferez pas de vieux os ici, croyez-moi !&&Je suis une S.Q.U.E.L.E.T.T.E ! Une squelette oui ! Peut-être un peu décoiffée, mais pas un fantôme !!!",
-				"diff": "Tout d'abord, un fantôme est mort, et moi je suis juste... un peu fatiguée, je dois avoir des cernes, voilà tout...Et un fantôme, ça hante toujours quelque chose ou quelqu'un, alors que moi, je suis libre !!! ... enfin presque.",
-				"free": "C'est un peu... uhmmm... compliqué... Disons que j'ai deux petits pépins techniques à régler.&&D'une part, seuls les Dinoz au bord de la mort et leurs maîtres peuvent me voir, d'autre part je ne peux pas quitter cet endroit lugubre...",
+				"arg2": "¿¿QUÉ?? ¿¿Yo??? Pero, pero, pero, pero... ¡Un poco de respeto! Si no, no llegarás a viejo aquí, créeme.&&¡Soy una E.S.Q.U.E.L.E.T.O! ¡Sí, una esqueleto! Quizá algo despeinada, ¡pero no un fantasma!",
+				"diff": "Para empezar, un fantasma está muerto, y yo solo estoy... un poco cansada. Debo de tener ojeras, nada más... Y un fantasma siempre está ligado a algo o a alguien, ¡mientras que yo soy libre! ... Bueno, casi.",
+				"free": "Es un poco... uhmmm... complicado... Digamos que tengo dos pequeños problemillas técnicos que resolver.&&Por un lado, solo los Dinos al borde de la muerte y sus maestros pueden verme. Por otro, no puedo salir de este lugar lúgubre...",
 				"haunt": "¿¿Encantamiento?? ¿Pero estás de BROMA? ¡Oh oh oh oh oh oh oh! ¡Nada más pensarlo me pone la piel de gallina! Tengo mejores cosas en qué pensar, VAMOS HOMBRE...",
-				"do": "Uhm... C'est... INDISCRET ! Oh oh oh oh ! ..... Mais je vais quand même te raconter, une fois de plus si ça se trouve ! oh oh..... J'ai, vois-tu... un AMOUREUX ! On ne dirait pas comme ça, mais quand j'étais plus jeune j'avais de superbes tibias !",
-				"uhm": "Je te raconte tout ça ! oh oh oh ! Mais ça n'a aucune importance, car de toute façon j'ai une bonnédiction qui te fera rapidement tout oublier de moi !",
-				"bonne": "Oui, oh ! oh oh oh ! C'est comme une malédiction mais en mieux ! Je suis protégée par une bonnédiction pour éviter que les gens fassent des cauchemars et pour éloigner les scientifiques. Ils seraient trop ravis d'examiner la façon dont je me nourris, oh oh oh ! Je ne fais même plus attention à mon cholestérol. Bref, peu après m'avoir vue, les gens m'oublient aussitôt !",
+				"do": "Uhm... ¡Eso es... INDISCRETO! ¡Jo, jo, jo, jo! ..... Pero te lo contaré de todos modos, ¡quizá una vez más! Jo, jo..... Tengo, verás... ¡un ENAMORADO! No lo parece, ¡pero de joven tenía unas tibias preciosas!",
+				"uhm": "¡Te cuento todo esto! ¡Jo, jo, jo! Pero no tiene importancia, porque tengo una buenadición que pronto hará que lo olvides todo sobre mí.",
+				"bonne": "¡Sí, jo, jo, jo, jo! Es como una maldición, ¡pero mejor! Estoy protegida por una buenadición para evitar que la gente tenga pesadillas y mantener alejados a los científicos. Estarían encantados de estudiar cómo me alimento, ¡jo, jo, jo! Ya ni siquiera vigilo mi colesterol. En fin, poco después de verme, la gente me olvida enseguida.",
 				"next": "¿No te parece? Encima como no puedo alejarme de aquí, ¿cómo quieres que lo encuentre? ¡¡Mi Muldero querido!!",
-				"nohelp": "Tu ne peux m'aider de toute façon... oh oh oh ! Laisse-moi seule maintenant, je vais penser à lui, et n'oublie pas de m'oublier...",
-				"forgot": "Il vous a semblé un instant que vous parliez avec quelqu'un, mais vous n'arrivez pas à vous en rappeler les détails...",
-				"help": "VRAIIMMMEENTTT ?? OH OH OH OH OH !! Tu ferais ça pour moooaa ?!! Mais ça va être difficile pour toi, et à chacune de nos rencontres tu ne te souviendras de rien ou presque ! Es-tu vraiment certain de vouloir m'aider ???",
-				"accept": "OH OH OH OH OH !! Alors, s'il te plaît Monsieur le Maître Dinoz ! Aide-moi à retrouver Moulder et je te récompenserai comme il se doit !!",
+				"nohelp": "De todos modos no puedes ayudarme... ¡Jo, jo, jo! Déjame sola ahora, pensaré en él, y no te olvides de olvidarme...",
+				"forgot": "Por un instante te pareció estar hablando con alguien, pero no consigues recordar los detalles...",
+				"help": "¿¿DE VERDAAAAD?? ¡¡JO, JO, JO, JO, JO!! ¿¡Harías eso por mííí!? Pero será difícil para ti: cada vez que nos encontremos, no recordarás nada o casi nada. ¿Estás seguro de que quieres ayudarme?",
+				"accept": "¡¡JO, JO, JO, JO, JO!! ¡Entonces, por favor, señor Maestro de Dinos! ¡Ayúdame a encontrar a Mouldeur y te recompensaré como es debido!",
 				"unlocked": "¡¡oh oh Oh Oh OH!! ¡La bonedicción se ha levantado! ¡Ahora me ayudarás a encontrar a Muldero!",
 				"endBegin": "¡Gracias por todo los que has hecho por nosotros! ¡Muldero y yo disfrutamos al fin de nuestro amor en este magnífico lugar con vistas al mar! ¡Qué felicidad tenerte a mi lado cada día!",
 				"dinoz": "¡Que sí, que sí! Ven a verme cuando tengas más Dinoz y te daré un regalo.",
@@ -4437,15 +4437,15 @@
 		"mouldeur": {
 			"name": "Mouldeur",
 			"dialog": {
-				"begin": "Uhmm.... Quelle délicieuse odeur ces Crevettes au Napalm ! Elles me rappellent la cuisine de ma pauvre femme !",
-				"you": "C'est exact, enchanté ! Saviez-vous que dans ces ruines on peut trouver d'étranges cercles brûlés ? J'étudie ces phénomènes depuis longtemps, et je suis arrivé à la conclusion qu'il existe deux explications quant à ces étranges marques...",
-				"explain": "Tout laisse à penser qu'il pourrait s'agir de créatures étranges venues de l'espace et qui, en venant étudier les humains, se posent dans des endroits discrets... Comme elles crachent le feu, elles laisseraient ces étranges cercles de brûlé en repartant vers leur planète natale ! Et bien entendu, le Roi cache ces informations car il conspire avec elles ! Extraordinaire non ?",
-				"other": "Ah ? ... uhm... L'autre explication me semble beaucoup moins plausible, mais d'après le vendeur de merguez, il s'agirait des traces de feu de camp laissées par les touristes visitant les ruines...",
-				"ok": "Uhm ! Succulentes ces Crevettes au Napalm ! Et dire que je ne reverrai jamais ma charmante femme ! Oh combien nous nous aimions... les petits cris qu'elle poussait quand je revenais d'un apéro bien arrosé avec mes collègues me manquent... Et dire qu'elle est certainement morte...",
-				"ok2": "Quoi ? Nous mais vous rigolez j'espère. Je suis encore dans ma prime jeunesse ! Regardez comme mes os sont lisses : pas une ride ! Ah ah ah ah ah !",
+				"begin": "Uhmm.... ¡Qué aroma tan delicioso tienen estas gambas al napalm! ¡Me recuerdan a la cocina de mi pobre esposa!",
+				"you": "Exacto, ¡encantado! ¿Sabías que en estas ruinas se encuentran extraños círculos quemados? Llevo mucho tiempo estudiando estos fenómenos y he llegado a la conclusión de que hay dos explicaciones para estas extrañas marcas...",
+				"explain": "Todo indica que podrían ser extrañas criaturas venidas del espacio que, al estudiar a los humanos, aterrizan en lugares discretos... Como escupen fuego, dejarían esos extraños círculos quemados al regresar a su planeta natal. Y, por supuesto, ¡el Rey oculta esta información porque conspira con ellas! Extraordinario, ¿no?",
+				"other": "¿Ah? ... Uhm... La otra explicación me parece mucho menos plausible, pero según el vendedor de salchichas serían las huellas de las hogueras que dejan los turistas al visitar las ruinas...",
+				"ok": "¡Uhm! ¡Qué deliciosas estas gambas al napalm! ¡Y pensar que jamás volveré a ver a mi encantadora esposa! Oh, cuánto nos queríamos... Echo de menos sus grititos cuando volvía de tomar unas copas de más con mis colegas... Y pensar que seguramente ha muerto...",
+				"ok2": "¿Qué? ¡Espero que estés bromeando! ¡Todavía estoy en la flor de la juventud! Mira qué lisos están mis huesos: ¡ni una arruga! ¡Ja, ja, ja, ja, ja!",
 				"skully": "¿Qué? ¿¡Conoces a Skully!?",
-				"exp": "............. Merci ! Cela veut dire que mon intuition ne me trompait pas et que j'ai bien fait de ne jamais chercher une autre femme pour la remplacer ! Oooohh ! Merci ! Mille fois merci de nous avoir aidés !",
-				"end": "Si ! C'est un véritable exploit !!! Accompagnez-moi jusqu'à ma femme je vous en prie, il me tarde tellement de pouvoir la contempler yeux-dans-les-yeux !!"
+				"exp": "............. ¡Gracias! ¡Eso significa que mi intuición no me engañaba y que hice bien en no buscar nunca a otra mujer que la sustituyera! ¡Ooohh! ¡Gracias! ¡Mil gracias por habernos ayudado!",
+				"end": "¡Sí! ¡Es una verdadera hazaña! Acompáñame hasta mi esposa, por favor. ¡Estoy deseando poder mirarla a los ojos!"
 			},
 			"choice": {
 				"you": "¿Eres Mouldeur?",
@@ -4474,7 +4474,7 @@
 				"double3": "Sí, comprendo tu sorpresa. Es un secreto muy bien guardado. Sin embargo para poder aprender estas competencias es necesario controlar la competencia-doble. Es una competencia secreta que solo los Drag... ¡hablo demasiado!",
 				"learn": "Oh, bueno. Es más bien simple. Mira, es suficiente con hacer \"esto\" y...",
 				"dolearn": "¡Uaaah! ¡Funcionó! ¿Ves cómo era fácil? Tu Dinoz ya controla la Competencia-Doble. ¡Enhorabuena!",
-				"no": "Non... ça ne marche pas... si ça te picote quand je fait \"ça`\" ou si ton Dinoz n'a pas encore appris les compétences, te permettant de maîtriser Compétence-Double, ça ne marchera pas. Reviens me voir plus tard pour que l'on réessaie !",
+				"no": "No... no funciona... Si te da cosquilleo cuando hago \"esto\" o tu Dino aún no ha aprendido las habilidades que permiten dominar la Habilidad Doble, no funcionará. ¡Vuelve a verme más tarde para que lo intentemos de nuevo!",
 				"already": "¿Tú qué piensas?... Pues me parece que ya la has aprendido, ¿no? ¡Ja, ja, ja!"
 			},
 			"choice": {
@@ -4542,12 +4542,12 @@
 				"ouep": "Jaja, tu ímpetu me recuerda cuando yo era joven. En esa época me divertía dando tremendas palizas a los monstruos de las Estepas... ¡Y a puño limpio! Todo eso para endurecerme.",
 				"insol": "Leo en tus ojos duda e incredulidad... ¡a menos que no estés totalmente decidido! Qué pena por ti.",
 				"hm2": "Bueno, bueno... tu corazón parece claro como el agua. Entonces debes estar listo para crear tu propio Dojo.",
-				"dojo": "Oui, grâce à moi, tu vas pouvoir construire ton Dojo sur le lieu de ton choix, partout à Dinoland. Ce lieu de méditation et de perfectionnement te permettra de combattre les autres maîtres dinoz qui foulent ces terres. Tu pourras aussi participer au Tournoi Inter-Dojo, cette compétition montrera aux yeux de tous ta valeur et ton courage.",
-				"va": "Choisis un lieu où tu voudras le construire. Tu pourras toujours venir me voir pour obtenir de l'aide de ma part. Maintenant, va...",
+				"dojo": "Sí, gracias a mí podrás construir tu Dojo en el lugar que elijas, en cualquier parte de Dinoland. Este lugar de meditación y perfeccionamiento te permitirá combatir contra otros Maestros de Dinos que recorren estas tierras. También podrás participar en el Torneo Inter-Dojo, una competición que demostrará a todos tu valía y tu coraje.",
+				"va": "Elige el lugar donde quieras construirlo. Siempre podrás venir a verme si necesitas mi ayuda. Ahora, ve...",
 				"bien": "Te marchas a paso firme. ¿Estás seguro que estás listo para enfrentar los desafíos que te esperan?",
 				"aide": "¿Mi ayuda? Pareces un joven honorable ¿Qué puedo hacer por ti?",
 				"aideurl": "Puedes consultar la Guía del Juego para ver mejor.",
-				"maitre": "En effet, j'élève moi-même de charmantes créatures que je suis d'ailleurs le seul à avoir apprivoisées. Si ton Dojo devient un des plus célèbres de Dinoland, tu auras prouvé ta valeur, et je te récompenserai en te donnant un de ces dinoz en ma possession.",
+				"maitre": "En efecto, yo mismo crío unas criaturas encantadoras que, por cierto, solo yo he logrado domesticar. Si tu Dojo se convierte en uno de los más famosos de Dinoland, habrás demostrado tu valía y te recompensaré con uno de mis Dinos.",
 				"noaide": "Sigues tu camino.",
 				"dinoz": "Lo descubrirás muy pronto. El hecho de que no lo veas, no quiere decir que no exista...",
 				"sustense": "El viejo Maestro te observa marcharte, dibujándose en su rostro una sonrisa pícara..."
@@ -4577,13 +4577,13 @@
 				"ah": "¡Sin lugar a dudas! Es un poco como en la agriópolis: mi primo hizo allí una fortuna vendiendo mecheros en forma de templo. Está claro que aquí seré yo el primero. No me importa si tengo que esperar varios años para que esto se lance... ¡no pienso dejarle esta oportunidad a otros!",
 				"ok": "Ten, tu Dinoz está muy delgado... ¡dale esta salchicha! Es gratis, a condición de que hables superbien de las Ruinas Ashpuk a tus amigos.",
 				"thanks": "De nada, de nada, ¡es bueno para el negocio!",
-				"ok_card": "Ah, un fidèle client ! Avec ta carte merguez, je peux directement t'en donner 100. Régale-toi !",
+				"ok_card": "¡Ah, un cliente fiel! Con tu tarjeta de salchichas puedo darte directamente 100. ¡Que aproveche!",
 				"thanks_card": "Con eso puedes convertir el campo de batalla en una barbacoa gigante.",
-				"begin_merguez": "Je te lance un défi : utilise mes merguez en combat. Si tu prouves ta fidélité, tu auras une carte très spéciale.",
-				"merguez_step_1": "Alors ? Tu as commencé à utiliser mes merguez ? Il faut que ça grille en combat, pas dans ton sac !",
-				"merguez_step_2": "Pas mal du tout ! Tu commences à comprendre la puissance de la merguez. Continue comme ça, tu n'es plus très loin de la vraie récompense.",
-				"merguez_step_3": "Maintenant, il faut confirmer. Continue à utiliser des merguez en combat, et reviens me voir quand tu seras un vrai habitué.",
-				"merguez_step_4": "Incroyable ! Tu as prouvé ta fidélité à la merguez. Voici ta carte de fidélité : avec elle, je pourrai t'en donner 100 d'un coup !"
+				"begin_merguez": "Te propongo un desafío: utiliza mis salchichas en combate. Si demuestras tu fidelidad, recibirás una tarjeta muy especial.",
+				"merguez_step_1": "¿Y bien? ¿Has empezado a utilizar mis salchichas? ¡Tienen que asarse en combate, no en tu mochila!",
+				"merguez_step_2": "¡Nada mal! Empiezas a comprender el poder de la salchicha. Sigue así, ya no estás lejos de la verdadera recompensa.",
+				"merguez_step_3": "Ahora tienes que confirmarlo. Sigue utilizando salchichas en combate y vuelve a verme cuando seas un verdadero habitual.",
+				"merguez_step_4": "¡Increíble! Has demostrado tu fidelidad a las salchichas. Aquí tienes tu tarjeta de fidelidad: ¡con ella podré darte 100 de golpe!"
 			},
 			"choice": {
 				"ah": "Ah....",
