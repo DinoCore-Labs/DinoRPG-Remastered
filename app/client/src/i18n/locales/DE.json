@@ -5920,7 +5920,7 @@
 		"dian": {
 			"kswim": {
 				"name": "Wie ein Korgone im Wasser",
-				"begin": "La Jungle de Grumhel est un endroit fascinant ! Tenez, prenez les Korgons par exemple. Ils se sont adaptés à merveille à leur environnement ! Saviez-vous qu'ils fabriquaient leurs propres palmes afin de pouvoir traverser sans encombre le Fleuve Jumin ? Non ? Tenez, je veux bien vous en offrir une paire si vous me ramenez quelques fournitures de première nécessité...",
+				"begin": "Der Grumhel-Dschungel ist ein faszinierender Ort! Nimm zum Beispiel die Korgonen. Sie haben sich perfekt an ihre Umgebung angepasst! Wusstest du zum Beispiel, dass sie ihre eigenen Schwimmflossen herstellen? Damit überqueren sie den Jumin-Fluss. Nein? Ich möchte dir gerne ein Paar schenken. Allerdings benötige ich ein paar Gegenstände...",
 				"end": "Das ist alles, was ich gebraucht habe! Das ist perfekt. Hier sind, wie versprochen, deine Korgonenflossen!",
 				"supplies": {
 					"name": "Die Beschaffungsliste ansehen",
@@ -5951,7 +5951,7 @@
 			},
 			"kfood": {
 				"name": "Holzsteak",
-				"begin": "Il existe quelque part dans Grumhel une espèce rare d'arbre que les Korgons adorent : le Fikoïa Cendré ! J'ignore où on peut en trouver, mais je te paierai bien si tu m'en apportes !",
+				"begin": "Es gibt hier irgendwo im Grumhel eine seltene Baumart, die die Korgonen abgöttisch lieben. Es ist der Aschfarbene Fikoia! Ich weiß nicht, wo man ihn finden kann, aber wenn du mir welchen bringst, werde ich dich fürstlich dafür entlohnen!",
 				"end": "Das werden sie sich aber schmecken lassen! Vielen Dank!",
 				"tree": {
 					"name": "Komischer Baum",
@@ -6017,7 +6017,7 @@
 				},
 				"purulente": {
 					"name": "Eitrige Schwarze",
-					"text": "La Purulente dégage un petit nuage de pollen malodorant vraiment suspect."
+					"text": "Die Eitrige versprüht eine kleine Wolke übelriechender Pollen, der höchst verdächtig aussieht."
 				},
 				"visqueuse": {
 					"name": "Zähflüssige aus dem Schlamm",
@@ -6040,7 +6040,7 @@
 				},
 				"draw": {
 					"name": "Eine Karte zeichnen",
-					"text": "Vous vous installez en haut d'une vieille souche pour tracer la carte des environs... Soudain, une Fauve-Souris hideuse jaillit de nulle part et s'empare de votre bloc-notes d'un coup de dents ! D'un battement d'aile, elle s'éloigne et se pose sur une branche haute..."
+					"text": "Du setzt dich auf einen alten Baumstumpf, um eine Karte der Umgebung zu zeichnen... Urplötzlich taucht wie aus dem Nichts eine abscheuliche Raubtierfledermaus und bemächtigt sich mit einem Biss deines Notizblocks! Mit einem mächtigen Flügelschlag entfernt sie sich, um sich auf einem hohen Ast zu setzen..."
 				},
 				"catch": {
 					"name": "Die Raubtierfledermaus fangen",
@@ -6052,7 +6052,7 @@
 				},
 				"stone": {
 					"name": "Einen Stein werfen",
-					"text": "Vous faites mouche ! La Fauve-Souris pousse un cri et laisse tomber votre bloc-notes au pied de son arbre. Agacée, elle se pose alors juste à côté et vous adresse un regard de défi..."
+					"text": "Gereizt setzt sie sich ein Stück weiter weg und fixiert dich mit einem herausfordernden Blick..."
 				},
 				"notebook": {
 					"name": "Den Notizblock aufheben",
@@ -6124,12 +6124,12 @@
 				},
 				"restingMiner": {
 					"name": "Minenarbeiter, der seine Pause macht",
-					"text": "Ouais. J'vois bien de quoi tu parles. Mais l'sac, je l'ai plus. [Il crache par terre] Ouais. Il a pas tenu deux jours le machin. Je l'ai envoyé à mon cousin du Port de Prêche. Ouais. Ça pouvait faire un bon filet, je me suis dit. [Il crache à nouveau]"
+					"text": "Jo. Ich verstehe ganz gut, wovon du sprichst. Aber ich habe den Rucksack nicht mehr. [Er spuckt auf den Boden] Jo. Das Ding hat nicht mal zwei Tage gehalten. Ich habe ihn meinem Cousin im Predigerhafen gegeben. Jo. Das könnte ein gutes Netz abgeben, habe ich mir gedacht. [Er spuckt erneut auf den Boden]"
 				},
 				"busyFisher": {
 					"name": "Geschäftiger Fischer",
 					"text": "Der Rucksack? Ja, den habe ich noch immer! Aber der ist in einem bedauernswerten Zustand! Hier, falls du damit noch was anfangen kannst. Ich kann ihn dir reparieren, doch dazu bräuchte ich ein paar Sachen... Eine Fadenrolle und ein paar Nadeln müssten reichen. Du findest alles in Dinoville.",
-					"text2": "Ah c'est tout ce qu'il me faut pour rafistoler votre sac. [Il s'en occupe pendant une petite heure...] Voila ! Il devrait tenir pendant un petit moment encore."
+					"text2": "Ah, das ist alles, was ich zum Flicken deines Rucksacks brauche. [Er arbeitet ne gute Stunde daran...] Und hier ist er! Er müsste jetzt noch eine Weile halten."
 				},
 				"sewingMaterial": {
 					"name": "Eine Fadenrolle finden",
@@ -6137,7 +6137,7 @@
 				},
 				"seamstress": {
 					"name": "Näherin",
-					"text": "Bien le bonjour Maître des Dinoz, bienvenue dans mon échoppe ! Du fil et des aiguilles ? Oui j'en vends mais ça n'est pas donné... Mais je veux bien vous en laisser gratuitement si vous me rendez un petit service ! Ma maison se trouve près de la fontaine et il ne se passe pas un soir sans qu'on y soit attaqué par ces monstrueux CoqDurs ! Aidez-moi et le matériel est à vous.",
+					"text": "Guten Tag Herr Dinomeister, willkommen in meinem Verkaufsstand! Nadel und Faden? Ja, ich verkaufe welches, aber das ist nicht umsonst... Ich schenke es Ihnen, wenn Sie mir einen kleinen Gefallen tun! Mein Haus befindet sich in der Nähe des Brunnens. Es vergeht kein Abend, an dem ich nicht von diesen grässlichen Hartschalen angegriffen werde! Ich wäre Ihnen sehr dankbar, wenn Sie ihnen den Garaus machen könnte. Als Belohung würde Sie von mir dann das Material erhalten.",
 					"text2": "Tausend Dank für ihren Einsatz! Wie versprochen, hier das Material..."
 				},
 				"coq": {
@@ -6184,7 +6184,7 @@
 				},
 				"waterOrchid": {
 					"name": "Die Orchidee gießen.",
-					"description": "Vous versez tout le contenu de la gourde sur une magnifique fleur qui doit être l'Orchidée Quidée. Aussitôt, celle-ci s'illumine de mille feux et de jolies gouttelettes de rosée perlent sur ses feuilles gracieuses."
+					"description": "Du gießt den gesamten Inhalt deiner Feldflasche auf eine wunderschöne Blume, bei der es sich bestimmt um die Orchidee Quide handeln muss. Diese erstrahlt sofort in tausenden Farben, wobei hübsche Tautröpfchen von ihren graziösen Blättern kullern."
 				},
 				"talkingOrchid": {
 					"name": "Sprechende Orchidee Quide",
@@ -6215,7 +6215,7 @@
 				},
 				"plantOrchid": {
 					"name": "Die Orchidee einpflanzen.",
-					"description": "Vous replantez d'un coup sec l'Orchidée Quidée qui ne manque pas de vous hurler dessus. Tandis que vous vous éloignez, vous pouvez encore l'entendre crier des atrocités à votre égard... Voilà qui fera bien l'affaire pour effrayer les touristes !"
+					"description": "Du pflanzt die Orchidee Quide kurzerhand wieder ein. Diese lässt es sich nicht entgehen, dich dabei anzubrüllen. Während du schon den Rückzug angetreten hast, kannst du aus der Ferne noch hören, wie sie dir die übelsten Schimpfwörter an den Kopf wirft...DAS dürfte jedenfalls reichen, um Touristen abzuschrecken!"
 				}
 			},
 			"wishes": {
@@ -6231,12 +6231,12 @@
 			"newplt": {
 				"name": "Eine Hebebühne für den Wald",
 				"begin": "Une longue bande de tissu est enroulée autour du vieil arbre :&&« Nos efforts pour développer les forêts autour du Grand Tout-Chaud ont récemment été compromis par un important éboulement près des Ruines Ashpouk. Prenez ce cric pour vous aider à dégager les plantes des amas rocheux. »&&Aussitôt, un lourd cric en fer s'écrase juste à côté de vous.",
-				"end": "Deux gros fruits se décrochent et tombent dans un buisson près de vous...",
+				"end": "Zwei große Früchte lösen sich und fallen in das Gebüsch neben dir...",
 				"volunteer": {
 					"name": "Freiwilliger des 'Grünen Friedens'",
 					"text": "Guten Tag! Kommst du auch, um zu helfen, diesen Felsen aus dem Weg zu räumen? Momentan habe ich ein großes Problem an der Backe... Monster aller Art kommen regelmäßig und hindern mich am Arbeiten... Kannst du da was machen?",
 					"text2": "Du darfst keine Sekunde mehr verlieren, auf geht`s, weiter!",
-					"text3": "Je vais rester ici pour arroser les plantes survivantes. Va faire un rapport pour moi auprès du Gardien de la Forêt !"
+					"text3": "Ich werde hier bleiben, um die überlebenden Pflanzen zu gießen. Geh du für mich bitte zum Waldwächter und erstatte ihm Bericht!"
 				},
 				"killAny": "Monstres en tous genres",
 				"liftRocks": {
