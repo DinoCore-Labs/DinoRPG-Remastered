@@ -7,6 +7,7 @@ export interface UserStore {
 	role: UserRole | null;
 	gold: number;
 	treasureTicket: number;
+	demonTicket: number;
 	priest: boolean;
 	shopKeeper: boolean;
 	sortOption: string;

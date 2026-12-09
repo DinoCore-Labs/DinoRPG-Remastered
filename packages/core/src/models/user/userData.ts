@@ -8,6 +8,7 @@ export interface UserData {
 	role: UserRole;
 	gold: number;
 	treasureTicket: number;
+	demonTicket: number;
 	dinoz: DinozFiche[];
 	maxDinoz: number;
 	rewards: number[];
