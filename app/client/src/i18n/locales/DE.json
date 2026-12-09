@@ -3930,29 +3930,29 @@
 			"dialog": {
 				"begin": "Les Chutes Mutantes sont l'un des Grands Lieux de méditation des moines Zenzen. C'est pour cette raison qu'on en trouve souvent dans le coin. En s'installant sur de grandes feuilles de nénuphars, ils essaient de méditer le plus longtemps... sans pour autant se faire entraîner par le courant ! <br> De nombreux moines s'étant un peu assoupis se sont offert une descente des chutes : en tout cas, personne ne les a jamais revus.",
 				"talk": ".........bon.jour......",
-				"help": "....Ah ? Euh... oui... peux-tu... m'apporter...Zzzz... zzz...",
-				"get": "...Ah ? Euh... oui... m'apporter... une feuille... de nénuphar...",
+				"help": "....Ah? Äh... ja... kannst du... mir....bringen...Zzzz... zzz...",
+				"get": "...Ah? Äh...ja...mir...ein...Blatt...Seerosenblatt...bringen...",
 				"where": "...trouve... mon... apprenti padamoine... Zzz... zzz...",
-				"give": "...merci.... je vais pouvoir.... enfin... méditer sur... les Chutes !!!! Je t'offre cette Perle en récompense... elle rejoindra ta Collection d'objets !",
-				"act": "Youhouhhh !!! C'est génial ! Regarde... je flotte !",
-				"gant": "Oooh !!! C'est un Gant des Zors que tu as là ? GENIAL !!!",
-				"why": "Je vais t'expliquer... Le Gant des Zors a le pouvoir d'annuler le courant des Chutes, autour de toi. Ainsi, à l'aide d'une feuille de nénuphar, on peut contourner les Chutes et accéder à la Forêt de Grumhel qui se trouve au-delà.",
-				"super": "Bon, si tu me promets de me laisser utiliser ton Gant de temps en temps, je te prête les feuilles de nénuphar qui te permettront de passer les Chutes... marché conclu ?",
-				"ok": "Voilà, tu as les feuilles de nénuphar... Tu vas désormais pouvoir passer les Chutes, bon courage pour la suite de ton aventure ! Et fait attention, la Forêt au delà est très dangereuse !"
+				"give": "...danke.... ich werde.... endlich...auf den Sturzfluten meditieren...können!!! Ich schenke dir diese Perle als Gegenleistung...sie wird sich zu deiner Sammlung an Gegenständen gesellen!",
+				"act": "Juhuuu!!! Es ist genial! Schau mal...ich schwebe!",
+				"gant": "Oohh!!! Ist das ein Zorhandschuh, den du da hast? GENIAL!!!",
+				"why": "Ich werd’s dir erklären... Der Handschuh der Zors besitzt die Macht, die Strömung der Sturzfluten um dich herum außer Kraft zu setzen. Auf diese Weise kannst du mit Hilfe eines Seerosenblattes die Sturzfluten umfahren und zum Grumhel-Wald gelangen, der sich jenseits davon befindet.",
+				"super": "Ok, wenn du mir versprichst, mir ab und zu deinen Handschuh zu leihen, dann leihe ich dir die Seerosenblätter. Mit ihnen wirst du in der Lage sein, die Sturzfluten zu durchqueren...abgemacht?",
+				"ok": "Hier hast du die Seerosenblätter...Jetzt bist du imstande, die Sturzfluten zu durchqueren. Viel Glück für deine weiteren Abenteur! Und pass gut auf, der Wald auf der anderen Seite ist sehr gefährlich!"
 			},
 			"choice": {
 				"talk": "Parler au Maître Hydargol",
 				"hello": "Bonjour !",
-				"help": "Puis-je vous être utile ?",
+				"help": "Kann ich dir helfen?",
 				"give": "Donner les feuilles de nénuphars",
-				"act": "Alors quoi de neuf ?",
-				"get": "Vous apporter... ?",
-				"where": "Et où je vais trouver cela ?",
-				"gant": "Montrer le Gant des Zors",
+				"act": "Und was gibt`s Neues?",
+				"get": "Ihnen was bringen...?",
+				"where": "Und wo soll ich das finden?",
+				"gant": "Den Handschuh der Zors herzeigen.",
 				"why": "Ah ? Pourquoi ?",
 				"super": "Super !",
 				"ok": "Ok",
-				"no": "Pas question"
+				"no": "Kommt nicht in Frage."
 			}
 		},
 		"padamoine": {
@@ -4014,38 +4014,38 @@
 		"speleleologue": {
 			"name": "Spélélélologue",
 			"dialog": {
-				"begin": "Un récent tremblement de terre semble avoir créé une fissure dans la paroi. Un air glacé s'en échappe et vous apercevez un homme bizarre qui inspecte les alentours.",
-				"talk": "Pfiiooooouuu !! Tu as vu cette fissure ? elle s'ouvre sur une gigantesque caverne dans laquelle règne un froid glacial ! Attention ! Si ton Dinoz y rentre, il sera entièrement congelé !",
-				"gla": "Tu vois !! Ça pèle dans le coin hein.... D'après mes études thermodynamiques, les courants de magma chaud du Grand Tout Chaud absorbent la chaleur des roches supraconductrices et créent donc dans le sous-sol un refroidissement par convection. Un véritable Frigo naturel en fait !",
-				"ok": "N'est-ce pas !? Je suis un grand explorateur des cavernes et autres souterrains étranges, c'est mon métier, je suis spélélélologue ! J'ai obtenu mon diplôme en Spélélologie à l'Université de Dinoville, option naturalgorithmie !",
-				"ok2": "N'est-ce pas !? J'ai couru ici dés que j'ai entendu parler du tremblement de terre, et du coup j'ai été le premier à découvrir cette grotte ! Je lui ai déjà trouvé un nom : La Grotte du Zéro Relatif ! Ça te plaît ?",
-				"ok3": "N'est-ce pas !? Bon, tu m'es sympatique et je vais donc te donner une ASTUCE ! Si tu mets ton Dinoz dans la Grotte du Zéro Relatif, il sera congelé...",
-				"congel": "Oui ! Con-ge-lé ! Mais la température est tellement basse qu'il ne mourra pas ! Tu ne pourras plus te servir de ce Dinoz, mais du coup il ne comptera plus dans ta LIMITE de nombre de Dinoz, ce qui te permettra d'obtenir PLUS de Dinoz ! Il faudra par contre faire attention aux effets secondaires...",
-				"congel2": "Oui, à partir du moment où ton Dinoz est congelé, il ne compte plus dans ta LIMITE, mais tu ne peux le décongeler que si tu es à nouveau en dessous de la LIMITE, cela veut dire qu'il faudra congeler un autre Dinoz pour le remplacer... Et puis, ton Dinoz mettra de toute façon un jour entier à décongeler, il faudra donc un peu de patience... Tu as compris ?",
-				"thanks": "De rien ! N'hésite pas a faire appel à moi si un jour tu as besoin de mon aide pour explorer un souterrain mystérieux !",
-				"bye": "Tchaw ! Et surtout fais attention à ne pas t'approcher de cette fissure !"
+				"begin": "Ein kürzlich stattgefundenes Erdbeben scheint einen Riss in der Bergwand verursacht zu haben. Ein eisiger Wind entweicht von dort und du bemerkst einen komischen Mann, der die Gegend inspiziert.",
+				"talk": "Puuuuuhh!! Hast du diesen Riss gesehen? Ein Spalt hat sich über einer riesigen Höhle aufgetan, in der es eiskalt ist! Pass auf! Wenn dein Dinoz da hineingeht, wird er komplett vereisen!",
+				"gla": "Siehst Du! Ganz schön kalt da unten, was... Meinen thermodynamischen Forschungen zufolge absorbieren die heißen Magmaströme der Großen Dauerhitze die Wärme der supraleitenden Steine und erzeugen durch Konvektion eine Erkaltung des Untergrunds. Es handelt sich um einen echten, natürlichen Kühlschrank!",
+				"ok": "Nicht wahr?! Ich bin ein großer Forscher, der Grotten und andere seltsame Untergründe untersucht. Das ist mein Beruf, ich bin Höhöhlenforscher! Ich habe mein Diplom in Höhöhlenforschung an der Universität in Dinoville gemacht. Mein Schwerpunkt war die Naturalgorithmie!",
+				"ok2": "Nicht wahr?! Ich bin bis hierher gelaufen, als ich von dem Erdbeben gehört habe, und deshalb bin ich der Erste gewesen, der diese Grotte entdeckt hat! Ich habe ihr bereits einen Namen gegeben: Die Grotte der Relativen Null! Wie findest Du den Namen?",
+				"ok3": "Nicht wahr?! Gut, du bist mir symphatisch und deshalb werde ich dir einen TIPP geben! Wenn du deinen Dinoz in die Grotte der Relativen Null stellst, dann vereist er...",
+				"congel": "Ja! Ver-ei-sen! Aber die Temperatur ist so niedrig, dass er nicht sterben wird! Du wirst deinen Dinoz nicht mehr gebrauchen können, aber dafür wird er nicht mehr zur GESAMTMENGE deiner Dinoz gezählt, was dir erlauben wird, MEHR Dinoz halten zu können! Allerdings musst du auf die Nebenwirkungen aufpassen...",
+				"congel2": "Ja, sobald dein Dinoz vereist ist, wird er nicht mehr zur GESAMTMENGE deiner Dinoz gezählt. Du kannst ihn aber erst wieder auftauen, sobald du wieder unterhalb der OBERGRENZE bist. Das heißt, dass du einen anderen Dinoz vereisen musst, um ihn zu ersetzen. Und dann wird dein Dinoz noch einen weiteren ganzen Tag zum Auftauen brauchen...Du musst also etwas Geduld haben...Hast du das verstanden?",
+				"thanks": "Gern geschehen! Du kannst dich jederzeit an mich wenden, wenn du einmal meine Hilfe für die Erkundung eines anderen geheimnisvollen Untergrunds brauchst!",
+				"bye": "Tschao! Und pass ja auf, nicht zu nah an diesen Spalt zu kommen!"
 			},
 			"choice": {
-				"talk": "Lui parler",
+				"talk": "Mit ihm reden.",
 				"gla": "Glaglagla !",
-				"bye": "Dire au revoir",
-				"ok": "C'est... passionnant",
-				"ok2": "C'est... génial",
-				"ok3": "C'est... magnifique",
+				"bye": "\"Auf Wiedersehen\" sagen.",
+				"ok": "Das ist... beeindruckend",
+				"ok2": "Das ist... großartig.",
+				"ok3": "Der ist... wunderbar.",
 				"congel": "Congelé ?",
 				"congel2": "Des effets secondaires ???",
-				"again": "Non, rien du tout !",
-				"thanks": "Oui, merci beaucoup !"
+				"again": "Nein, rein gar nichts!",
+				"thanks": "Ja, vielen Dank!"
 			}
 		},
 		"speleleologueIce": {
 			"dialog": {
-				"begin": "Ah ! Tiens salut ! Il fait frais ici tu ne trouve pas ?",
-				"talk": "Je viens de passer quelques temps à explorer la Grotte du Zéro Relatif... savais tu que la glace qui la compose est extraordinaire ??? Elle est composée de 3% de Mazotte Solide, un ingrédient rarissime qui conserve une température stable...",
-				"next": "Cela permet à la glace de ne pas dégeler, même pendant l'été quand les flux de magma ralentissent le cycle de refroidissement de la grotte. Bien entendu, le Mazotte Solide est entièrement contraire à toutes les lois connues de la thermodynamique, mais malgré cela il continue d'exister... C'est d'ailleurs un grand casse-tête pour les professeurs de l'Université.",
-				"prof": "Oui ! Certains tels le fameux professeur Eugène ont même mis en place une théorie qui explique l'existence du Mazotte Solide. C'est un peu compliqué car cela nécessite de considérer que l'Univers est composé de 4,24 dimensions : trois dimensions pour le monde normal et 1,24 dimension utilisée uniquement par le Mazotte Solide.",
-				"theo": "Oui, mais cette théorie a de très intéressantes applications, comme le fait de pouvoir prévoir la température d'ébulition d'un Archélion. Son principal défaut est qu'elle prévoit aussi l'existence d'un Monde Sombre parallèle à Dinoland... La communauté scientifique pense donc que le professeur Eugène se trompe, car un tel endroit ne peut pas exister... Tout du moins pas d'après la théorie du professeur Stinstanstein.",
-				"ok": "Enfin, tout cela pour te dire que cette glace est géniale. Tiens, en voilà un petit bout, garde le avec toi pour te rafraîchir quand il fait chaud !"
+				"begin": "Ah, na sieh mal einer an! Hallo! Es ist kühl hier draußen, findest du nicht?",
+				"talk": "Ich habe einige Zeit damit verbracht die Grotte der Relativen Null zu erforschen... Wusstest du, dass das Eis, aus dem sie besteht, ganz außergewöhnlich ist??? Es besteht aus 3% Solidem Atemstoff. Das ist ein extrem seltenes Element, das eine stabile Temperatur beibehält...",
+				"next": "Es verhindert, dass das Eis schmilzt und dies sogar im Sommer, wenn die Magmaströme den Erkaltungszyklus der Grotte verlangsamen. Selbstverständlich widerspricht der Solide Atemstoff damit allen bekannten Gesetzen der Thermodynamik. Nichtsdestotrotz existiert er weiter... Der Stoff ist für die Universitätsprofessoren übrigens eine richtige Kopfnuss.",
+				"prof": "Ja! Einige, unter ihnen der berühmte Professor Eugen, haben sogar eine Theorie aufgestellt, die die Existenz des Soliden Atemstoffs erklären kann. Sie ist etwas kompliziert und verlangt die Annahme, dass das Universum aus 4,24 Dimensionen besteht: Drei Dimensionen für die normale Welt und 1,24 Dimensionen, die nur aufgrund des Soliden Atemstoff existieren.",
+				"theo": "Ja, aber diese Theorie ermöglicht ein paar sehr interessante Anwendungen und Berechnungen. Es lässt sich damit zum Beispiel die Siedetemperatur eines Archelöwen bestimmen. Ihre Hauptschwäche besteht darin, dass in ihr auch eine Dunkle Welt vorkommt, die parallel zum Dinoland existiert. Die Forschergemeinschaft geht davon aus, dass Professor Eugen sich irrt, denn einen solchen Ort kann es nicht geben... Jedenfalls nicht nach der Theorie von Professor Zweistein.",
+				"ok": "Nun gut, all dies, um dir zu sagen, dass dieses Eis genial ist. Hier, nimm ein kleines Stück und heb es gut auf. Du kannst dich damit erfrischen, wenn dir heiß ist!"
 			},
 			"choice": {
 				"talk": "Glaglaglagla...",
@@ -4195,67 +4195,67 @@
 			"name": "Der Ehrwürdige",
 			"intro": {
 				"dialog": {
-					"begin": "GWWWWWWWWAAAAAAARGGGGGGGHHHHHH !!!! Qui oooose venir me dérangerrr pendannt ma siiiessteee ?????",
-					"bye": "Vous avez raison, il y a des fois dans la vie ou il vaut mieux prendre son courage à deux mains et effectuer une retraite stratégique en vitesse, et si possible sans se faire voir...",
-					"moi": "UUUHMMMM ?? Et que me veux-tu au juste ??? Tu as intérêt à avoir une bonne raison, sinon je vais faire GRILLER ton Dinoz pour mon PETIT DEJEUNER !!!",
-					"korgon": "UHHMM ??? un KORGON, dis-tu ??? Où ça, Où ça ? Tu m'as donné faim !!",
-					"next1": "OOhhh ! Quel DOOMMMAAGGE !! Ca doit être ENERVANT alors ! Je comprends je comprends ! Dans ma jeunesse, j'ai souvent laissé échapper quelques petits déjeuners comme ça. Maintenant je les GRILLE directement, comme ça ils n'ont pas le temps de s'enfuir !",
-					"fight": "GROOOOAAARRH !!! Tu as GAGNE pour cette FOIS ! MAIS nous nous REVERRONS !",
-					"moi2": "UHMMMM ? Oui, bon, je me rappelle de ton Dinoz. Qu'est-ce que tu me veux encore ?",
-					"question": "Alors, mangeur de Korgon, est-ce que je peux GRILLER quelque chose pour toi ? Ou autre chose ? N'en demande pas trop, car sinon je te DECOUPE en petits morceaux croustillants qui seront parfaits pour mon PETIT DEJEUNER !!!",
+					"begin": "GWWWWWWWWAAAAAAARGGGGGGGHHHHHH!!!! Wer waaagt es, mich beim Mittagsschlaf zu stööören????",
+					"bye": "Du hast recht. Es gibt Situationen im Leben, in denen es besser ist, all seinen Mut zusammenzunehmen und auf schnellstem Wege einen strategischen Rückzug anzutreten. Und zwar möglichst unbemerkt...",
+					"moi": "UUUHMMMM ?? Was willst du überhaupt von mir??? Ich hoffe du hast einen guten Grund, denn sonst werde ich deinen Dinoz ZUM FRÜHSTÜCK GRILLEN!!!",
+					"korgon": "UHHMM??? Ein KORGONE, sagst du??? Wo denn, wo denn? Ich habe Hunger bekommen!",
+					"next1": "Oohhh! Wie SCHAAADE!! Das muss wirklich ÄRGERLICH sein! Ich verstehe, ich verstehe. Als ich noch jung war, habe ich oft auf diese Weise ein paar solcher Frühstückshappen entwischen lassen. Jetzt GRILLE ich sie direkt, so haben sie nicht mehr die Zeit zu entkommen!",
+					"fight": "GROOOOAAARRH !!! Dieses MAL hast du GEWONNEN! ABER wir werden uns WIEDERSEHEN!",
+					"moi2": "UHMMMM? Ja, ich erinnere mich an deinen Dinoz. Was willst du noch von mir?",
+					"question": "Was ist, kleiner Korgonenfresser, kann ich etwas für dich GRILLEN? Oder vielleicht etwas anderes für dich tun? Verlange nicht allzu viel von mir, sonst zerlege ich dich in kleine, knusprige Stücke. Das würde ein hervorragendes FRÜHSTÜCK für mich abgeben!!!",
 					"force": "UHHMM ??? Plus FORT tu dis ? BON... alors suis mon conseil : va voir le SHAMAN de Fosselave, il t'aidera à GRILLER tes ennemis !",
-					"fight2": "UHMM... J'ai une petite FAIM... que dirais-tu de remettre cela à plus tard ???"
+					"fight2": "UHMM...Ich habe eine wenig HUNGER...was hältst du davon, das auf später zu verschieben?"
 				},
 				"choice": {
-					"moi": "Euh... C'est moi !",
-					"moi2": "Euh... C'est moi ?",
+					"moi": "Äh... Ich bin`s.",
+					"moi2": "Äh... Ich bin`s.",
 					"bye": "Partir discrètement",
-					"perdu": "Je me suis perdu en venant ici et...",
-					"chasse": "Je suis un Grand Chasseur de Dorogon, et je viens vous défier !",
-					"deal": "J'ai une affaire EN OR a vous proposer !",
-					"korgon": "Je courrais après un Korgon et...",
-					"auto": "Pourrais-je avoir un autographe ?",
-					"next0": "Je l'ai attrapé",
-					"next1": "Il m'a échappé",
-					"next2": "C'est efficace...",
+					"perdu": "Ich habe mich auf dem Weg hierher verlaufen und...",
+					"chasse": "Ich bin ein Großer Drachenjäger und ich bin gekommen, um dich herauszufordern!",
+					"deal": "Ich möchte dir ein Goldgeschäft anbieten!",
+					"korgon": "Ich war gerade dabei einem Korgonen hinterherzulaufen und...",
+					"auto": "Könnte ich vielleicht ein Autogramm haben?",
+					"next0": "Ich habe ihn gefangen.",
+					"next1": "Er ist mir entwischt.",
+					"next2": "Das ist effizient...",
 					"question": "Euh...",
 					"force": "J'aimerais que mon Dinoz soit plus fort !",
-					"fight": "Je vais vous ECRASER !",
-					"fight2": "Je vais vous ECRASER !"
+					"fight": "Ich werde dich ERSCHLAGEN!",
+					"fight2": "Ich werde dich ERSCHLAGEN!"
 				}
 			},
 			"hurt": {
 				"dialog": {
-					"begin": "GRRrrrr....Grouph...Bouarkkk.....J'attends toujours ton aide. Je compte sur toi.",
-					"ok": "Vous partez, bien décidé à sauver le vénérable.",
-					"ko": "Très bien, prépare toi !",
+					"begin": "GRRrrrr....Aaargh..... Ich warte noch immer auf deine Hilfe. Ich zähle auf Dich.",
+					"ok": "Du gehst wieder. Doch du bist fest entschlossen, dem Ehrwürdigen zu helfen.",
+					"ko": "Sehr gut, bereite dich vor.",
 					"force2": "UHHMM ??? Plus FORT tu dis ? BON... alors suis mon conseil : va voir le SHAMAN de Fosselave, il t'aidera à GRILLER tes ennemis !",
-					"comb": "Bien joué, tu es prêt à aller défier les Dorogons de Nimbao.",
-					"ko2": "Tu es déjà prêt à aller défier les Dorogons de Nimbao. Bon courage !"
+					"comb": "Gut gemacht. Du bist nun bereit, die Dorogons von Nimbao herauszufordern.",
+					"ko2": "Du bist nun bereit, die Dorogons von Nimbao herauszufordern. Viel Glück!"
 				},
 				"choice": {
-					"ok": "Vous pouvez compter sur moi !",
+					"ok": "Du kannst auf mich zählen!",
 					"ko": "J'ai besoin de m'entraîner !",
 					"ko2": "J'ai besoin de m'entraîner.",
 					"force2": "J'aimerais que mon Dinoz soit plus fort !",
-					"comb": "En avant !"
+					"comb": "Auf geht's!"
 				}
 			}
 		},
 		"woundedSoldier": {
 			"name": "Soldat Blessé",
 			"dialog": {
-				"begin": "Sur le bord d'une rue, vous rencontrez un Soldat Blessé. Il a l'air vraiment mal en point, mais il est encore conscient.",
+				"begin": "An einem Straßenrand triffst du einen verwundeten Soldaten. Er sieht wirklich nicht gut aus, aber er ist noch bei Bewusstsein.",
 				"talk": "................ du.. pain.... F'il te.... plait.... !",
-				"no": "Vous vous éloignez. Après tout, il est peut-être dangereux de soigner un inconnu !",
-				"give": "..... miam.... gloup... miam... MERFI !!! VE VAIS BEAUCOUP MIEUX !!! TU ES MON FAUVEUR !!!",
-				"derien": "ATTENDS !!! VE VAIS TE RECOMPENFER !!! Tu vois, Ve n'étais pas dans Fet état par haVard... Il Fe trouve que v'ai partiFipé à un entrainement FPECIAL dans les Cavernes de FoFFelave. F'est très dûr et Felà coute un peu d'arVent mais F'est grâce à Fa que V'ai pu devenir auFFi coFtaud ! TIENS ! Prends cette Carte de Membre pour ton Dinoz, Ve n'en ai plus beVoin..."
+				"no": "Du entfernst dich. Immerhin kann es gefährlich sein, einen Unbekannten zu verarzten!",
+				"give": "..... mampf.... schluck... mampf... DANKE!!! MIR GEHT EF SCHON FIL BEFFER!!! DU BIFT MEIN RETTER!!!",
+				"derien": "WARTE!! ICH WERD DICH PELOHNEN!! Fiehst du, ich war nicht fufällig in diefem Tfuftand... Ich hab in der Tat an einem FPETFIELLEN Training in den Lavaloch-Höhlen teilgenommen. Ef ift fehr hart und ef koftet ein biffchen Geld, aber ef hat mir ermöglicht, fo ftark tfu werden! HIER! Nimm diefen Mitgliedsausweis für deinen Dino', ich brauch ihn nicht mehr..."
 			},
 			"choice": {
-				"talk": "Lui parler",
-				"give": "Donner un Pain Chaud au Soldat",
+				"talk": "Mit ihm reden.",
+				"give": "Dem Soldaten ein Warmes Brot geben.",
 				"no": "Ne rien lui donner",
-				"derien": "Euh.. De rien, au revoir"
+				"derien": "Äh... Gern geschehen und auf Wiedersehen."
 			}
 		},
 		"baoBob": {
@@ -4359,7 +4359,7 @@
 				"better": "Das Gegenmittel, das Sie mir gebracht haben war äußerst wirksam!"
 			},
 			"choice": {
-				"talk": "Lui parler",
+				"talk": "Mit ihm reden.",
 				"who": "Mais... Vous êtes qui ?",
 				"better": "Es scheint Ihnen nun viel besser zu gehen...",
 				"missions": "Auf der Missionsliste nachsehen.",
@@ -4601,7 +4601,7 @@
 			"name": "Être Étrange",
 			"choice": {
 				"yes": "Äh... ja?",
-				"no": "Pas question",
+				"no": "Kommt nicht in Frage.",
 				"nothing": "De rien...",
 				"dom": "In der Tat, wie schade!",
 				"star": "Des étoiles ?",
@@ -4893,7 +4893,7 @@
 					"ask10": "Euh... moi ?",
 					"ask11": "Que faut-il faire ?",
 					"yes": "OK !",
-					"no": "Pas question",
+					"no": "Kommt nicht in Frage.",
 					"ok": "OK !"
 				},
 				"dinoville": {
