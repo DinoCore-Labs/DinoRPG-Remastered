@@ -46,7 +46,7 @@ export function useDinozStatus() {
 	}
 
 	function getAdminStatuses(): LocalizedDinozStatus[] {
-		return DINOZ_STATUSES.filter(status => status.adminEditable).map(localizeStatus);
+		return getStatuses();
 	}
 
 	return { getStatus, getStatuses, getDisplayedStatuses, getAdminStatuses };

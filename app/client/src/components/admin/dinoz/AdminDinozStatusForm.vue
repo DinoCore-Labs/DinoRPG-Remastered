@@ -83,10 +83,13 @@ const statusOptions = computed<SelectOption<number>[]>(() => [
 		value: NO_STATUS,
 		label: 'Sélectionner un statut'
 	},
-	...statusListFiltered.value.map(statusId => ({
-		value: statusId,
-		label: formatText(getStatus(statusId)?.name ?? String(statusId))
-	}))
+	...statusListFiltered.value.map(statusId => {
+		const status = getStatus(statusId);
+		return {
+			value: statusId,
+			label: formatText(status?.name ?? String(statusId)) + (status?.displayed === false ? ' (masqué)' : '')
+		};
+	})
 ]);
 
 watch(statusOperation, () => {
