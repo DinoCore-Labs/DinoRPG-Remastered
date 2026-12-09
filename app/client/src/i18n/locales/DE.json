@@ -6151,7 +6151,7 @@
 		"forestGuardian": {
 			"unmute": {
 				"name": "Der Waldwächter",
-				"begin": "Le parchemin qui vous est tombé dessus comporte ce message :&&« Trouvez 1 mesure d'eau filante, puis 1 mesure d'eau croupie, puis 1 mesure d'eau pure et enfin 1 mesure d'eau Bouillonnante. »&&À peine avez-vous fini de lire ce message qu'une petite gourde vide tombe à son tour du feuillage sur votre tête ! Poc !",
+				"begin": "Auf der Schriftrolle, die dir auf den Kopf gefallen ist, steht folgende Nachricht:&&„Finde 1 Maß fließendes Wasser, dann 1 Maß abgestandenes Wasser, dann 1 Maß reines Wasser und schließlich 1 Maß sprudelndes Wasser.“&&Kaum hast du die Nachricht gelesen, fällt eine kleine leere Feldflasche aus dem Laub auf deinen Kopf! Plopp!",
 				"end": "Der alte Baum senkt sich raschelnd in deine Richtung...Er schüttelt langsam sein Laubwerk und lässt ein paar schöne Früchte vor deine Füße fallen.",
 				"juminWater": {
 					"name": "Wasser aus dem Jumin-Fluss",
@@ -6176,7 +6176,7 @@
 			},
 			"orchid": {
 				"name": "Die grüne Hand",
-				"begin": "Un parchemin pendouille à une branche. Vous pouvez y lire :&&« Partez arroser l'Orchidée Quidée plantée à l'Aurée de la Jungle ».&&Quelque chose dans les feuillages vous jette alors une gourde vide. Poc !",
+				"begin": "Eine Schriftrolle baumelt an einem Ast. Darauf steht:&&„Geh und gieße die Orchidee Quide am Waldrand des Dschungels.“&&Etwas im Laub wirft dir eine leere Feldflasche zu. Plopp!",
 				"end": "Du stellst die leere Feldflasche am Fuße des Baumes ab. Eine große Frucht löst sich daraufhin aus den oberen Ästen und schlägt neben dir mit einem dumpfen Geräusch auf.",
 				"takeWater": {
 					"name": "Wasser schöpfen.",
@@ -6193,13 +6193,13 @@
 			},
 			"licens": {
 				"name": "Erlaubnis zum Schneiden",
-				"begin": "Un parchemin, que vous n'aviez pas remarqué jusque-là, est ficelé à une racine. Vous pouvez y lire :&&« Les Korgons et les Roncivores du Sud dépassent de loin les quotas de coupe de bois que j'ai autorisés dans la Jungle de Grumhel. Allez réguler leur travail. »",
+				"begin": "Eine bisher unbemerkte Schriftrolle ist an einer Wurzel festgebunden. Darauf steht:&&„Die Korgonen und Brombeerstrauchfresser des Südens überschreiten bei Weitem die von mir erlaubten Holzfällquoten im Grumhel-Dschungel. Geh und sorge für Ordnung.“",
 				"end": "Ein paar Früchte fallen vom Baum nebenan...",
 				"kill": "Brombeerstrauchfresser oder Korgone"
 			},
 			"king": {
 				"name": "Der König des Dschungels",
-				"begin": "Un message est inscrit sur un bout de tissu accroché à une branche :&&« Nous entretenons depuis des années une légende parlant d'un Roi de la Jungle pour éloigner les éventuels touristes. Rendez-vous aux Collines Hantées pour entretenir ce mythe... »",
+				"begin": "Auf einem Stoffstück an einem Ast steht eine Nachricht:&&„Seit Jahren halten wir eine Legende über einen König des Dschungels am Leben, um mögliche Touristen fernzuhalten. Begib dich zu den Verfluchten Hügeln, um diesen Mythos aufrechtzuerhalten...“",
 				"end": "Eine Frucht ist neben dir auf den Boden gefallen. Als du dich bückst um sie aufzuheben, fällt dir wie aus dem Nichts ein großer Beutel voller Goldmünzen auf den Kopf! AUTSCH!",
 				"cry": {
 					"name": "Den Schrei des Dschungelkönigs nachmachen.",
@@ -6220,7 +6220,7 @@
 			},
 			"wishes": {
 				"name": "Wünsch dir was",
-				"begin": "Vous pouvez lire, gravé sur une branche :&&« On raconte que les Chutes au sud auraient des propriétés magiques... Partez jeter une pièce dans le gouffre des Chutes Mutantes pour faire le voeu de réduire la population Korgon et Roncivore dans la jungle. »&&Une pièce de cuivre roule alors le long d'une branche et vient buter contre votre pied.",
+				"begin": "In einen Ast ist folgende Nachricht eingeritzt:&&„Die Wasserfälle im Süden sollen magische Eigenschaften besitzen... Geh und wirf eine Münze in den Abgrund der Sturzfluten, um dir eine kleinere Population von Korgonen und Brombeerstrauchfressern im Dschungel zu wünschen.“&&Eine Kupfermünze rollt einen Ast entlang und stößt gegen deinen Fuß.",
 				"end": "Ein paar Früchte fallen vom Baum nebenan...",
 				"throwCoin": {
 					"name": "Eine Münze hineinwerfen.",
@@ -6230,7 +6230,7 @@
 			},
 			"newplt": {
 				"name": "Eine Hebebühne für den Wald",
-				"begin": "Une longue bande de tissu est enroulée autour du vieil arbre :&&« Nos efforts pour développer les forêts autour du Grand Tout-Chaud ont récemment été compromis par un important éboulement près des Ruines Ashpouk. Prenez ce cric pour vous aider à dégager les plantes des amas rocheux. »&&Aussitôt, un lourd cric en fer s'écrase juste à côté de vous.",
+				"begin": "Ein langer Stoffstreifen ist um den alten Baum gewickelt:&&„Unsere Bemühungen zur Aufforstung rund um die Große Dauerhitze wurden kürzlich durch einen schweren Felssturz in der Nähe der Ashpuk-Ruinen beeinträchtigt. Nimm diesen Wagenheber, um die Pflanzen unter den Felsbrocken zu befreien.“&&Sofort kracht ein schwerer eiserner Wagenheber direkt neben dir zu Boden.",
 				"end": "Zwei große Früchte lösen sich und fallen in das Gebüsch neben dir...",
 				"volunteer": {
 					"name": "Freiwilliger des 'Grünen Friedens'",
@@ -6247,7 +6247,7 @@
 			},
 			"gshop": {
 				"name": "Affengeld",
-				"begin": "Un écriteau de bois et un petit seau en fer blanc sont pendus à une branche :&&« Déposez de l'or dans le seau pour votre ration quotidienne. »",
+				"begin": "An einem Ast hängen ein Holzschild und ein kleiner Blecheimer:&&„Lege Gold für deine tägliche Ration in den Eimer.“",
 				"end": "Der Text auf dem hölzernen Hinweisschild hat sich geändert! Dort steht nun: \"Bewahre diesen blühenden Ast als Zeichen unserer Dankbarkeit auf.\"",
 				"examineBucket": {
 					"name": "Den Eimer untersuchen.",
@@ -6281,17 +6281,17 @@
 				"aaa": {
 					"name": "Treffen der A.A.A.",
 					"begin": "Als du gerade dabei bist, dich der Gruppe zu nähern, wirst du von einigen Aalos entdeckt. Sie greifen dich sofort an!",
-					"win": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest..."
+					"win": "Nach dem Sieg über die Aalos entdeckst du Fußspuren, die nach Westen führen..."
 				},
 				"fisherman": {
 					"name": "Fischer",
-					"text": "Ça mord bien dans l'coin : les poissons viennent voir les moines qui lévitent... Un gars qui s'appelle Mouldeur ? J'le connais bien : il est parti pêcher dans la baie aux Piranhoz. Fais gaffe mon gars, ça mordille ces saletés...",
+					"text": "Hier beißen sie gut an: Die Fische kommen, um die schwebenden Mönche zu sehen... Ein Kerl namens Mouldeur? Den kenne ich gut, er ist zum Angeln in die Piranhoz-Bucht gegangen. Pass auf, Junge, diese Biester beißen...",
 					"text2": "Moulder? Er hat gesagt, dass er zum Sumpf zurück wolle, um auf seine Frau zu warten...Armer Schlucker, er hat sie schon seit Jahren nicht mehr gesehen...Ich an seiner Stelle wäre eher froh..."
 				},
 				"piranhozBay": {
 					"name": "Piranhoz-Bucht",
 					"begin": "Kaum kommst du in der Piranhoz-Bucht an, da stürzen sich auch schon zahlreiche Piranhoz auf dich, um dich anzuknabbern... Wer hat denn Lust hier zu fischen???",
-					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
+					"win": "Nachdem du die Piranhoz besiegt hast, siehst du dich um. Falls Mouldeur hier angeln war, ist er bereits wieder weg..."
 				},
 				"swampSign": {
 					"name": "Hinweisschild",
@@ -6304,7 +6304,7 @@
 				"begin": "Oh oh oh! Mir ist gerade etwas durch den Kopf gegangen... etwas Problematisches. Selbst wenn ich Moulder finde wird er unsere Begegnung wieder vergessen und erneut weggehen, um irgendwo auf mich zu warten. Du musst unbedingt eine Lösung für dieses Problem finden, bevor du Moulder aufsuchst. Besuche mal dieses liebe Fräulein Bao. Sie hat bestimmt eine Lösung!",
 				"baoBob": {
 					"name": "Fräulein Bao ???",
-					"text": "Quoi ??? Mademoiselle Bao ?? Non mais... tu me prends pour qui au juste ? .......... Si tu cherches ma soeur, et bien elle se trouve en ce moment auprès du petit fils de l'ArchiDorogon : \"le Vénérable\" comme il aime se faire appeler maintenant... D'ailleurs si un jour son père l'apprend, il va passer un sale quart-d'heure..."
+					"text": "Was??? Fräulein Bao?? Sag mal... für wen hältst du mich eigentlich? .......... Wenn du meine Schwester suchst, sie ist gerade beim Enkel des Erzdorogons: „dem Ehrwürdigen“, wie er sich jetzt gerne nennt... Wenn sein Vater das eines Tages erfährt, wird er einiges erleben..."
 				},
 				"baoBabe": {
 					"name": "Fräulein Bao",
@@ -6330,7 +6330,7 @@
 				"visitRuins": {
 					"name": "Die Ruinen besuchen",
 					"begin": "Möge die Macht des Bambooz mit mir sein! Nieder mit den Ungläubigen!",
-					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
+					"win": "Bevor er zusammenbricht, flüstert dir Barababor zu: „Wir haben deinen Freund gefangen! Er wird per Schiff in unsere heimischen Steppen gebracht und dort als Sklave verkauft!“"
 				},
 				"suspiciousBoat": {
 					"name": "Ein Verdächtiges Boot suchen",
@@ -6370,7 +6370,7 @@
 				"korgonSearch": {
 					"name": "Einen Korgonen suchen",
 					"begin": "Kwwiiiiiiik !",
-					"win": "Vous avez capturé un Korgon bien gras... en espérant qu'il n'était pas destiné au diner de quelqu'un !"
+					"win": "Du hast einen wohlgenährten Korgonen gefangen... Hoffentlich war er nicht als Abendessen für jemanden gedacht!"
 				},
 				"end": "Danke für deine Hilfe! Oh oh oh! Bald werde ich meinen zärtlichen Moulder wiedersehen!"
 			},
@@ -6438,7 +6438,7 @@
 				},
 				"madameX": {
 					"name": "Frau X",
-					"text": ".... (vous expliquez toute l'histoire) ... Quoi ! Alors c'était vraiment ton Dinoz qu'ils recherchaient ?!? hmm... je comprends. Il va me falloir du temps pour faire enterrer cette affaire. En attendant, va te planquer aux Collines Escarpées !"
+					"text": ".... (Du erzählst die ganze Geschichte) ... Was! Sie waren also wirklich hinter deinem Dinoz her?!? Hm... ich verstehe. Es wird einige Zeit dauern, die Sache unter den Teppich zu kehren. Versteck dich in der Zwischenzeit in den Steilen Hügeln!"
 				},
 				"wait": {
 					"name": "Warten",
@@ -6464,7 +6464,7 @@
 				"fight": {
 					"name": "Sie überwältigen",
 					"begin": "Aaarghh!! Ein Borg! Ich glaube, dieses Mal ist es besser wenn wir zusammen kämpfen!!",
-					"win": "Après votre victoire commune, il semblerait que les trois délinquants veuillent discuter avec vous..."
+					"win": "Nach eurem gemeinsamen Sieg scheinen die drei Ganoven mit dir reden zu wollen..."
 				},
 				"jeanH1": {
 					"name": "Jean-Hubert",
@@ -6509,7 +6509,7 @@
 				},
 				"hide1": {
 					"name": "Sich verstecken",
-					"text": "Votre Dinoz prend la planque, et se prépare à prendre en filature les suspects qui viennent trafiquer dans le coin."
+					"text": "Dein Dinoz geht in Deckung und bereitet sich darauf vor, die Verdächtigen zu beschatten, die hier ihren Geschäften nachgehen."
 				},
 				"suspects1": {
 					"name": "Verdächtige!",
@@ -6556,7 +6556,7 @@
 				},
 				"challenge2": {
 					"name": "Auf sie losstürmen!",
-					"win": "Après avoir vaincu les suspects, ils vous avouent fabriquer des fausses reliques à l'aide de la terre des Ruines Ashpouk ! Il vaut mieux les amener à Madame X..."
+					"win": "Nachdem du die Verdächtigen besiegt hast, gestehen sie, dass sie mit Erde aus den Ashpuk-Ruinen falsche Reliquien herstellen! Bring sie besser zu Frau X..."
 				},
 				"end": "Super, ein paar Komplizen! Ich werde dafür sorgen, dass sie gegen Don Fuego aussagen. Das trifft sich gut. Der hat in letzter Zeit viel zu viel Geld verdient und durch seine Popularität am Hofe hätten wir uns seiner durch klassische Methoden nicht entledigen können...Danke für deine Hilfe!"
 			}
@@ -6600,7 +6600,7 @@
 				},
 				"experiment": {
 					"name": "Mit dem Blitz experimentieren",
-					"win": "Vous avez survécu à la Foudre. D'après le livre du Maître Elémentaire, vous comprenez un peu plus comment elle marche..."
+					"win": "Du hast den Blitz überlebt. Dank des Buches des Elementarmeisters verstehst du nun etwas besser, wie er funktioniert..."
 				},
 				"elmaTalk": "Teil 2: Er muss 3 Aalos aus dem Sumpf töten, um die Art und Weise zu erforschen, wie ihre Haut Elektrizität erzeugt!",
 				"killeeloz": "Aalos",
@@ -6677,7 +6677,7 @@
 				"fight1": {
 					"name": "Die Schriftrollen übergeben",
 					"begin": "Als du dich gerade auf dem Weg befindest, um dem Meister der Elemente die Pergamentrollen zu übergeben, tappst du in einen Hinterhalt!",
-					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
+					"win": "Offenbar hat jemand das Durcheinander des Kampfes genutzt, um dir die wertvollen Schriftrollen zu stehlen!"
 				},
 				"elmaTalk3": "Wie bitte?!? Er hat sich das, was ich ihn beauftragt hatte zu holen, stehlen lassen?!? Wie inkompetent!! Er weiß nicht einmal wie wertvoll diese Pergamentrollen sind! Er soll sie mir so schnell wie möglich wiederbringen! Die Diebe können nicht weit sein...",
 				"fight2": {
@@ -6688,7 +6688,7 @@
 				"fight3": {
 					"name": "Schriftrollendiebe",
 					"begin": "Du stößt auf den Kopf der Pergamentrollendiebe...",
-					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
+					"win": "Dieser Dieb hatte zwei Seiten der Schriftrollen bei sich. Du hast drei von vier Seiten, und die letzte ist verschwunden. Vielleicht reicht das dem Meister?"
 				},
 				"elmaTalk4": "Er möge mir ein paar Augenblicke gewähren, um diese Pergamente hier näher zu untersuchen...",
 				"elmaTalk5": "........gut, ich bin fertig. Das ist eine unglaubliche Entdeckung: Diese Dokumente sprechen von einer Dracheninsel. Den Legenden mehrerer Länder zufolge, handelt es sich um eine Insel mit riesigen Flügeln, die imstande sei, sich fliegend fortzubewegen!",
@@ -7043,10 +7043,10 @@
 		"michel": {
 			"move": {
 				"name": "Ländliche Entdeckung",
-				"begin": "Bienvenue à Dinoland, je vais t'apprendre à parcourir les vertes contrées de notre monde, tiens-toi prêt... Essaie d'aller à l'université et parle moi là-bas !",
-				"end": "LeGuide Michel semble satisfait, il te donne une potion d'irma en cadeau, tu pourras te déplacer une fois de plus !",
+				"begin": "Willkommen in Dinoland! Ich werde dir beibringen, wie du die grünen Landschaften unserer Welt bereist. Mach dich bereit... Versuche, zur Universität zu gehen und sprich mich dort an!",
+				"end": "Reiseführer Michel scheint zufrieden zu sein. Er schenkt dir einen Irma-Trank, damit du dich noch einmal fortbewegen kannst!",
 				"guideMichel": {
-					"text": "Bravo, tu as réussi à venir jusqu'ici, il ne te reste plus qu'à valider la mission en revenant me voir à Dinoville"
+					"text": "Gut gemacht, du hast es bis hierher geschafft! Jetzt musst du nur noch zu mir nach Dinoville zurückkehren, um die Mission abzuschließen."
 				},
 				"madameSeyche": {
 					"name": "Frau Seyche",
@@ -7055,15 +7055,15 @@
 			},
 			"atk": {
 				"name": "Gefährlicher Kampf",
-				"begin": "Tu as du combattre précédemment pour atteindre l'Université, maintenant, tu vas déclencher un combat ici-même !",
+				"begin": "Auf dem Weg zur Universität musstest du zuvor kämpfen. Jetzt wirst du hier selbst einen Kampf auslösen!",
 				"kill": "Wilde Monster",
-				"end": "Bravo, tu as battu des monstres à toi seul ! Tu feras de nombreuses rencontres lors de tes aventures, plus tu combattras, plus tu deviendras fort !"
+				"end": "Gut gemacht, du hast ganz allein Monster besiegt! Auf deinen Abenteuern wirst du viele Begegnungen haben. Je mehr du kämpfst, desto stärker wirst du!"
 			},
 			"boutik": {
 				"name": "Hoch hinaus",
-				"begin": "Tu vas maintenant acheter une potion d'ange à la boutique volante, elle sert à ressuciter ton dinoz s'il vient à succomber aux blessures infligés par les monstres !\nPour ce faire, il faut que tu cliques sur le bouton \"Boutique\" en haut à gauche de l'interface, tu pourras ensuite me donner l'objet que tu auras acheté !",
+				"begin": "Jetzt wirst du im fliegenden Laden einen Engelstrank kaufen. Er dient dazu, deinen Dinoz wiederzubeleben, falls er den von Monstern zugefügten Verletzungen erliegt!\nKlicke dazu auf die Schaltfläche „Laden“ oben links in der Benutzeroberfläche. Anschließend kannst du mir den gekauften Gegenstand geben!",
 				"angel": "Engeltrank",
-				"end": "Félicitations ! Tu as su te servir correctement de la boutique, elle est accessible à n'importe quel endroit du jeu, n'hésite pas à l'utiliser en cas de besoin !"
+				"end": "Glückwunsch! Du hast den Laden richtig benutzt. Er ist überall im Spiel zugänglich, also zögere nicht, ihn bei Bedarf zu nutzen!"
 			}
 		}
 	},
