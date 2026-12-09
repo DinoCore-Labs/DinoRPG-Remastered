@@ -4852,9 +4852,9 @@
 			"dialog": {
 				"steppes": {
 					"begin": "Déjame... quiero morir...",
-					"ask": "Ça, tu peux le dire... J'avais tout ! Tout ! Tout : la richesse, les femmes, la célébrité... Le monde entier était à moi...",
-					"ask2": "Pfff... Je préfère ne plus y penser... mais je vais te répondre... J'ai tout perdu... à Warp Street...",
-					"ask3": "Oui... Tu ne connais peut-être pas, mais Warp Street est une petite rue de Dinoville... C'est un marché réservé aux élites, on y achète et vend des Produits Déguisés !",
+					"ask": "Eso sí que es cierto... ¡lo tenía todo! ¡todo! Todo: la riqueza, las mujeres, la fama... El mundo entero me pertenecía...",
+					"ask2": "Pfff... no quiero ni pensarlo... pero voy a responderte... lo perdí todo... en la calle Warp...",
+					"ask3": "Sí... quizás no la conozcas... pero la calle Warp es una pequeña calle de Dinovilla... Es un mercado reservado a la élite: se venden y compran Productos Disfrazados.",
 					"deriv": "Des produits déguisés ! Tu vois, quand le cours du Santaz augmente, le produit déguisé qui est lié au Santaz baisse. Sauf si, bien entendu, le Féross augmente lui aussi, auquel cas ça dépend alors du cours du Riz Amnésique du mois précédent... Enfin bref, avec les produits déguisés, tu peux te faire un max de thune très rapidement !",
 					"deriv2": "¡Sí, exactamente! Bueno, hasta hace unos días...",
 					"ask4": "Es sencillo... No vi venir la crisis mobiliaria...",
@@ -4862,16 +4862,16 @@
 					"ask6": "Oui. Le mobilier, avant, c'était l'avenir ! Tout le monde voulait son bureau en Bois de Grumhel ! Mais voilà, le réchauffement climatique et tout ça, la guérilla Gorilloz qui attaque ceux qui coupent les arbres... Enfin bref, l'effondrement du marché et ma ruine...",
 					"ask7": "¿Cuánto? Eh... unos cuatro mil millones de monedas de oro...",
 					"ask8": "Comme je te dis, quatre milliards... Oui, je sais, ça a l'air énorme pour quelqu'un qui ne fait pas partie de l'élite comme moi, mais crois-moi, aujourd'hui, avec quatre milliards, tu n'as plus rien...",
-					"ask9": "Mais bon... Le coup dur est passé, je vais me refaire, c'est cent pour cent certain ! J'ai trouvé ZE affaire, le truc de ouf qui va faire péter les thunes ! Mais pour cela, j'ai besoin d'un partenaire... Ça te tente ?",
-					"ask10": "Oui, toi ! Tu as l'air d'être plutôt un bon Maître Dinoz, assez puissant. Alors voilà, je te propose une affaire : tu t'occupes de la logistique et je m'occupe de la vente. Ensemble, on va réussir et gagner des millions... Et qui ne veut pas gagner des millions, hein ?",
+					"ask9": "En fin, lo más duro ya ha pasado. Voy a rehacer mi vida, ¡eso es 100% seguro! He encontrado un gran nuevo negocio. Necesito un nuevo socio... ¿te interesa?",
+					"ask10": "Si, ¡a ti! Pareces un Maestro Dino muy fuerte. Por eso, te propongo un negocio: tú te ocupas de la logística y yo de la venta. Juntos podremos ganar millones... ¿y quién no quiere ganar millones?",
 					"ask11": "C'est très simple, voilà le plan : tu me rapportes 100 Graines de la Dévoreuse, tu en trouveras dans les Steppes. Il m'en faut 100 au minimum. Ensuite, tu me les confies... En échange, je te laisse un truc super rare que j'ai trouvé. Ensuite, tu me donnes quelques jours pour tout revendre à Warp Street et on partage les bénéfices. Tu en dis quoi ?",
 					"no": "¡Vale, como quieras, tú te lo pierdes!",
-					"yes": "Super ! Alors, voilà ce qu'on va faire : tu réunis les 100 Graines puis tu reviens me voir ! Je t'attends, OK ?",
+					"yes": "¡Bien! Ve a por las 100 Semillas y vuelve. Te espero aquí.",
 					"ok": "Génial ! Tu es super ! Tiens, je te laisse mon objet rare. On se retrouve plus tard à Dinoville, le temps que je vende tout le stock !"
 				},
 				"dinoville": {
 					"begin": "Déjame... quiero morir...",
-					"ask": "Tout allait bien... au début... Les Graines partaient à des prix énormes, on gagnait beaucoup d'argent, tout le monde en voulait !",
+					"ask": "Todo iba bien... al principio las Semillas se vendían super bien, a precios enormes. ¡Todo el mundo quería!",
 					"ask2": "Ensuite, ça a été l'horreur... Des concurrents ont fait courir le bruit que nos graines contenaient du xylophone, un produit dangereux qui fait des bruits bizarres dans l'estomac de celui qui l'avale... Ça a été la panique sur le marché, j'ai dû tout vendre en catastrophe pour limiter les pertes...",
 					"ask3": "Tiens... C'est ta part... C'est tout ce que j'ai pu sauver lors du krach... 800 Bons du trésor...",
 					"ask4": "Oui... Tu peux garder l'objet rare que je t'ai confié... Mais ne t'inquiète pas pour moi ! Je vais trouver un nouveau truc, et la prochaine fois, ça va marcher d'enfer !"
