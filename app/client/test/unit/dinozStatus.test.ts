@@ -1,5 +1,5 @@
-import { DINOZ_STATUSES } from '@dinorpg/core/src/models/dinoz/statusDefinition';
-import { DinozStatusId } from '@dinorpg/core/src/models/dinoz/statusList';
+import { DINOZ_STATUSES } from '@dinorpg/core/models/dinoz/statusDefinition.js';
+import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { describe, expect, it, vi } from 'vitest';
 import { computed, ref } from 'vue';
 
