@@ -143,9 +143,13 @@
 	},
 	"leftPanel": {
 		"wallets": {
-			"treasureTicket": "Bons du trésor"
+			"treasureTicket": "Bons du trésor",
+			"demonTicket": "Tickets-Démon"
 		},
-		"dinozCapacity": "Dinoz : {current}/{max}"
+		"dinozCapacity": "Dinoz : {current}/{max}",
+		"resources": {
+			"title": "Ressources"
+		}
 	},
 	"footer": {
 		"dev": "Développeurs :",
@@ -297,7 +301,8 @@
 		"clansList": "DinoRPG [ Clans ]",
 		"dojo": "DinoRPG [ Dojo ]",
 		"forum": "DinoRPG [ Forum ]",
-		"missions": "DinoRPG [ Missions ]"
+		"missions": "DinoRPG [ Missions ]",
+		"demonShop": "DinoRPG [ Boutique Démoniaque ]"
 	},
 	"adminPage": {
 		"news": {
@@ -902,7 +907,8 @@
 		"send": "Envoyer",
 		"noResults": "Aucun résultat",
 		"sortDinoz": "Gérer mes Dinoz",
-		"unavailable": "Indisponible"
+		"unavailable": "Indisponible",
+		"back": "Retour"
 	},
 	"popup": {
 		"dojoConfirmMessage": "Voulez-vous construire votre Dojo ? cela coutera 50.000 :gold: ",
@@ -1232,7 +1238,17 @@
 			"onlyLeaderCanGrant": "Seul le chef peut modifier ce droit.",
 			"invalidTreasureValue": "La valeur du trésor est incohérente.",
 			"concurrentUpdate": "Une opération concurrente est en cours. Veuillez réessayer."
-		}
+		},
+		"demonShopNotUnlocked": "Vous devez posséder le Parchemin du Démon pour accéder à la Boutique Démoniaque.",
+		"noDinozAtCemetery": "Vous devez avoir au moins un Dinoz actif au Cimetière du Crépuscule pour entrer dans la Boutique Démoniaque.",
+		"notEnoughDemonTickets": "Vous n'avez pas assez de Tickets-Démon pour cet achat.",
+		"cannotSacrificeDinoz": "Ce Dinoz ne peut pas être sacrifié actuellement.",
+		"cannotSacrificeLastDinoz": "Impossible de sacrifier votre dernier Dinoz actif !",
+		"cannotSacrificeMagicItemCooldown": "Impossible de sacrifier ce Dinoz : un Objet Magique équipé est encore sous délai de déséquipement.",
+		"cannotSacrificeDinozInDungeon": "Impossible de sacrifier un Dinoz engagé dans un donjon.",
+		"cannotSacrificeConcentratingDinoz": "Impossible de sacrifier un Dinoz en cours de concentration.",
+		"cannotSacrificeDefendingDinoz": "Impossible de sacrifier un Dinoz qui défend une Dévoreuse.",
+		"cannotSacrificeTournamentDinoz": "Impossible de sacrifier un Dinoz inscrit dans un tournoi actif."
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",
@@ -2898,6 +2914,29 @@
 				"name": "Homme Louche",
 				"description": "C'est assez cher, mais a priori, il n'existe pas d'autre façon d'en avoir facilement..."
 			}
+		},
+		"demon": {
+			"header": "Boutique Démoniaque",
+			"balance": "Vous possédez {count}",
+			"sacrificeTitle": "Sacrifice",
+			"sacrificeHelp": "Dans cette section vous pouvez sacrifier les Dinoz présents avec vous au Cimetière du Crépuscule pour obtenir des Tickets Démons en fonction de leur niveau. Attention : vous ne pouvez pas sacrifier votre dernier Dinoz actif !",
+			"noSacrificeCandidates": "Aucun Dinoz disponible au Cimetière du Crépuscule pour un sacrifice.",
+			"buyTitle": "Achat",
+			"buyHelp": "Dans cette section vous pouvez racheter les Dinoz que vous avez sacrifié. Si vous avez suffisamment de Tickets-Démon, un ou plusieurs Dinoz-Démons peuvent apparaître dans cette liste.",
+			"dinozLabel": "{name}, Niveau {level}",
+			"details": "Détails",
+			"sacrificeButton": "Sacrifier",
+			"buyButton": "Acheter",
+			"levelUpHistoryTitle": "Historique",
+			"racialSkillLabel": "Compétence raciale :",
+			"levelStepLabel": "Niv. {level} :",
+			"unlockStep": "Déblocage",
+			"confirmSacrifice": "Voulez-vous vraiment sacrifier {name} pour obtenir {tickets} Tickets-Démon ? Ses équipements seront renvoyés dans votre inventaire.",
+			"confirmBuyDemon": "Voulez-vous vraiment acheter ce {race} niveau 10 pour {price} Tickets-Démon ?",
+			"confirmRevive": "Voulez-vous vraiment racheter {name} pour {price} Tickets-Démon ?",
+			"sacrificeSuccess": "{name} a été sacrifié ! Vous obtenez +{tickets} Tickets-Démon.",
+			"buyDemonSuccess": "Félicitations ! Un nouveau {race} niveau 10 rejoint votre élevage.",
+			"reviveSuccess": "{name} a été racheté et rejoint votre élevage au Cimetière du Crépuscule."
 		}
 	},
 	"rewards": {
@@ -3397,7 +3436,8 @@
 			"build_dojo": "Construire votre Dojo",
 			"dungeon_enter": "Vous pouvez explorer cet endroit, mais faites attention à ne pas vous y perdre !",
 			"dungeon": "Voir l'évolution de l'exploration actuelle...",
-			"dungeon_status": "Votre Dinoz est actuellement en exploration..."
+			"dungeon_status": "Votre Dinoz est actuellement en exploration...",
+			"demon_shop": "ATTENTION ! DANGER !"
 		},
 		"name": {
 			"fight": "Combattre",
@@ -3439,7 +3479,8 @@
 			"stop_defend_tower": "Relacher le Contrôle",
 			"build_dojo": "Construire le Dojo",
 			"dungeon_enter": "Entrer",
-			"dungeon": "Accéder au Plan"
+			"dungeon": "Accéder au Plan",
+			"demon_shop": "Boutique Démoniaque"
 		}
 	},
 	"fight": {

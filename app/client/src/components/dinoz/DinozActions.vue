@@ -707,6 +707,11 @@ export default defineComponent({
 						params: { itinerantId: action.prop }
 					});
 					break;
+				case Action.DEMON_SHOP:
+					this.$router.push({
+						name: 'DemonShopPage'
+					});
+					break;
 				case Action.NPC:
 					if (typeof action.prop !== 'string') return;
 					this.$router.push({

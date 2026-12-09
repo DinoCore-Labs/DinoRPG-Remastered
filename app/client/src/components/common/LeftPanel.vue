@@ -13,11 +13,49 @@
 -->
 <template>
 	<div id="accountList">
-		<div class="money">
-			<span class="moneyValue">{{ beautifulNumber(displayedAmount) }}</span>
-			<img class="wallet-icon" :src="walletIcon" :alt="selectedWallet" />
+		<div class="money" v-tippy="{ content: $t('common.goldCoins'), theme: 'small' }">
+			<span class="moneyValue">{{ beautifulNumber(user.gold ?? 0) }}</span>
+			<img class="wallet-icon" :src="getImgURL('icons', 'gold')" alt="gold" />
 		</div>
-		<DZSelect id="wallet-select" class="moneySelect" v-model="selectedWallet" :options="walletOptions" />
+		<div class="resourcesMenu" :class="{ expanded: resourcesExpanded }">
+			<button
+				type="button"
+				class="resourcesToggle"
+				:aria-expanded="resourcesExpanded"
+				@click="resourcesExpanded = !resourcesExpanded"
+			>
+				<span class="resourcesLabel">{{ $t('leftPanel.resources.title') }}</span>
+				<span class="resourcesArrow">{{ resourcesExpanded ? '▴' : '▾' }}</span>
+			</button>
+			<div v-if="!resourcesExpanded" class="resourcesHoverPopover" role="tooltip">
+				<div class="resourceRow">
+					<span class="resourceValue">{{ beautifulNumber(user.treasureTicket ?? 0) }}</span>
+					<img class="resourceIcon" :src="getImgURL('icons', 'ticket')" :alt="$t('leftPanel.wallets.treasureTicket')" />
+				</div>
+				<div class="resourceRow">
+					<span class="resourceValue">{{ beautifulNumber(user.demonTicket ?? 0) }}</span>
+					<img
+						class="resourceIcon"
+						:src="getImgURL('icons', 'demon_ticket')"
+						:alt="$t('leftPanel.wallets.demonTicket')"
+					/>
+				</div>
+			</div>
+			<div v-if="resourcesExpanded" class="resourcesDropdown">
+				<div class="resourceRow" v-tippy="{ content: $t('leftPanel.wallets.treasureTicket'), theme: 'small' }">
+					<span class="resourceValue">{{ beautifulNumber(user.treasureTicket ?? 0) }}</span>
+					<img class="resourceIcon" :src="getImgURL('icons', 'ticket')" :alt="$t('leftPanel.wallets.treasureTicket')" />
+				</div>
+				<div class="resourceRow" v-tippy="{ content: $t('leftPanel.wallets.demonTicket'), theme: 'small' }">
+					<span class="resourceValue">{{ beautifulNumber(user.demonTicket ?? 0) }}</span>
+					<img
+						class="resourceIcon"
+						:src="getImgURL('icons', 'demon_ticket')"
+						:alt="$t('leftPanel.wallets.demonTicket')"
+					/>
+				</div>
+			</div>
+		</div>
 		<div class="iconMenu">
 			<RouterLink to="/bank" class="link" :title="$t('button.bank')">
 				<img :src="getImgURL('act', 'act_shop')" alt="shop" />
@@ -84,42 +122,23 @@ import { userStore } from '../../store/userStore';
 import { beautifulNumber } from '../../utils/beautifulNumber';
 import DinozList from '../dinoz/DinozList.vue';
 import DZButton from '../utils/DZButton.vue';
-import DZSelect from '../utils/DZSelect.vue';
-
-type WalletKey = 'GOLD' | 'TREASURE_TICKET';
 
 export default defineComponent({
 	name: 'LeftPanel',
 	components: {
 		DZButton,
-		DZSelect,
 		DinozList
 	},
 	data() {
 		return {
 			user: userStore(),
 			dinoz: dinozStore(),
-			selectedWallet: 'GOLD' as WalletKey,
+			resourcesExpanded: false,
 			isRefreshingDinozMenu: false,
 			lastDinozMenuRefreshAt: 0
 		};
 	},
 	computed: {
-		walletOptions() {
-			return [
-				{ value: 'GOLD' as const, label: this.$t('common.goldCoins') },
-				{ value: 'TREASURE_TICKET' as const, label: this.$t('leftPanel.wallets.treasureTicket') }
-			];
-		},
-		displayedAmount(): number {
-			if (this.selectedWallet === 'TREASURE_TICKET') return (this.user as any).treasureTicket ?? 0;
-			return (this.user as any).gold ?? 0;
-		},
-		walletIcon(): string {
-			return this.selectedWallet === 'TREASURE_TICKET'
-				? this.getImgURL('icons', 'ticket')
-				: this.getImgURL('icons', 'gold');
-		},
 		place(): string | null {
 			const currentDinozId = this.currentDinozId();
 			if (!currentDinozId) return null;
@@ -130,7 +149,9 @@ export default defineComponent({
 			return getClinicDisplayPlaceKey(currentDinoz.placeId, currentDinoz.displayPlaceId, place.name);
 		},
 		activeDinozCount(): number {
-			return this.dinoz.getDinozList.filter(dinoz => dinoz.state !== DINOZ_STATE.frozen).length;
+			return this.dinoz.getDinozList.filter(
+				dinoz => dinoz.state !== DINOZ_STATE.frozen && dinoz.state !== DINOZ_STATE.sacrificed
+			).length;
 		}
 	},
 	watch: {
@@ -280,13 +301,10 @@ export default defineComponent({
 		color: #8e3a20;
 	}
 	.money {
-		margin: 10px;
+		margin: 10px auto 8px;
 		width: 137px;
 		height: 25px;
-		margin-bottom: 34px;
-		padding: 0px;
-		padding-top: 6px;
-		margin-left: -5px;
+		padding: 6px 0 0;
 		text-align: center;
 		font-size: 10pt !important;
 		color: #ffee92;
@@ -301,9 +319,93 @@ export default defineComponent({
 			margin-left: 4px;
 		}
 	}
-	.moneySelect {
-		margin-top: -12px;
-		margin-bottom: 10px;
+	.resourcesMenu {
+		position: relative;
+		width: 120px;
+		margin: 0 auto 10px;
+		&:hover .resourcesHoverPopover {
+			opacity: 1;
+			visibility: visible;
+			pointer-events: auto;
+		}
+		&:not(.expanded):hover .resourcesToggle {
+			border-radius: 4px 4px 0 0;
+		}
+	}
+	.resourcesToggle {
+		position: relative;
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 3px 18px 3px 12px;
+		background: linear-gradient(180deg, #b86034 0%, #964123 100%);
+		border: 1px solid #6b2814;
+		border-radius: 4px;
+		box-shadow: inset 0 1px 0 rgba(255, 238, 146, 0.35);
+		color: #ffee92;
+		font-size: 9pt;
+		font-weight: bold;
+		cursor: pointer;
+		box-sizing: border-box;
+		&:hover {
+			filter: brightness(108%);
+		}
+	}
+	.resourcesArrow {
+		position: absolute;
+		right: 7px;
+		font-size: 8pt;
+		line-height: 1;
+	}
+	.resourcesDropdown {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		margin-top: 3px;
+		padding: 5px 8px;
+		background: #9a4029;
+		border: 1px solid #6b2814;
+		border-radius: 4px;
+		box-shadow: inset 0 1px 0 rgba(255, 238, 146, 0.2);
+	}
+	.resourcesHoverPopover {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		width: 100%;
+		box-sizing: border-box;
+		padding: 5px 8px;
+		background: #9a4029;
+		border: 1px solid #6b2814;
+		border-top: none;
+		border-radius: 0 0 4px 4px;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		z-index: 40;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.12s ease;
+	}
+	.resourceRow {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 5px;
+		color: #ffee92;
+		font-size: 9pt;
+		font-weight: bold;
+		cursor: help;
+		white-space: nowrap;
+	}
+	.resourceIcon {
+		width: 12px;
+		height: 12px;
+		object-fit: contain;
+		image-rendering: pixelated;
 	}
 	.iconMenu {
 		width: 143px;

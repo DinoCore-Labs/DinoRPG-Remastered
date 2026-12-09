@@ -143,9 +143,13 @@
 	},
 	"leftPanel": {
 		"wallets": {
-			"treasureTicket": "Treasury Note"
+			"treasureTicket": "Treasury Note",
+			"demonTicket": "Demon Tickets"
 		},
-		"dinozCapacity": "Dinoz: {current}/{max}"
+		"dinozCapacity": "Dinoz: {current}/{max}",
+		"resources": {
+			"title": "Resources"
+		}
 	},
 	"footer": {
 		"dev": "Developers:",
@@ -297,7 +301,8 @@
 		"clansList": "DinoRPG [ Clan: ]",
 		"dojo": "DinoRPG [ Dojo ]",
 		"forum": "DinoRPG [ Forum ]",
-		"missions": "DinoRPG [ Missions ]"
+		"missions": "DinoRPG [ Missions ]",
+		"demonShop": "DinoRPG [ Demon Shop ]"
 	},
 	"adminPage": {
 		"news": {
@@ -902,7 +907,8 @@
 		"send": "Send",
 		"noResults": "No result",
 		"sortDinoz": "Manage my Dinoz",
-		"unavailable": "Unavailable"
+		"unavailable": "Unavailable",
+		"back": "Back"
 	},
 	"popup": {
 		"dojoConfirmMessage": "Do you want to build your Dojo? It will cost 50,000 :gold:",
@@ -1232,7 +1238,17 @@
 			"onlyLeaderCanGrant": "Only the clan leader can change this permission.",
 			"invalidTreasureValue": "The treasure value is inconsistent.",
 			"concurrentUpdate": "Another operation is in progress. Please try again."
-		}
+		},
+		"demonShopNotUnlocked": "You need the Demon Scroll to access the Demon Shop.",
+		"noDinozAtCemetery": "You must have at least one active Dinoz at the Twilight Cemetery to enter the Demon Shop.",
+		"notEnoughDemonTickets": "You do not have enough Demon Tickets for this purchase.",
+		"cannotSacrificeDinoz": "This Dinoz cannot be sacrificed right now.",
+		"cannotSacrificeLastDinoz": "You cannot sacrifice your last active Dinoz!",
+		"cannotSacrificeMagicItemCooldown": "Cannot sacrifice this Dinoz: an equipped Magical Item is still on unequip cooldown.",
+		"cannotSacrificeDinozInDungeon": "Cannot sacrifice a Dinoz currently exploring a dungeon.",
+		"cannotSacrificeConcentratingDinoz": "Cannot sacrifice a Dinoz that is currently concentrating.",
+		"cannotSacrificeDefendingDinoz": "Cannot sacrifice a Dinoz defending a Devourer.",
+		"cannotSacrificeTournamentDinoz": "Cannot sacrifice a Dinoz registered in an active tournament."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -2898,6 +2914,29 @@
 				"name": "Shadowy Man",
 				"description": "It's pretty expensive, but on the face of it, there is no other way to obtain it easily..."
 			}
+		},
+		"demon": {
+			"header": "Demon Shop",
+			"balance": "You have {count}",
+			"sacrificeTitle": "Sacrifice",
+			"sacrificeHelp": "In this section you can sacrifice Dinoz present with you at the Twilight Cemetery to earn Demon Tickets based on their level. Warning: you cannot sacrifice your last active Dinoz!",
+			"noSacrificeCandidates": "No Dinoz available at the Twilight Cemetery for sacrifice.",
+			"buyTitle": "Buy",
+			"buyHelp": "In this section you can buy back Dinoz you have sacrificed. If you have enough Demon Tickets, one or more Demon Dinoz may appear in this list.",
+			"dinozLabel": "{name}, Level {level}",
+			"details": "Details",
+			"sacrificeButton": "Sacrifice",
+			"buyButton": "Buy",
+			"levelUpHistoryTitle": "History",
+			"racialSkillLabel": "Racial skill:",
+			"levelStepLabel": "Lv. {level}:",
+			"unlockStep": "Unlock",
+			"confirmSacrifice": "Are you sure you want to sacrifice {name} for {tickets} Demon Tickets? Equipped items will be returned to your inventory.",
+			"confirmBuyDemon": "Are you sure you want to buy this level 10 {race} for {price} Demon Tickets?",
+			"confirmRevive": "Are you sure you want to buy back {name} for {price} Demon Tickets?",
+			"sacrificeSuccess": "{name} has been sacrificed! You earned +{tickets} Demon Tickets.",
+			"buyDemonSuccess": "Congratulations! A new level 10 {race} has joined your team.",
+			"reviveSuccess": "{name} has been bought back and returned to your team at the Twilight Cemetery."
 		}
 	},
 	"rewards": {
@@ -3397,7 +3436,8 @@
 			"build_dojo": "Build your Dojo",
 			"dungeon_enter": "You can explore this place, but take care of not getting lost!",
 			"dungeon": "Check the current exploration state...",
-			"dungeon_status": "Your Dinoz is currently exploring an area..."
+			"dungeon_status": "Your Dinoz is currently exploring an area...",
+			"demon_shop": "WARNING! DANGER!"
 		},
 		"name": {
 			"fight": "Fight",
@@ -3439,7 +3479,8 @@
 			"stop_defend_tower": "Relinquish Control",
 			"build_dojo": "Build your Dojo",
 			"dungeon_enter": "Enter",
-			"dungeon": "Check the Map"
+			"dungeon": "Check the Map",
+			"demon_shop": "Demon Shop"
 		}
 	},
 	"fight": {

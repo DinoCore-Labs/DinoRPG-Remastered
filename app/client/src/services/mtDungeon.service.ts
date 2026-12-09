@@ -122,7 +122,7 @@ export const MtDungeonService = {
 	): Promise<{
 		session: MtDungeonSession;
 		message: string | null;
-		reward: { type: string; quantity?: number };
+		reward: { type: string; itemId?: number; quantity?: number; rewardId?: number };
 	}> {
 		return api.post(`/dungeon/mt/${id}/scenario/resolve`, { revision, lang: language });
 	},
