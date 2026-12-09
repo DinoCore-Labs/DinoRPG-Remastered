@@ -7,7 +7,7 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { getMaxXp, orderDinozList } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { GameLogType } from '../../../../prisma/index.js';
+import { DinozState, GameLogType } from '../../../../prisma/index.js';
 import { ACCESS_TOKEN_COOKIE, authCookieOptions } from '../../config/cookie.js';
 import gameConfig from '../../config/game.config.js';
 import { getUserMaxDinoz } from '../../Dinoz/Controller/getActiveDinoz.js';
@@ -31,6 +31,9 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply) {
 					lastLogin: true,
 					matelasseur: true,
 					dinoz: {
+						where: {
+							OR: [{ state: null }, { state: { not: DinozState.sacrificed } }]
+						},
 						select: {
 							id: true,
 							life: true,
@@ -209,6 +212,9 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply) {
 				leader: true,
 				messie: true,
 				dinoz: {
+					where: {
+						OR: [{ state: null }, { state: { not: DinozState.sacrificed } }]
+					},
 					select: {
 						id: true,
 						leaderId: true,
@@ -238,7 +244,7 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply) {
 					}
 				},
 				wallets: {
-					where: { type: { in: ['GOLD', 'TREASURE_TICKET'] } },
+					where: { type: { in: ['GOLD', 'TREASURE_TICKET', 'DEMON_TICKET'] } },
 					select: { type: true, amount: true }
 				},
 				rewards: true,
@@ -295,6 +301,7 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply) {
 		}
 		const gold = user.wallets.find(w => w.type === 'GOLD')?.amount ?? 0;
 		const treasureTicket = user.wallets.find(w => w.type === 'TREASURE_TICKET')?.amount ?? 0;
+		const demonTicket = user.wallets.find(w => w.type === 'DEMON_TICKET')?.amount ?? 0;
 		const maxDinoz = getUserMaxDinoz({
 			leader: user.leader,
 			messie: user.messie
@@ -307,6 +314,7 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply) {
 			dojoId: user.dojo?.id ?? null,
 			gold,
 			treasureTicket,
+			demonTicket,
 			maxDinoz,
 			priest: user.priest,
 			shopKeeper: user.shopKeeper,

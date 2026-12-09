@@ -47,6 +47,7 @@ export async function resetUser(req: FastifyRequest<{ Body: { password: string }
 		await tx.userScenario.deleteMany({ where: { userId } });
 		await tx.userTracking.deleteMany({ where: { userId } });
 		await tx.userDinozShop.deleteMany({ where: { userId } });
+		await tx.userDemonShop.deleteMany({ where: { userId } });
 		await tx.clanJoinRequest.deleteMany({ where: { userId } });
 		await tx.devourerControl.deleteMany({ where: { userId } });
 		await tx.bankSaving.deleteMany({ where: { userId } });
@@ -93,6 +94,11 @@ export async function resetUser(req: FastifyRequest<{ Body: { password: string }
 				{
 					userId,
 					type: 'TREASURE_TICKET',
+					amount: 0
+				},
+				{
+					userId,
+					type: 'DEMON_TICKET',
 					amount: 0
 				}
 			]
