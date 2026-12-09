@@ -5920,7 +5920,7 @@
 		"dian": {
 			"kswim": {
 				"name": "Como un korgón en el agua",
-				"begin": "La Jungle de Grumhel est un endroit fascinant ! Tenez, prenez les Korgons par exemple. Ils se sont adaptés à merveille à leur environnement ! Saviez-vous qu'ils fabriquaient leurs propres palmes afin de pouvoir traverser sans encombre le Fleuve Jumin ? Non ? Tenez, je veux bien vous en offrir une paire si vous me ramenez quelques fournitures de première nécessité...",
+				"begin": "La Jungla de Grumhel es un lugar fascinante. Por ejempo, fíjate en los korgones. Se han adaptado de maravilla a su entorno. ¿Sabías que fabrican sus propias palmas para poder atravesar sin problemas el río Jumin? ¿No? Mira, te doy un par si me das algunos objetos de primera necesidad...",
 				"end": "Ya tengo todo lo que necesito. Es perfecto. Aquí tienes las Aletas de Korgones, ¡como prometí!",
 				"supplies": {
 					"name": "Examinar la lista de objetos",
@@ -5928,11 +5928,11 @@
 				},
 				"tools": {
 					"name": "Coger herramientas",
-					"description": "Vous récupérez une Trousse à Outils. La suite de la liste indique : « Branches de la forêt du volcan »..."
+					"description": "Recuperas una caja de herramientas. El siguiente objeto de la lista indica \"Ramas del bosque del volcán\"..."
 				},
 				"wood": {
 					"name": "Cortar madera",
-					"description": "Vous récupérez quelques branches calcinées. La liste de fournitures se termine sur : « un grigri »..."
+					"description": "Has cogido algunas ramas calcinadas. La lista de objetos finaliza con un \"amuleto\"..."
 				},
 				"grigri": {
 					"name": "Pedir un amuleto",
@@ -5941,8 +5941,8 @@
 			},
 			"rivals": {
 				"name": "Korgones del norte, korgones del sur",
-				"begin": "Si les Korgons de cette partie de la Jungle de Grumhel sont quasiment sociables, il en existe au Sud, sur les bords du Chemin Glauque, qui sont autrement moins gentils. Je pense que si tu m'apportais une preuve de victoire sur ceux du Sud, les Korgons d'ici nous apprécieraient beaucoup plus !",
-				"end": "Ah, bonne idée les griffes ! Les Korgons ici ont l'air d'apprécier... Tiens, voilà pour ta peine.",
+				"begin": "Mientras que los korgones de esta parte de la Jungla de Grumhel son casi sociables, los del sur al borde del Camino Tenebroso son un poquito menos simpáticos. Creo que si me trajeras una prueba de haber vencido a los del sur, ¡los korgones de aquí nos apreciarían mucho más!",
+				"end": "Ah, ¡qué buena idea lo de las garras! Parece que los korgones de aquí lo aprecian... mucho... Toma esto.",
 				"kill": "Korgones del sur",
 				"trophy": {
 					"name": "Encontrar un trofeo",
@@ -5951,7 +5951,7 @@
 			},
 			"kfood": {
 				"name": "Filete de madera",
-				"begin": "Il existe quelque part dans Grumhel une espèce rare d'arbre que les Korgons adorent : le Fikoïa Cendré ! J'ignore où on peut en trouver, mais je te paierai bien si tu m'en apportes !",
+				"begin": "En algún lugar de Grumhel hay una especie rara de árboles adorada por los korgones: ¡el Fikoïa Cenizo! Ignoro dónde se puede encontrar uno, ¡pero te pagaré bien si me traes uno!",
 				"end": "Van a disfrutar mucho, ¡gracias!",
 				"tree": {
 					"name": "Árbol extraño",
@@ -5965,15 +5965,15 @@
 			},
 			"poison": {
 				"name": "Rivalidades korgón",
-				"begin": "Le Fikoïa Cendré que vous avez découvert va rapidement devenir un point stratégique pour les Korgons du sud... Il faut réagir vite ! Nous allons « piéger » quelques branches de cet arbre pour les dissuader de le manger... Évidemment, nous, nous saurons quelles branches ne pas toucher... Hi hi hi.",
-				"end": "C'est bien triste pour ce spécimen de Fikoïa, ils sont si rares ! Merci pour toute votre aide, on ne vous oubliera pas...",
+				"begin": "Vamos a disuadir a los korgones del sur haciendo alguna travesura sobre su Fikoïa Cenizo... ¡se va a volver un árbol muy estratégico! ¡Ji, ji! ¡Ve, rápido! Destroza el sabor de algunas de sus ramas... Evidentemente nosotros sabremos qué ramas no tocar...",
+				"end": "¡Qué pena por este ejemplar de Fikoïa! ¡Hay tan pocos! Gracias por tu ayuda, no te olvidaremos...",
 				"sap": {
 					"name": "Coger savia",
 					"description": "Coges la Suintante Mordicus, una savia de árbol de sabor inmundo. La trampa ideal para este trabajo."
 				},
 				"trap": {
 					"name": "Sabotear el Fikoïa",
-					"description": "Ça alors ! Le Fikoïa a disparu ! Les Korgons du sud sont probablement passés avant vous..."
+					"description": "¡Vaya! ¡El Fikoïa ha desaparecido! Los korgones del sur han pasado probablemente antes que nosotros..."
 				},
 				"ambush": {
 					"name": "Emboscada",
@@ -5988,11 +5988,11 @@
 				"korgonsOrAlliesKill": "Korgones o aliados",
 				"fikoia": {
 					"name": "Fikoïa Cenizo",
-					"description": "Le Fikoïa est dissimulé sous une pile de feuilles de bananiers. Il va falloir le traîner jusqu'au camp..."
+					"description": "El Fikoïa está disimulado bajo una pila de hojas de platanero. Tendrás que arrastrarlo hasta el campamento..."
 				},
 				"dian": {
 					"name": "Dian Korgsey",
-					"text": "Ah vous voilà ! Quel dommage qu'ils aient coupé ce Fikoïa Cendré... C'est bien un travail de Korgon sudiste ça... Bon, impossible de remonter la rivière avec. Cachez-le ici, ça fera l'affaire. On se retrouve au Camp."
+					"text": "Ah, ¡aquí estás! Qué pena que hayan cortado el Fikoïa Cenizo... Es un trabajo de korgón sureño, sin duda. Bueno, es imposible subir el río con eso. Escóndelo aquí. Nos encontramos en el Campamento."
 				},
 				"hideFikoia": {
 					"name": "Esconder el Fikoïa",
@@ -6010,14 +6010,14 @@
 			"toxic": {
 				"name": "Alergias",
 				"begin": "Desafortunadamente, tengo alergia a algunas plantas de la Jungla... El problema es que por el momento ignoro cuáles son. ¿Podrías encontrarme plantas sospechosas para que podamos hacer algunas pruebas?",
-				"end": "Ça m'a l'air d'aller... Je vais essayer de trouver laquelle de ces plantes provoque une allergie chez moi... Voilà pour le service.",
+				"end": "Esto servirá... Voy a intentar encontrar cuál de estas plantas provocan una alergia en mí... Ten, gracias por la ayuda.",
 				"figonicia": {
 					"name": "Figonicia Forúncula",
 					"text": "Coges una flor hinchada y pegajosa..."
 				},
 				"purulente": {
 					"name": "Purulenta Negra",
-					"text": "La Purulente dégage un petit nuage de pollen malodorant vraiment suspect."
+					"text": "La Purulenta desprende una pequeña nube de polen maloliente muy sospechoso."
 				},
 				"visqueuse": {
 					"name": "Viscosa de Barro",
@@ -6027,7 +6027,7 @@
 			"map": {
 				"name": "Cartografía",
 				"begin": "Un buen mapa siempre es útil, eso dicen. Lo que ocurre es que no hay para la Jungla de Grumhel. ¿Podrías ir al norte y tomar algunas notas para mí? Hay colinas en el este donde podrías tener una buena vista.",
-				"end": "Ça m'a l'air pas mal du tout ! Je vais étudier un peu tout cela pour bien préparer mon expédition de l'extrême.",
+				"end": "¡No parece del todo mal! Voy a estudiarlo con detenimiento para preparar mi expedición extrema.",
 				"kill": "Ratón-fiera traviesa",
 				"highPoint": {
 					"title": "Trouver un point élevé"
@@ -6040,7 +6040,7 @@
 				},
 				"draw": {
 					"name": "Dibujar un mapa",
-					"text": "Vous vous installez en haut d'une vieille souche pour tracer la carte des environs... Soudain, une Fauve-Souris hideuse jaillit de nulle part et s'empare de votre bloc-notes d'un coup de dents ! D'un battement d'aile, elle s'éloigne et se pose sur une branche haute..."
+					"text": "Te instalas en lo alto de un tocón de un viejo árbol talado para dibujar un mapa de los alrededores... De repente, ¡un Ratón-Fiera proveniente de la nada se lanza a tu cuaderno y le da un mordisco! En un movimiento de alas, se aleja y se posa sobre una rama bien alta..."
 				},
 				"catch": {
 					"name": "Atrapar el Ratón-Fiera",
@@ -6069,12 +6069,12 @@
 				"end": "¡Glup, glup! Graciaf... efperemof que funcione... llévate efta poción en señal de mi eterna gratitud..",
 				"plants": {
 					"name": "Coger las plantas",
-					"text": "Vous récupérez les plantes toxiques de Nicolas Mulot. On dirait bien qu'il a essayé de s'en faire une infusion..."
+					"text": "Coges las plantas tóxicas de Nicolás Mulot. Se diría que intentó hacer una infusión con ellas...."
 				},
 				"monk": {
 					"name": "Moine médecin",
-					"text": "Vous lui avez donné des Figonicia Furonclées ? De la Purulente Noire ?! Une Visqueuse des Boues !! Ouh la la... Il vaut mieux ne pas tarder ! Apportez-moi un peu de poudre de corail pour commencer.",
-					"text2": "Ramenez-moi quelques crocs de Korgons du Chemin Glauque et quelques paires d'ailes de Fauve-Souris du nord.",
+					"text": "¿Le habías dado la Figonicia Forúncula? ¿y también la Purulenta Negra? ¡¡Una Viscosa de Barro!! ay, ay, ay... ¡más vale no perder más tiempo! Tráeme un poco de polvo de coral para empezar.",
+					"text2": "Bien. Ahora tráeme algunos colmillos de korgones del Camino Tenebroso y un par de ratones-fiera del norte.",
 					"text3": "¡Perfecto! Voy a poder prepararme un delicioso cocido... ¿Perdón? ¿Venías a por el remedio? Ah sí, es verdad. Ya tenía una caja llena, a decir verdad. Sírvete. ¿Quieres un poco de cocido?"
 				},
 				"coral": {
@@ -6109,7 +6109,7 @@
 			"bckpck": {
 				"name": "Kit de aventurero",
 				"begin": "Antes de enfrentarme a mi viaje increíble por tierras desconocidas, necesitaría algo primordial. Una buena mochila. Perdí la mía rodeando las Caídas Mutantes... ¿Podrías encontrármela?",
-				"end": "Euh vous allez rire... Figurez-vous que j'ai reçu justement un Sac à dos de rechange ! Je l'avais commandé en prévision de mon expédition... Bon écoutez, voilà ce qu'on va faire : je récupère mon vieux sac et je vous donne le nouveau ! Ça marche ?",
+				"end": "Eh te vas a reír pero... fíjate que he recibido una mochila nueva gracias a la garantía. Vamos a hacer una cosa: me quedo con mi mochila vieja y tú te quedas con la nueva. ¿Te vale?",
 				"extremeFisher": {
 					"name": "Pescador extremo",
 					"text": "¿Una mochila, dices? No, no creo haber pescado eso. Tendrías que ver si no se la ha llevado la corriente hacia el pantano."
@@ -6124,12 +6124,12 @@
 				},
 				"restingMiner": {
 					"name": "Minero en su descanso",
-					"text": "Ouais. J'vois bien de quoi tu parles. Mais l'sac, je l'ai plus. [Il crache par terre] Ouais. Il a pas tenu deux jours le machin. Je l'ai envoyé à mon cousin du Port de Prêche. Ouais. Ça pouvait faire un bon filet, je me suis dit. [Il crache à nouveau]"
+					"text": "Sí. Veo de lo que hablas. Pero ya no tengo la mochila. (Escupe) Sí. El pedazo de tela no aguantó ni dos días. Se lo envié a mi primo del Puerto de Santa Moría. Sí, seguro que podría sacarle provecho, me dije. - Vuelve a escupir. -"
 				},
 				"busyFisher": {
 					"name": "Pescador ocupado",
 					"text": "¿La mochila? Sí, sigo teniéndola. Pero no está en muy buen estado. Ten, si quieres te la puedo arreglar. Además no me sirve de mucho aquí... Para arreglarla necesitaré aguja e hilo. Creo que podrás comprarlos en Dinovilla.",
-					"text2": "Ah c'est tout ce qu'il me faut pour rafistoler votre sac. [Il s'en occupe pendant une petite heure...] Voila ! Il devrait tenir pendant un petit moment encore."
+					"text2": "Ah, es justo lo que necesitaba para reparar tu mochila. [Trabaja durante una hora] ¡Ya está! Tiene que resistir una buena temporada yo diría."
 				},
 				"sewingMaterial": {
 					"name": "Encontrar hilo",
@@ -6137,7 +6137,7 @@
 				},
 				"seamstress": {
 					"name": "Costurero",
-					"text": "Bien le bonjour Maître des Dinoz, bienvenue dans mon échoppe ! Du fil et des aiguilles ? Oui j'en vends mais ça n'est pas donné... Mais je veux bien vous en laisser gratuitement si vous me rendez un petit service ! Ma maison se trouve près de la fontaine et il ne se passe pas un soir sans qu'on y soit attaqué par ces monstrueux CoqDurs ! Aidez-moi et le matériel est à vous.",
+					"text": "Hola querido Maestro de Dinos, ¡bienvenido a mi tienda! ¿Aguja e hilo? Sí que vendo pero... te lo doy gratis si me ayudas con una cosa. Mi casa está cerca de la fuente y no pasa una noche sin que sea atacada por esos monstruos llamados Cocdurs. Ayúdame y el material es tuyo.",
 					"text2": "¡Mil gracias por tu intervención! Ten, como prometí..."
 				},
 				"coq": {
@@ -6155,7 +6155,7 @@
 				"end": "El viejo árbol se inclina hacia ti en un crujido... Sacude lentamente su follaje hasta dejar caer unas bonitas frutas a tus pies.",
 				"juminWater": {
 					"name": "Agua del Río Jumin",
-					"description": "Vous remplissez la gourde du vieil arbre avec un peu d'eau du Fleuve Jumin. Voilà pour l'eau filante !"
+					"description": "Rellenas la cantimplora del viejo árbol con un poco de agua del Río Jumin. ¡Ya tienes el agua fluyente!"
 				},
 				"swampWater": {
 					"name": "Agua Turbia",
@@ -6184,17 +6184,17 @@
 				},
 				"waterOrchid": {
 					"name": "Regar la Orquídea",
-					"description": "Vous versez tout le contenu de la gourde sur une magnifique fleur qui doit être l'Orchidée Quidée. Aussitôt, celle-ci s'illumine de mille feux et de jolies gouttelettes de rosée perlent sur ses feuilles gracieuses."
+					"description": "Derramas el contenido de la cantimplora sobre una magnífica flor que debe ser la Orquídea Quidea. Tan pronto como se ilumina en mil colores, bonitas gotas de rocío aparecen sobre las verdes hojas."
 				},
 				"talkingOrchid": {
 					"name": "Orquídea Quidea que habla",
-					"text": "Quoi ?! Qu'est-ce que tu r'gardes comme ça ? T'as jamais vu une Orchidée pousser ?! T'as rien à faire ailleurs ? Allez du vent, laisse-moi, tu m'fais de l'ombre !!"
+					"text": "¡¿Qué?! ¿Qué haces mirándome así? ¿Nunca has visto una Orquídea crecer?! ¿No tienes otra cosa que hacer? ¡No te chulees, vete de aquí, que me haces sombra!"
 				}
 			},
 			"licens": {
 				"name": "Permiso para talar",
 				"begin": "Un parchemin, que vous n'aviez pas remarqué jusque-là, est ficelé à une racine. Vous pouvez y lire :&&« Les Korgons et les Roncivores du Sud dépassent de loin les quotas de coupe de bois que j'ai autorisés dans la Jungle de Grumhel. Allez réguler leur travail. »",
-				"end": "Quelques fruits tombent de l'arbre autour de vous...",
+				"end": "Algunas frutas caen del árbol junto a ti...",
 				"kill": "Roncivores o korgones"
 			},
 			"king": {
@@ -6215,16 +6215,16 @@
 				},
 				"plantOrchid": {
 					"name": "Plantar la Orquídea",
-					"description": "Vous replantez d'un coup sec l'Orchidée Quidée qui ne manque pas de vous hurler dessus. Tandis que vous vous éloignez, vous pouvez encore l'entendre crier des atrocités à votre égard... Voilà qui fera bien l'affaire pour effrayer les touristes !"
+					"description": "Plantas en un golpe seco la Orquídea Quidea, quien no para de gritarte. A medida que te alejas, la oyes gritar atrocidades sobre ti... ¡Eso sí que espantará los turistas!"
 				}
 			},
 			"wishes": {
 				"name": "Pide un deseo",
 				"begin": "Vous pouvez lire, gravé sur une branche :&&« On raconte que les Chutes au sud auraient des propriétés magiques... Partez jeter une pièce dans le gouffre des Chutes Mutantes pour faire le voeu de réduire la population Korgon et Roncivore dans la jungle. »&&Une pièce de cuivre roule alors le long d'une branche et vient buter contre votre pied.",
-				"end": "Quelques fruits tombent de l'arbre autour de vous...",
+				"end": "Algunas frutas caen del árbol a tu alrededor...",
 				"throwCoin": {
 					"name": "Echar una moneda",
-					"description": "Vous jetez une pièce au coeur des chutes et vous attendez quelques minutes... Évidemment rien ne se produit et vous décidez d'aller exaucer le voeu de réduire la population des monstres par vous-même."
+					"description": "Echas una moneda en el corazón de las Caídas y esperas algunos minutos... Evidentemente no pasa nada y decides ejecutar el deseo de reducir la población de monstruos por ti mismo."
 				},
 				"kill": "Roncivores o korgones"
 			},
@@ -6236,7 +6236,7 @@
 					"name": "Bénévole « Paix Verte »",
 					"text": "¡Hola! ¿Tú también vienes a despejar la zona? La verdad es ahora tengo un buen problema... hay monstruos por todos lados y me impiden trabajar... ¿Podrías hacer algo?",
 					"text2": "¡No hay que perder un segundo, sigamos!",
-					"text3": "Je vais rester ici pour arroser les plantes survivantes. Va faire un rapport pour moi auprès du Gardien de la Forêt !"
+					"text3": "Voy a quedarme aquí para regar las siguientes plantas. ¡Hazme un informe para enviárselo al Guardián de la Jungla!"
 				},
 				"killAny": "Monstres en tous genres",
 				"liftRocks": {
