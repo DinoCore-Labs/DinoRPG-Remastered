@@ -3941,10 +3941,10 @@
 				"ok": "¡Venga! aquí tienes las hojas de nenúfar... ya puedes pasar junto a las Caídas Mutantes sin arriesgar tu vida. Ten cuidado porque la Jungla que vas a encontrar después es muy peligrosa."
 			},
 			"choice": {
-				"talk": "Parler au Maître Hydargol",
+				"talk": "Hablar con el Maestro Hydargol",
 				"hello": "¡Hola!",
 				"help": "¿Te puedo ayudar en algo?",
-				"give": "Donner les feuilles de nénuphars",
+				"give": "Dar las hojas de nenúfar",
 				"act": "¿Qué hay de nuevo?",
 				"get": "¿Traerte... ?",
 				"where": "¿Y dónde encuentro eso?",
@@ -3968,7 +3968,7 @@
 			}
 		},
 		"archisage": {
-			"name": "Archisage",
+			"name": "Archisabio",
 			"dialog": {
 				"begin": "Au centre du Dôme se trouve la résidence de l'Archisage. Il s'agit d'un titre honorifique donné à un Archimage devenu trop vieux pour pouvoir utiliser ses pouvoirs magiques. Il n'en reste pas moins un personnage doué d'une très grande connaissance, même si ses propos peuvent parfois sembler confus.",
 				"enigm": "Bonjour bonjour bonjour ! Que viens-tu chercher ici ? Tu cherches quelque chose ? Puis-je t'aider ?",
@@ -3978,11 +3978,11 @@
 				"show": "Oh ! Bravo ! Bravo ! Merci pour tout ça, et surtout bravo ! Voilà, c'est fait, ton Dinoz a un GRAND TRESOR !"
 			},
 			"choice": {
-				"enigm": "Heu... Y'a quelqu'un ?",
-				"next": "Je voudrais savoir...",
-				"tresor": "(Un trésor ?!?) Oui c'est ça !",
-				"quoi": "... Quoi ?",
-				"show": "Montrer les ingrédients"
+				"enigm": "Eh... ¿Hay alguien?",
+				"next": "Quisiera saber...",
+				"tresor": "(¿¡Un tesoro!?) ¡Sí, eso!",
+				"quoi": "... ¿Qué?",
+				"show": "Mostrar los ingredientes"
 			}
 		},
 		"weirdMan": {
@@ -4026,7 +4026,7 @@
 				"bye": "¡Chao! ¡No te acerques demasiado a la fisura!"
 			},
 			"choice": {
-				"talk": "Lui parler",
+				"talk": "Hablar con él",
 				"gla": "Ya, ya, ya...",
 				"bye": "Despedirse.",
 				"ok": "Es... apasionante.",
@@ -4048,7 +4048,7 @@
 				"ok": "Bueno, el caso es que este hielo es genial. Ten, toma un trocito. ¡Guárdalo para refrescarte cuando tengas calor!"
 			},
 			"choice": {
-				"talk": "Glaglaglagla...",
+				"talk": "Brrrr...",
 				"next": "¿Mazote?",
 				"prof": "Pues no me extraña...",
 				"theo": "Vaya, vaya...",
@@ -4056,42 +4056,42 @@
 			}
 		},
 		"strangePteroz": {
-			"name": "Etrange Dinoz",
+			"name": "Dino extraño",
 			"dialog": {
 				"begin": "Un étrange Dinoz à l'allure menaçante est apparu sur votre chemin. Ses yeux rouges vous fixent intensément, il a l'air très féroce !",
 				"fight": "Vous avez vaincu un Ptéroz ! Vous obtenez le Trophée des ptéroz qui vous permettra désormais d'acheter ce Dinoz dans la Boutique des Dinoz !",
-				"leave": "Ouf ! Un pas de plus et ce Dinoz vous attaquait !"
+				"leave": "¡Uf! ¡Un paso más y ese Dino te habría atacado!"
 			},
 			"choice": {
-				"fight": "Le combattre !",
-				"leave": "S'enfuir !"
+				"fight": "¡Combatir contra él!",
+				"leave": "¡Huir!"
 			}
 		},
 		"strangeHippo": {
-			"name": "Etrange Dinoz",
+			"name": "Dino extraño",
 			"dialog": {
-				"begin": "Un étrange Dinoz est apparu sur votre chemin, puis s'enfuit... Que désirez-vous faire ?",
+				"begin": "Un Dino extraño aparece en tu camino y luego huye... ¿Qué quieres hacer?",
 				"fight": "Vous avez vaincu un Dinoz rare : un Hippoclamp ! Vous obtenez le Trophée des Hippoclamps qui vous permettra désormais d'acheter ce Dinoz dans la Boutique des Dinoz !",
-				"leave": "On dirait qu'il ne revient pas... Mais de quelle espèce pouvait-il bien s'agir ?"
+				"leave": "Parece que no vuelve... ¿Pero de qué especie podría tratarse?"
 			},
 			"choice": {
-				"fight": "Le poursuivre !",
-				"leave": "Attendre."
+				"fight": "¡Perseguirlo!",
+				"leave": "Esperar."
 			}
 		},
 		"strangeRocky": {
-			"name": "Etrange Dinoz",
+			"name": "Dino extraño",
 			"dialog": {
 				"begin": "Une étrange pierre se dresse au milieu du chemin, Son emplacement ne semble pas très naturel... Que désirez vous faire ?",
 				"touch": "C'est étrange... la pierre semble chaude au toucher. Il n'y a rien d'autre de spécial... Peut-être vaut-il mieux ne pas insister...",
-				"leave": "Vous avez raison, après-tout ce n'est qu'un simple caillou....",
+				"leave": "Tienes razón, al fin y al cabo no es más que una piedra....",
 				"fight": "Oooops !! La pierre en question était un Rocky, un Dinoz moitié animal moitié minéral assez rare dans le Royaume de Dinoville... En l'ayant vaincu, vous obtenez le Trophée des Rockys, qui vous permettra désormais d'obtenir des Rockys dans la Boutique des Dinoz. Bravo !"
 			},
 			"choice": {
-				"touch": "La toucher",
-				"fight": "Essayer de la faire basculer",
-				"grave": "Graver quelque chose",
-				"leave": "Continuer votre route"
+				"touch": "Tocarla",
+				"fight": "Intentar volcarla",
+				"grave": "Grabar algo",
+				"leave": "Continuar tu camino"
 			}
 		},
 		"papyJoe": {
@@ -4100,7 +4100,7 @@
 				"begin": "Hola chico, te esperaba. Tengo algunas misiones para ti. Ten, aquí tienes la lista."
 			},
 			"choice": {
-				"missions": "Consulter la liste des missions"
+				"missions": "Consultar la lista de misiones"
 			}
 		},
 		"shamanMou": {
@@ -4116,7 +4116,7 @@
 				"souvenir": "¿Recue'dos?... bah... tengo mi pequeña pila de hojas de encantamientos en retraso, pero no sé si eso te interesa... Te puedo dar un autógrafo, firmado con mi verdadero nombre, Baston Labaf... ¿eh? ¿no?, bueno pues nada... También hay objetos de combate en las Fraguas... ... quizás haya a'go chulo para ti.",
 				"more": "Uhmm.... Si tu Dinoz acepta cumplir algunas misiones para mí, le confiaré mi Guía de Estrategia. Es supe' pra'tica...",
 				"accept": "De acuerdo.",
-				"missions": "(Bientôt disponible)"
+				"missions": "(Próximamente verfügbar)"
 			},
 			"choice": {
 				"vener": "El Venerable...",
@@ -4131,7 +4131,7 @@
 			}
 		},
 		"rodeur": {
-			"name": "Rôdeur Etrange",
+			"name": "Merodeador extraño",
 			"dialog": {
 				"intro": {
 					"begin": ".........",
@@ -4155,11 +4155,11 @@
 					"next2": "Bueno, bueno, yo cumplo con mis promesas. Aquí tienes una recompensa para convencerte de la superioridad de la tecnología de Caushemesh. Solo tengo un ejemplar, así que haz buen uso de él... Se trata de un Brazalete de Tik que podrás equipar en tu Dinoz."
 				},
 				"magnet2": {
-					"begin": "......... uhmm, aurais-je été repéré ??? .....",
+					"begin": "......... hmm, ¿me habrán descubierto? .....",
 					"view": "Antes de poder acercarte más, el Merodeador desaparece misteriosamente. Qué estará maquinando..."
 				},
 				"magnet12": {
-					"begin": "Alors c'était donc toi.......",
+					"begin": "Así que eras tú.......",
 					"ask": "Oui ! En plus de faire échouer mon plan, tu me poursuis et comptes peut-être pouvoir m'arrêter ?",
 					"euh": "¡Que sepas que nunca olvidaré lo que hiciste! Debo volver a completar mi informe a los maestros de Caushemesh... Tienes suerte porque tengo prisa, pero la próxima vez que nos veamos, te haré pagar muy caro por lo que has hecho.",
 					"end": "El merodeador ha desaparecido misteriosamente... parecía muy cabreado contigo..."
@@ -4175,18 +4175,18 @@
 				"yes": "Esto... pues sí.",
 				"read": "Leer la etiqueta.",
 				"help": "Ayudar al merodeador",
-				"qual": "Sûrement de la mauvaise qualité...",
-				"qual2": "Sûrement de la mauvaise qualité...",
+				"qual": "Seguro que es de mala calidad...",
+				"qual2": "Seguro que es de mala calidad...",
 				"caush": "¿Caushemesh?",
 				"ether": "¿El éter?",
-				"next": "Et...",
+				"next": "Y...",
 				"next2": "(...)",
 				"more": "...",
-				"mission": "Accepter une mission",
-				"magnet2View": "Surveiller le Rôdeur",
+				"mission": "Aceptar una misión",
+				"magnet2View": "Vigilar al merodeador",
 				"magnet12": {
-					"ask": "Moi ?",
-					"euh": "Euh...",
+					"ask": "¿Yo?",
+					"euh": "Eh...",
 					"end": "..."
 				}
 			}
@@ -4219,7 +4219,7 @@
 					"next1": "Se me escapó.",
 					"next2": "No es mala idea...",
 					"question": "Esto...",
-					"force": "J'aimerais que mon Dinoz soit plus fort !",
+					"force": "¡Me gustaría que mi Dino fuera más fuerte!",
 					"fight": "¡Voy a APLASTARTE!",
 					"fight2": "¡Voy a APLASTARTE!"
 				}
@@ -4237,13 +4237,13 @@
 					"ok": "¡Puedes contar conmigo!",
 					"ko": "Quiero entrenarme.",
 					"ko2": "Quiero entrenarme.",
-					"force2": "J'aimerais que mon Dinoz soit plus fort !",
+					"force2": "¡Me gustaría que mi Dino fuera más fuerte!",
 					"comb": "¡Allá vamos!"
 				}
 			}
 		},
 		"woundedSoldier": {
-			"name": "Soldat Blessé",
+			"name": "Soldado herido",
 			"dialog": {
 				"begin": "En el borde de una calle, encuentras un Soldado Herido. No parece que esté muy bien, pero sigue consciente.",
 				"talk": "¡................ quero.. pan.... por fa.... vor....!",
@@ -4252,9 +4252,9 @@
 				"derien": "¡¡¡ECHPERA!!! ¡¡¡TE VOY A RECOMPENSAR!!! Sabes, no me encontraba en echte estado por casualidad... Estuve participando en un entrenamiento echpecial en las Cavernas de Fosalava. Fue muy duro y además cuechta dinero. Sin embargo, ¡¡gracias a ello pude hacerme fuerte!! Coge echta Tarjeta de Miembro para tu Dino, yo ya no la necechito..."
 			},
 			"choice": {
-				"talk": "Lui parler",
+				"talk": "Hablar con él",
 				"give": "Darle un Pan Caliente al Soldado.",
-				"no": "Ne rien lui donner",
+				"no": "No darle nada",
 				"derien": "Esto... de nada, ya nos veremos."
 			}
 		},
@@ -4275,7 +4275,7 @@
 				"noingr": "Tsss tsss tsss.... Le Corail qui jamais ne se brise, la Glace qui jamais ne fond, et la Branche qui jamais ne fane. <br> Il me semble qu'il te manque quelquechose, mon cher.",
 				"ingr": "¡Pum pum palalam pum pum pam pum pum palalam pam! ¡Ea! Aquí tienes una magnífica Poción Anti Sehd para ti...",
 				"potion": "Mmmm... hasta la próxima amigo, ¡vuelve cuando quieras!",
-				"ok": "Très bien. Votre Dinoz ferme les yeux et commence à se concentrer profondément..."
+				"ok": "Muy bien. Tu Dino cierra los ojos y empieza a concentrarse profundamente..."
 			},
 			"choice": {
 				"question": "Tengo una pregunta...",
@@ -4303,17 +4303,17 @@
 				"wah": "Oui ! Et M. Bao a bien voulu m'apprendre quelques trucs ! Il a dit que je suis très doué pour mon âge ! C'est bien, hein ? Attends regarde... je vais envoûter un truc, tu veux que je te montre ?",
 				"yes": ".............. Voilà, j'ai fini ! Tu le veux ? Tiens... C'est un Charme Bao ! Alors prends-en soin, hein ! Ça devrait aider ton Dinoz pendant quelques combats. Quand tout le fluide spitruel sera épuisé, tu pourras revenir me voir pour que je le recharge !",
 				"spirit": "Heu... oui c'est ça ! Spitri... péritel... spriti... ! Ho ils sont trop compliqués vos mots technologiques !",
-				"thanks": "Hooo tu t'en vas déjà... Tu reviendras, hein ? À bientôt alors !",
+				"thanks": "Ohhh, ya te vas... Volverás, ¿verdad? ¡Hasta pronto!",
 				"nothing": "Ah... mais ton Dinoz a déjà un Charme Bao ! Regarde, y'a encore de l'énergie... tu vois ? Quand il ne marchera plus, je pourrai te le recharger.",
-				"no": "Ah bon ? Bon, ben tant pis pour toi alors... *boude*."
+				"no": "¿Ah, sí? Bueno, pues tú te lo pierdes... *pone mala cara*."
 			},
 			"choice": {
-				"ok": "Euh... oui",
-				"wah": "Waaahh !!",
-				"yes": "Ok !",
+				"ok": "Eh... sí",
+				"wah": "¡¡Waaahh!!",
+				"yes": "¡Vale!",
 				"no": "No, gracias.",
-				"spirit": "\"Spirituel\" tu veux dire ?",
-				"thanks": "Bon, je dois partir... merci beaucoup pour le Charme Bao !"
+				"spirit": "¿Quieres decir \"espiritual\"?",
+				"thanks": "Bueno, tengo que irme... ¡Muchas gracias por el amuleto Bao!"
 			}
 		},
 		"dian": {
@@ -4363,12 +4363,12 @@
 				"who": "Ejem... ¿Quién es usted?",
 				"better": "Parece que ya estás mejor...",
 				"missions": "Consultar la lista de Misiones",
-				"role": "Ça n'est pas un peu dangereux pour un journaliste ici ?",
+				"role": "¿No es un poco peligroso estar aquí para un periodista?",
 				"myst": "¿Qué tipo de misterios hay aquí?",
-				"fauna": "Parlez-moi des animaux de la Jungle...",
+				"fauna": "Háblame de los animales de la jungla...",
 				"flora": "¿Hay bonitas plantas por aquí?",
 				"fear": "Ah... ¿Quieres decir que no te atreves a entrar en la Jungla?",
-				"whynot": "Pourquoi n'entrez-vous pas dans la jungle alors ?",
+				"whynot": "¿Por qué no entras en la jungla entonces?",
 				"explore": "¿Puedo ayudarte?",
 				"other": "Tengo más preguntas...",
 				"problem": "¡Guaaaa! ¿Qué te ha pasado?",
@@ -4429,8 +4429,8 @@
 				"forgot": "...",
 				"question": "No te preocupes, ¡no me olvidaré de nada!",
 				"accept": "¡Claro! ¡Sin lugar a dudas!",
-				"maybe": "Il faut que j'y réfléchisse...",
-				"missions": "Que dois-je faire maintenant ?",
+				"maybe": "Tengo que pensármelo...",
+				"missions": "¿Qué debo hacer ahora?",
 				"nothing": "No ha sido nada"
 			}
 		},
@@ -4443,19 +4443,19 @@
 				"other": "Ah ? ... uhm... L'autre explication me semble beaucoup moins plausible, mais d'après le vendeur de merguez, il s'agirait des traces de feu de camp laissées par les touristes visitant les ruines...",
 				"ok": "Uhm ! Succulentes ces Crevettes au Napalm ! Et dire que je ne reverrai jamais ma charmante femme ! Oh combien nous nous aimions... les petits cris qu'elle poussait quand je revenais d'un apéro bien arrosé avec mes collègues me manquent... Et dire qu'elle est certainement morte...",
 				"ok2": "Quoi ? Nous mais vous rigolez j'espère. Je suis encore dans ma prime jeunesse ! Regardez comme mes os sont lisses : pas une ride ! Ah ah ah ah ah !",
-				"skully": "Quoi ? Vous connaissez Skully ?!?",
+				"skully": "¿Qué? ¿¡Conoces a Skully!?",
 				"exp": "............. Merci ! Cela veut dire que mon intuition ne me trompait pas et que j'ai bien fait de ne jamais chercher une autre femme pour la remplacer ! Oooohh ! Merci ! Mille fois merci de nous avoir aidés !",
 				"end": "Si ! C'est un véritable exploit !!! Accompagnez-moi jusqu'à ma femme je vous en prie, il me tarde tellement de pouvoir la contempler yeux-dans-les-yeux !!"
 			},
 			"choice": {
-				"you": "Vous êtes Mouldeur ?",
-				"explain": "Ah... Et ?",
-				"other": "Et l'autre explication ?",
+				"you": "¿Eres Mouldeur?",
+				"explain": "Ah... ¿Y?",
+				"other": "¿Y la otra explicación?",
 				"ok": "...",
-				"ok2": "Mais... vous aussi !",
-				"skully": "Skully vous cherche aussi...",
-				"exp": "(Expliquer toute l'histoire)",
-				"end": "Ce n'est vraiment rien..."
+				"ok2": "Pero... ¡tú también!",
+				"skully": "Skully también te está buscando...",
+				"exp": "(Explicar toda la historia)",
+				"end": "No es nada, de verdad..."
 			}
 		},
 		"baoBabe": {
@@ -4483,15 +4483,15 @@
 				"mission": "Lista de Misiones",
 				"question": "¿Podría saber quién es usted?",
 				"question2": "¿Usted es...?",
-				"double": "Ah ?",
+				"double": "¿Ah?",
 				"double2": "¡Sí!",
 				"double3": "!!!",
 				"learn": "¿Cómo puedo aprenderla?",
 				"already": "¿Cómo puedo aprenderla?",
-				"learn1": "Et ?",
-				"learn2": "Ah ??",
+				"learn1": "¿Y?",
+				"learn2": "¿Ah?",
 				"learn3": "¿¿¿Cómo???",
-				"learn4": "Oh !",
+				"learn4": "¡Oh!",
 				"learn5": "Pero qué...",
 				"no": "(ya, ya)"
 			}
@@ -4529,12 +4529,12 @@
 				"sphere3": "Gracias",
 				"sphere4": "¿Una qué?",
 				"again": "Por favor, repítalo.",
-				"understand": "J'ai bien compris",
+				"understand": "Lo he entendido",
 				"end": "¡No hay problema!"
 			}
 		},
 		"maitrZenit": {
-			"name": "Maître Zénith",
+			"name": "Maestro Zénit",
 			"dialog": {
 				"begin": "Un anciano medita inmóvil en un rincón. De pronto, te mira atentamente: Verte caminando en círculos parece haber llamado su atención...",
 				"talk": "Hum, joven imprudente, aún no estás listo.",
@@ -4578,7 +4578,7 @@
 				"ok": "Ten, tu Dinoz está muy delgado... ¡dale esta salchicha! Es gratis, a condición de que hables superbien de las Ruinas Ashpuk a tus amigos.",
 				"thanks": "De nada, de nada, ¡es bueno para el negocio!",
 				"ok_card": "Ah, un fidèle client ! Avec ta carte merguez, je peux directement t'en donner 100. Régale-toi !",
-				"thanks_card": "Avec ça, tu as de quoi transformer le champ de bataille en barbecue en géant.",
+				"thanks_card": "Con eso puedes convertir el campo de batalla en una barbacoa gigante.",
 				"begin_merguez": "Je te lance un défi : utilise mes merguez en combat. Si tu prouves ta fidélité, tu auras une carte très spéciale.",
 				"merguez_step_1": "Alors ? Tu as commencé à utiliser mes merguez ? Il faut que ça grille en combat, pas dans ton sac !",
 				"merguez_step_2": "Pas mal du tout ! Tu commences à comprendre la puissance de la merguez. Continue comme ça, tu n'es plus très loin de la vraie récompense.",
@@ -4589,28 +4589,28 @@
 				"ah": "Ah....",
 				"ok": "Pues sí...",
 				"thanks": "Gracias.",
-				"thanks_card": "Parfait !",
-				"begin_merguez": "Commencer le défi merguez",
-				"merguez_step_1": "Le défi merguez ?",
-				"merguez_step_2": "J'ai utilisé des merguez !",
-				"merguez_step_3": "Et maintenant ?",
-				"merguez_step_4": "J'ai terminé ton défi !"
+				"thanks_card": "¡Perfecto!",
+				"begin_merguez": "Empezar el desafío de las salchichas",
+				"merguez_step_1": "¿El desafío de las salchichas?",
+				"merguez_step_2": "¡He utilizado salchichas!",
+				"merguez_step_3": "¿Y ahora?",
+				"merguez_step_4": "¡He completado tu desafío!"
 			}
 		},
 		"strangeBeing": {
-			"name": "Être Étrange",
+			"name": "Ser extraño",
 			"choice": {
-				"yes": "Euh... oui ?",
+				"yes": "Eh... ¿sí?",
 				"no": "Ni en sueños.",
-				"nothing": "De rien...",
+				"nothing": "De nada...",
 				"dom": "Eso veo, ¡qué mala suerte!",
-				"star": "Des étoiles ?",
+				"star": "¿Estrellas?",
 				"how": "¿Sabes cómo puedo encontrar esas estrellas?",
-				"ah": "\"Ah\" ?",
-				"et": "Et ?",
-				"listen": "Écouter",
+				"ah": "¿\"Ah\"?",
+				"et": "¿Y?",
+				"listen": "Escuchar",
 				"end": "...",
-				"giveStars": "Donner les 7 Étoiles",
+				"giveStars": "Dar las 7 estrellas",
 				"ok": "..."
 			},
 			"dialog": {
@@ -4633,8 +4633,8 @@
 					"star2": "Leo en la Guía: \"el tipo grasiento apreciará una nube transportada\"... ¿te dice algo?",
 					"star3": "Guía del Turista, página 879 apartado b: \"cuando tenemos lodo hasta el cuello, nada mejor que un buen pastel\". Está claro, ¿no?",
 					"star4": "Cito: \"Hacer un agujero en el agujero no es cosa de tonto\" ... ¿¿tienes alguna idea??",
-					"star5": "Les vieux os apprécient parait-il la vue d'un ... capsicum.",
-					"star6": "Annexe B du Guide du Touriste : \"Visite l'homme-dieu quand il sera midi à Pek-1\".",
+					"star5": "Al parecer, a los huesos viejos les gusta ver un... capsicum.",
+					"star6": "Anexo B de la Guía del Turista: \"Visita al hombre-dios cuando sea mediodía en Pek-1\".",
 					"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\".",
 					"end": "Tu lenguaje local es bien raro... ¡la verdad es que no te entiendo nada!"
 				},
@@ -4646,10 +4646,10 @@
 			}
 		},
 		"merguezSellerQuest": {
-			"name": "Vendeur de Merguez (quête)",
+			"name": "Vendedor de salchichas (misión)",
 			"choice": {
 				"ok": "...",
-				"star": "Ah ?"
+				"star": "¿Ah?"
 			},
 			"dialog": {
 				"begin": "Ooh, ¡veo que tu Dino transporta una nube-hamburguesa! ¿Sabías que es muy malo para la salud? A menos que no quieras que tu Dino se ponga tan gordo como un luchador de Sumo...",
@@ -4658,10 +4658,10 @@
 			}
 		},
 		"skullyQuest": {
-			"name": "Skully (quête)",
+			"name": "Skully (misión)",
 			"choice": {
 				"ok": "...",
-				"star": "Ah ?"
+				"star": "¿Ah?"
 			},
 			"dialog": {
 				"begin": "¡¡Oh oh oh oh oh oh oh oh oh oh oh oh oh oh!! ¡¡¡¿Pero qué ven mis ojos?!!! ¡Es un magnífico ejemplar de \"Capsicum avuum\"! Qué color, qué olor, ¡es magnífico!",
@@ -4670,9 +4670,9 @@
 			}
 		},
 		"baobobQuest": {
-			"name": "Bao Bob (quête)",
+			"name": "Bao Bob (misión)",
 			"choice": {
-				"ok": "Je cherche...",
+				"ok": "Busco...",
 				"star": "???"
 			},
 			"dialog": {
@@ -4696,14 +4696,14 @@
 			}
 		},
 		"sGarde": {
-			"name": "Garde de la Citadelle",
+			"name": "Guardia de la ciudadela",
 			"dialog": {
 				"magnet0": {
 					"begin": "Hola extranjero... El Rey está muy ocupado actualmente a causa de la última tentativa de robo de Magnetita. ¡No puede recibirte por el momento!"
 				},
 				"magnet10": {
 					"begin": "¡Extranjero! ¡Rápido! El Rey está siendo atacado por varias criaturas. Intentan envenenarlo para tomar el control de la Piedra del Ángel. ¡Ayúdanos, por favor!",
-					"fight": "Vous vous précipitez au secours du Roi des Rockys...",
+					"fight": "Te apresuras a socorrer al rey de los Rokkys...",
 					"no": "¡Rápido! ¡La situación es crítica!"
 				}
 			},
@@ -4715,7 +4715,7 @@
 			}
 		},
 		"rockyKing": {
-			"name": "Roi des Rockys",
+			"name": "Rey de los Rokkys",
 			"dialog": {
 				"magnet1": {
 					"begin": "Cuentas que has sido atacado por feroces Wanwans... tras preguntarte algunas cosas, los guardias te permiten finalmente una audiencia con el Rey de los Rokkys, su Majestad Rokky IV.",
@@ -4744,7 +4744,7 @@
 					"sage": "Ah... eh... quizás se tratara de un Sabio Antique, no me acuerdo muy bien. De todos modos, se trata de un ser que tiene grandes poderes y que puede vivir durante varios siglos. Se les reconoce por su tercer ojo, que puede ver el otro lado de Dinoland...",
 					"face": "Sí... nuestras leyendas dicen que Dinoland posee otro lado. Un lado Sombra. Ese lugar es llamado el Mundo Sombra. Nadie ha vuelto para contarlo... pero los Apios (bueno, quizás los Sabios) Antiques pueden viajar libremente en el Mundo Sombra... Aunque no nos cabe duda de que estas informaciones te servirán para encontrar a este ser de tercer ojo...",
 					"end": "Cuento contigo para reunir los 3 ingredientes, encontrar el Apio Antique y traernos la Poción Anti Sehd que nos permitirá protegernos contra este veneno... Sobre los nómadas, vamos a investigar para verificar lo que dicen... la audiencia se levanta. Adiós.",
-					"bye": "Vous voilà reparti pour de nouvelles aventures..."
+					"bye": "Te marchas en busca de nuevas aventuras..."
 				},
 				"magnet12": {
 					"begin": "Cher ami ! Nous sommes très heureux du dénouement de cet affrontement... Nous voulons vous remercier pour les nombreux services que vous avez rendus à la famille Royale, allant même jusqu'à risquer votre vie...",
@@ -4758,38 +4758,38 @@
 			},
 			"choice": {
 				"magnet1": {
-					"enter": "Entrer dans le Palais",
+					"enter": "Entrar en el palacio",
 					"events": "¿Qué ha ocurrido?",
 					"magnet": "¿La Magnetita?",
 					"magnet2": "...",
-					"events2": "Et ?",
-					"again": "Pouvez-vous répéter ?",
+					"events2": "¿Y?",
+					"again": "¿Puedes repetirlo?",
 					"me": "¿Y qué relación tiene esto conmigo?",
 					"team": "¿El Equipo-W?",
 					"team2": "Uhm...",
-					"again2": "Pouvez-vous répéter ?",
-					"accept": "J'accepte !",
+					"again2": "¿Puedes repetirlo?",
+					"accept": "¡Acepto!",
 					"refuse": "No puedo aceptarlo por el momento",
 					"leave": "Darle las gracias al Rey y partir."
 				},
 				"magnet7": {
-					"next": "Ah euh... oui...",
-					"talk": "Raconter",
-					"cont": "Continuer",
-					"serv": "Un service ?",
+					"next": "Ah, eh... sí...",
+					"talk": "Contar",
+					"cont": "Continuar",
+					"serv": "¿Un favor?",
 					"sehd": "¿Y qué o quién es exactamente?",
 					"control": "¿Tomar el control?",
-					"serv2": "Vous parliez d'un service...",
-					"ingr": "Des ingrédients ?",
+					"serv2": "Hablabas de un favor...",
+					"ingr": "¿Ingredientes?",
 					"sage": "¿Un Apio Antique?",
 					"face": "¿El otro lado?",
 					"end": "......",
-					"bye": "Partir"
+					"bye": "Marcharse"
 				},
 				"magnet12": {
-					"not": "Ce n'était rien...",
-					"not2": "Ce n'était rien...",
-					"plan": "Effectivement...",
+					"not": "No ha sido nada...",
+					"not2": "No ha sido nada...",
+					"plan": "En efecto...",
 					"ok": "....",
 					"accept": "La acepto (¡yupiii!)",
 					"thanks": "¡Muchas gracias!"
@@ -4797,7 +4797,7 @@
 			}
 		},
 		"teamWCaptain": {
-			"name": "Capitaine",
+			"name": "Capitán",
 			"dialog": {
 				"magnet6": {
 					"begin": "..... ¿Por qué nos has atacado? ¿Es para vengarte de nuestro anterior ataque? Creía que me había excusado...",
@@ -4809,7 +4809,7 @@
 					"hist2": "Nous avons bien entendu enquêté pour savoir qui avait pu commettre un tel acte, et une piste nous a menés jusqu'à la Citadelle du Roi des Rockys. C'est pour cette raison que nous l'observions de près : nous cherchions un moyen de guérir Grobourin...",
 					"hist3": "... mais je peux te jurer qu'à aucun moment nous n'avons eu pour projet de nous emparer de la Magnétite. Cette pierre n'a aucune signification pour nous, les nomades, car nous trouvons déjà dans les steppes tout ce qui suffit à nous rendre heureux...",
 					"hist4": "On nous traite souvent de voleurs, mais c'est parce qu'on nous confond avec ces Brigands de l'extrême-occident ! Nous les combattons régulièrement lorsque nous les trouvons... Ils nous détestent, mais les habitants nous aident, car le Roi n'envoie jamais aucun soldat ici... Ils ont bien trop peur du Grand Ver... Les nomades ont été abandonnés par le Roi...",
-					"hist5": "Voilà... je t'ai tout raconté. Souhaites-tu que je répète ?",
+					"hist5": "Ya está... te lo he contado todo. ¿Quieres que lo repita?",
 					"ask": "... siento por todo lo ocurrido... pero comprende que tenemos que curar a Groburín... se debilita cada vez más y tememos lo peor... Tú estás en contacto con el Rey: ¿podrías ayudarnos a defender nuestra causa? Se trata de un malentendido, es posible que pueda ayudarnos a encontrar la causa del veneno...",
 					"no": "Je comprends... Après tout, nous sommes des inconnus et tu n'es pas obligé de nous croire... Reviens me voir si tu changes d'avis.",
 					"yes": "... vraiment ? Tu feras cela pour nous, alors que nous t'avons attaqué ? Que le Grand Ver veille sur toi ! Fais attention aux Brigands sur ta route... Nous attendons avec impatience de tes nouvelles !"
@@ -4827,23 +4827,23 @@
 				}
 			},
 			"choice": {
-				"continue": "Continuer",
+				"continue": "Continuar",
 				"magnet6": {
 					"who": "¿Quién eres?",
-					"dont": "Ne rien raconter",
-					"tell": "Raconter que le Roi des Rockys vous envoie",
-					"dont2": "Se taire",
+					"dont": "No contar nada",
+					"tell": "Contar que te envía el rey de los Rokkys",
+					"dont2": "Callarse",
 					"ask": "No, gracias. Lo comprendí todo.",
 					"again": "Hay algo que no he captado muy bien...",
 					"yes": "Sí",
 					"no": "No"
 				},
 				"magnet11": {
-					"ok": "Je comprends...",
+					"ok": "Entiendo...",
 					"thanks": "¡Gracias por tu ayuda en combate!",
 					"how": "¿Cómo está?",
 					"not": "Bueno, no ha sido nada...",
-					"thanks2": "À bientôt !"
+					"thanks2": "¡Hasta pronto!"
 				}
 			}
 		},
@@ -4851,26 +4851,26 @@
 			"name": "Jérôme K.",
 			"dialog": {
 				"steppes": {
-					"begin": "Laisse-moi... je veux mourir...",
+					"begin": "Déjame... quiero morir...",
 					"ask": "Ça, tu peux le dire... J'avais tout ! Tout ! Tout : la richesse, les femmes, la célébrité... Le monde entier était à moi...",
 					"ask2": "Pfff... Je préfère ne plus y penser... mais je vais te répondre... J'ai tout perdu... à Warp Street...",
 					"ask3": "Oui... Tu ne connais peut-être pas, mais Warp Street est une petite rue de Dinoville... C'est un marché réservé aux élites, on y achète et vend des Produits Déguisés !",
 					"deriv": "Des produits déguisés ! Tu vois, quand le cours du Santaz augmente, le produit déguisé qui est lié au Santaz baisse. Sauf si, bien entendu, le Féross augmente lui aussi, auquel cas ça dépend alors du cours du Riz Amnésique du mois précédent... Enfin bref, avec les produits déguisés, tu peux te faire un max de thune très rapidement !",
-					"deriv2": "Oui, exactement ! Enfin, jusqu'à il y a quelques jours...",
-					"ask4": "C'est simple... Je n'ai pas vu venir la crise mobilière...",
+					"deriv2": "¡Sí, exactamente! Bueno, hasta hace unos días...",
+					"ask4": "Es sencillo... No vi venir la crisis mobiliaria...",
 					"ask5": "Non ! Rien à voir ! L'immobilier, ce sont les bâtiments... Ça marche très fort en ce moment, avec tous ces châteaux à construire pour la Guerre des Clans ! Il y en a qui amassent des fortunes en quelques jours seulement !",
 					"ask6": "Oui. Le mobilier, avant, c'était l'avenir ! Tout le monde voulait son bureau en Bois de Grumhel ! Mais voilà, le réchauffement climatique et tout ça, la guérilla Gorilloz qui attaque ceux qui coupent les arbres... Enfin bref, l'effondrement du marché et ma ruine...",
-					"ask7": "Combien ? Euh... dans les quatre milliards de pièces d'or...",
+					"ask7": "¿Cuánto? Eh... unos cuatro mil millones de monedas de oro...",
 					"ask8": "Comme je te dis, quatre milliards... Oui, je sais, ça a l'air énorme pour quelqu'un qui ne fait pas partie de l'élite comme moi, mais crois-moi, aujourd'hui, avec quatre milliards, tu n'as plus rien...",
 					"ask9": "Mais bon... Le coup dur est passé, je vais me refaire, c'est cent pour cent certain ! J'ai trouvé ZE affaire, le truc de ouf qui va faire péter les thunes ! Mais pour cela, j'ai besoin d'un partenaire... Ça te tente ?",
 					"ask10": "Oui, toi ! Tu as l'air d'être plutôt un bon Maître Dinoz, assez puissant. Alors voilà, je te propose une affaire : tu t'occupes de la logistique et je m'occupe de la vente. Ensemble, on va réussir et gagner des millions... Et qui ne veut pas gagner des millions, hein ?",
 					"ask11": "C'est très simple, voilà le plan : tu me rapportes 100 Graines de la Dévoreuse, tu en trouveras dans les Steppes. Il m'en faut 100 au minimum. Ensuite, tu me les confies... En échange, je te laisse un truc super rare que j'ai trouvé. Ensuite, tu me donnes quelques jours pour tout revendre à Warp Street et on partage les bénéfices. Tu en dis quoi ?",
-					"no": "OK, comme tu veux, tant pis pour toi !",
+					"no": "¡Vale, como quieras, tú te lo pierdes!",
 					"yes": "Super ! Alors, voilà ce qu'on va faire : tu réunis les 100 Graines puis tu reviens me voir ! Je t'attends, OK ?",
 					"ok": "Génial ! Tu es super ! Tiens, je te laisse mon objet rare. On se retrouve plus tard à Dinoville, le temps que je vende tout le stock !"
 				},
 				"dinoville": {
-					"begin": "Laisse-moi... je veux mourir...",
+					"begin": "Déjame... quiero morir...",
 					"ask": "Tout allait bien... au début... Les Graines partaient à des prix énormes, on gagnait beaucoup d'argent, tout le monde en voulait !",
 					"ask2": "Ensuite, ça a été l'horreur... Des concurrents ont fait courir le bruit que nos graines contenaient du xylophone, un produit dangereux qui fait des bruits bizarres dans l'estomac de celui qui l'avale... Ça a été la panique sur le marché, j'ai dû tout vendre en catastrophe pour limiter les pertes...",
 					"ask3": "Tiens... C'est ta part... C'est tout ce que j'ai pu sauver lors du krach... 800 Bons du trésor...",
@@ -4879,28 +4879,28 @@
 			},
 			"choice": {
 				"steppes": {
-					"ask": "Ça n'a pas l'air d'aller fort...",
-					"ask2": "Et que s'est-il passé ?",
-					"ask3": "Warp Street ?",
-					"deriv": "Des... quoi ?",
-					"deriv2": "Comme vous ?",
+					"ask": "No parece que te vaya muy bien...",
+					"ask2": "¿Y qué ha pasado?",
+					"ask3": "¿Warp Street?",
+					"deriv": "¿Unos... qué?",
+					"deriv2": "¿Como tú?",
 					"ask4": "¿Qué ha ocurrido?",
-					"ask5": "Vous voulez dire immobilière, non ?",
-					"ask6": "La crise mobilière, donc...",
-					"ask7": "Vous avez perdu combien ?",
-					"ask8": "COMBIEN ?",
-					"ask9": "Oui, mais quand même...",
-					"ask10": "Euh... moi ?",
-					"ask11": "Que faut-il faire ?",
-					"yes": "OK !",
+					"ask5": "¿Quieres decir inmobiliaria, no?",
+					"ask6": "La crisis mobiliaria, entonces...",
+					"ask7": "¿Cuánto has perdido?",
+					"ask8": "¿CUÁNTO?",
+					"ask9": "Sí, pero aun así...",
+					"ask10": "Eh... ¿yo?",
+					"ask11": "¿Qué hay que hacer?",
+					"yes": "¡Vale!",
 					"no": "Ni en sueños.",
-					"ok": "OK !"
+					"ok": "¡Vale!"
 				},
 				"dinoville": {
-					"ask": "Encore ? Que s'est-il passé ?",
-					"ask2": "Et ensuite ?",
-					"ask3": "Et mes pièces ?",
-					"ask4": "C'est tout ?"
+					"ask": "¿Otra vez? ¿Qué ha pasado?",
+					"ask2": "¿Y después?",
+					"ask3": "¿Y mis monedas?",
+					"ask4": "¿Eso es todo?"
 				}
 			}
 		},
@@ -4949,7 +4949,7 @@
 				"secret": "¿Ah sí? ¿El qué, por ejemplo?",
 				"secret2": "¡Uaaa!",
 				"lost": "¡Ya no sé qué hacer!",
-				"missions": "Consulter les missions"
+				"missions": "Consultar las misiones"
 			}
 		},
 		"intro": {
@@ -4999,7 +4999,7 @@
 			"waikiki": {
 				"dialog": {
 					"begin": "¡Ya estamos aquí!",
-					"pop": "Vers l'ouest, en passant par le marail collant !\nAttention, voilà un autre dinoz sombre !",
+					"pop": "¡Hacia el oeste, pasando por el Pantano Pegajoso!\n¡Cuidado, ahí viene otro Dino oscuro!",
 					"fightWin": "Bien joué, tu me rappelles ma prime jeunesse...\nEnfin, je ne suis pas encore aussi vieux que Papy joe...Tu le connais ?",
 					"papy": "C'est un ancien champion de surf sur Anguilloz et grand séducteur de ces dames, il ne conserve plus que ses lunettes en mémoire de ce glorieux passé.\nIl a fait la promesse de ne plus jamais se raser il y a 40 ans, décision forcée puisque d'après la légende, il aurait perdu le pari d'être capable de s'arracher un poil de nez sans pleurer.\nIl reste néanmoins un personnage important de Dinoville et il te sera utile de le consulter régulièrement.",
 					"papy2": "Sigamos nuestro camino, ¡ya casi llegamos!"
@@ -5044,8 +5044,8 @@
 			"fallsTaurus": {
 				"dialog": {
 					"begin": "Un monstruo gigantesco, parecido a un Moueffe infernal sale de las cataratas rodeado por un aura muy oscura.",
-					"taurus": "Enfin le soleil, rien ne vaut la lumière du monde de la surface...\nGufufufu....",
-					"vade": "Laisse moi faire, celui-là, il est coriace !",
+					"taurus": "Por fin el sol, no hay nada como la luz del mundo de la superficie...\nGufufufu....",
+					"vade": "¡Déjamelo a mí, este es duro!",
 					"fightWin": "Keuf... Groumph...\nNe pense pas t'être débarassé du grand Taurus, le moueffe infernal, je reviendrais... et à ce moment là...\nVotre monde sera plongé dans un cauchemar permanent.\nJe me retire pour le moment...",
 					"ouf": "Bon débarras !...\nIl te reste encore bien du chemin à parcourir, mais un jour, je n'en doute pas, tu seras plus fort que moi,\net à ce moment, ce seras toi qui sauvera le monde de Dinoland, en attendant, deviens plus fort !",
 					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé..."
