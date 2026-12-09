@@ -30,5 +30,6 @@ declare module 'vue' {
 		$confirm: typeof mixins.methods.$confirm;
 		$refreshGold(): Promise<void>;
 		$refreshTreasureTicket(): Promise<void>;
+		$refreshDemonTicket(): Promise<void>;
 	}
 }

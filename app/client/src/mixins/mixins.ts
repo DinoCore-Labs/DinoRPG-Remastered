@@ -2,7 +2,7 @@ import type { ConfirmOptions } from '../utils/confirmPlugin';
 import { formatDateTime } from '../utils/formatDate';
 import { formatText } from '../utils/formatText';
 import { getImgURL } from '../utils/getImgURL';
-import { refreshGold, refreshTreasureTicket } from '../utils/refreshGold';
+import { refreshDemonTicket, refreshGold, refreshTreasureTicket } from '../utils/refreshGold';
 
 type ConfirmHost = {
 	$globalConfirm?: (options: ConfirmOptions) => Promise<boolean>;
@@ -30,6 +30,9 @@ export const mixins = {
 		},
 		$refreshTreasureTicket() {
 			return refreshTreasureTicket();
+		},
+		$refreshDemonTicket() {
+			return refreshDemonTicket();
 		}
 	}
 };

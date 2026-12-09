@@ -12,6 +12,7 @@ export const userStore = defineStore('userStore', {
 		role: null as UserRole | null,
 		gold: 0,
 		treasureTicket: 0,
+		demonTicket: 0,
 		priest: false,
 		shopKeeper: false,
 		sortOption: 'default',
@@ -61,6 +62,7 @@ export const userStore = defineStore('userStore', {
 			this.role = data.role;
 			this.gold = data.gold;
 			this.treasureTicket = data.treasureTicket;
+			this.demonTicket = data.demonTicket ?? 0;
 			this.maxDinoz = data.maxDinoz;
 			this.rewards = data.rewards ?? [];
 			this.discoveredSkills = data.discoveredSkills ?? [];
@@ -76,6 +78,9 @@ export const userStore = defineStore('userStore', {
 		},
 		setTicket(treasureTicket: number) {
 			this.treasureTicket = treasureTicket;
+		},
+		setDemonTicket(demonTicket: number) {
+			this.demonTicket = demonTicket;
 		},
 		setPriest(priest: boolean): void {
 			this.priest = priest;
@@ -123,6 +128,7 @@ export const userStore = defineStore('userStore', {
 			this.role = null;
 			this.gold = 0;
 			this.treasureTicket = 0;
+			this.demonTicket = 0;
 			this.priest = false;
 			this.shopKeeper = false;
 			this.sortOption = 'default';

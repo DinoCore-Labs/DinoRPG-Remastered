@@ -25,6 +25,7 @@ describe('userStore keepSeedReincarnation', () => {
 			role: 'PLAYER',
 			gold: 1000,
 			treasureTicket: 0,
+			demonTicket: 250,
 			dinoz: [],
 			maxDinoz: 18,
 			rewards: [],
@@ -57,6 +58,7 @@ describe('userStore keepSeedReincarnation', () => {
 			role: 'PLAYER',
 			gold: 1000,
 			treasureTicket: 0,
+			demonTicket: 250,
 			dinoz: [],
 			maxDinoz: 18,
 			rewards: [],
@@ -91,5 +93,14 @@ describe('userStore keepSeedReincarnation', () => {
 		expect(store.classicReincarnationCount).toBe(0);
 		store.incrementClassicReincarnationCount();
 		expect(store.classicReincarnationCount).toBe(1);
+	});
+
+	it('updates and resets demonTicket cleanly', () => {
+		const store = userStore();
+		expect(store.demonTicket).toBe(0);
+		store.setDemonTicket(1316);
+		expect(store.demonTicket).toBe(1316);
+		store.clearUser();
+		expect(store.demonTicket).toBe(0);
 	});
 });
