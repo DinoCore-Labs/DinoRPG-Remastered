@@ -143,9 +143,13 @@
 	},
 	"leftPanel": {
 		"wallets": {
-			"treasureTicket": "Bono del Tesoro"
+			"treasureTicket": "Bono del Tesoro",
+			"demonTicket": "Tickets Demonio"
 		},
-		"dinozCapacity": "Dinoz : {current}/{max}"
+		"dinozCapacity": "Dinoz : {current}/{max}",
+		"resources": {
+			"title": "Recursos"
+		}
 	},
 	"footer": {
 		"dev": "Desarrolladores:",
@@ -297,7 +301,8 @@
 		"clansList": "DinoRPG [ Clanes ]",
 		"dojo": "DinoRPG [ Dojo ]",
 		"forum": "DinoRPG [ Foro ]",
-		"missions": "Misiones"
+		"missions": "Misiones",
+		"demonShop": "DinoRPG [ Tienda Demoníaca ]"
 	},
 	"adminPage": {
 		"news": {
@@ -902,7 +907,8 @@
 		"send": "Enviar",
 		"noResults": "No hay resultados",
 		"sortDinoz": "Administrar mis Dinos",
-		"unavailable": "No disponible"
+		"unavailable": "No disponible",
+		"back": "Volver"
 	},
 	"popup": {
 		"dojoConfirmMessage": "¿Quieres construir tu Dojo? Costará 50.000 :gold: ",
@@ -1232,7 +1238,17 @@
 			"onlyLeaderCanGrant": "Solo el jefe del clan puede modificar este permiso.",
 			"invalidTreasureValue": "El valor del tesoro es incoherente.",
 			"concurrentUpdate": "Hay otra operación en curso. Inténtalo de nuevo."
-		}
+		},
+		"demonShopNotUnlocked": "Necesitas el Pergamino del Demonio para acceder a la Tienda Demoníaca.",
+		"noDinozAtCemetery": "Debes tener al menos un Dinoz activo en el Cementerio del Crepúsculo para entrar en la Tienda Demoníaca.",
+		"notEnoughDemonTickets": "No tienes suficientes Tickets Demonio para esta compra.",
+		"cannotSacrificeDinoz": "Este Dinoz no puede ser sacrificado en este momento.",
+		"cannotSacrificeLastDinoz": "¡No puedes sacrificar tu último Dinoz activo!",
+		"cannotSacrificeMagicItemCooldown": "No se puede sacrificar este Dinoz: un Objeto Mágico equipado aún tiene tiempo de espera para desequiparse.",
+		"cannotSacrificeDinozInDungeon": "No se puede sacrificar un Dinoz que está en una mazmorra.",
+		"cannotSacrificeConcentratingDinoz": "No se puede sacrificar un Dinoz que se está concentrando.",
+		"cannotSacrificeDefendingDinoz": "No se puede sacrificar un Dinoz que defiende una Devoradora.",
+		"cannotSacrificeTournamentDinoz": "No se puede sacrificar un Dinoz inscrito en un torneo activo."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -2898,6 +2914,29 @@
 				"name": "Hombre Sospechoso",
 				"description": "Es bastante caro, pero parece que no hay otro modo de obtenerlo..."
 			}
+		},
+		"demon": {
+			"header": "Tienda Demoníaca",
+			"balance": "Tienes {count}",
+			"sacrificeTitle": "Sacrificio",
+			"sacrificeHelp": "En esta sección puedes sacrificar los Dinoz presentes contigo en el Cementerio del Crepúsculo para obtener Tickets Demonio según su nivel. Atención: ¡no puedes sacrificar tu último Dinoz activo!",
+			"noSacrificeCandidates": "No hay ningún Dinoz disponible en el Cementerio del Crepúsculo para sacrificar.",
+			"buyTitle": "Compra",
+			"buyHelp": "En esta sección puedes recomprar los Dinoz que hayas sacrificado. Si tienes suficientes Tickets Demonio, uno o varios Dinoz Demonio pueden aparecer en esta lista.",
+			"dinozLabel": "{name}, Nivel {level}",
+			"details": "Detalles",
+			"sacrificeButton": "Sacrificar",
+			"buyButton": "Comprar",
+			"levelUpHistoryTitle": "Historial",
+			"racialSkillLabel": "Competencia racial:",
+			"levelStepLabel": "Niv. {level}:",
+			"unlockStep": "Desbloqueo",
+			"confirmSacrifice": "¿Seguro que quieres sacrificar a {name} para obtener {tickets} Tickets Demonio? Sus objetos equipados volverán a tu inventario.",
+			"confirmBuyDemon": "¿Seguro que quieres comprar este {race} de nivel 10 por {price} Tickets Demonio?",
+			"confirmRevive": "¿Seguro que quieres recomprar a {name} por {price} Tickets Demonio?",
+			"sacrificeSuccess": "¡{name} ha sido sacrificado! Has obtenido +{tickets} Tickets Demonio.",
+			"buyDemonSuccess": "¡Felicidades! Un nuevo {race} de nivel 10 se une a tu equipo.",
+			"reviveSuccess": "{name} ha sido recomprado y ha vuelto a tu equipo en el Cementerio del Crepúsculo."
 		}
 	},
 	"rewards": {
@@ -3397,7 +3436,8 @@
 			"build_dojo": "Construye tu Dojo",
 			"dungeon_enter": "Puedes explorar este lugar, ¡pero ten cuidado de no perderte!",
 			"dungeon": "Ver el progreso de la exploración actual...",
-			"dungeon_status": "Tu Dinoz está explorando una zona..."
+			"dungeon_status": "Tu Dinoz está explorando una zona...",
+			"demon_shop": "¡ATENCIÓN! ¡PELIGRO!"
 		},
 		"name": {
 			"fight": "Combatir",
@@ -3439,7 +3479,8 @@
 			"stop_defend_tower": "Dejar el control",
 			"build_dojo": "Construir el Dojo",
 			"dungeon_enter": "Entrar",
-			"dungeon": "Consultar el mapa"
+			"dungeon": "Consultar el mapa",
+			"demon_shop": "Tienda Demoníaca"
 		}
 	},
 	"fight": {

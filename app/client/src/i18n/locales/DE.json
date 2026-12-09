@@ -143,9 +143,13 @@
 	},
 	"leftPanel": {
 		"wallets": {
-			"treasureTicket": "Schatzbrief"
+			"treasureTicket": "Schatzbrief",
+			"demonTicket": "Dämonen-Tickets"
 		},
-		"dinozCapacity": "Dinoz : {current}/{max}"
+		"dinozCapacity": "Dinoz : {current}/{max}",
+		"resources": {
+			"title": "Ressourcen"
+		}
 	},
 	"footer": {
 		"dev": "Entwickler:",
@@ -297,7 +301,8 @@
 		"clansList": "DinoRPG [ Klans ]",
 		"dojo": "DinoRPG [ Dojo ]",
 		"forum": "DinoRPG [ Forum ]",
-		"missions": "Missions"
+		"missions": "Missions",
+		"demonShop": "DinoRPG [ Teuflisches Geschäft ]"
 	},
 	"adminPage": {
 		"news": {
@@ -902,7 +907,8 @@
 		"send": "Senden",
 		"noResults": "Keine Ergebnisse",
 		"sortDinoz": "Meine Dinoz verwalten",
-		"unavailable": "Nicht verfügbar"
+		"unavailable": "Nicht verfügbar",
+		"back": "Zurück"
 	},
 	"popup": {
 		"dojoConfirmMessage": "Möchtest du dein Dojo bauen? Das kostet 50.000 :gold: ",
@@ -1232,7 +1238,17 @@
 			"onlyLeaderCanGrant": "Nur der Clanleiter darf dieses Recht ändern.",
 			"invalidTreasureValue": "Der Wert des Clanschatzes ist inkonsistent.",
 			"concurrentUpdate": "Ein anderer Vorgang läuft bereits. Bitte versuche es erneut."
-		}
+		},
+		"demonShopNotUnlocked": "Du benötigst die Dämonische Pergamentrolle, um das Teuflische Geschäft zu betreten.",
+		"noDinozAtCemetery": "Du musst mindestens einen aktiven Dinoz auf dem Friedhof zum Sonnenuntergang haben, um das Teuflische Geschäft zu betreten.",
+		"notEnoughDemonTickets": "Du hast nicht genügend Dämonen-Tickets für diesen Kauf.",
+		"cannotSacrificeDinoz": "Dieser Dinoz kann derzeit nicht geopfert werden.",
+		"cannotSacrificeLastDinoz": "Du kannst deinen letzten aktiven Dinoz nicht opfern!",
+		"cannotSacrificeMagicItemCooldown": "Dieser Dinoz kann nicht geopfert werden: Ein ausgerüstetes magisches Objekt hat noch eine Abklingzeit.",
+		"cannotSacrificeDinozInDungeon": "Ein Dinoz in einem Dungeon kann nicht geopfert werden.",
+		"cannotSacrificeConcentratingDinoz": "Ein sich konzentrierender Dinoz kann nicht geopfert werden.",
+		"cannotSacrificeDefendingDinoz": "Ein Dinoz, der einen Verschlinger verteidigt, kann nicht geopfert werden.",
+		"cannotSacrificeTournamentDinoz": "Ein Dinoz, der für ein aktives Turnier angemeldet ist, kann nicht geopfert werden."
 	},
 	"tooltip": {
 		"gold": "Mit Gold kann man neue **Dinoz** oder **Gegenstände** in der Boutique kaufen.",
@@ -2898,6 +2914,29 @@
 				"name": "Zwielichtiger Mann",
 				"description": "Es ist ziemlich teuer, aber es ist zunächst einmal die einzige Art und Weise, um unkompliziert an welches zu heranzukommen...."
 			}
+		},
+		"demon": {
+			"header": "Teuflisches Geschäft",
+			"balance": "Du besitzt {count}",
+			"sacrificeTitle": "Opferung",
+			"sacrificeHelp": "In diesem Bereich kannst du Dinoz, die sich mit dir auf dem Friedhof zum Sonnenuntergang befinden, opfern, um je nach ihrem Level Dämonen-Tickets zu erhalten. Achtung: Du kannst deinen letzten aktiven Dinoz nicht opfern!",
+			"noSacrificeCandidates": "Kein Dinoz auf dem Friedhof zum Sonnenuntergang zum Opfern verfügbar.",
+			"buyTitle": "Kauf",
+			"buyHelp": "In diesem Bereich kannst du geopferte Dinoz zurückkaufen. Wenn du genügend Dämonen-Tickets besitzt, können ein oder mehrere Dämonen-Dinoz in dieser Liste erscheinen.",
+			"dinozLabel": "{name}, Level {level}",
+			"details": "Details",
+			"sacrificeButton": "Opfern",
+			"buyButton": "Kaufen",
+			"levelUpHistoryTitle": "Verlauf",
+			"racialSkillLabel": "Rassenfähigkeit:",
+			"levelStepLabel": "Lv. {level}:",
+			"unlockStep": "Freischaltung",
+			"confirmSacrifice": "Möchtest du {name} wirklich für {tickets} Dämonen-Tickets opfern? Ausgerüstete Gegenstände werden in dein Inventar zurückgelegt.",
+			"confirmBuyDemon": "Möchtest du diesen {race} (Level 10) wirklich für {price} Dämonen-Tickets kaufen?",
+			"confirmRevive": "Möchtest du {name} wirklich für {price} Dämonen-Tickets zurückkaufen?",
+			"sacrificeSuccess": "{name} wurde geopfert! Du erhältst +{tickets} Dämonen-Tickets.",
+			"buyDemonSuccess": "Glückwunsch! Ein neuer {race} (Level 10) schließt sich deinem Team an.",
+			"reviveSuccess": "{name} wurde zurückgekauft und ist auf dem Friedhof zum Sonnenuntergang wieder in deinem Team."
 		}
 	},
 	"rewards": {
@@ -3397,7 +3436,8 @@
 			"build_dojo": "Baue dein Dojo",
 			"dungeon_enter": "Du kannst diesen Ort erkunden, aber pass auf, dass du dich nicht verirrst!",
 			"dungeon": "Den aktuellen Erkundungsfortschritt ansehen...",
-			"dungeon_status": "Dein Dinoz erkundet gerade ein Gebiet..."
+			"dungeon_status": "Dein Dinoz erkundet gerade ein Gebiet...",
+			"demon_shop": "ACHTUNG! GEFAHR!"
 		},
 		"name": {
 			"fight": "Kämpfen",
@@ -3439,7 +3479,8 @@
 			"stop_defend_tower": "Die Kontrolle abgeben",
 			"build_dojo": "Dojo bauen",
 			"dungeon_enter": "Betreten",
-			"dungeon": "Karte ansehen"
+			"dungeon": "Karte ansehen",
+			"demon_shop": "Teuflisches Geschäft"
 		}
 	},
 	"fight": {

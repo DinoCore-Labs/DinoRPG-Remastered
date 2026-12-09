@@ -22,6 +22,7 @@ import AdminUserPage from '../pages/Admin/AdminUserPage.vue';
 import BankPage from '../pages/BankPage.vue';
 import ClanList from '../pages/Clan/ClanList.vue';
 import createClan from '../pages/Clan/CreateClan.vue';
+import DemonShopPage from '../pages/DemonShopPage.vue';
 import DialogPage from '../pages/DialogPage.vue';
 import DinozPage from '../pages/DinozPage.vue';
 import DojoPage from '../pages/DojoPage.vue';
@@ -331,6 +332,18 @@ const routes: RouteRecord[] = [
 				name: 'ShopDinoz',
 				component: ShopDinoz,
 				meta: { auth: true }
+			},
+			{
+				path: '/shop/demon',
+				name: 'DemonShopPage',
+				component: DemonShopPage,
+				meta: { auth: true },
+				beforeEnter: () => {
+					const user = userStore();
+					if (!user.rewards.includes(Reward.DEMON)) {
+						return { name: 'NewsPage' };
+					}
+				}
 			},
 			{
 				path: '/shop/:name',

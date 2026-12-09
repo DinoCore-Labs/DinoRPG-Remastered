@@ -590,6 +590,9 @@ function resolveScenario() {
 	if (encounter.value?.kind !== 'scenario' || !session.value) return;
 	void execute(async () => {
 		const outcome = await MtDungeonService.resolveScenario(leaderId, session.value!.revision, language.value);
+		if (outcome.reward?.type === 'collection' && typeof outcome.reward.rewardId === 'number') {
+			userStore().addReward(outcome.reward.rewardId);
+		}
 		const previous = session.value!;
 		movementTrail.value = advanceMtTrail(
 			movementTrail.value,

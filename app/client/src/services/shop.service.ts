@@ -1,5 +1,10 @@
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import type { IngredientFiche } from '@dinorpg/core/models/ingredients/ingredientFiche.js';
+import type {
+	DemonShopResponse,
+	DemonShopReviveResponse,
+	DemonShopSacrificeResponse
+} from '@dinorpg/core/models/shop/demonShop.js';
 import type { DinozShopFicheLite } from '@dinorpg/core/models/shop/dinozShopFiche.js';
 import type { ItemShopFiche, ShopDTO, ShopFeedBack } from '@dinorpg/core/models/shop/shopFiche.js';
 
@@ -28,5 +33,17 @@ export const ShopService = {
 		return api.put<{ gold: number; soldGold: number }>(`/shop/sellingredient/${dinozId}`, {
 			ingredients
 		});
+	},
+	getDemonShop(): Promise<DemonShopResponse> {
+		return api.get<DemonShopResponse>('/shop/demon');
+	},
+	sacrificeDinoz(dinozId: number): Promise<DemonShopSacrificeResponse> {
+		return api.post<DemonShopSacrificeResponse>(`/shop/demon/sacrifice/${dinozId}`);
+	},
+	buyDemonDinoz(offerId: number): Promise<{ dinoz: DinozFiche; demonTickets: number }> {
+		return api.post<{ dinoz: DinozFiche; demonTickets: number }>(`/shop/demon/buy/${offerId}`);
+	},
+	reviveSacrificedDinoz(dinozId: number): Promise<DemonShopReviveResponse> {
+		return api.post<DemonShopReviveResponse>(`/shop/demon/revive/${dinozId}`);
 	}
 };
