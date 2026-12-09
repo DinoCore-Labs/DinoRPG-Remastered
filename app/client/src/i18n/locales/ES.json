@@ -3928,7 +3928,7 @@
 		"hydargol": {
 			"name": "Maestro Hydargol",
 			"dialog": {
-				"begin": "Les Chutes Mutantes sont l'un des Grands Lieux de méditation des moines Zenzen. C'est pour cette raison qu'on en trouve souvent dans le coin. En s'installant sur de grandes feuilles de nénuphars, ils essaient de méditer le plus longtemps... sans pour autant se faire entraîner par le courant ! <br> De nombreux moines s'étant un peu assoupis se sont offert une descente des chutes : en tout cas, personne ne les a jamais revus.",
+				"begin": "Las Cataratas Mutantes son uno de los grandes lugares de meditación de los monjes Zenzen. Por eso se les suele encontrar por aquí. Sentados sobre grandes hojas de nenúfar, intentan meditar el mayor tiempo posible... ¡sin dejarse arrastrar por la corriente! <br> Muchos monjes que se quedaron un poco dormidos acabaron bajando por las cataratas: en cualquier caso, nadie los ha vuelto a ver.",
 				"talk": ".........ho.la......",
 				"help": "....¿Ah? Eh... sí... podrías... traerme...Zzzz... zzz...",
 				"get": "...¿Ah? Eh... sí... traerme... una hoja... de nenúfar...",
@@ -3970,12 +3970,12 @@
 		"archisage": {
 			"name": "Archisabio",
 			"dialog": {
-				"begin": "Au centre du Dôme se trouve la résidence de l'Archisage. Il s'agit d'un titre honorifique donné à un Archimage devenu trop vieux pour pouvoir utiliser ses pouvoirs magiques. Il n'en reste pas moins un personnage doué d'une très grande connaissance, même si ses propos peuvent parfois sembler confus.",
-				"enigm": "Bonjour bonjour bonjour ! Que viens-tu chercher ici ? Tu cherches quelque chose ? Puis-je t'aider ?",
-				"next": "Ah ! Ne dis rien ! Je sais, je suis sûr, certain, tout à fait ! Tu cherches un GRAND TRESOR !",
-				"tresor": "Alors écoute, voilà je vais te dire. Ecoute-moi. Oui. Je vais te raconter. Si tu me rapportes. Oui tout cela. Tu veux savoir quoi ? et surtout quoi n'est pas !",
-				"quoi": "Alors écoute. Mon premier est collant, mon deuxième basaltique, mon troisième est de l'eau pure. Il te faudra un outil, ça oui. Un outil pour trouver tout cela. Reviens me voir et je t'apprendrai le trésor, mais attention au danger ! F-O-E !",
-				"show": "Oh ! Bravo ! Bravo ! Merci pour tout ça, et surtout bravo ! Voilà, c'est fait, ton Dinoz a un GRAND TRESOR !"
+				"begin": "En el centro del Estadio se encuentra la residencia del Archisabio. Es un título honorífico que se concede a un Archimago demasiado anciano para utilizar sus poderes mágicos. Sigue siendo un personaje dotado de grandes conocimientos, aunque sus palabras a veces parezcan confusas.",
+				"enigm": "¡Hola, hola, hola! ¿Qué vienes a buscar aquí? ¿Buscas algo? ¿Puedo ayudarte?",
+				"next": "¡Ah! ¡No digas nada! ¡Lo sé, estoy seguro, segurísimo, por completo! ¡Buscas un GRAN TESORO!",
+				"tresor": "Entonces escucha, te lo voy a decir. Escúchame. Sí. Te lo contaré. Si me traes. Sí, todo eso. ¿Quieres saber qué? ¡Y sobre todo qué no es!",
+				"quoi": "Escucha. Lo primero es pegajoso, lo segundo es basáltico, lo tercero es agua pura. Necesitarás una herramienta, eso sí. Una herramienta para encontrar todo eso. Vuelve a verme y te revelaré el tesoro, ¡pero cuidado con el peligro! ¡F-O-E!",
+				"show": "¡Oh! ¡Bravo! ¡Bravo! Gracias por todo eso y, sobre todo, ¡bravo! Ya está, ¡tu Dino tiene un GRAN TESORO!"
 			},
 			"choice": {
 				"enigm": "Eh... ¿Hay alguien?",
@@ -4058,8 +4058,8 @@
 		"strangePteroz": {
 			"name": "Dino extraño",
 			"dialog": {
-				"begin": "Un étrange Dinoz à l'allure menaçante est apparu sur votre chemin. Ses yeux rouges vous fixent intensément, il a l'air très féroce !",
-				"fight": "Vous avez vaincu un Ptéroz ! Vous obtenez le Trophée des ptéroz qui vous permettra désormais d'acheter ce Dinoz dans la Boutique des Dinoz !",
+				"begin": "Un Dino extraño de aspecto amenazador aparece en tu camino. Sus ojos rojos te miran fijamente. ¡Parece muy feroz!",
+				"fight": "¡Has vencido a un Teroz! ¡Obtienes el Trofeo de los Teroz, que te permitirá comprar esta especie en la Tienda de Dinos!",
 				"leave": "¡Uf! ¡Un paso más y ese Dino te habría atacado!"
 			},
 			"choice": {
@@ -4071,7 +4071,7 @@
 			"name": "Dino extraño",
 			"dialog": {
 				"begin": "Un Dino extraño aparece en tu camino y luego huye... ¿Qué quieres hacer?",
-				"fight": "Vous avez vaincu un Dinoz rare : un Hippoclamp ! Vous obtenez le Trophée des Hippoclamps qui vous permettra désormais d'acheter ce Dinoz dans la Boutique des Dinoz !",
+				"fight": "¡Has vencido a un Dino raro: un Hippoclamp! ¡Obtienes el Trofeo de los Hippoclamp, que te permitirá comprar esta especie en la Tienda de Dinos!",
 				"leave": "Parece que no vuelve... ¿Pero de qué especie podría tratarse?"
 			},
 			"choice": {
@@ -4082,10 +4082,10 @@
 		"strangeRocky": {
 			"name": "Dino extraño",
 			"dialog": {
-				"begin": "Une étrange pierre se dresse au milieu du chemin, Son emplacement ne semble pas très naturel... Que désirez vous faire ?",
-				"touch": "C'est étrange... la pierre semble chaude au toucher. Il n'y a rien d'autre de spécial... Peut-être vaut-il mieux ne pas insister...",
+				"begin": "Una piedra extraña se alza en medio del camino. Su ubicación no parece muy natural... ¿Qué quieres hacer?",
+				"touch": "Qué extraño... la piedra está caliente al tacto. No hay nada más especial... Quizá sea mejor no insistir...",
 				"leave": "Tienes razón, al fin y al cabo no es más que una piedra....",
-				"fight": "Oooops !! La pierre en question était un Rocky, un Dinoz moitié animal moitié minéral assez rare dans le Royaume de Dinoville... En l'ayant vaincu, vous obtenez le Trophée des Rockys, qui vous permettra désormais d'obtenir des Rockys dans la Boutique des Dinoz. Bravo !"
+				"fight": "¡¡Ups!! La piedra era un Rokky, un Dino mitad animal y mitad mineral bastante raro en el Reino de Dinovilla... Al vencerlo obtienes el Trofeo de los Rokkys, que te permitirá conseguir Rokkys en la Tienda de Dinos. ¡Bravo!"
 			},
 			"choice": {
 				"touch": "Tocarla",
@@ -4160,7 +4160,7 @@
 				},
 				"magnet12": {
 					"begin": "Así que eras tú.......",
-					"ask": "Oui ! En plus de faire échouer mon plan, tu me poursuis et comptes peut-être pouvoir m'arrêter ?",
+					"ask": "¡Sí! Además de arruinar mi plan, me persigues y quizá creas que puedes detenerme.",
 					"euh": "¡Que sepas que nunca olvidaré lo que hiciste! Debo volver a completar mi informe a los maestros de Caushemesh... Tienes suerte porque tengo prisa, pero la próxima vez que nos veamos, te haré pagar muy caro por lo que has hecho.",
 					"end": "El merodeador ha desaparecido misteriosamente... parecía muy cabreado contigo..."
 				},
@@ -4203,7 +4203,7 @@
 					"fight": "¡¡¡GROOOOAAARRH!!! ¡Te las has arreglado bien por esta VEZ! ¡PERO volveremos a VERNOS!",
 					"moi2": "¿UHMMMM? Ah sí, me acuerdo de tu Dinoz. ¿Qué quieres ahora?",
 					"question": "Oye tú, comedor de Korgon, ¿puedo QUEMAR algo para ti? O si no, cualquier cosa eh, sin problemas. ¡¡¡Tampoco me pidas demasiado, que te CORTO en trocitos para mi DESAYUNO!!!",
-					"force": "UHHMM ??? Plus FORT tu dis ? BON... alors suis mon conseil : va voir le SHAMAN de Fosselave, il t'aidera à GRILLER tes ennemis !",
+					"force": "¿¿¿UHMM??? ¿Dices MÁS FUERTE? BIEN... sigue mi consejo: ve a ver al CHAMÁN de la Fosa de Lava, ¡te ayudará a ASAR a tus enemigos!",
 					"fight2": "UHMM... tengo HAMBRECILLA... ¿¿¿qué dirías si lo dejamos para un poco más tarde???"
 				},
 				"choice": {
@@ -4229,7 +4229,7 @@
 					"begin": "GRRrrrr....Grouph...Buarkkk... Sigo esperando tu ayuda. Cuento contigo.",
 					"ok": "Te marchas decidido a salvar al Venerable.",
 					"ko": "Muy bien, ¡prepárate!",
-					"force2": "UHHMM ??? Plus FORT tu dis ? BON... alors suis mon conseil : va voir le SHAMAN de Fosselave, il t'aidera à GRILLER tes ennemis !",
+					"force2": "¿¿¿UHMM??? ¿Dices MÁS FUERTE? BIEN... sigue mi consejo: ve a ver al CHAMÁN de la Fosa de Lava, ¡te ayudará a ASAR a tus enemigos!",
 					"comb": "Bien jugado. Estás listo para ir a desafiar los dorogones de Nimbao.",
 					"ko2": "Ya estás listo para ir a desafiar a los dorogones de Nimbao. ¡Buena suerte!"
 				},
@@ -4264,15 +4264,15 @@
 				"begin": "Hola, hola, holita. ¿Qué deseas, Maestro Dinoz?",
 				"question": "¿Una pregunta? Mmmmmm.... ¿Qué dirías de una pequeña Misión para tu Dinoz? Organizamos un rally con unos amigos por todo Dinoland.",
 				"nothing": "¿Ah sí? Entonces perfecto... ¡Buen viaje!",
-				"quest2": "Reviens me voir quand tu auras obtenu les palmes des Korgons de la Forêt de Grumhel. <br> Je pourrais alors répondre à ton voeu le plus cher.",
-				"quest3": "Une question ? Mmmmm... Je vois que tu as obtenu les palmes des Korgons. <br> Cela veut-dire que tu devrais être capable de survivre... là-bas... peut-être...",
+				"quest2": "Vuelve a verme cuando hayas conseguido las aletas de los korgones del Bosque de Grumhel. <br> Entonces podré responder a tu deseo más querido.",
+				"quest3": "¿Una pregunta? Mmmmm... Veo que has conseguido las aletas de los korgones. <br> Eso significa que deberías ser capaz de sobrevivir... allí... quizás...",
 				"where": "Mmmm.... Para ir, tienes que reunir 7 Dinoz. No necesariamente los tuyos, también valen los Dinoz de los miembros de tu Clan. Después, te enviaré... \"allí\".",
 				"where2": "Mmm.... Se trata de un lugar... ¡uich! No puedo decirte más. Pero que sepas que \"allí\" encontrará una llave. Sí, LA llave. Para la puerta de Sylvanegra. Te permitirá continuarla, tu aventura. En fin, si sobrevives, si no, pues no.",
-				"how": "Comment ? Mmm... Ecoute moi. Tu dois rassembler sept Dinoz ici. Les tiens ou ceux de membres de ton Clan. <br> Chaque Dinoz doit se concentrer. Quand vous serez sept, alors, à ce moment, vous pourrez aller là-bas.",
-				"danger": "Dangereux ? Mmm... pour faire simple, je dirais que tu n'as surement que peu de chance de survivre là-bas... <br> Mais qui ne tente rien n'a rien, n'est-ce pas ?",
-				"concen": "Mmm... Bien... je vais hypnotiser ton Dinoz. Il pourra mieux se concentrer de cette façon... <br> Ne t'inquiete pas, tu pourras à tout moment arrêter cela, si tu le désires.",
-				"quest4": "Une question ? Mmmmm... Il va te falloir des ingrédients pour que je t'aide. <br> Enfin, si je devine bien quelle question tu voulais me poser...",
-				"noingr": "Tsss tsss tsss.... Le Corail qui jamais ne se brise, la Glace qui jamais ne fond, et la Branche qui jamais ne fane. <br> Il me semble qu'il te manque quelquechose, mon cher.",
+				"how": "¿Cómo? Mmm... Escúchame. Debes reunir aquí a siete Dinos. Los tuyos o los de miembros de tu clan. <br> Cada Dino debe concentrarse. Cuando seáis siete, entonces podréis ir allí.",
+				"danger": "¿Peligroso? Mmm... para simplificar, diría que seguramente tienes pocas posibilidades de sobrevivir allí... <br> Pero quien no arriesga no gana, ¿verdad?",
+				"concen": "Mmm... Bien... Voy a hipnotizar a tu Dino. Así podrá concentrarse mejor... <br> No te preocupes, podrás detenerlo en cualquier momento si lo deseas.",
+				"quest4": "¿Una pregunta? Mmmmm... Necesitarás ingredientes para que pueda ayudarte. <br> Bueno, si he adivinado qué pregunta querías hacerme...",
+				"noingr": "Tsss tsss tsss.... El coral que nunca se rompe, el hielo que nunca se derrite y la rama que nunca se marchita. <br> Me parece que te falta algo, querido amigo.",
 				"ingr": "¡Pum pum palalam pum pum pam pum pum palalam pam! ¡Ea! Aquí tienes una magnífica Poción Anti Sehd para ti...",
 				"potion": "Mmmm... hasta la próxima amigo, ¡vuelve cuando quieras!",
 				"ok": "Muy bien. Tu Dino cierra los ojos y empieza a concentrarse profundamente..."
@@ -4298,13 +4298,13 @@
 		"baoFan": {
 			"name": "Fan de Bao",
 			"dialog": {
-				"begin": "Bonjour monsieur ! Vous avez parlé à Monsieur Bao ? Il est vraiment génniaaaaaalll non ???",
-				"ok": "Hein, que c'est vrai !! Il est trop cool ! J'ai même traversé la Forêt de Grumhel exprès pour qu'il me raconte plein d'histoires super ! Vous savez quoi, il a déjà assommé un Gorilloz démon, un jour ! Si si ! Et puis il était entouré de plein d'animaux méchants ! Et tu sais quoi ? Et ben il les a tous battus !",
-				"wah": "Oui ! Et M. Bao a bien voulu m'apprendre quelques trucs ! Il a dit que je suis très doué pour mon âge ! C'est bien, hein ? Attends regarde... je vais envoûter un truc, tu veux que je te montre ?",
-				"yes": ".............. Voilà, j'ai fini ! Tu le veux ? Tiens... C'est un Charme Bao ! Alors prends-en soin, hein ! Ça devrait aider ton Dinoz pendant quelques combats. Quand tout le fluide spitruel sera épuisé, tu pourras revenir me voir pour que je le recharge !",
-				"spirit": "Heu... oui c'est ça ! Spitri... péritel... spriti... ! Ho ils sont trop compliqués vos mots technologiques !",
+				"begin": "¡Hola, señor! ¿Ha hablado con el señor Bao? ¡Es geniaaaaal! ¿Verdad?",
+				"ok": "¿Verdad que sí? ¡Es genial! ¡Hasta he cruzado el Bosque de Grumhel para que me cuente historias fantásticas! ¿Sabes qué? ¡Una vez dejó inconsciente a un Gorilos Demonio! ¡Sí, sí! ¡Y estaba rodeado de un montón de animales malvados! ¿Y sabes qué? ¡Pues los venció a todos!",
+				"wah": "¡Sí! ¡Y el señor Bao me ha enseñado algunas cosas! ¡Dice que tengo mucho talento para mi edad! Está bien, ¿eh? Espera, mira... voy a hechizar algo. ¿Quieres que te lo enseñe?",
+				"yes": ".............. ¡Ya está, he terminado! ¿Lo quieres? Toma... ¡Es un amuleto Bao! Cuídalo bien, ¿eh? Debería ayudar a tu Dino durante algunos combates. Cuando se agote todo el fluido espiritulento, puedes volver a verme para que lo recargue.",
+				"spirit": "Eh... ¡sí, eso! ¡Espitri... euroconector... espriti...! ¡Vaya palabras tecnológicas más complicadas que tenéis!",
 				"thanks": "Ohhh, ya te vas... Volverás, ¿verdad? ¡Hasta pronto!",
-				"nothing": "Ah... mais ton Dinoz a déjà un Charme Bao ! Regarde, y'a encore de l'énergie... tu vois ? Quand il ne marchera plus, je pourrai te le recharger.",
+				"nothing": "Ah... ¡pero tu Dino ya tiene un amuleto Bao! Mira, todavía tiene energía... ¿ves? Cuando deje de funcionar, podré recargarlo.",
 				"no": "¿Ah, sí? Bueno, pues tú te lo pierdes... *pone mala cara*."
 			},
 			"choice": {
@@ -4320,7 +4320,7 @@
 			"name": "Dian Korgsey",
 			"dialog": {
 				"begin": "Hola, Maestro... No hagas ruido, ¡no hay que molestar a los korgones!",
-				"korgons": "Oui, ce sont les petites créatures qui se sont installées ici. De vraies petites teignes si on n'y prête pas gare ! Déjà, ne les regarde surtout pas dans les yeux... Et si l'un d'eux s'approche trop, tu peux toujours essayer de lui donner un bout de bois à grignoter.",
+				"korgons": "Sí, son las pequeñas criaturas que se han instalado aquí. ¡Unos bichos de cuidado si no tienes precaución! Sobre todo, no los mires a los ojos... Y si alguno se acerca demasiado, siempre puedes intentar darle un trozo de madera para mordisquear.",
 				"why": "Sí, ¡podrían tomarlo como un desafío! Y ahí ya... te dejo imaginar lo que pasaría si a todos los korgones del campamento se les metiera en la cabeza que eres un enemigo... Los últimos que lo intentaron acabaron siendo la cena en el mismo día.",
 				"wood": "¡Les encanta! Por cierto ésa es la razón por la cual se han instalado en la Jungla de Grumhel. ¿No es fascinante? Desafortunadamente para nosotros, son capaces de comer de todo. Viajeros imprudentes incluidos.",
 				"tame": "Creo que hace mucho tiempo los korgones llegaron a estar domesticados. Probablemente antes de la caída de la Isla de Jazz... Pero hoy en día se han vuelto totalmente salvajes. No hay forma de acercarse sin arriesgarse a perder un brazo. Algunos maestros han intentado domesticarlos, pero nadie ha conseguido nada mejor que un gran mordisco.",
