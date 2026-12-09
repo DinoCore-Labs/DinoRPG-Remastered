@@ -524,7 +524,7 @@
 			"ennemis": "Adversarios",
 			"seeFight": "Ver el combate",
 			"seeTournament": "Ver el torneo",
-			"link": "Link",
+			"link": "Enlace",
 			"copyLink": "Copiar el link",
 			"tournamentType": "Tipo de torneo",
 			"startDate": "Fecha de inicio"
@@ -2983,7 +2983,7 @@
 			"chlx1a": "Sharp Shooter",
 			"chlx2b": "Shadow bow",
 			"chlx2a": "Apollo's bow",
-			"chlx3b": "Long Bow",
+			"chlx3b": "Arco largo",
 			"chlx3a": "Arco recurvo",
 			"chmx1b": "Katar helado",
 			"chmx1a": "Katar de hierbas",
@@ -4848,7 +4848,7 @@
 			}
 		},
 		"jeromeK": {
-			"name": "Jérôme K.",
+			"name": "Jerónimo K.",
 			"dialog": {
 				"steppes": {
 					"begin": "Déjame... quiero morir...",
@@ -6799,7 +6799,7 @@
 					"win": "Desafortunadamente, el Dardo de este Scorpwink no ha soportado el golpe del combate. Habrá que encontrar otro en mejor estado..."
 				},
 				"searchFurther": {
-					"name": "Más allá",
+					"name": "Buscar más lejos",
 					"begin": "Al fin te las arreglas para subir el montón de rocas... ¡sin embargo caes de bruces frente a un Scorpwink en pleno combate contra un Longbrik! ¡Se vuelven hacia ti y te atacan!"
 				},
 				"collectStinger": {
