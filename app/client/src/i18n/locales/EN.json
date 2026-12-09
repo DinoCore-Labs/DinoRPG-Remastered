@@ -146,10 +146,7 @@
 			"treasureTicket": "Treasury Note",
 			"demonTicket": "Demon Tickets"
 		},
-		"dinozCapacity": "Dinoz: {current}/{max}",
-		"resources": {
-			"title": "Resources"
-		}
+		"dinozCapacity": "Dinoz: {current}/{max}"
 	},
 	"footer": {
 		"dev": "Developers:",
@@ -2385,7 +2382,8 @@
 			"box_rare": "Rare box",
 			"box_epic": "Epic box",
 			"box_legendary": "Legendary box",
-			"undefined": "Unknown"
+			"undefined": "Unknown",
+			"treasure_coupon": "Treasury Note"
 		},
 		"description": {
 			"gold": "{quantity} gold coins.",
@@ -2514,7 +2512,8 @@
 			"box_epic": "This magnificent box seems to contain something extraordinary.",
 			"box_legendary": "Could this legendary box contain a legend?",
 			"empty": "There is no item at this spot.",
-			"undefined": "This object is unknown, it is rare and it will strongly make developers curious about its existence."
+			"undefined": "This object is unknown, it is rare and it will strongly make developers curious about its existence.",
+			"treasure_coupon": "A Treasury Note is worth **1,000 Gold Coins** and allows you to bid on Market Place auctions. Use it to go to the Bank and convert it into gold coins."
 		},
 		"empty": "This slot is empty, choose an item from the inventory to equip.&&//The equipped items can be used by your Dinoz in combat.//",
 		"scaleDischargedNotice": "//This item is currently discharged. It will automatically recharge at midnight.//",

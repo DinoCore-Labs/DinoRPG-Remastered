@@ -117,6 +117,7 @@ import { formatText } from '../../utils/formatText.js';
 import { ItemEffect } from '@dinorpg/core/models/enums/ItemEffect.js';
 import { ItemType } from '@dinorpg/core/models/enums/ItemType.js';
 import { useTutorialStore } from '../../store/tutorialStore.js';
+import { sessionStore } from '../../store/sessionStore.ts';
 import { refreshTreasureTicket } from '../../utils/refreshGold.ts';
 
 export default defineComponent({
@@ -163,6 +164,11 @@ export default defineComponent({
 		},
 		async useItem(item: ItemFiche): Promise<void> {
 			if ((item.quantity ?? 0) <= 0) return;
+			if (item.itemId === Item.TREASURE_COUPON) {
+				sessionStore().setTabAccount(1);
+				await this.$router.push('/bank');
+				return;
+			}
 			const dinozId = this.$route.params.id as string;
 			const res = await this.$confirm({
 				message: this.$t(`dinozPage.inventory.confirmUse`, {

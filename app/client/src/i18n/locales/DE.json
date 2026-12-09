@@ -2385,7 +2385,8 @@
 			"box_rare": "Seltene Truhe",
 			"box_epic": "Epische Truhe",
 			"box_legendary": "Legendäre Truhe",
-			"undefined": "Unbekannt"
+			"undefined": "Unbekannt",
+			"treasure_coupon": "Schatzgutschein"
 		},
 		"description": {
 			"gold": "{quantity} Goldmünzen.",
@@ -2514,7 +2515,8 @@
 			"box_epic": "Diese prächtige Kiste scheint etwas Außergewöhnliches zu enthalten.",
 			"box_legendary": "Verbarg sich in dieser legendären Kiste etwa eine Legende?",
 			"empty": "Dieses Feld enthält keinen Gegenstand.",
-			"undefined": "Dieser Gegenstand ist unbekannt. Das ist sehr selten und die Entwickler würden sicher gerne von seiner Existenz erfahren."
+			"undefined": "Dieser Gegenstand ist unbekannt. Das ist sehr selten und die Entwickler würden sicher gerne von seiner Existenz erfahren.",
+			"treasure_coupon": "Ein Schatzgutschein entspricht **1.000 Goldmünzen** und ermöglicht es dir, auf dem Marktplatz mitzubieten. Benutze ihn, um ihn bei der Bank in Goldmünzen umzutauschen."
 		},
 		"empty": "Dieser Platz ist leer. Wähle einen Gegenstand aus dem Inventar aus, um ihn auszurüsten.&&//Dein Dinoz kann ausgerüstete Gegenstände im Kampf verwenden.//",
 		"scaleDischargedNotice": "//Dieser Gegenstand ist derzeit entladen. Er lädt sich automatisch um Mitternacht wieder auf.//",
