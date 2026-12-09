@@ -17,45 +17,6 @@
 			<span class="moneyValue">{{ beautifulNumber(user.gold ?? 0) }}</span>
 			<img class="wallet-icon" :src="getImgURL('icons', 'gold')" alt="gold" />
 		</div>
-		<div class="resourcesMenu" :class="{ expanded: resourcesExpanded }">
-			<button
-				type="button"
-				class="resourcesToggle"
-				:aria-expanded="resourcesExpanded"
-				@click="resourcesExpanded = !resourcesExpanded"
-			>
-				<span class="resourcesLabel">{{ $t('leftPanel.resources.title') }}</span>
-				<span class="resourcesArrow">{{ resourcesExpanded ? '▴' : '▾' }}</span>
-			</button>
-			<div v-if="!resourcesExpanded" class="resourcesHoverPopover" role="tooltip">
-				<div class="resourceRow">
-					<span class="resourceValue">{{ beautifulNumber(user.treasureTicket ?? 0) }}</span>
-					<img class="resourceIcon" :src="getImgURL('icons', 'ticket')" :alt="$t('leftPanel.wallets.treasureTicket')" />
-				</div>
-				<div class="resourceRow">
-					<span class="resourceValue">{{ beautifulNumber(user.demonTicket ?? 0) }}</span>
-					<img
-						class="resourceIcon"
-						:src="getImgURL('icons', 'demon_ticket')"
-						:alt="$t('leftPanel.wallets.demonTicket')"
-					/>
-				</div>
-			</div>
-			<div v-if="resourcesExpanded" class="resourcesDropdown">
-				<div class="resourceRow" v-tippy="{ content: $t('leftPanel.wallets.treasureTicket'), theme: 'small' }">
-					<span class="resourceValue">{{ beautifulNumber(user.treasureTicket ?? 0) }}</span>
-					<img class="resourceIcon" :src="getImgURL('icons', 'ticket')" :alt="$t('leftPanel.wallets.treasureTicket')" />
-				</div>
-				<div class="resourceRow" v-tippy="{ content: $t('leftPanel.wallets.demonTicket'), theme: 'small' }">
-					<span class="resourceValue">{{ beautifulNumber(user.demonTicket ?? 0) }}</span>
-					<img
-						class="resourceIcon"
-						:src="getImgURL('icons', 'demon_ticket')"
-						:alt="$t('leftPanel.wallets.demonTicket')"
-					/>
-				</div>
-			</div>
-		</div>
 		<div class="iconMenu">
 			<RouterLink to="/bank" class="link" :title="$t('button.bank')">
 				<img :src="getImgURL('act', 'act_shop')" alt="shop" />
@@ -133,7 +94,6 @@ export default defineComponent({
 		return {
 			user: userStore(),
 			dinoz: dinozStore(),
-			resourcesExpanded: false,
 			isRefreshingDinozMenu: false,
 			lastDinozMenuRefreshAt: 0
 		};
@@ -301,7 +261,7 @@ export default defineComponent({
 		color: #8e3a20;
 	}
 	.money {
-		margin: 10px auto 8px;
+		margin: 10px auto 10px;
 		width: 137px;
 		height: 25px;
 		padding: 6px 0 0;
@@ -318,94 +278,6 @@ export default defineComponent({
 			vertical-align: -5%;
 			margin-left: 4px;
 		}
-	}
-	.resourcesMenu {
-		position: relative;
-		width: 120px;
-		margin: 0 auto 10px;
-		&:hover .resourcesHoverPopover {
-			opacity: 1;
-			visibility: visible;
-			pointer-events: auto;
-		}
-		&:not(.expanded):hover .resourcesToggle {
-			border-radius: 4px 4px 0 0;
-		}
-	}
-	.resourcesToggle {
-		position: relative;
-		width: 100%;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: 3px 18px 3px 12px;
-		background: linear-gradient(180deg, #b86034 0%, #964123 100%);
-		border: 1px solid #6b2814;
-		border-radius: 4px;
-		box-shadow: inset 0 1px 0 rgba(255, 238, 146, 0.35);
-		color: #ffee92;
-		font-size: 9pt;
-		font-weight: bold;
-		cursor: pointer;
-		box-sizing: border-box;
-		&:hover {
-			filter: brightness(108%);
-		}
-	}
-	.resourcesArrow {
-		position: absolute;
-		right: 7px;
-		font-size: 8pt;
-		line-height: 1;
-	}
-	.resourcesDropdown {
-		display: flex;
-		flex-direction: column;
-		gap: 3px;
-		margin-top: 3px;
-		padding: 5px 8px;
-		background: #9a4029;
-		border: 1px solid #6b2814;
-		border-radius: 4px;
-		box-shadow: inset 0 1px 0 rgba(255, 238, 146, 0.2);
-	}
-	.resourcesHoverPopover {
-		position: absolute;
-		top: 100%;
-		left: 0;
-		width: 100%;
-		box-sizing: border-box;
-		padding: 5px 8px;
-		background: #9a4029;
-		border: 1px solid #6b2814;
-		border-top: none;
-		border-radius: 0 0 4px 4px;
-		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
-		display: flex;
-		flex-direction: column;
-		gap: 4px;
-		z-index: 40;
-		opacity: 0;
-		visibility: hidden;
-		pointer-events: none;
-		transition: opacity 0.12s ease;
-	}
-	.resourceRow {
-		display: flex;
-		align-items: center;
-		justify-content: flex-end;
-		gap: 5px;
-		color: #ffee92;
-		font-size: 9pt;
-		font-weight: bold;
-		cursor: help;
-		white-space: nowrap;
-	}
-	.resourceIcon {
-		width: 12px;
-		height: 12px;
-		object-fit: contain;
-		image-rendering: pixelated;
 	}
 	.iconMenu {
 		width: 143px;

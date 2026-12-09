@@ -146,10 +146,7 @@
 			"treasureTicket": "Bono del Tesoro",
 			"demonTicket": "Tickets Demonio"
 		},
-		"dinozCapacity": "Dinoz : {current}/{max}",
-		"resources": {
-			"title": "Recursos"
-		}
+		"dinozCapacity": "Dinoz : {current}/{max}"
 	},
 	"footer": {
 		"dev": "Desarrolladores:",
@@ -2385,7 +2382,8 @@
 			"box_rare": "Caja rara",
 			"box_epic": "Caja épica",
 			"box_legendary": "Caja legendaria",
-			"undefined": "Desconocido"
+			"undefined": "Desconocido",
+			"treasure_coupon": "Bono del Tesoro"
 		},
 		"description": {
 			"gold": "{quantity} monedas de oro.",
@@ -2514,7 +2512,8 @@
 			"box_epic": "Esta magnífica caja parece contener algo extraordinario.",
 			"box_legendary": "¿Contendrá esta caja legendaria una leyenda?",
 			"empty": "No hay ningún objeto en esta casilla.",
-			"undefined": "Este objeto es desconocido. Es algo muy raro y a los desarrolladores les interesará mucho conocer su existencia."
+			"undefined": "Este objeto es desconocido. Es algo muy raro y a los desarrolladores les interesará mucho conocer su existencia.",
+			"treasure_coupon": "Un Bono del Tesoro vale **1.000 Monedas de Oro** y te permite pujar en la Plaza del Mercado. Úsalo para ir al Banco y convertirlo en monedas."
 		},
 		"empty": "Esta ranura está vacía. Elige un objeto del inventario para equiparlo.&&//Tu Dino podrá utilizar los objetos equipados durante el combate.//",
 		"scaleDischargedNotice": "//Este objeto está descargado. Se recargará automáticamente a medianoche.//",
