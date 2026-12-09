@@ -12,41 +12,21 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<div class="fx" @click="displayStatus = !displayStatus">
+	<div class="fx">
 		<p>{{ $t('dinozPage.fx') }}</p>
 		<div class="status">
-			<template v-for="status in dinozStatus" :key="status.statusId">
-				<Tippy theme="normal" v-if="statusList.displayed[status.statusId]">
-					<img
-						:src="getImgURL('status', `fx_${statusList.imgName[status.statusId]}`)"
-						:alt="statusList.imgName[status.statusId]"
-					/>
-					<template #content>
-						<h1 v-html="formatContent($t(`status.name.${status.statusId}`))"></h1>
-						<p v-html="formatContent($t(`status.description.${status.statusId}`))"></p>
-					</template>
-				</Tippy>
-			</template>
+			<DinozStatusIcon v-for="status in dinozStatus" :key="status.statusId" :status-id="status.statusId" />
 		</div>
 	</div>
 </template>
 
-<script lang="ts">
-import { defineComponent, type PropType } from 'vue';
-import { statusList } from '../../constants/status';
+<script setup lang="ts">
 import type { DinozStatusLite } from '@dinorpg/core/models/dinoz/dinozStatus.js';
 
-export default defineComponent({
-	name: 'DinozStatus',
-	data() {
-		return {
-			statusList: statusList,
-			displayStatus: false as boolean
-		};
-	},
-	props: {
-		dinozStatus: Array as PropType<DinozStatusLite[]>
-	}
+import DinozStatusIcon from './DinozStatusIcon.vue';
+
+withDefaults(defineProps<{ dinozStatus?: DinozStatusLite[] }>(), {
+	dinozStatus: () => []
 });
 </script>
 
@@ -75,13 +55,6 @@ export default defineComponent({
 		font-family: 'Trebuchet MS', Arial, sans-serif;
 		font-weight: bold;
 		margin-top: 1.2px;
-	}
-	img {
-		border: 1px solid transparent;
-		border-radius: 5px;
-		&:hover {
-			border-color: white;
-		}
 	}
 	.status {
 		background: linear-gradient(180deg, rgba(186, 107, 66, 1) 0%, rgba(211, 152, 96, 1) 100%);
