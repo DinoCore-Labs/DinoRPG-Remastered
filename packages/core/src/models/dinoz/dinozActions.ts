@@ -57,7 +57,8 @@ export enum Action {
 	BUILD_DOJO = 'build_dojo',
 	DUNGEON_ENTER = 'dungeon_enter',
 	DUNGEON = 'dungeon',
-	CLAN_ACTION = 'clan_action'
+	CLAN_ACTION = 'clan_action',
+	DEMON_SHOP = 'demon_shop'
 }
 
 export interface ActionFiche {
@@ -277,5 +278,9 @@ export const actionList: Readonly<Record<Action, ActionFiche>> = {
 		imgName: 'act_construct',
 		confirm: true,
 		confirmMessageKey: 'action.clanAction.confirm'
+	},
+	[Action.DEMON_SHOP]: {
+		name: Action.DEMON_SHOP,
+		imgName: 'act_demon_shop'
 	}
 };
