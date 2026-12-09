@@ -5982,7 +5982,7 @@
 				"ambushKill": "Korgones",
 				"track": {
 					"name": "Rastro en el suelo",
-					"description": "De larges traces dans le sol indiquent clairement qu'on a traîné quelque chose de très lourd depuis le Fleuve Jumin... Les traces continuent vers le sud.",
+					"description": "Unas grandes marcas en el suelo indican claramente que se ha arrastrado algo muy pesado desde el río Jumin... Las huellas continúan hacia el sur.",
 					"description2": "La pista se para aquí... Pero a juzgar por los gruñidos en los arbustos, ¡te esperaban con impaciencia!"
 				},
 				"korgonsOrAlliesKill": "Korgones o aliados",
@@ -6151,7 +6151,7 @@
 		"forestGuardian": {
 			"unmute": {
 				"name": "El Guardián de la Jungla",
-				"begin": "Le parchemin qui vous est tombé dessus comporte ce message :&&« Trouvez 1 mesure d'eau filante, puis 1 mesure d'eau croupie, puis 1 mesure d'eau pure et enfin 1 mesure d'eau Bouillonnante. »&&À peine avez-vous fini de lire ce message qu'une petite gourde vide tombe à son tour du feuillage sur votre tête ! Poc !",
+				"begin": "El pergamino que te ha caído encima contiene este mensaje:&&« Encuentra 1 medida de agua corriente, luego 1 medida de agua estancada, después 1 medida de agua pura y por último 1 medida de agua hirviente. »&&¡Apenas terminas de leer el mensaje cuando una pequeña cantimplora vacía cae del follaje sobre tu cabeza! ¡Poc!",
 				"end": "El viejo árbol se inclina hacia ti en un crujido... Sacude lentamente su follaje hasta dejar caer unas bonitas frutas a tus pies.",
 				"juminWater": {
 					"name": "Agua del Río Jumin",
@@ -6176,7 +6176,7 @@
 			},
 			"orchid": {
 				"name": "La mano verde",
-				"begin": "Un parchemin pendouille à une branche. Vous pouvez y lire :&&« Partez arroser l'Orchidée Quidée plantée à l'Aurée de la Jungle ».&&Quelque chose dans les feuillages vous jette alors une gourde vide. Poc !",
+				"begin": "Un pergamino cuelga de una rama. Puedes leer:&&« Ve a regar la Orquídea Quidea plantada en el linde de la jungla. »&&Algo entre las hojas te lanza una cantimplora vacía. ¡Poc!",
 				"end": "Posas la cantimplora vacía al pie del árbol. Una fruta grande cae de las ramas superiores y cae junto a ti en un ruido seco.",
 				"takeWater": {
 					"name": "Coger agua",
@@ -6193,13 +6193,13 @@
 			},
 			"licens": {
 				"name": "Permiso para talar",
-				"begin": "Un parchemin, que vous n'aviez pas remarqué jusque-là, est ficelé à une racine. Vous pouvez y lire :&&« Les Korgons et les Roncivores du Sud dépassent de loin les quotas de coupe de bois que j'ai autorisés dans la Jungle de Grumhel. Allez réguler leur travail. »",
+				"begin": "Un pergamino que no habías visto hasta ahora está atado a una raíz. Puedes leer:&&« Los korgones y los devorazarzas del sur superan con creces las cuotas de tala que he autorizado en la Jungla de Grumhel. Ve a regular su trabajo. »",
 				"end": "Algunas frutas caen del árbol junto a ti...",
 				"kill": "Roncivores o korgones"
 			},
 			"king": {
 				"name": "El rey de la Jungla",
-				"begin": "Un message est inscrit sur un bout de tissu accroché à une branche :&&« Nous entretenons depuis des années une légende parlant d'un Roi de la Jungle pour éloigner les éventuels touristes. Rendez-vous aux Collines Hantées pour entretenir ce mythe... »",
+				"begin": "Hay un mensaje escrito en un trozo de tela sujeto a una rama:&&« Llevamos años manteniendo viva una leyenda sobre un Rey de la Jungla para ahuyentar a los turistas. Ve a las Colinas Encantadas para mantener vivo este mito... »",
 				"end": "Una fruta cae a tus pies. Mientras te dispones a recogerla, una gran bolsa llena de oro cae de ninguna parte sobre tu cabeza! ¡CLIN!",
 				"cry": {
 					"name": "Hacer el grito del Rey de la Jungla",
@@ -6220,7 +6220,7 @@
 			},
 			"wishes": {
 				"name": "Pide un deseo",
-				"begin": "Vous pouvez lire, gravé sur une branche :&&« On raconte que les Chutes au sud auraient des propriétés magiques... Partez jeter une pièce dans le gouffre des Chutes Mutantes pour faire le voeu de réduire la population Korgon et Roncivore dans la jungle. »&&Une pièce de cuivre roule alors le long d'une branche et vient buter contre votre pied.",
+				"begin": "Puedes leer lo siguiente, grabado en una rama:&&« Se dice que las cataratas del sur poseen propiedades mágicas... Ve a lanzar una moneda al abismo de las Cataratas Mutantes y pide que se reduzca la población de korgones y devorazarzas de la jungla. »&&Una moneda de cobre rueda por una rama y se detiene contra tu pie.",
 				"end": "Algunas frutas caen del árbol a tu alrededor...",
 				"throwCoin": {
 					"name": "Echar una moneda",
@@ -6230,7 +6230,7 @@
 			},
 			"newplt": {
 				"name": "Una ayuda para el bosque",
-				"begin": "Une longue bande de tissu est enroulée autour du vieil arbre :&&« Nos efforts pour développer les forêts autour du Grand Tout-Chaud ont récemment été compromis par un important éboulement près des Ruines Ashpouk. Prenez ce cric pour vous aider à dégager les plantes des amas rocheux. »&&Aussitôt, un lourd cric en fer s'écrase juste à côté de vous.",
+				"begin": "Una larga tira de tela está enrollada alrededor del viejo árbol:&&« Nuestros esfuerzos por desarrollar los bosques alrededor del Gran Señor-Todo-Quema se han visto comprometidos recientemente por un importante desprendimiento cerca de las Ruinas Ashpuk. Toma este gato para liberar las plantas de los montones de rocas. »&&Enseguida un pesado gato de hierro se estrella justo a tu lado.",
 				"end": "Dos frutos grandes se desprenden y caen en un arbusto cerca de ti...",
 				"volunteer": {
 					"name": "Voluntario de « Paz Verde »",
@@ -6247,7 +6247,7 @@
 			},
 			"gshop": {
 				"name": "Moneda de sabio",
-				"begin": "Un écriteau de bois et un petit seau en fer blanc sont pendus à une branche :&&« Déposez de l'or dans le seau pour votre ration quotidienne. »",
+				"begin": "De una rama cuelgan un cartel de madera y un pequeño cubo de hojalata:&&« Deposita oro en el cubo para recibir tu ración diaria. »",
 				"end": "¡El texto del letrero ha cambiado! Ahora pone: «Conserva esta rama con flores en señal de nuestra gratitud.»",
 				"examineBucket": {
 					"name": "Examinar el cubo",
@@ -6280,18 +6280,18 @@
 				},
 				"aaa": {
 					"name": "Reunión de los A.A.A.",
-					"begin": "Alors que votre Dinoz s'approche, certaines Anguilloz se rendent compte de sa présence et l'attaquent !",
-					"win": "Aprés la défaite des Anguilloz, vous observez des traces de pas qui s'éloignent en direction de l'ouest..."
+					"begin": "Mientras tu Dino se acerca, algunos Anguilloz se percatan de su presencia y lo atacan.",
+					"win": "Tras la derrota de los Anguilloz, observas unas huellas que se alejan hacia el oeste..."
 				},
 				"fisherman": {
 					"name": "Pescador",
-					"text": "Ça mord bien dans l'coin : les poissons viennent voir les moines qui lévitent... Un gars qui s'appelle Mouldeur ? J'le connais bien : il est parti pêcher dans la baie aux Piranhoz. Fais gaffe mon gars, ça mordille ces saletés...",
+					"text": "Por aquí pican bien: los peces vienen a ver a los monjes levitar... ¿Un tipo llamado Mouldeur? Lo conozco bien: se ha ido a pescar a la bahía de los Piranhoz. Ten cuidado, chaval, que esos bichos muerden...",
 					"text2": "¿Muldero? Dijo que se iba al pantano a esperar a su mujer... Pobre chico, ya hace años que no la ha visto... Aunque yo en su lugar, estaría contento..."
 				},
 				"piranhozBay": {
 					"name": "Bahía de los Piranhoz",
 					"begin": "Apenas entras en la bahía y numerosos monstruos se precipitan sobre ti para morderte... ¿Quién puede tener ganas de venir a pescar aquí?",
-					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
+					"win": "Tras vencer a los Piranhoz, miras a tu alrededor. Si Mouldeur vino a pescar aquí, ya se ha marchado..."
 				},
 				"swampSign": {
 					"name": "Panel indicador",
@@ -6304,7 +6304,7 @@
 				"begin": "¡Oh oh! Se me ha ocurrido una cosa un tanto... problemática. Incluso si me reencuentro con Muldero, seguro que olvida que nos hemos visto y se va a buscarme a algún otro lugar. Tienes que encontrar una solución antes de ir a buscar a Muldero. Ve a buscar a la señorita Bao, seguramente tendrá una solución.",
 				"baoBob": {
 					"name": "¿¿¿Señorita Bao???",
-					"text": "Quoi ??? Mademoiselle Bao ?? Non mais... tu me prends pour qui au juste ? .......... Si tu cherches ma soeur, et bien elle se trouve en ce moment auprès du petit fils de l'ArchiDorogon : \"le Vénérable\" comme il aime se faire appeler maintenant... D'ailleurs si un jour son père l'apprend, il va passer un sale quart-d'heure..."
+					"text": "¿Qué??? ¿Señorita Bao?? Pero bueno... ¿por quién me tomas? .......... Si buscas a mi hermana, ahora mismo está con el nieto del Archidorogón: «el Venerable», como le gusta llamarse ahora... Por cierto, si su padre se entera algún día, lo va a pasar muy mal..."
 				},
 				"baoBabe": {
 					"name": "Señorita Bao",
@@ -6330,7 +6330,7 @@
 				"visitRuins": {
 					"name": "Visitar las ruinas",
 					"begin": "¡Que el poder del Bambú esté conmigo! ¡A por los infieles!",
-					"win": "Avant de s'écrouler, Barababor vous souffle les mots suivants : \"Nous avons capturé votre ami : il sera emmené en bateau dans nos steppes natales où il sera vendu comme esclave !\""
+					"win": "Antes de desplomarse, Barababor te susurra estas palabras: «¡Hemos capturado a tu amigo! Lo llevarán en barco a nuestras estepas natales, donde será vendido como esclavo»."
 				},
 				"suspiciousBoat": {
 					"name": "Buscar un barco sospechoso",
@@ -6370,7 +6370,7 @@
 				"korgonSearch": {
 					"name": "Buscar un korgón",
 					"begin": "Kwwiiiiiiik !",
-					"win": "Vous avez capturé un Korgon bien gras... en espérant qu'il n'était pas destiné au diner de quelqu'un !"
+					"win": "Has capturado un korgón bien gordo... ¡Esperemos que no fuera la cena de alguien!"
 				},
 				"end": "¡Gracias por tu ayuda! ¡oh oh oh! ¡Pronto me encontraré con mi querido Muldero!"
 			},
@@ -6438,7 +6438,7 @@
 				},
 				"madameX": {
 					"name": "Señora X",
-					"text": ".... (vous expliquez toute l'histoire) ... Quoi ! Alors c'était vraiment ton Dinoz qu'ils recherchaient ?!? hmm... je comprends. Il va me falloir du temps pour faire enterrer cette affaire. En attendant, va te planquer aux Collines Escarpées !"
+					"text": ".... (Le explicas toda la historia) ... ¡¿Qué?! ¿Así que realmente buscaban a tu Dino? Hmm... Comprendo. Necesitaré tiempo para archivar este asunto. ¡Mientras tanto, escóndete en las Colinas Escarpadas!"
 				},
 				"wait": {
 					"name": "Esperar",
@@ -6464,7 +6464,7 @@
 				"fight": {
 					"name": "Neutralizarlos",
 					"begin": "¡¡Aarrg!! ¡Un Borg! ¡Creo que por esta vez tendremos que luchar todos juntos!",
-					"win": "Après votre victoire commune, il semblerait que les trois délinquants veuillent discuter avec vous..."
+					"win": "Tras vuestra victoria conjunta, parece que los tres delincuentes quieren hablar contigo..."
 				},
 				"jeanH1": {
 					"name": "Juan-Humberto",
@@ -6509,7 +6509,7 @@
 				},
 				"hide1": {
 					"name": "Esconderse",
-					"text": "Votre Dinoz prend la planque, et se prépare à prendre en filature les suspects qui viennent trafiquer dans le coin."
+					"text": "Tu Dino se esconde y se prepara para seguir a los sospechosos que vienen a trapichear por la zona."
 				},
 				"suspects1": {
 					"name": "¡Sospechosos!",
@@ -6521,7 +6521,7 @@
 				},
 				"stalking2": {
 					"name": "Continuar vigilancia",
-					"text": "Apparemment les suspects se sont doutés de quelque chose car ils ont accéléré et se sont évanouis dans la nature..."
+					"text": "Al parecer, los sospechosos se han dado cuenta de algo, pues han acelerado el paso y desaparecido..."
 				},
 				"suspects2": {
 					"name": "¡Sospechosos!",
@@ -6556,7 +6556,7 @@
 				},
 				"challenge2": {
 					"name": "¡Lanzarse contra ellos!",
-					"win": "Après avoir vaincu les suspects, ils vous avouent fabriquer des fausses reliques à l'aide de la terre des Ruines Ashpouk ! Il vaut mieux les amener à Madame X..."
+					"win": "Tras vencer a los sospechosos, confiesan que fabrican reliquias falsas utilizando tierra de las Ruinas Ashpuk. Será mejor llevarlos ante la señora X..."
 				},
 				"end": "¡Excelente! Estos tipos no tienen muchas luces, ¡me las arreglaré para que testifiquen contra Don Fuego! Qué bien me ha venido esto. Empezaba justamente a hacerse demasiado rico y era demasiado popular como para poder deshacerse de él por los medios clásicos... ¡Gracias por la ayuda!"
 			}
@@ -6600,7 +6600,7 @@
 				},
 				"experiment": {
 					"name": "Experimentar con el rayo",
-					"win": "Vous avez survécu à la Foudre. D'après le livre du Maître Elémentaire, vous comprenez un peu plus comment elle marche..."
+					"win": "Has sobrevivido al rayo. Gracias al libro del Maestro Elemental, entiendes un poco mejor cómo funciona..."
 				},
 				"elmaTalk": "Segunda parte: él tiene que ir a matar 3 Anguilos del Pantano para estudiar la manera en que su piel genera electricidad.",
 				"killeeloz": "Anguilloz",
@@ -6677,7 +6677,7 @@
 				"fight1": {
 					"name": "Dar los pergaminos",
 					"begin": "Mientras te disponías a llevarle los pergaminos al Maestro Elemental, ¡eres sorprendido por una repentina emboscada!",
-					"win": "Il semblerait que dans la confusion du combat, quelqu'un en ait profité pour vous voler les précieux parchemins !"
+					"win": "Parece que alguien ha aprovechado la confusión del combate para robarte los valiosos pergaminos."
 				},
 				"elmaTalk3": "¡¿Cómo?! ¡¿Le han robado lo que le pedí?! ¡¡Menudo incompetente!! ¡Él no tiene ni idea de hasta qué punto esos pergaminos son importantes! ¡Que él me los traiga lo antes posible! Los ladrones no han podido ir demasiado lejos...",
 				"fight2": {
@@ -6688,7 +6688,7 @@
 				"fight3": {
 					"name": "Ladrones de pergaminos",
 					"begin": "Acabas de encontrar al líder de los ladrones de Pergaminos...",
-					"win": "Ce voleur possédait deux pages des Parchemins. Vous avez trois pages sur quatre, et la dernière a disparu, peut-être cela sera-t-il suffisant pour le Maître ?"
+					"win": "Este ladrón tenía dos páginas de los pergaminos. Tienes tres de las cuatro páginas y la última ha desaparecido. Quizá sea suficiente para el Maestro."
 				},
 				"elmaTalk4": "Que me deje algunos instantes para estudiar estos pergaminos...",
 				"elmaTalk5": "... bien, ya he terminado. ¡Es un descubrimiento increíble!: estos documentos hablan de la Isla del Dragón. Según las leyendas de varios países, ¡se trata de una isla con grandes alas capaz de desplazarse en el aire por sí misma!",
