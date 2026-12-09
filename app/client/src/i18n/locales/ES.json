@@ -4917,7 +4917,7 @@
 			"name": "El guía Michel",
 			"dialog": {
 				"begin": "Michel dice que ha sido contratado por el Reino de Dinovilla para guíar a los jóvenes Maestros Dinoz en sus aventuras, pero no se sabe si es verdad o si simplemente le gusta que vengan a verlo... en todo caso, ¡sus consejos son siempre útiles!",
-				"pub": "Je vois que tu as envie de parcourir le monde.\nJe te conseille d'aller au port de prêche en passant par la fontaine de jouvence en partant d'ici.\nTu entendras surement des choses intéressantes sur le monde de Dinoland...",
+				"pub": "Veo que tienes ganas de recorrer el mundo.\nTe aconsejo que vayas al Puerto de Santa Moría, pasando por la Fuente de la Juventud desde aquí.\nSeguro que oirás cosas interesantes sobre el mundo de Dinoland...",
 				"p1": "¡Hola Maestro Dinoz! Ooooh, veo que tu Dinoz sigue siendo joven... lo mejor por el momento es que vayas al noreste para hablar con Papy Jose. Obtendrás algunas misiones y ganarás experiencia...",
 				"p1b": "Estas misiones te permitirán descubrir el Reino de Dinovilla, pero también numerosos nuevos mundos serán accesibles una vez avances en tus exploraciones... Vuelve a verme cuando tu Dinoz haya alcanzado el nivel 5 y te contaré más cosas.",
 				"p2": "¡Enhorabuena! Tu Dinoz ha alcanzado el nivel 5. Podrías ir a ver al Profesor Eugenio en la Universidad, te propondrá un desafío... Ten cuidado pues es bastante peligroso... si tu Dinoz no está en forma, te aconsejo que esperes un poco antes de aceptar este desafío.",
@@ -4962,16 +4962,16 @@
 			},
 			"port": {
 				"dialog": {
-					"begin": "Qu'est ce qui nous veut l'marmot ?\nIl veut pas nous laisser tranquillement boire un petit coup ?",
-					"poivrot": "Hahaha, si c'est pas mignon !\nOn en voit beaucoup des comme toi, plein de fougue, plein d'espoir, ça me fait bien marrer.\nPas vrai Bao ?",
-					"bao": "Tout le monde a droit à sa chance dans notre monde de Dinoland.\nIl y a suffisamment de place pour tous les maîtres dinoz, surtout les plus valeureux d'entre eux.\nOn ne sait jamais quand sera déclaré la prochaine grande guerre contre les monstres sombres...!",
+					"begin": "¿Qué quiere el mocoso?\n¿No puede dejarnos beber un traguito tranquilamente?",
+					"poivrot": "¡Jajaja, qué mono!\nVemos a muchos como tú, llenos de entusiasmo y esperanza. Me parto de risa.\n¿Verdad, Bao?",
+					"bao": "Todo el mundo merece una oportunidad en nuestro mundo de Dinoland.\nHay sitio de sobra para todos los Maestros de Dinos, sobre todo para los más valientes.\nNunca se sabe cuándo se declarará la próxima gran guerra contra los monstruos oscuros...",
 					"guerre": "[Efectivamente muchacho, estas tierras son tan magníficas como peligrosas.]",
 					"boit": "¡Mira qué serio te pones, deberías beber algo para relajarte! ¡Hip!",
-					"glop": "Non, c'est évident, il ne faut pas !\n...\n...\n_(cache sa chope)_\nAlors, maître dinoz, qu'attends-tu pour partir à l'aventure ?",
-					"raison": "T'as bien raison, moi aussi je l'attends héhé, d'ailleurs ça fait bien 10 ans que je l'attends, c'est ma régulière qui doit pas être contente, huhuhu !",
-					"gloups": "L'aventure arrive toujours au moment où on l'attend le moins !\n...\n_(CLassssH KABOUMmmmm, FOUIIiiiicshhhhhhHHHH, VRacccc...)_",
-					"explo": "Oh, ça ?\nC'est juste la brêche des chutes mutantes qui a sauté...\nHa, mais au fait, c'est moi qui suis sensé surveiller cette brêche !\nMême pas le temps de boire un petit coup, c'est bien triste, je retiens mon maître, lui et son cadeau empoisonné...",
-					"fightWin": "Voilà qui est facheux, les monstres sombres ne sont pas supposés être si puissant...\nJ'espère qu'un des anciens n'a pas décidé de mettre le nez dans notre monde, ce serait gravissime...",
+					"glop": "¡No, claro que no hay que hacerlo!\n...\n...\n_(esconde su jarra)_\nEntonces, Maestro de Dinos, ¿a qué esperas para salir de aventuras?",
+					"raison": "Tienes toda la razón. Yo también la espero, jeje. De hecho, llevo unos 10 años esperándola. Mi mujer no debe de estar muy contenta, ¡jujuju!",
+					"gloups": "¡La aventura llega siempre cuando menos te la esperas!\n...\n_(CLassssH KABUMmmmm, FUIIiiiicshhhhhhHHHH, CRacccc...)_",
+					"explo": "¿Oh, eso?\nSolo ha saltado la brecha de las Cataratas Mutantes...\n¡Ah, por cierto, se supone que soy yo quien vigila esa brecha!\nNi tiempo para beber un trago, qué pena. Ya me acordaré de mi maestro y de su regalo envenenado...",
+					"fightWin": "Eso es preocupante, se supone que los monstruos oscuros no son tan poderosos...\nEspero que ninguno de los antiguos haya decidido asomar las narices en nuestro mundo. Sería gravísimo...",
 					"fin": "¡Vamos! Voy a llevarte a las Islas Atlanteidas, ¡así verás como tratamos aquí a los monstruos!"
 				},
 				"choice": {
@@ -5000,8 +5000,8 @@
 				"dialog": {
 					"begin": "¡Ya estamos aquí!",
 					"pop": "¡Hacia el oeste, pasando por el Pantano Pegajoso!\n¡Cuidado, ahí viene otro Dino oscuro!",
-					"fightWin": "Bien joué, tu me rappelles ma prime jeunesse...\nEnfin, je ne suis pas encore aussi vieux que Papy joe...Tu le connais ?",
-					"papy": "C'est un ancien champion de surf sur Anguilloz et grand séducteur de ces dames, il ne conserve plus que ses lunettes en mémoire de ce glorieux passé.\nIl a fait la promesse de ne plus jamais se raser il y a 40 ans, décision forcée puisque d'après la légende, il aurait perdu le pari d'être capable de s'arracher un poil de nez sans pleurer.\nIl reste néanmoins un personnage important de Dinoville et il te sera utile de le consulter régulièrement.",
+					"fightWin": "Bien hecho, me recuerdas a mis tiempos de juventud...\nBueno, todavía no soy tan viejo como Papy Joe... ¿Lo conoces?",
+					"papy": "Es un antiguo campeón de surf sobre Anguilloz y gran conquistador de damas. Solo conserva sus gafas como recuerdo de ese pasado glorioso.\nHace 40 años prometió no volver a afeitarse jamás, una decisión forzada porque, según la leyenda, perdió una apuesta en la que debía arrancarse un pelo de la nariz sin llorar.\nNo obstante, sigue siendo un personaje importante de Dinovilla y te convendrá consultarlo a menudo.",
 					"papy2": "Sigamos nuestro camino, ¡ya casi llegamos!"
 				},
 				"choice": {
@@ -5014,10 +5014,10 @@
 			"swamp": {
 				"dialog": {
 					"begin": "[Noto que me miras con atención, ¡debes preguntarte muchas cosas respecto a los combates!]",
-					"baston": "Tous les assauts de ton dinoz font des dégats élémentaires, à chaque fois, l'élément change, si ton dinoz est fort en feu, il frappera au maximum de sa force à son premier assaut.\nFeu, bois, eau, foudre, et enfin air, chaque élément y passe, il est donc tout à fait normal que tu ne frappes pas à chaque fois avec la même puissance.\nSeuls les montres ne possédant pas d'affinité élémentaire frappe toujours de la même puissance.",
+					"baston": "Todos los asaltos de tu Dino infligen daño elemental. El elemento cambia cada vez; si tu Dino es fuerte en fuego, golpeará con su máxima fuerza en su primer asalto.\nFuego, madera, agua, rayo y, finalmente, aire. Todos los elementos se suceden, así que es totalmente normal que no golpees siempre con la misma potencia.\nSolo los monstruos que no poseen afinidad elemental golpean siempre con la misma potencia.",
 					"battle": "Ahora que lo has entendido, intenta derrotar al Dinoz oscuro que tienes detrás...",
-					"fightWin": "Haha, heureusement que je suis là !\nA ton retour à Dinoville, je te conseille d'aller voir Maître Zenith.",
-					"zenith": "Personnage au style vestimentaire encore plus étrange que son affreuse habitude à boire des breuvages à base de feuilles infusées..\nIl hérita de sa mère une technique martiale certes douloureuse mais *unique*, la *capilotraction* !\nIl essaie de promouvoir l'art et la rigueur de l'entrainement au combat aux maîtres Dinoz, il t'aidera à te créer ton Dojo.",
+					"fightWin": "¡Jaja, menos mal que estoy aquí!\nCuando regreses a Dinovilla, te aconsejo que vayas a ver al Maestro Zénit.",
+					"zenith": "Un personaje cuyo estilo de vestir es aún más extraño que su horrible costumbre de beber infusiones de hojas...\nHeredó de su madre una técnica marcial dolorosa, pero *única*: ¡la *tracción capilar*!\nIntenta promover el arte y la disciplina del entrenamiento de combate entre los Maestros de Dinos. Te ayudará a crear tu Dojo.",
 					"zenith2": "Sigamos nuestro camino."
 				},
 				"choice": {
@@ -5030,9 +5030,9 @@
 			},
 			"fallsBao": {
 				"dialog": {
-					"begin": "Ca va ? Tu arrives à suivre ?\nPrend la vie du bon côté, je suis sûr que le shaman Mou pourra te montrer comment économiser tes forces.\nC'est un grand spécialiste...",
-					"shaman": "Héritier de l'ancienne tribu des \"Flemaches\", le shaman possède des pouvoirs uniques.\nSeulement pour pouvoir prétendre à obtenir son aide, il te faudra être très fort psychologiquement pour venir à bout de son célèbre sortilège du \"langage assommant\".",
-					"gard": "Tu n'imagines pas tous les olibrius qui habitent ce monde.\nEnfin, nous voilà tout proche de la faille, en temps normal, un sceau empêche les monstres sombres de parvenir à la surface. En revanche, il est possible qu'un puissant démon réussisse à forcer cette barrière.\nDans ces cas là, je dois intervenir en ma qualité de gardien de Dinoland !",
+					"begin": "¿Estás bien? ¿Puedes seguirme?\nMira el lado bueno de la vida, seguro que el chamán Mou podrá enseñarte a economizar tus fuerzas.\nEs un gran especialista...",
+					"shaman": "Heredero de la antigua tribu de los \"Flemaches\", el chamán posee poderes únicos.\nPero para conseguir su ayuda tendrás que ser muy fuerte psicológicamente, a fin de superar su famoso hechizo del \"lenguaje aturdidor\".",
+					"gard": "No te imaginas cuántos personajes extravagantes habitan este mundo.\nEn fin, ya estamos muy cerca de la grieta. Normalmente un sello impide que los monstruos oscuros lleguen a la superficie. Sin embargo, puede que un demonio poderoso consiga forzar esa barrera.\n¡En tales casos debo intervenir como guardián de Dinoland!",
 					"aura": "[Sí, prepárate, una presión con esa fuerza solo puede venir de un monstruo muy poderoso.]"
 				},
 				"choice": {
@@ -5046,9 +5046,9 @@
 					"begin": "Un monstruo gigantesco, parecido a un Moueffe infernal sale de las cataratas rodeado por un aura muy oscura.",
 					"taurus": "Por fin el sol, no hay nada como la luz del mundo de la superficie...\nGufufufu....",
 					"vade": "¡Déjamelo a mí, este es duro!",
-					"fightWin": "Keuf... Groumph...\nNe pense pas t'être débarassé du grand Taurus, le moueffe infernal, je reviendrais... et à ce moment là...\nVotre monde sera plongé dans un cauchemar permanent.\nJe me retire pour le moment...",
-					"ouf": "Bon débarras !...\nIl te reste encore bien du chemin à parcourir, mais un jour, je n'en doute pas, tu seras plus fort que moi,\net à ce moment, ce seras toi qui sauvera le monde de Dinoland, en attendant, deviens plus fort !",
-					"move": "Vous vous écroulez, exténué par tous ces combats. Bao vous transporte jusqu'à Dinoville.\nTout est redevenu comme avant, comme si rien n'était arrivé..."
+					"fightWin": "Cof... Grrr...\nNo creas que te has librado del gran Taurus, el Moueffe infernal. Volveré... y entonces...\nVuestro mundo quedará sumido en una pesadilla permanente.\nMe retiro por el momento...",
+					"ouf": "¡Por fin nos libramos de él!...\nAún te queda mucho camino por recorrer, pero algún día, no lo dudo, serás más fuerte que yo,\ny entonces serás tú quien salve el mundo de Dinoland. ¡Mientras tanto, hazte más fuerte!",
+					"move": "Te desplomas, agotado por todos estos combates. Bao te lleva hasta Dinovilla.\nTodo ha vuelto a ser como antes, como si nada hubiera ocurrido..."
 				},
 				"choice": {
 					"taurus": "No puedo moverme, ¡su fuerza es aplastante!",
