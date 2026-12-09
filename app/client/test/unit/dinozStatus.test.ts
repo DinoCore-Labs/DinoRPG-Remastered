@@ -1,16 +1,15 @@
-import { computed, ref } from 'vue';
+import { DINOZ_STATUSES } from '@dinorpg/core/src/models/dinoz/statusDefinition';
+import { DinozStatusId } from '@dinorpg/core/src/models/dinoz/statusList';
 import { describe, expect, it, vi } from 'vitest';
+import { computed, ref } from 'vue';
 
-import { DINOZ_STATUSES } from '@dinorpg/core/models/dinoz/statusDefinition.js';
-import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
-
-import FR from '../../src/i18n/locales/FR.json';
+import { EmotesStatusIcons } from '../../src/components/richTextEditor/emotes/EmotesStatusIcons';
+import { useDinozStatus } from '../../src/composables/useDinozStatus';
+import DE from '../../src/i18n/locales/DE.json';
 import EN from '../../src/i18n/locales/EN.json';
 import ES from '../../src/i18n/locales/ES.json';
-import DE from '../../src/i18n/locales/DE.json';
-import { useDinozStatus } from '../../src/composables/useDinozStatus';
+import FR from '../../src/i18n/locales/FR.json';
 import { getImgURL } from '../../src/utils/getImgURL';
-import { EmotesStatusIcons } from '../../src/components/richTextEditor/emotes/EmotesStatusIcons';
 
 const messages = { FR, EN, ES, DE };
 const locale = ref<keyof typeof messages>('FR');

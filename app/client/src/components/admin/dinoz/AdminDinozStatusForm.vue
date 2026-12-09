@@ -68,7 +68,11 @@ const selectedStatusId = ref<number>(NO_STATUS);
 
 const currentStatusIds = computed(() => props.dinoz.status.map(entry => entry.statusId));
 
-const allStatusIds = computed(() => getAdminStatuses().map(status => status.id).sort((a, b) => a - b));
+const allStatusIds = computed(() =>
+	getAdminStatuses()
+		.map(status => status.id)
+		.sort((a, b) => a - b)
+);
 
 const statusListFiltered = computed(() => {
 	if (statusOperation.value === 'add') {
