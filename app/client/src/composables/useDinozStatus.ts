@@ -16,7 +16,8 @@ export interface LocalizedDinozStatus extends Omit<DinozStatusInfo, 'icon'> {
 
 export function useDinozStatus() {
 	function translate(key: string, fallback: string): string {
-		const value = getI18n().global.t(key);
+		const global = getI18n().global as unknown as { t: (key: string) => string };
+		const value = global.t(key);
 		return value === key || !value ? fallback : value;
 	}
 

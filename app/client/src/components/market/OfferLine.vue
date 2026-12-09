@@ -130,15 +130,11 @@
 			</ul>
 		</td>
 		<td>
-			<template v-for="status in displayedStatuses" :key="status.statusId">
-				<Tippy theme="normal">
-					<img :src="getImgURL('status', `fx_${status.imgName}`)" :alt="status.imgName" />
-					<template #content>
-						<h1>{{ $t(`status.name.${status.statusId}`) }}</h1>
-						<p>{{ $t(`status.description.${status.statusId}`) }}</p>
-					</template>
-				</Tippy>
-			</template>
+			<DinozStatusIcon
+				v-for="status in offer.dinoz?.status ?? []"
+				:key="status.statusId"
+				:status-id="status.statusId"
+			/>
 		</td>
 	</tr>
 </template>
@@ -156,7 +152,7 @@ import DZInput from '../utils/DZInput.vue';
 import DZUser from '../utils/DZUser.vue';
 import type { EnhancedMarketOffer, MarketOfferItem } from '@dinorpg/core/models/market/market.js';
 import { MarketService } from '../../services';
-import { statusList } from '../../constants/status';
+import DinozStatusIcon from '../dinoz/DinozStatusIcon.vue';
 import { userStore } from '../../store/userStore';
 import { errorHandler } from '../../utils/errorHandler';
 import { formatMarketTime, getOfferMinimumBid, isOfferExpired } from '../../utils/market';
@@ -165,11 +161,6 @@ import { ElementNames, ElementType } from '@dinorpg/core/models/enums/ElementTyp
 type MarketSkill = {
 	skillId: number;
 	skill: (typeof skillList)[keyof typeof skillList];
-};
-
-type MarketStatus = {
-	statusId: number;
-	imgName: string;
 };
 
 const marketSkillElementOrder: Record<number, number> = {
@@ -188,7 +179,7 @@ const getMarketSkillElementRank = (marketSkill: MarketSkill) => {
 
 export default defineComponent({
 	name: 'OfferLine',
-	components: { DinozMini, DZButton, DZInput, DZUser, SkillTooltip, Tippy },
+	components: { DinozMini, DZButton, DZInput, DZUser, SkillTooltip, Tippy, DinozStatusIcon },
 	props: {
 		offer: {
 			type: Object as () => EnhancedMarketOffer,
@@ -208,7 +199,6 @@ export default defineComponent({
 		return {
 			userStore: userStore(),
 			formatMarketTime,
-			statusList,
 			skillList,
 			ElementNames,
 			bidValue: 0,
@@ -251,23 +241,6 @@ export default defineComponent({
 					}
 					return a.skillId - b.skillId;
 				});
-		},
-		displayedStatuses(): MarketStatus[] {
-			const statuses = this.offer.dinoz?.status ?? [];
-			return statuses.reduce<MarketStatus[]>((acc, currentStatus) => {
-				const displayedKey = currentStatus.statusId as keyof typeof statusList.displayed;
-				const imgNameKey = currentStatus.statusId as keyof typeof statusList.imgName;
-				const isDisplayed = statusList.displayed[displayedKey];
-				const imgName = statusList.imgName[imgNameKey];
-				if (!isDisplayed || !imgName) {
-					return acc;
-				}
-				acc.push({
-					statusId: currentStatus.statusId,
-					imgName
-				});
-				return acc;
-			}, []);
 		}
 	},
 	methods: {
