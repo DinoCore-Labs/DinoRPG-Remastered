@@ -1,8 +1,4 @@
-import {
-	DINOZ_STATUSES,
-	getDinozStatus,
-	type DinozStatusInfo
-} from '@dinorpg/core/models/dinoz/statusDefinition.js';
+import { DINOZ_STATUSES, type DinozStatusInfo, getDinozStatus } from '@dinorpg/core/models/dinoz/statusDefinition.js';
 
 import { getI18n } from '../i18n';
 import { getImgURL } from '../utils/getImgURL';
