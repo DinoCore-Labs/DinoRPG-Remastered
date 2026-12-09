@@ -4245,17 +4245,17 @@
 		"woundedSoldier": {
 			"name": "Soldat Blessé",
 			"dialog": {
-				"begin": "Sur le bord d'une rue, vous rencontrez un Soldat Blessé. Il a l'air vraiment mal en point, mais il est encore conscient.",
-				"talk": "................ du.. pain.... F'il te.... plait.... !",
-				"no": "Vous vous éloignez. Après tout, il est peut-être dangereux de soigner un inconnu !",
-				"give": "..... miam.... gloup... miam... MERFI !!! VE VAIS BEAUCOUP MIEUX !!! TU ES MON FAUVEUR !!!",
-				"derien": "ATTENDS !!! VE VAIS TE RECOMPENFER !!! Tu vois, Ve n'étais pas dans Fet état par haVard... Il Fe trouve que v'ai partiFipé à un entrainement FPECIAL dans les Cavernes de FoFFelave. F'est très dûr et Felà coute un peu d'arVent mais F'est grâce à Fa que V'ai pu devenir auFFi coFtaud ! TIENS ! Prends cette Carte de Membre pour ton Dinoz, Ve n'en ai plus beVoin..."
+				"begin": "En el borde de una calle, encuentras un Soldado Herido. No parece que esté muy bien, pero sigue consciente.",
+				"talk": "¡................ quero.. pan.... por fa.... vor....!",
+				"no": "Te alejas. Después de todo, ¡es peligroso ayudar a un desconocido herido!",
+				"give": "..... ñam.... glup... ñam... ¡¡¡GRACHIAS!!! ¡¡¡ECHTOY MUCHO MEJOR!!! ¡¡¡ERES MI CHALVADOR!!!",
+				"derien": "¡¡¡ECHPERA!!! ¡¡¡TE VOY A RECOMPENSAR!!! Sabes, no me encontraba en echte estado por casualidad... Estuve participando en un entrenamiento echpecial en las Cavernas de Fosalava. Fue muy duro y además cuechta dinero. Sin embargo, ¡¡gracias a ello pude hacerme fuerte!! Coge echta Tarjeta de Miembro para tu Dino, yo ya no la necechito..."
 			},
 			"choice": {
 				"talk": "Lui parler",
-				"give": "Donner un Pain Chaud au Soldat",
+				"give": "Darle un Pan Caliente al Soldado.",
 				"no": "Ne rien lui donner",
-				"derien": "Euh.. De rien, au revoir"
+				"derien": "Esto... de nada, ya nos veremos."
 			}
 		},
 		"baoBob": {
@@ -4601,7 +4601,7 @@
 			"name": "Être Étrange",
 			"choice": {
 				"yes": "Euh... oui ?",
-				"no": "Pas question",
+				"no": "Ni en sueños.",
 				"nothing": "De rien...",
 				"dom": "Eso veo, ¡qué mala suerte!",
 				"star": "Des étoiles ?",
@@ -4893,7 +4893,7 @@
 					"ask10": "Euh... moi ?",
 					"ask11": "Que faut-il faire ?",
 					"yes": "OK !",
-					"no": "Pas question",
+					"no": "Ni en sueños.",
 					"ok": "OK !"
 				},
 				"dinoville": {
