@@ -4617,11 +4617,11 @@
 				"intro": {
 					"begin": ". . . . . Ich . . . verloren . . . . . ohne Kraft . . Sterne. . . . niemals . . . . nach Hause zurückkehren . . . . mich helfen?",
 					"no": "In der Tat, bei diesen bizarren Leuten, ist es besser, sich keine Probleme einzuhandeln!",
-					"yes": ". . . . . Thank you . . . . very . . . Bziiiiiiiiiiiiiiiiiiit ! Ah ! Voilà ! Mon traducteur simultané est réparé !",
-					"nothing": "C'est tout à votre honneur du poil ! Comme j'essayais de vous le dire à l'instant, j'ai un petit problème technicologique.",
-					"dom": "Voilà, j'aurais donc besoin de votre gentille aide pour pouvoir retrouver pour moi des crystaux de (TcEtCiNo)...",
-					"star": "Oui, tout à fait ! Si vous m'en ramenez exactement sept d'entre elles, je pourrais reprendre ma traversée.",
-					"how": "C'est relativement simple. Il va falloir vous résoudre un certain nombre de spectaculaires divinations.",
+					"yes": ". . . . . Thank you . . . . very . . . Bziiiiiiiiiiiiiiiiiiit! Ah! Da haben wir's! Mein Simultanübersetzer ist repariert!",
+					"nothing": "Das gereicht deinem Fell zur Ehre! Wie ich dir gerade zu sagen versuchte, habe ich ein kleines technikologisches Problem.",
+					"dom": "Ich benötige also deine freundliche Hilfe, um Kristalle aus (TcEtCiNo) wiederzufinden...",
+					"star": "Ja, ganz genau! Wenn du mir genau sieben davon zurückbringst, kann ich meine Reise fortsetzen.",
+					"how": "Das ist recht einfach. Du musst eine gewisse Anzahl spektakulärer Weissagungen lösen.",
 					"ah": "Ja, also, so ist es! Ich geh mal kurz den Touristenreiseführer holen. Gehen Sie nicht weg, ich bin gleich wieder zurück..."
 				},
 				"megawolfHint": {
@@ -4635,13 +4635,13 @@
 					"star4": "Ich zitiere: \"Der Appel an das schwarze Loch wird dir helfen\"... haben Sie eine Idee??",
 					"star5": "Alte Knochen erfreuen sich angeblich am Anblick eines ... Capsicums.",
 					"star6": "Anhang B des Reiseführers: „Besuche den Gottmenschen, wenn es in Pek-1 Mittag ist.“",
-					"star7": "C'est la dernière étoile qui manque ! Le Guide raconte \"au pays de Saru tu reviendras de parmi les morts sans artifice\".",
+					"star7": "Das ist der letzte fehlende Stern! Im Reiseführer steht: „Im Land Saru wirst du ohne Hilfsmittel von den Toten zurückkehren.“",
 					"end": "Ihre lokale Sprache ist trotzdem ziemlich komisch...ich zumindest verstehe jedenfalls nichts davon!"
 				},
 				"final": {
-					"begin": ".... Ouiiiiii !!! Merci ! merci ! merci ! Grâce à toi je vais enfin pouvoir retourner sur (PuOsEniLa) !",
+					"begin": ".... Jaaaaaaa!!! Danke! Danke! Danke! Dank dir kann ich endlich nach (PuOsEniLa) zurückkehren!",
 					"ok": "Könntest du mir die Sterne geben und ich werde dir dann im Gegenzug - wie versprochen - einen (CiLoJuAeDa) geben. Zusätzlich bekommst du noch eine Kleinigkeit, die ich in deiner Welt gefunden habe.",
-					"give": "L'Être Étrange court dans une sorte de petite maison, puis un grand éclair se produit et la maison disparait..."
+					"give": "Das seltsame Wesen rennt in eine Art kleines Haus. Dann erscheint ein gewaltiger Blitz, und das Haus verschwindet..."
 				}
 			}
 		},
@@ -4684,10 +4684,10 @@
 		"forcebrutOrganizer": {
 			"name": "Turnierveranstalter",
 			"dialog": {
-				"begin": "Bonjour, ô Grand Maître Dinoz ! Le Grand Tournoi de Forcebrut est ouvert à tous ceux qui désirent mesurer leurs Dinoz à ceux des autres joueurs. Je vous y inscris ?",
-				"yes": "Malheureusement, comme le précise le règlement intérieur, paragraphe 15.48 alinéa H, l'accès au Tournoi est ouvert uniquement aux Dinoz ayant en leur possession une relique d'une civilisation ancienne. C'est l'unique condition pour participer... N'hésitez pas à revenir quand votre Dinoz en aura trouvé une. Bonne journée et bon séjour à Forcebrut !",
-				"ok": "Oh ! Je vois que votre Dinoz possède un Totem Ashpouk ! Très bien, je l'inscris donc sur la liste des participants au Tournoi, il pourra donc désormais y accéder directement. Bonne journée monsieur le Maître Dinoz !",
-				"no": "Très bien, vous n'êtes nullement obligé de vous inscrire, surtout si vos Dinoz ne sont pas prêts à se mesurer à de puissants adversaires. C'est vrai que le Tournoi peut être très dangereux pour les Dinoz inexpérimentés. Bonne journée et bon séjour à Forcebrut !"
+				"begin": "Guten Tag, großer Dinoz-Meister! Das große Turnier der Rohkraft steht allen offen, die ihre Dinoz mit denen anderer Spieler messen möchten. Soll ich dich anmelden?",
+				"yes": "Leider ist das Turnier, wie in der Geschäftsordnung, Absatz 15.48 Buchstabe H, festgelegt, nur für Dinoz zugänglich, die eine Reliquie einer alten Zivilisation besitzen. Das ist die einzige Teilnahmebedingung... Komm gerne wieder, sobald dein Dinoz eine gefunden hat. Einen schönen Tag und einen angenehmen Aufenthalt in Rohkraft!",
+				"ok": "Oh! Ich sehe, dass dein Dinoz ein Ashpuk-Totem besitzt! Sehr gut, ich trage ihn in die Teilnehmerliste des Turniers ein. Er kann es nun direkt betreten. Einen schönen Tag, Herr Dinoz-Meister!",
+				"no": "Sehr gut, du bist keineswegs zur Anmeldung verpflichtet, vor allem wenn deine Dinoz noch nicht bereit sind, sich mit mächtigen Gegnern zu messen. Das Turnier kann für unerfahrene Dinoz sehr gefährlich sein. Einen schönen Tag und einen angenehmen Aufenthalt in Rohkraft!"
 			},
 			"choice": {
 				"yes": "Oh, gute Idee!",
@@ -4747,12 +4747,12 @@
 					"bye": "Ehrgeizig brichst du zu neuen Abenteuern auf!"
 				},
 				"magnet12": {
-					"begin": "Cher ami ! Nous sommes très heureux du dénouement de cet affrontement... Nous voulons vous remercier pour les nombreux services que vous avez rendus à la famille Royale, allant même jusqu'à risquer votre vie...",
+					"begin": "Lieber Freund! Wir sind sehr erfreut über den Ausgang dieser Auseinandersetzung... Wir möchten dir für die zahlreichen Dienste danken, die du der königlichen Familie erwiesen hast, selbst unter Einsatz deines Lebens...",
 					"not": "Das glauben Sie! Dank Ihnen haben wir uns wieder mit den Nomaden des äußersten Westens versöhnt... Es scheint, als ob wir die Nomaden zu Unrecht vorverurteilt hätten. So etwas darf und wird nie wieder vorkommen!",
-					"not2": "Si, nous insistons pour vous récompenser correctement. Grâce à vous, nous avons pu capturer ces infâmes Goupignons Sombres qui semblent avoir tramé la tentative de vol de la Magnétite, la fabrication du Sehd Actif, l'empoisonnement de Grobourin et l'attaque de la Citadelle... Quel plan machiavélique !!",
-					"plan": "Mais ne vous inquiétez pas, tous les suspects ont été enfermés dans nos geôles les plus profondes et ils ne sont pas près d'en sortir, vous avez notre parole Royale...",
+					"not2": "Doch, wir bestehen darauf, dich angemessen zu belohnen. Dank dir haben wir diese niederträchtigen finsteren Gupignon gefangen, die offenbar den versuchten Diebstahl des Magnetits, die Herstellung des aktiven Sehd, die Vergiftung von Großrüpel und den Angriff auf die Zitadelle geplant haben... Was für ein machiavellistischer Plan!!",
+					"plan": "Doch sorge dich nicht, alle Verdächtigen wurden in unsere tiefsten Verliese gesperrt und werden so bald nicht herauskommen. Du hast unser königliches Wort...",
 					"ok": "Für ihre Dienste sollen Sie nun also eine Belohnung erhalten... eine königliche Belohnung! Ich hoffe, Sie werden sie annehmen...",
-					"accept": "Voilà pour vous... Nous vous confions cet Éclat de Magnétite Négative. Il a pour propriété d'annuler les effets de la Magnétite en certains endroits. C'est un objet extrêmement rare et nous souhaitons qu'il vous aide dans vos futurs voyages...",
+					"accept": "Hier, für dich... Wir überlassen dir diesen Splitter negativen Magnetits. Er kann die Wirkung des Magnetits an bestimmten Orten aufheben. Er ist äußerst selten, und wir hoffen, dass er dir auf deinen zukünftigen Reisen hilft...",
 					"thanks": "Der König der Rockys hat dir soeben den Gegenstand \"Splitter aus Negativem Magnetit\" übergeben. Wozu der wohl gut sein mag?"
 				}
 			},
@@ -4802,26 +4802,26 @@
 				"magnet6": {
 					"begin": "..... Warum hast du uns angegriffen? Wolltest du dich etwa für unseren vorangegangenen Angriff rächen? Ich dachte, ich hätte mich entschuldigt...",
 					"who": "Ja, ich habe mich nicht vorgestellt. Ich bin Mulder, der Anführer des W-Teams... Wer schickt dich zu uns und warum hast du uns angegriffen?",
-					"dont": "Je vois... tu ne veux pas parler... Tu dois donc être un de SES espions ! Je te le demande une dernière fois : qui t'envoie ? Et pourquoi sommes-nous pris pour cible par le Roi ?",
-					"dont2": "Bien... je vois... Puisque tu n'as rien à me dire pour excuser tes actions, va-t'en ! Sache qu'ici nous pouvons tenir des mois face aux attaques du Roi, et que rien ne nous fera abandonner notre mission !",
-					"tell": "Pendant l'heure qui suit, vous racontez au Capitaine tout ce qui vous est arrivé depuis votre entrée dans les Steppes Magnétiques : l'attaque de sa Team-W, puis l'entretien avec le Roi et, bien entendu, le complot pour s'emparer de la Magnétite...",
-					"hist1": "...... Je comprends maintenant... Il y a quelques jours, notre Wanwan le plus puissant — Grobourin — que tu as tenté de combattre dehors, a été empoisonné par une étrange substance...",
-					"hist2": "Nous avons bien entendu enquêté pour savoir qui avait pu commettre un tel acte, et une piste nous a menés jusqu'à la Citadelle du Roi des Rockys. C'est pour cette raison que nous l'observions de près : nous cherchions un moyen de guérir Grobourin...",
-					"hist3": "... mais je peux te jurer qu'à aucun moment nous n'avons eu pour projet de nous emparer de la Magnétite. Cette pierre n'a aucune signification pour nous, les nomades, car nous trouvons déjà dans les steppes tout ce qui suffit à nous rendre heureux...",
-					"hist4": "On nous traite souvent de voleurs, mais c'est parce qu'on nous confond avec ces Brigands de l'extrême-occident ! Nous les combattons régulièrement lorsque nous les trouvons... Ils nous détestent, mais les habitants nous aident, car le Roi n'envoie jamais aucun soldat ici... Ils ont bien trop peur du Grand Ver... Les nomades ont été abandonnés par le Roi...",
+					"dont": "Ich verstehe... du willst nicht reden... Dann musst du einer SEINER Spione sein! Ich frage dich zum letzten Mal: Wer schickt dich? Und warum hat es der König auf uns abgesehen?",
+					"dont2": "Gut... ich verstehe... Da du nichts zur Rechtfertigung deiner Taten zu sagen hast, verschwinde! Wisse, dass wir hier monatelang den Angriffen des Königs standhalten können und nichts uns von unserer Mission abbringen wird!",
+					"tell": "In der folgenden Stunde erzählst du dem Kapitän alles, was dir seit deinem Betreten der Magnetischen Steppen widerfahren ist: den Angriff seines Team-W, die Unterredung mit dem König und natürlich die Verschwörung, um den Magnetit an sich zu reißen...",
+					"hist1": "...... Jetzt verstehe ich... Vor ein paar Tagen wurde unser mächtigster Wanwan, Großrüpel, gegen den du draußen zu kämpfen versucht hast, mit einer seltsamen Substanz vergiftet...",
+					"hist2": "Natürlich stellten wir Nachforschungen an, um herauszufinden, wer so etwas getan haben könnte, und eine Spur führte uns zur Zitadelle des Königs der Rockys. Deshalb beobachteten wir sie genau: Wir suchten nach einer Möglichkeit, Großrüpel zu heilen...",
+					"hist3": "... aber ich schwöre dir, dass wir zu keinem Zeitpunkt vorhatten, den Magnetit an uns zu reißen. Dieser Stein bedeutet uns Nomaden nichts, denn in den Steppen finden wir bereits alles, was wir zum Glücklichsein brauchen...",
+					"hist4": "Man bezeichnet uns oft als Diebe, aber nur, weil man uns mit den Räubern des äußersten Westens verwechselt! Wir bekämpfen sie regelmäßig, wenn wir sie finden... Sie hassen uns, aber die Bewohner helfen uns, denn der König schickt nie Soldaten hierher... Sie haben viel zu große Angst vor dem Großen Wurm... Der König hat die Nomaden im Stich gelassen...",
 					"hist5": "So... ich habe dir alles erzählt. Soll ich es wiederholen?",
 					"ask": "Was vorgefallen ist, tut uns wirklich leid, aber du musst verstehen, dass wir Großrüpel unbedingt heilen müssen... er wird von Tag zu Tag schwächer und wir befürchten das Schlimmste... Stehst du in Kontakt mit dem König? Könntest du uns helfen, indem du mit ihm sprichst? Es handelt sich um ein Missverständnis und ich denke, dass uns der König bei dieser Vergiftung helfen kann...",
-					"no": "Je comprends... Après tout, nous sommes des inconnus et tu n'es pas obligé de nous croire... Reviens me voir si tu changes d'avis.",
-					"yes": "... vraiment ? Tu feras cela pour nous, alors que nous t'avons attaqué ? Que le Grand Ver veille sur toi ! Fais attention aux Brigands sur ta route... Nous attendons avec impatience de tes nouvelles !"
+					"no": "Ich verstehe... Schließlich sind wir Fremde, und du musst uns nicht glauben... Komm wieder, wenn du deine Meinung änderst.",
+					"yes": "... wirklich? Du würdest das für uns tun, obwohl wir dich angegriffen haben? Möge der Große Wurm über dich wachen! Hüte dich vor den Räubern auf deinem Weg... Wir warten ungeduldig auf Nachrichten von dir!"
 				},
 				"magnet7": {
 					"begin": "Hast du den König getroffen? Weiß du wie man Großrüpel heilen kann? ...wir zählen auf dich. Komm wieder mit guten Nachrichten vorbei!"
 				},
 				"magnet11": {
-					"begin": "Merci pour votre aide... Après votre départ, ces Goupignons sombres se sont emparés de Grobourin. Il semblait que le poison qu'ils utilisaient permettait de le contrôler...",
-					"ok": "Ils ont ensuite utilisé la puissance de Grobourin pour attaquer la Citadelle Royale et tenter de s'emparer de la Magnétite... Heureusement, nous sommes arrivés à temps...",
+					"begin": "Danke für deine Hilfe... Nach deiner Abreise bemächtigten sich diese finsteren Gupignon Großrüpels. Offenbar konnten sie ihn mit dem Gift, das sie verwendeten, kontrollieren...",
+					"ok": "Dann nutzten sie Großrüpels Kraft, um die königliche Zitadelle anzugreifen und den Magnetit an sich zu reißen... Zum Glück sind wir rechtzeitig eingetroffen...",
 					"thanks": "Ja, das ist doch selbverständlich! Wir konnten nicht zulassen, dass Großrüpel auf diese Weise alles zerstört. Dank deines Zaubertrankes konnten wir ihn wieder zur Vernunft bringen...",
-					"how": "Nous l'avons rapatrié à notre campement. Il est bien amoché, mais il s'en sortira... grâce à vous...",
+					"how": "Wir haben ihn in unser Lager zurückgebracht. Er ist ziemlich mitgenommen, aber er wird es schaffen... dank dir...",
 					"not": "Ne, ne, so ganz ohne war das Ganze nicht... Der Große Wurm scheint dich beschützt zu haben... Besuch uns doch in unserem Lager! Wir werden dir selbstverständlich Zutritt zu unserem Geheimen Geschäft gewähren....",
 					"thanks2": "Der Anführer ist wieder ins Lager des W-Teams aufgebrochen..."
 				}
