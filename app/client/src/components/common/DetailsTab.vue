@@ -126,10 +126,11 @@
 								</span>
 								<span v-if="detail.type === 'status'" class="detail-name">
 									<img
-										:src="getImgURL('status', `fx_${getStatusImgName(detail.name)}`)"
-										:alt="$t(`status.name.${detail.name}`)"
+										v-if="getStatus(detail.name)?.icon"
+										:src="getStatus(detail.name)?.icon ?? undefined"
+										:alt="getStatus(detail.name)?.name ?? String(detail.name)"
 									/>
-									<span>{{ $t(`status.name.${detail.name}`) }}</span>
+									<span>{{ getStatus(detail.name)?.name ?? detail.name }}</span>
 								</span>
 							</li>
 						</ul>
@@ -214,10 +215,11 @@
 								</span>
 								<span v-if="detail.type === 'status'" class="detail-name">
 									<img
-										:src="getImgURL('status', `fx_${getStatusImgName(detail.name)}`)"
-										:alt="$t(`status.name.${detail.name}`)"
+										v-if="getStatus(detail.name)?.icon"
+										:src="getStatus(detail.name)?.icon ?? undefined"
+										:alt="getStatus(detail.name)?.name ?? String(detail.name)"
 									/>
-									<span>{{ $t(`status.name.${detail.name}`) }}</span>
+									<span>{{ getStatus(detail.name)?.name ?? detail.name }}</span>
 								</span>
 							</li>
 						</ul>
@@ -267,10 +269,11 @@
 								</span>
 								<span v-if="detail.type === 'status'" class="detail-name">
 									<img
-										:src="getImgURL('status', `fx_$${getStatusImgName(detail.name)}`)"
-										:alt="$t(`status.name.${detail.name}`)"
+										v-if="getStatus(detail.name)?.icon"
+										:src="getStatus(detail.name)?.icon ?? undefined"
+										:alt="getStatus(detail.name)?.name ?? String(detail.name)"
 									/>
-									<span>{{ $t(`status.name.${detail.name}`) }}</span>
+									<span>{{ getStatus(detail.name)?.name ?? detail.name }}</span>
 								</span>
 								<span v-if="detail.type === 'item'" class="detail-name">
 									<img :src="getImgURL('item', `item_${detail.name}`)" :alt="$t(`items.name.${detail.name}`)" />
@@ -287,7 +290,8 @@
 
 <script lang="ts" scoped>
 import { defineComponent, type PropType } from 'vue';
-import { statusList } from '../../constants/status.js';
+import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { useDinozStatus } from '../../composables/useDinozStatus';
 import type { SkillDetails } from '@dinorpg/core/models/skills/skillDetails.js';
 import type { DinozFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import { DinozService } from '../../services/dinoz.service.js';
@@ -317,12 +321,14 @@ export default defineComponent({
 		DZTable,
 		DZRadio
 	},
+	setup() {
+		return useDinozStatus();
+	},
 	data() {
 		return {
 			dinozStore: dinozStore(),
 			dinozSkill: [] as Array<SkillDetails>,
 			skillList,
-			statusList,
 			selectedSort: 'Default' as string,
 			picked: 'Ascendant' as string,
 			hidden: true as boolean,
@@ -358,7 +364,7 @@ export default defineComponent({
 			skill.state = !skill.state;
 		},
 		hasAmulst(): boolean {
-			return this.dinozData?.status.some(s => s.statusId === statusList.id.amulst) ?? false;
+			return this.dinozData?.status.some(s => s.statusId === DinozStatusId.STRATEGY_IN_130_LESSONS) ?? false;
 		},
 		sort(): void {
 			switch (this.selectedSort) {
@@ -397,12 +403,6 @@ export default defineComponent({
 		},
 		elementLabel(element: ElementType): string {
 			return ElementType[element];
-		},
-		getStatusImgName(idLike: string | number | null | undefined): string {
-			const id = Number(idLike ?? 0);
-			// On force le type de clé attendu par imgName
-			const key = id as keyof typeof statusList.imgName;
-			return statusList.imgName[key] ?? 'unknown';
 		},
 		hasSpecialist(): boolean {
 			return this.dinozSkill.some(skill => skill.id === Skill.SPECIALISTE);

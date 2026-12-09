@@ -51,19 +51,21 @@
 							</template>
 							<template v-else-if="reward.type === 'EFFECT'">
 								<img
+									v-if="getStatus(reward.effectKey)?.icon"
 									class="item"
-									:src="getImgURL('status', `fx_${getStatusImageKey(reward.effectKey)}`)"
-									:alt="getStatusLabel(reward.effectKey)"
+									:src="getStatus(reward.effectKey)?.icon ?? undefined"
+									:alt="getStatus(reward.effectKey)?.name ?? reward.effectKey"
 								/>
-								{{ getStatusLabel(reward.effectKey) }}
+								{{ getStatus(reward.effectKey)?.name ?? reward.effectKey }}
 							</template>
 							<template v-else-if="reward.type === 'REMOVE_EFFECT'">
 								<img
+									v-if="getStatus(reward.effectKey)?.icon"
 									class="item"
-									:src="getImgURL('status', `status_${getStatusImageKey(reward.effectKey)}`)"
-									:alt="getStatusLabel(reward.effectKey)"
+									:src="getStatus(reward.effectKey)?.icon ?? undefined"
+									:alt="getStatus(reward.effectKey)?.name ?? reward.effectKey"
 								/>
-								{{ getStatusLabel(reward.effectKey) }}
+								{{ getStatus(reward.effectKey)?.name ?? reward.effectKey }}
 							</template>
 							<template v-else-if="reward.type === 'USER_VAR'">
 								{{ reward.userVarKey }}
@@ -90,11 +92,13 @@ import { defineComponent, type PropType } from 'vue';
 
 import DZButton from '../utils/DZButton.vue';
 import { itemList } from '@dinorpg/core/models/items/itemList.js';
-import { statusList } from '../../constants/status';
-import type { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { useDinozStatus } from '../../composables/useDinozStatus';
 
 export default defineComponent({
 	name: 'MissionRewardModal',
+	setup() {
+		return useDinozStatus();
+	},
 	components: {
 		DZButton
 	},
@@ -160,30 +164,6 @@ export default defineComponent({
 				[`ingredient.name.${ingredientKey}`, `ingredients.name.${ingredientKey}`],
 				ingredientKey
 			);
-		},
-		getStatusId(statusKey: string): DinozStatusId | undefined {
-			if (statusKey in statusList.id) {
-				return statusList.id[statusKey];
-			}
-			const numericStatusId = Number(statusKey);
-			if (!Number.isNaN(numericStatusId) && numericStatusId in statusList.imgName) {
-				return numericStatusId as DinozStatusId;
-			}
-			return undefined;
-		},
-		getStatusImageKey(statusKey: string): string {
-			const statusId = this.getStatusId(statusKey);
-			if (!statusId) {
-				return statusKey;
-			}
-			return statusList.imgName[statusId] ?? statusKey;
-		},
-		getStatusLabel(statusKey: string): string {
-			const statusId = this.getStatusId(statusKey);
-			if (!statusId) {
-				return statusKey;
-			}
-			return this.translateWithFallback([`status.name.${statusId}`], statusKey);
 		}
 	}
 });

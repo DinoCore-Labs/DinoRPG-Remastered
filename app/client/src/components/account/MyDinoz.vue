@@ -49,11 +49,7 @@
 			</div>
 			<template v-if="dinoz.status && dinoz.status.length > 0" #content>
 				<template v-for="status in dinoz.status" :key="status">
-					<img
-						v-if="statusList.displayed[status as StatutId]"
-						:src="getImgURL('status', `fx_${statusList.imgName[status as StatutId]}`)"
-						:alt="statusList.imgName[status as StatutId]"
-					/>
+					<DinozStatusIcon :status-id="status" :tooltip="false" />
 				</template>
 			</template>
 		</Tippy>
@@ -75,19 +71,16 @@
 import { defineAsyncComponent, defineComponent, type PropType } from 'vue';
 
 import { raceList } from '../../constants/race.js';
-import { statusList } from '../../constants/status.js';
+import DinozStatusIcon from '../dinoz/DinozStatusIcon.vue';
 import { dinozPlacement } from '../../constants/dinozPlacement.js';
 
 import type { DinozPublicFiche } from '@dinorpg/core/models/dinoz/dinozFiche.js';
 import type { UserProfile } from '@dinorpg/core/models/user/userProfile.js';
-import type { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 
 import { orderDinozList } from '@dinorpg/core/utils/dinozUtils.js';
 
 import DZSelect from '../utils/DZSelect.vue';
 import ReportModal from '../modal/ReportModal.vue';
-
-type StatutId = DinozStatusId;
 
 type SelectOption<T extends string | number> = {
 	value: T;
@@ -112,6 +105,7 @@ export default defineComponent({
 	name: 'MyDinoz',
 	components: {
 		DZSelect,
+		DinozStatusIcon,
 		DinozAnimation: defineAsyncComponent(() => import('../dinoz/DinozAnimation.vue')),
 		ReportModal
 	},
@@ -125,7 +119,6 @@ export default defineComponent({
 	data() {
 		return {
 			raceList: raceList,
-			statusList: statusList,
 			position: dinozPlacement,
 			sortedDinozList: [] as DinozPublicFiche[],
 			selectedRaceId: 0,
