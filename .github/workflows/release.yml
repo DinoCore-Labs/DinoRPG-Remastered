@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - '.changeset/**'
-      
+
   workflow_dispatch:
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           cache: 'pnpm'
-          node-version: 22
+          node-version: 24
 
       - name: Install dependencies
         run: pnpm install
