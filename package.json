@@ -11,7 +11,7 @@
 	},
 	"type": "module",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": "^24"
 	},
 	"scripts": {
 		"client:dev": "pnpm --filter @dinorpg/client run dev",
@@ -50,7 +50,7 @@
 		"@commitlint/cli": "^21.2.4",
 		"@commitlint/config-conventional": "^21.2.4",
 		"@playwright/test": "^1.65.1",
-		"@types/node": "^25.6.0",
+		"@types/node": "^24.19.5",
 		"@typescript-eslint/eslint-plugin": "^8.74.0",
 		"@typescript-eslint/parser": "^8.74.0",
 		"@vitest/coverage-v8": "^5.1.2",
