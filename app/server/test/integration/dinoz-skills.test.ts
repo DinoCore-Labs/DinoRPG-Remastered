@@ -2160,4 +2160,136 @@ describe('Dinoz skills', () => {
 			expect(await getTrackingQuantity(user.id, StatTracking.ITEM_USED)).toBe(1);
 		});
 	});
+	describe('Reincarnation skill restrictions', () => {
+		it.each([DinozStatusId.REINCARNATION, DinozStatusId.SPECIAL_REINCARNATION])(
+			'prevents learning Reincarnation with status %s',
+			async statusId => {
+				const user = await createTestUser({
+					withTutorial: false
+				});
+				const dinoz = await createLevelUpReadyDinoz(user.id, {
+					level: 15,
+					element: ElementType.LIGHTNING
+				});
+				await prepareLevelUpRanking(user.id, dinoz.level);
+				await addSkill(dinoz.id, Skill.PLAN_DE_CARRIERE);
+				await addStatus(dinoz.id, statusId);
+				const headers = {
+					cookie: createAuthCookie(server, user)
+				};
+				const getChoices = () =>
+					server.inject({
+						method: 'GET',
+						url: `/api/level/learnableskills/${dinoz.id}/1`,
+						headers
+					});
+				// Reincarnation must not be offered as a learnable skill.
+				const choices = await getChoices();
+				expect(choices.statusCode).toBe(200);
+				expect(choices.json().learnableSkills).not.toContainEqual(
+					expect.objectContaining({
+						skillId: Skill.REINCARNATION
+					})
+				);
+				// Simulate a legacy unlockable skill.
+				await prisma.dinozSkillsUnlockable.create({
+					data: {
+						dinozId: dinoz.id,
+						skillId: Skill.REINCARNATION
+					}
+				});
+				const legacyChoices = await getChoices();
+				expect(legacyChoices.statusCode).toBe(200);
+				expect(legacyChoices.json().unlockableSkills).not.toContainEqual(
+					expect.objectContaining({
+						skillId: Skill.REINCARNATION
+					})
+				);
+				// A direct API request must also be rejected.
+				const response = await server.inject({
+					method: 'POST',
+					url: `/api/level/learnskill/${dinoz.id}`,
+					headers,
+					payload: {
+						skillIdList: [Skill.REINCARNATION],
+						tryNumber: 1
+					}
+				});
+				expect(response.statusCode).toBe(400);
+				expect(response.json()).toMatchObject({
+					code: 'reincarnationNotPossible'
+				});
+				expect(await getSkillState(dinoz.id, Skill.REINCARNATION)).toBeNull();
+				const unchanged = await prisma.dinoz.findUniqueOrThrow({
+					where: {
+						id: dinoz.id
+					}
+				});
+				expect(unchanged.level).toBe(dinoz.level);
+				expect(unchanged.experience).toBe(dinoz.experience);
+			}
+		);
+
+		it.each([DinozStatusId.REINCARNATION, DinozStatusId.SPECIAL_REINCARNATION])(
+			'does not unlock Reincarnation after Career Plan with status %s',
+			async statusId => {
+				const user = await createTestUser({
+					withTutorial: false
+				});
+				const dinoz = await createLevelUpReadyDinoz(user.id, {
+					level: 15,
+					element: ElementType.LIGHTNING
+				});
+				await prepareLevelUpRanking(user.id, dinoz.level);
+				await addSkill(dinoz.id, Skill.COUP_DOUBLE);
+				await addStatus(dinoz.id, statusId);
+				const response = await server.inject({
+					method: 'POST',
+					url: `/api/level/learnskill/${dinoz.id}`,
+					headers: {
+						cookie: createAuthCookie(server, user)
+					},
+					payload: {
+						skillIdList: [Skill.PLAN_DE_CARRIERE],
+						tryNumber: 1
+					}
+				});
+				expect(response.statusCode).toBe(200);
+				expect(await getSkillState(dinoz.id, Skill.PLAN_DE_CARRIERE)).toBe(true);
+				expect(
+					await prisma.dinozSkillsUnlockable.count({
+						where: {
+							dinozId: dinoz.id,
+							skillId: Skill.REINCARNATION
+						}
+					})
+				).toBe(0);
+			}
+		);
+
+		it('allows learning Reincarnation for a Dinoz that has never reincarnated', async () => {
+			const user = await createTestUser({
+				withTutorial: false
+			});
+			const dinoz = await createLevelUpReadyDinoz(user.id, {
+				level: 15,
+				element: ElementType.LIGHTNING
+			});
+			await prepareLevelUpRanking(user.id, dinoz.level);
+			await addSkill(dinoz.id, Skill.PLAN_DE_CARRIERE);
+			const response = await server.inject({
+				method: 'POST',
+				url: `/api/level/learnskill/${dinoz.id}`,
+				headers: {
+					cookie: createAuthCookie(server, user)
+				},
+				payload: {
+					skillIdList: [Skill.REINCARNATION],
+					tryNumber: 1
+				}
+			});
+			expect(response.statusCode).toBe(200);
+			expect(await getSkillState(dinoz.id, Skill.REINCARNATION)).toBe(true);
+		});
+	});
 });

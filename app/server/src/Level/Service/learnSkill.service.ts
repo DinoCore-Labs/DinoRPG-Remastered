@@ -20,6 +20,7 @@ import { updatePoints } from '../../Ranking/Controller/updatePoints.js';
 import { discoverUserSkillsTx } from '../../Skill/Controller/discoveredUserSkills.controller.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
 import { withUserGameplayLock } from '../../utils/database/userGameplayLock.js';
+import { hasReincarnated } from '../../utils/dinoz/level.mapper.js';
 import TournamentManager from '../../utils/tournamentManager.js';
 import { applySkillEffect } from '../Controller/applySkillEffect.controller.js';
 import { getDinozForLevelUp } from '../Controller/getDinozForLevelUp.controller.js';
@@ -55,9 +56,18 @@ export async function learnSkillUnlocked(req: LearnSkillReq, _reply: FastifyRepl
 	if (!dinozSkills) {
 		throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
 	}
-	// ownership
+	// --- Ownership ---
 	if (!dinozSkills.user || dinozSkills.user.id !== authed.id) {
 		throw new ExpectedError(`Dinoz ${dinozId} doesn't belong to player ${authed.id}`, { statusCode: 403 });
+	}
+	// --- Reincarnation check ---
+	if (skillIdList.includes(Skill.REINCARNATION) && hasReincarnated(dinozSkills.status)) {
+		throw new ExpectedError('reincarnationNotPossible', {
+			statusCode: 400,
+			params: {
+				id: dinozId
+			}
+		});
 	}
 	// --- Tournament / canLevelUp ---
 	let canLevelUp = false;
@@ -123,9 +133,6 @@ export async function learnSkillUnlocked(req: LearnSkillReq, _reply: FastifyRepl
 	// --- Update dinoz data (level up resolution) ---
 	const newDinozData = getNewDinozDataFromLevelUp(dinozId, tryNumber, dinozSkills, dinozRace);
 	await updateDinoz(newDinozData.id, newDinozData);
-	/*if (newDinozData.level % 10 === 0) {
-		checkAnnounce(PantheonMotif.race, newDinozData.id.toString(), newDinozData.display);
-	}*/
 	// Update player points + logs
 	await updatePoints(dinozSkills.user.id, 1);
 	safeCreateGameLog(
@@ -191,6 +198,14 @@ export async function addSkillToDinozWithEffects(params: {
 	if (!dinozSkills.user || dinozSkills.user.id !== userId) {
 		throw new ExpectedError(`Dinoz ${dinozId} doesn't belong to player ${userId}`, { statusCode: 403 });
 	}
+	if (skillId === Skill.REINCARNATION && hasReincarnated(dinozSkills.status)) {
+		throw new ExpectedError('reincarnationNotPossible', {
+			statusCode: 400,
+			params: {
+				id: dinozId
+			}
+		});
+	}
 	const alreadyHasSkill = dinozSkills.skills.some(ds => ds.skillId === skillId);
 	if (alreadyHasSkill) {
 		throw new ExpectedError(`Dinoz ${dinozId} already has skill ${skillId}`, { statusCode: 400 });
@@ -224,6 +239,7 @@ export async function addSkillToDinozWithEffects(params: {
 				s.unlockedFrom?.every(id => updatedDinozSkills.skills.some(existingSkill => existingSkill.skillId === id))
 			)
 			.filter(s => !s.raceId || s.raceId.includes(updatedDinozSkills.raceId))
+			.filter(s => s.id !== Skill.REINCARNATION || !hasReincarnated(updatedDinozSkills.status))
 			.map(s => ({
 				skillId: s.id,
 				dinozId
