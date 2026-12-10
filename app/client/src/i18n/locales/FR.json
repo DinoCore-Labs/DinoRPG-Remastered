@@ -493,6 +493,7 @@
 		"dailyResetTooltip": "Vous avez {qty} séries restantes.&&Pendant les qualifications, 5 séries de défis sont ajoutées chaque jour à minuit et conservées si vous ne les utilisez pas.&&À chaque série terminée, vous gagnez un :ticket:.",
 		"dailyReset": "Vous en êtes à la vague {qty} de défis.&&À chaque vague terminée, vous gagnez un :ticket:.&&//Vous pouvez terminer {max} vagues par jour au maximum.//",
 		"soon": "Bientôt",
+		"watch": "Voir",
 		"seeFight": "Voir le combat entre {playerA} et {playerB}",
 		"deleteTeam": "Supprimer mon équipe",
 		"poison": "Poison",
