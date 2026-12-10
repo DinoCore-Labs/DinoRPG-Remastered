@@ -23,7 +23,13 @@ export interface Dojo {
 	activeChallenge: Challenge;
 	reputation: number;
 	DojoChallengeHistory: Pick<DojoChallengeHistory, 'victory' | 'achieved'>[];
-	TournamentTeam?: (TournamentTeam & { teamCount?: number }) | null;
+	TournamentTeam?:
+		| (TournamentTeam & {
+				teamCount?: number;
+				poolNumber?: number | null;
+				tournamentId?: string | null;
+		  })
+		| null;
 }
 
 export interface myTeam {
