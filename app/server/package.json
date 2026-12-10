@@ -24,7 +24,7 @@
 		"test:integration:ci": "pnpm test:integration:run",
 		"test:e2e:server": "pnpm prisma:generate && tsx test/e2e-server.ts"
 	},
-	"packageManager": "pnpm@10.12.1",
+	"packageManager": "pnpm@10.34.9",
 	"dependencies": {
 		"@dinorpg/core": "workspace:^*",
 		"@fastify/cookie": "^11.1.5",
