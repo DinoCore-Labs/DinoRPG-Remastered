@@ -6,7 +6,7 @@
   Copyright in the original contributions remains with the respective
   authors and contributors.
   
-  Modified by DinoRPG Remastered contributors on 2026-08-31.
+  Modified by DinoRPG Remastered contributors from 2026-08-31 through 2026-12-10.
   See NOTICE.md and the Git history for provenance and modification details.
   
   SPDX-License-Identifier: AGPL-3.0-or-later
@@ -84,7 +84,12 @@
 					/>
 				</RouterLink>
 				<RouterLink
-					v-if="tournamentState && tournamentState.phase === TournamentPhase.QUALIFICATION"
+					v-if="
+						tournamentState &&
+						(tournamentState.phase === TournamentPhase.QUALIFICATION ||
+							tournamentState.phase === TournamentPhase.POOLS ||
+							tournamentState.phase === TournamentPhase.FINALS)
+					"
 					:to="{
 						name: 'TournamentInfo'
 					}"

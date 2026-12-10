@@ -6,7 +6,7 @@
   Copyright in the original contributions remains with the respective
   authors and contributors.
   
-  Modified by DinoRPG Remastered contributors on 2026-08-31.
+  Modified by DinoRPG Remastered contributors from 2026-08-31 through 2026-12-10.
   See NOTICE.md and the Git history for provenance and modification details.
   
   SPDX-License-Identifier: AGPL-3.0-or-later
@@ -57,7 +57,11 @@
 				</div>
 			</div>
 		</div>
-		<DZButton @click="deleteTeam" v-if="myTeam.length > 0">{{ $t('dojo.deleteTeam') }}</DZButton>
+		<DZButton
+			@click="deleteTeam"
+			v-if="myTeam.length > 0 && tournamentState && tournamentState.phase === TournamentPhase.QUALIFICATION"
+			>{{ $t('dojo.deleteTeam') }}</DZButton
+		>
 	</div>
 	<DZDisclaimer v-if="!tournamentState" :content="$t(`dojo.noTournament`)"></DZDisclaimer>
 	<RouterView />
