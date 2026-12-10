@@ -10,7 +10,7 @@
 		"start": "node dist/index.js"
 	},
 	"keywords": [],
-	"author": "",
+	"author": "Matthieu83600",
 	"license": "ISC",
 	"packageManager": "pnpm@10.34.9",
 	"dependencies": {
