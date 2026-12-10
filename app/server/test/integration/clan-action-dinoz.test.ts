@@ -66,23 +66,59 @@ describe('Actions de clan sur la fiche Dinoz', () => {
 		});
 	});
 
-	it('conserve un affichage de chantier terminé et suit le clan actuel', async () => {
+	it('masque un chantier terminé et suit le clan actuel', async () => {
 		const user = await createTestUser({ withTutorial: false });
 		const oldClan = await createClanWithMember(user.id);
 		await setClinicStep(user.id, 8);
 		await prisma.clanActionProgress.create({
-			data: { clanId: oldClan.id, actionKey: 'hopita', progress: 600, completedAt: new Date() }
+			data: {
+				clanId: oldClan.id,
+				actionKey: 'hopita',
+				progress: 599
+			}
 		});
-		const oldActions = await getAvailableClanActionsForDinoz(user.id, PlaceEnum.CLINIQUE);
-		expect(oldActions[0]?.clanAction?.completed).toBe(true);
-
+		const before = await getAvailableClanActionsForDinoz(user.id, PlaceEnum.CLINIQUE);
+		expect(before).toHaveLength(1);
+		expect(before[0]?.clanAction).toMatchObject({
+			progress: 599,
+			completed: false
+		});
+		await prisma.clanActionProgress.update({
+			where: {
+				clanId_actionKey: {
+					clanId: oldClan.id,
+					actionKey: 'hopita'
+				}
+			},
+			data: {
+				progress: 600,
+				completedAt: new Date()
+			}
+		});
+		const completedActions = await getAvailableClanActionsForDinoz(user.id, PlaceEnum.CLINIQUE);
+		expect(completedActions).toEqual([]);
 		const newLeader = await createTestUser({ withTutorial: false });
 		const newClan = await prisma.clan.create({
-			data: { name: 'Autre chantier', leaderId: newLeader.id, langs: [] }
+			data: {
+				name: 'Autre chantier',
+				leaderId: newLeader.id,
+				langs: []
+			}
 		});
-		await prisma.clanMember.update({ where: { userId: user.id }, data: { clanId: newClan.id } });
-		await prisma.user.update({ where: { id: user.id }, data: { clanId: newClan.id } });
+		await prisma.clanMember.update({
+			where: { userId: user.id },
+			data: { clanId: newClan.id }
+		});
+		await prisma.user.update({
+			where: { id: user.id },
+			data: { clanId: newClan.id }
+		});
 		const nextActions = await getAvailableClanActionsForDinoz(user.id, PlaceEnum.CLINIQUE);
-		expect(nextActions[0]?.clanAction).toMatchObject({ clanId: newClan.id, progress: 0, completed: false });
+		expect(nextActions).toHaveLength(1);
+		expect(nextActions[0]?.clanAction).toMatchObject({
+			clanId: newClan.id,
+			progress: 0,
+			completed: false
+		});
 	});
 });
