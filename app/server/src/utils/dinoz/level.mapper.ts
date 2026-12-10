@@ -12,7 +12,6 @@
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 import { DinozRace } from '@dinorpg/core/models/dinoz/dinozRace.js';
-import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
@@ -32,6 +31,12 @@ export const getTreeType = (status: Pick<DinozStatus, 'statusId'>[]) => {
 	return status.some(status => status.statusId === DinozStatusId.ETHER_DROP)
 		? SkillTreeType.ETHER
 		: SkillTreeType.VANILLA;
+};
+
+export const hasReincarnated = (status: Pick<DinozStatus, 'statusId'>[]): boolean => {
+	return status.some(
+		s => s.statusId === DinozStatusId.REINCARNATION || s.statusId === DinozStatusId.SPECIAL_REINCARNATION
+	);
 };
 
 /**
@@ -62,6 +67,7 @@ export const getLearnableSkills = (
 	// Sixth filtre : Remove race skills (ex : fly from Pteroz)
 	return learnableSkills
 		.filter(skill => skill.tree === treeType)
+		.filter(skill => skill.id !== Skill.REINCARNATION || !hasReincarnated(dinoz.status))
 		.filter(skill =>
 			skill.unlockedFrom?.every(skillId => dinoz.skills.some(dinozSkill => dinozSkill.skillId === skillId))
 		)
@@ -105,6 +111,7 @@ export const getUnlockableSkills = (
 
 	return unlockableSkills
 		.filter(skill => skill.tree === treeType)
+		.filter(skill => skill.id !== Skill.REINCARNATION || !hasReincarnated(dinoz.status))
 		.map(skill => {
 			return {
 				skillId: skill.id,
