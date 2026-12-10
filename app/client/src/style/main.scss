@@ -19,10 +19,10 @@ body {
 	margin: -2px 2px !important;
 	border-radius: 0 !important;
 	object-fit: contain;
-
 	&[alt='pv'],
-	&[alt='xp'] {
-		height: 10px;
+	&[alt='xp'],
+	&[alt='gold'] {
+		height: 12px;
 		width: auto;
 	}
 }
