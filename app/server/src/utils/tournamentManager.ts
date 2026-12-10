@@ -6,7 +6,7 @@
  * Copyright in the original contributions remains with the respective
  * authors and contributors.
  *
- * Modified by DinoRPG Remastered contributors from 2026-08-31 through 2026-09-20.
+ * Modified by DinoRPG Remastered contributors from 2026-08-31 through 2026-12-10.
  * See NOTICE.md and the Git history for provenance and modification details.
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
@@ -50,26 +50,26 @@ import { addMoney, addTreasureTicket } from '../User/Controller/money.controller
 import type { FightRules } from '../utils/fight/fight.mapper.js';
 import { grantTournamentPrize } from './tournamentRewards.js';
 
-export function generateTournamentFormat(): {
+export function generateTournamentFormat(customOptions?: { teamSize?: number; raceMinimum?: number }): {
 	teamSize: number;
 	raceMinimum: number;
 	teamRace: RaceEnum[];
 } {
-	const teamSize = Math.floor(Math.random() * 5) + 2;
-	const raceMinimum = teamSize;
+	const teamSize = customOptions?.teamSize ?? Math.floor(Math.random() * 5) + 2;
+	const raceMinimum = customOptions?.raceMinimum ?? teamSize;
 
-	const minRaces = 1.5 * teamSize;
-	const maxRaces = 4 * teamSize;
+	const minRaces = 1.5 * raceMinimum;
+	const maxRaces = 4 * raceMinimum;
 	const totalAllowedRacesCount = Math.floor(Math.random() * (maxRaces - minRaces + 1)) + minRaces;
 
 	// races are selected randomly from the common pool first, then from the remaining common and rare pool
 	const shuffledCommon = [...COMMON_TOURNAMENT_RACES].sort(() => Math.random() - 0.5);
-	const selectedCommon = shuffledCommon.slice(0, teamSize);
+	const selectedCommon = shuffledCommon.slice(0, raceMinimum);
 
-	const remainingCommon = shuffledCommon.slice(teamSize);
+	const remainingCommon = shuffledCommon.slice(raceMinimum);
 	const remainingPool = [...remainingCommon, ...RARE_TOURNAMENT_RACES].sort(() => Math.random() - 0.5);
 
-	const remainingCountToSelect = totalAllowedRacesCount - teamSize;
+	const remainingCountToSelect = totalAllowedRacesCount - raceMinimum;
 	const selectedRemaining = remainingPool.slice(0, remainingCountToSelect);
 
 	const selectedRaces = [...selectedCommon, ...selectedRemaining].sort((a, b) => a - b);
@@ -359,10 +359,12 @@ export class TournamentManager {
 		customOptions?: {
 			startDate?: Date | string;
 			teamSize?: number;
+			raceMinimum?: number;
 			levelLimit?: number;
 			poison?: boolean;
 			itemsAllowed?: boolean;
 			cashPrice?: number;
+			raceAllowed?: RaceEnum[];
 		}
 	): Promise<void> {
 		const existing = await TournamentManager.getCurrentTournament(prismaClient);
@@ -372,10 +374,10 @@ export class TournamentManager {
 		const qualificationStart = getNextMondayMidnightUtc(announcementDate);
 		const qualificationEnd = new Date(qualificationStart.getTime() + 14 * 24 * 3600 * 1000);
 
-		const generated = generateTournamentFormat();
-		const teamSize = customOptions?.teamSize ?? generated.teamSize;
+		const generated = generateTournamentFormat(customOptions);
+		const teamSize = generated.teamSize;
 		const raceMinimum = generated.raceMinimum;
-		const teamRace = generated.teamRace;
+		const teamRace = customOptions?.raceAllowed ?? generated.teamRace;
 
 		const itemsAllowed = customOptions?.itemsAllowed ?? Math.random() < 0.5;
 		const poison = customOptions?.poison ?? Math.random() < 0.5;

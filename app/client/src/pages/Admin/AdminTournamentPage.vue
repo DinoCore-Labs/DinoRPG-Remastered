@@ -28,6 +28,33 @@
 					</div>
 
 					<div class="field">
+						<label for="tourney-raceMinimum">Nombre de races différentes</label>
+						<DZSelect
+							id="tourney-raceMinimum"
+							v-model="createForm.raceMinimum"
+							:options="raceMinimumOptions"
+							placeholder="=teamsize"
+						/>
+					</div>
+
+					<div class="field field-full">
+						<label>Races autorisées</label>
+						<div class="race-picker">
+							<label v-for="race in raceOptions" :key="race.value" class="race-checkbox">
+								<input v-model="createForm.raceAllowed" type="checkbox" :value="race.value" />
+								<span>{{ race.label }}</span>
+							</label>
+						</div>
+						<span class="sub-hint">
+							{{
+								createForm.raceAllowed.length
+									? `${createForm.raceAllowed.length} race(s) sélectionnée(s)`
+									: 'Aucune sélection : random'
+							}}
+						</span>
+					</div>
+
+					<div class="field">
 						<label for="tourney-level">Niveau max</label>
 						<DZInput id="tourney-level" v-model="createForm.levelLimit" type="number" placeholder="50" />
 					</div>
@@ -194,6 +221,7 @@ import DZInput from '../../components/utils/DZInput.vue';
 import DZSelect from '../../components/utils/DZSelect.vue';
 import DZTable from '../../components/utils/DZTable.vue';
 import TitleHeader from '../../components/utils/TitleHeader.vue';
+import { RaceEnum } from '@dinorpg/core/models/enums/Race.js';
 
 import { AdminTournamentService } from '../../services/adminTournament.service';
 
@@ -221,6 +249,23 @@ const teamSizeOptions = [
 	{ value: '6', label: '6 Dinoz' }
 ];
 
+const raceMinimumOptions = [
+	{ value: '', label: "=taille d'équipe" },
+	{ value: '1', label: '1 race' },
+	{ value: '2', label: '2 races différentes' },
+	{ value: '3', label: '3 races différentes' },
+	{ value: '4', label: '4 races différentes' },
+	{ value: '5', label: '5 races différentes' },
+	{ value: '6', label: '6 races différentes' }
+];
+
+const raceOptions = Object.entries(RaceEnum)
+	.filter(([, value]) => typeof value === 'number')
+	.map(([key, value]) => ({
+		label: key.replace(/_/g, ' '),
+		value: value as number
+	}));
+
 const booleanOptions = [
 	{ value: '', label: 'Aléatoire' },
 	{ value: 'true', label: 'Oui' },
@@ -230,9 +275,11 @@ const booleanOptions = [
 const createForm = reactive({
 	startDate: '',
 	teamSize: '',
+	raceMinimum: '',
 	levelLimit: '50',
 	poison: '',
-	itemsAllowed: ''
+	itemsAllowed: '',
+	raceAllowed: [] as RaceEnum[]
 });
 
 const overview = ref<AdminTournamentOverview | null>(null);
@@ -283,9 +330,11 @@ async function createTournament() {
 		const payload: {
 			startDate?: string;
 			teamSize?: number;
+			raceMinimum?: number;
 			levelLimit?: number;
 			poison?: boolean;
 			itemsAllowed?: boolean;
+			raceAllowed?: RaceEnum[];
 		} = {};
 
 		if (createForm.startDate) {
@@ -297,6 +346,12 @@ async function createTournament() {
 		if (createForm.teamSize) {
 			payload.teamSize = parseInt(createForm.teamSize, 10);
 		}
+		if (createForm.raceMinimum) {
+			payload.raceMinimum = parseInt(createForm.raceMinimum, 10);
+		}
+		if (createForm.raceAllowed) {
+			payload.raceAllowed = createForm.raceAllowed;
+		}
 		if (createForm.levelLimit) {
 			payload.levelLimit = parseInt(createForm.levelLimit, 10);
 		}
@@ -305,6 +360,17 @@ async function createTournament() {
 		}
 		if (createForm.itemsAllowed !== '') {
 			payload.itemsAllowed = createForm.itemsAllowed === 'true';
+		}
+
+		if (!createForm.teamSize && createForm.raceMinimum) {
+			showError("Impossible de définir un nombre de races minimum lorsque la taille d'équipe est aléatoire.");
+			return;
+		}
+
+		const resolvedTeamSize = payload.teamSize ?? 6;
+		if (payload.raceMinimum !== undefined && payload.raceMinimum > resolvedTeamSize) {
+			showError("Le nombre de races différentes ne peut pas être supérieur à la taille de l'équipe.");
+			return;
 		}
 
 		const result = await AdminTournamentService.create(payload);
@@ -413,6 +479,33 @@ h4 {
 		font-weight: bold;
 		font-size: 0.9em;
 	}
+}
+
+.field-full {
+	grid-column: 1 / -1;
+}
+
+.race-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 6px 10px;
+	max-height: 180px;
+	overflow-y: auto;
+	padding: 8px;
+	background: #f5d3a6;
+	border: 1px solid #bc683c;
+	border-radius: 3px;
+}
+
+.race-checkbox {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 0.85em;
+	font-weight: normal !important;
+	color: #5c3010 !important;
+	cursor: pointer;
+	user-select: none;
 }
 
 .actions {

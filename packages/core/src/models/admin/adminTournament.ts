@@ -1,4 +1,5 @@
 import { TournamentPhase } from '../dojo/tournament.js';
+import { RaceEnum } from '../enums/Race.js';
 
 export interface AdminTournamentSchedule {
 	qualificationStart: string;
@@ -41,6 +42,8 @@ export interface AdminTournamentOverview {
 export interface AdminCreateTournamentPayload {
 	startDate?: string;
 	teamSize?: number;
+	raceMinimum?: number;
+	raceAllowed?: RaceEnum[];
 	levelLimit?: number;
 	poison?: boolean;
 	itemsAllowed?: boolean;
