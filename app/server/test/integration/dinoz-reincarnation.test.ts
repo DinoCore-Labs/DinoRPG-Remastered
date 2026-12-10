@@ -635,4 +635,151 @@ describe('Dinoz reincarnation', () => {
 		});
 		expect(updatedUser.keepSeedReincarnationCount).toBe(0);
 	});
+
+	describe('Group management', () => {
+		it.each([
+			{ isLeader: false, keepSeed: false },
+			{ isLeader: false, keepSeed: true },
+			{ isLeader: true, keepSeed: false },
+			{ isLeader: true, keepSeed: true }
+		])('detaches the reincarnated Dinoz (isLeader=$isLeader, keepSeed=$keepSeed)', async ({ isLeader, keepSeed }) => {
+			const user = await createTestUser({
+				name: 'GroupedReincarnationOwner',
+				withTutorial: false
+			});
+			const leader = await createTestDinoz({
+				userId: user.id,
+				name: 'Leader',
+				canRename: false,
+				raceId: RaceEnum.PIGMOU,
+				level: isLeader ? 40 : 1,
+				placeId: PlaceEnum.PAPY_JOE
+			});
+			const firstFollower = await createTestDinoz({
+				userId: user.id,
+				name: 'FirstFollower',
+				canRename: false,
+				raceId: RaceEnum.PIGMOU,
+				level: isLeader ? 1 : 40,
+				placeId: PlaceEnum.PAPY_JOE
+			});
+			const secondFollower = await createTestDinoz({
+				userId: user.id,
+				name: 'SecondFollower',
+				canRename: false,
+				placeId: PlaceEnum.PAPY_JOE
+			});
+			await prisma.ranking.update({
+				where: {
+					userId: user.id
+				},
+				data: {
+					dinozCount: 3,
+					points: 42,
+					average: 14
+				}
+			});
+			await prisma.dinoz.updateMany({
+				where: {
+					id: {
+						in: [firstFollower.id, secondFollower.id]
+					}
+				},
+				data: {
+					leaderId: leader.id
+				}
+			});
+			const target = isLeader ? leader : firstFollower;
+			await addReincarnationSkill(target.id);
+			const response = await server.inject({
+				method: 'PUT',
+				url: `/api/dinoz/reincarnate/${target.id}`,
+				headers: {
+					cookie: createAuthCookie(server, user)
+				},
+				payload: {
+					keepSeed
+				}
+			});
+			expect(response.statusCode).toBe(200);
+			const reincarnated = await prisma.dinoz.findUniqueOrThrow({
+				where: {
+					id: target.id
+				},
+				include: {
+					followers: true
+				}
+			});
+			expect(reincarnated.level).toBe(1);
+			expect(reincarnated.placeId).toBe(PlaceEnum.DINOVILLE);
+			expect(reincarnated.leaderId).toBeNull();
+			expect(reincarnated.followers).toHaveLength(0);
+			const remainingMembers = await prisma.dinoz.findMany({
+				where: {
+					userId: user.id,
+					id: {
+						not: target.id
+					}
+				}
+			});
+			expect(remainingMembers).toHaveLength(2);
+			for (const member of remainingMembers) {
+				expect(member.placeId).toBe(PlaceEnum.PAPY_JOE);
+				if (isLeader || member.id === leader.id) {
+					expect(member.leaderId).toBeNull();
+				} else {
+					expect(member.leaderId).toBe(leader.id);
+				}
+			}
+		});
+
+		it('preserves the group when reincarnation is rejected', async () => {
+			const user = await createTestUser({
+				name: 'RejectedGroupReincarnation',
+				withTutorial: false
+			});
+			const leader = await createTestDinoz({
+				userId: user.id,
+				canRename: false,
+				placeId: PlaceEnum.PAPY_JOE
+			});
+			const follower = await createTestDinoz({
+				userId: user.id,
+				canRename: false,
+				level: 40,
+				placeId: PlaceEnum.PAPY_JOE
+			});
+			await prisma.dinoz.update({
+				where: {
+					id: follower.id
+				},
+				data: {
+					leaderId: leader.id
+				}
+			});
+			// Reincarnation skill is intentionally missing.
+			const response = await server.inject({
+				method: 'PUT',
+				url: `/api/dinoz/reincarnate/${follower.id}`,
+				headers: {
+					cookie: createAuthCookie(server, user)
+				},
+				payload: {
+					keepSeed: false
+				}
+			});
+			expect(response.statusCode).toBe(400);
+			expect(response.json()).toMatchObject({
+				code: 'reincarnationNotPossible'
+			});
+			const unchanged = await prisma.dinoz.findUniqueOrThrow({
+				where: {
+					id: follower.id
+				}
+			});
+			expect(unchanged.leaderId).toBe(leader.id);
+			expect(unchanged.placeId).toBe(PlaceEnum.PAPY_JOE);
+			expect(unchanged.level).toBe(40);
+		});
+	});
 });

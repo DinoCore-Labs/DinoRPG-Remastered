@@ -22,7 +22,6 @@ import {
 import { addSkillToDinoz } from '../Controller/addSkillToDinoz.controller.js';
 import { addStatusToDinoz, removeAllStatusFromDinoz } from '../Controller/dinozStatus.controller.js';
 import { getDinozToReincarnate, removeAllMissionsFromDinoz } from '../Controller/getDinozToReincarnate.controller.js';
-import { updateDinoz } from '../Controller/updateDinoz.controller.js';
 
 type Params = {
 	id: string;
@@ -141,7 +140,25 @@ async function reincarnateUnlocked(req: ReincarnateRequest) {
 
 		await addItemToInventory(authed.id, item.itemId, 1);
 	}
-	await updateDinoz(dinoz.id, reincarnateDinoz(race, dinoz.display, keepSeed, dinoz.seed));
+	await prisma.$transaction(async tx => {
+		// Detach the reincarnated Dinoz from its group.
+		// If it is the leader, release all its followers.
+		await tx.dinoz.updateMany({
+			where: {
+				userId: authed.id,
+				OR: [{ id: dinoz.id }, { leaderId: dinoz.id }]
+			},
+			data: {
+				leaderId: null
+			}
+		});
+		await tx.dinoz.update({
+			where: {
+				id: dinoz.id
+			},
+			data: reincarnateDinoz(race, dinoz.display, keepSeed, dinoz.seed)
+		});
+	});
 	/*
 	 * Les anciennes compétences doivent
 	 * être supprimées avant de restaurer
