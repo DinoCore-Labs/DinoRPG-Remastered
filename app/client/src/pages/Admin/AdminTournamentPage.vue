@@ -349,8 +349,8 @@ async function createTournament() {
 		if (createForm.raceMinimum) {
 			payload.raceMinimum = parseInt(createForm.raceMinimum, 10);
 		}
-		if (createForm.raceAllowed) {
-			payload.raceAllowed = createForm.raceAllowed;
+		if (createForm.raceAllowed.length > 0) {
+			payload.raceAllowed = [...createForm.raceAllowed];
 		}
 		if (createForm.levelLimit) {
 			payload.levelLimit = parseInt(createForm.levelLimit, 10);
