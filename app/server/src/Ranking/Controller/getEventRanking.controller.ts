@@ -1,5 +1,5 @@
 import gameConfig from '../../config/game.config.js';
-import { getEventEdition } from '../../Events/Service/eventTracking.service.js';
+import { getEffectiveDailyProgress, getEventEdition } from '../../Events/Service/eventTracking.service.js';
 import { getGameEventDateRange } from '../../GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../prisma.js';
 
@@ -53,6 +53,8 @@ export async function getPlayerEventRanking(
 	});
 	const totalCount = await prisma.userEventTracking.count({ where: { eventId, edition } });
 	const daysSinceStart = getDaysSinceEventStart(eventId, edition);
+	const now = new Date();
+	const isCurrentEdition = edition === getEventEdition(now);
 	return {
 		eventId,
 		edition,
@@ -66,7 +68,7 @@ export async function getPlayerEventRanking(
 			clanId: t.user.clan?.id,
 			languages: t.user.clan?.langs,
 			totalKills: t.total,
-			dailyKills: t.daily,
+			dailyKills: isCurrentEdition ? getEffectiveDailyProgress(t, now) : t.daily,
 			averageKills: (t.total / daysSinceStart).toFixed(1)
 		}))
 	};

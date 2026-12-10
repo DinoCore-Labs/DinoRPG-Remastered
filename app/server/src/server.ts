@@ -49,6 +49,10 @@ import { healFountainPearlDinozJob } from './jobs/handlers/healFountainPearlDino
 import { itinerantMerchantMoveJob } from './jobs/handlers/itinerantMerchantMove.js';
 import { rechargeScalesJob } from './jobs/handlers/rechargeScales.js';
 import { refreshBankExchangeRateJob } from './jobs/handlers/refreshBankExchangeRate.js';
+import {
+	CHRISTMAS_DAILY_RESET_JOB_KEY,
+	resetChristmasDailyProgressJob
+} from './jobs/handlers/resetChristmasDailyProgress.js';
 import { resetDinozShopAtMidnight } from './jobs/handlers/resetDinozShop.js';
 import { resetDojoChallenge } from './jobs/handlers/resetDojoChallenge.js';
 import { startScheduler } from './jobs/scheduler.js';
@@ -398,6 +402,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 				[GAME_LOG_MAINTENANCE_JOB_KEY]: () => gameLogMaintenanceJob(server.log),
 				[BANK_EXCHANGE_RATE_JOB_KEY]: () => refreshBankExchangeRateJob(server.log),
 				'reset-dojo-challenge': () => resetDojoChallenge(),
+				[CHRISTMAS_DAILY_RESET_JOB_KEY]: resetChristmasDailyProgressJob,
 				'check-event-news': () => checkEventNews(),
 				...TournamentManager.HANDLERS,
 				...MonsterHuntManager.HANDLERS

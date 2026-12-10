@@ -1,17 +1,32 @@
+import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
+
 import { getGameCalendarYear } from '../../GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../prisma.js';
 
-function isNewDay(updatedAt: Date): boolean {
-	const now = new Date();
-	return (
-		updatedAt.getUTCDate() !== now.getUTCDate() ||
-		updatedAt.getUTCMonth() !== now.getUTCMonth() ||
-		updatedAt.getUTCFullYear() !== now.getUTCFullYear()
-	);
+export function getUtcDayStart(now = new Date()): Date {
+	return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+}
+
+export function getEffectiveDailyProgress(tracking: { daily: number; updatedAt: Date }, now = new Date()): number {
+	return tracking.updatedAt < getUtcDayStart(now) ? 0 : tracking.daily;
 }
 
 export function getEventEdition(date = new Date()): number {
 	return getGameCalendarYear(date);
+}
+
+export async function resetChristmasDailyProgress(now = new Date()) {
+	return prisma.userEventTracking.updateMany({
+		where: {
+			eventId: GameEvent.CHRISTMAS,
+			edition: getEventEdition(now),
+			daily: { gt: 0 },
+			updatedAt: { lt: getUtcDayStart(now) }
+		},
+		data: {
+			daily: 0
+		}
+	});
 }
 
 export async function incrementUserEventProgression(
@@ -34,35 +49,46 @@ export async function incrementUserEventProgression(
 			}
 		}
 	});
-	const currentTrack = await prisma.userEventTracking.upsert({
-		where: {
-			eventId_edition_userId: {
+	await prisma.$transaction(async tx => {
+		const now = new Date();
+		// Reset an outdated daily counter before recording today's kills.
+		const reset = await tx.userEventTracking.updateMany({
+			where: {
 				eventId,
 				edition,
-				userId
-			}
-		},
-		update: {},
-		create: {
-			eventId,
-			edition,
-			userId
-		}
-	});
-	let newDaily = currentTrack.daily + amount;
-	if (isNewDay(currentTrack.updatedAt)) {
-		newDaily = amount;
-	}
-	await prisma.$transaction(async tx => {
-		await tx.userEventTracking.update({
-			where: {
-				id: currentTrack.id
+				userId,
+				updatedAt: { lt: getUtcDayStart(now) }
 			},
 			data: {
-				daily: newDaily,
-				total: currentTrack.total + amount
+				daily: amount,
+				total: { increment: amount },
+				updatedAt: now
 			}
 		});
+		if (reset.count === 0) {
+			await tx.userEventTracking.upsert({
+				where: {
+					eventId_edition_userId: {
+						eventId,
+						edition,
+						userId
+					}
+				},
+				create: {
+					eventId,
+					edition,
+					userId,
+					daily: amount,
+					total: amount,
+					updatedAt: now
+				},
+				update: {
+					daily: { increment: amount },
+					total: { increment: amount },
+					updatedAt: now
+				}
+			});
+		}
 		if (user?.clan) {
 			await tx.clanEventTracking.upsert({
 				where: {
@@ -91,7 +117,7 @@ export async function incrementUserEventProgression(
 }
 
 export async function getUserEventTracking(userId: string, eventId: string, edition = getEventEdition()) {
-	return prisma.userEventTracking.findUnique({
+	const tracking = await prisma.userEventTracking.findUnique({
 		where: {
 			eventId_edition_userId: {
 				eventId,
@@ -100,4 +126,9 @@ export async function getUserEventTracking(userId: string, eventId: string, edit
 			}
 		}
 	});
+	if (!tracking) return null;
+	return {
+		...tracking,
+		daily: getEffectiveDailyProgress(tracking)
+	};
 }

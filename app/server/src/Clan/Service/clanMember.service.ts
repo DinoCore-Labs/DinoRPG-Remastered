@@ -3,6 +3,7 @@ import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
+import { getEffectiveDailyProgress, getEventEdition } from '../../Events/Service/eventTracking.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../prisma.js';
 import { isLeader } from '../Controller/isLeader.controller.js';
@@ -154,7 +155,9 @@ export async function leaveClanSelf(req: FastifyRequest, reply: FastifyReply) {
 
 export async function getClanMembersList(req: FastifyRequest, reply: FastifyReply) {
 	const params = clanIdParamSchema.parse(req.params);
-	const activeEvents = getActiveGameEvents();
+	const now = new Date();
+	const activeEvents = getActiveGameEvents(now);
+	const edition = getEventEdition(now);
 	const currentEventId = activeEvents.length > 0 ? activeEvents[0].event : undefined;
 
 	const membersList = await prisma.clanMember.findMany({
@@ -179,8 +182,15 @@ export async function getClanMembersList(req: FastifyRequest, reply: FastifyRepl
 					lastLogin: true,
 					userEventTrackings: currentEventId
 						? {
-								where: { eventId: currentEventId },
-								select: { total: true, daily: true }
+								where: {
+									eventId: currentEventId,
+									edition
+								},
+								select: {
+									total: true,
+									daily: true,
+									updatedAt: true
+								}
 							}
 						: false
 				}
@@ -196,7 +206,22 @@ export async function getClanMembersList(req: FastifyRequest, reply: FastifyRepl
 		}
 	});
 
-	return reply.send(membersList);
+	if (!currentEventId) {
+		return reply.send(membersList);
+	}
+
+	return reply.send(
+		membersList.map(member => ({
+			...member,
+			user: {
+				...member.user,
+				userEventTrackings: (member.user.userEventTrackings ?? []).map(tracking => ({
+					total: tracking.total,
+					daily: getEffectiveDailyProgress(tracking, now)
+				}))
+			}
+		}))
+	);
 }
 
 export async function updateClanLeader(req: FastifyRequest, reply: FastifyReply) {

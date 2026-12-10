@@ -22,6 +22,7 @@ import {
 	TOURNAMENT_POOLS_R2_JOB_KEY,
 	TOURNAMENT_POOLS_START_JOB_KEY
 } from '../utils/tournamentManager.js';
+import { CHRISTMAS_DAILY_RESET_JOB_KEY } from './handlers/resetChristmasDailyProgress.js';
 import { nextDailyAtUtc, nextWeeklyAtUtc } from './helpers/time.js';
 
 export async function ensureJobsExist() {
@@ -174,6 +175,23 @@ export async function ensureJobsExist() {
 			dailyHour: 0,
 			dailyMinute: 0,
 			nextRunAt: nextDailyAtUtc(0, 0),
+			enabled: true
+		},
+		update: {}
+	});
+	// Christmas daily progression
+	await prisma.jobDefinition.upsert({
+		where: {
+			key: CHRISTMAS_DAILY_RESET_JOB_KEY
+		},
+		create: {
+			key: CHRISTMAS_DAILY_RESET_JOB_KEY,
+			name: 'Reset Christmas daily progression',
+			type: 'DAILY_AT',
+			timezone: 'UTC',
+			dailyHour: 0,
+			dailyMinute: 0,
+			nextRunAt: new Date(),
 			enabled: true
 		},
 		update: {}
