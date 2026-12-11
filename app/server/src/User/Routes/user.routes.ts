@@ -4,6 +4,12 @@ import { acceptGameRules } from '../Controller/acceptGameRules.controller.js';
 import { checkNameUser } from '../Controller/checkNameUser.controller.js';
 import { createUser } from '../Controller/createUser.controller.js';
 import { deleteUser } from '../Controller/deleteUser.controller.js';
+import {
+	getAccountSecurityController,
+	removeEmailController,
+	requestEmailVerificationController,
+	verifyEmailController
+} from '../Controller/emailVerification.controller.js';
 import { loginUser } from '../Controller/loginUser.controller.js';
 import { logoutUser } from '../Controller/logoutUser.controller.js';
 import { meUser } from '../Controller/meUser.controller.js';
@@ -16,6 +22,12 @@ import {
 	updateProfileController,
 	uploadAvatarController
 } from '../Controller/userProfile.controller.js';
+import {
+	accountSecurityResponseSchema,
+	removeEmailSchema,
+	requestEmailVerificationSchema,
+	verifyEmailSchema
+} from '../Schema/accountSecurity.schema.js';
 import {
 	acceptGameRulesSchema,
 	changeUserPasswordSchema,
@@ -98,6 +110,69 @@ export async function userRoutes(app: FastifyInstance) {
 			}
 		},
 		resetUser
+	);
+	app.get(
+		'/me/security',
+		{
+			preHandler: [app.authenticate],
+			schema: {
+				tags: ['Users'],
+				response: {
+					200: accountSecurityResponseSchema
+				}
+			}
+		},
+		getAccountSecurityController
+	);
+	app.post(
+		'/me/email',
+		{
+			preHandler: [app.authenticate],
+			config: {
+				rateLimit: {
+					max: 5,
+					timeWindow: '15 minutes'
+				}
+			},
+			schema: {
+				tags: ['Users'],
+				body: requestEmailVerificationSchema
+			}
+		},
+		requestEmailVerificationController
+	);
+	app.post(
+		'/email/verify',
+		{
+			config: {
+				rateLimit: {
+					max: 10,
+					timeWindow: '15 minutes'
+				}
+			},
+			schema: {
+				tags: ['Users'],
+				body: verifyEmailSchema
+			}
+		},
+		verifyEmailController
+	);
+	app.delete(
+		'/me/email',
+		{
+			preHandler: [app.authenticate],
+			config: {
+				rateLimit: {
+					max: 5,
+					timeWindow: '15 minutes'
+				}
+			},
+			schema: {
+				tags: ['Users'],
+				body: removeEmailSchema
+			}
+		},
+		removeEmailController
 	);
 	// Check name of account creation
 	app.get(
