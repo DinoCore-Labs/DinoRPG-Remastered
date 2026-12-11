@@ -12,6 +12,11 @@ import bcrypt from 'bcrypt';
 
 import { prisma } from '../../prisma.js';
 import { SALT_ROUNDS } from '../../User/Controller/createUser.controller.js';
+import {
+	invalidateSecurityTokens,
+	lockSecurityUser,
+	replaceUserPassword
+} from '../../User/Service/accountSecurityTransaction.service.js';
 
 export async function getAdminUserDetails(userId: string): Promise<AdminUserDetails | null> {
 	const user = await prisma.user.findUnique({
@@ -163,22 +168,41 @@ export async function getAdminUserDinoz(userId: string): Promise<AdminDinozSumma
 }
 
 export async function updateAdminUserProfile(userId: string, payload: UpdateAdminUserProfilePayload): Promise<void> {
-	await prisma.user.update({
-		where: { id: userId },
-		data: {
-			role: payload.role,
-			profile: {
-				upsert: {
-					create: {
-						description: payload.description,
-						avatar: null
-					},
-					update: {
-						description: payload.description,
-						...(payload.removeAvatar ? { avatar: null } : {})
+	await prisma.$transaction(async tx => {
+		const user = await lockSecurityUser(tx, userId);
+		if (!user) {
+			throw new Error('User not found');
+		}
+		const roleChanged = user.role !== payload.role;
+		await tx.user.update({
+			where: {
+				id: userId
+			},
+			data: {
+				role: payload.role,
+				...(roleChanged
+					? {
+							sessionVersion: {
+								increment: 1
+							}
+						}
+					: {}),
+				profile: {
+					upsert: {
+						create: {
+							description: payload.description,
+							avatar: null
+						},
+						update: {
+							description: payload.description,
+							...(payload.removeAvatar ? { avatar: null } : {})
+						}
 					}
 				}
 			}
+		});
+		if (roleChanged) {
+			await invalidateSecurityTokens(tx, userId);
 		}
 	});
 }
@@ -350,21 +374,15 @@ export async function updateAdminUserRewards(userId: string, payload: UpdateAdmi
 }
 
 export async function updateAdminUserPassword(userId: string, newPassword: string) {
-	const user = await prisma.user.findUnique({
-		where: { id: userId },
-		select: { id: true }
-	});
-	if (!user) {
-		return false;
-	}
-	const hashedPassword = await bcrypt.hash(newPassword, SALT_ROUNDS);
-	await prisma.user.update({
-		where: { id: userId },
-		data: {
-			password: hashedPassword
+	return prisma.$transaction(async tx => {
+		const user = await lockSecurityUser(tx, userId);
+		if (!user) {
+			return false;
 		}
+		const hashedPassword = await bcrypt.hash(newPassword, SALT_ROUNDS);
+		await replaceUserPassword(tx, userId, hashedPassword);
+		return true;
 	});
-	return true;
 }
 
 export async function updateAdminUserScenario(userId: string, payload: UpdateAdminUserScenarioPayload): Promise<void> {

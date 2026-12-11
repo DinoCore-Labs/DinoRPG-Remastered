@@ -148,6 +148,7 @@ import { formatDate } from '../../utils/formatDate.js';
 import { type UserProfile } from '@dinorpg/core/models/user/userProfile.js';
 import ChangePasswordModal from '../modal/ChangePasswordModal.vue';
 import { UserService } from '../../services/user.service.js';
+import { clearClientSession } from '../../utils/clearSession.ts';
 
 export default defineComponent({
 	name: 'Profile',
@@ -232,6 +233,8 @@ export default defineComponent({
 				await UserService.changePassword(payload.oldPassword ?? '', payload.newPassword, payload.confirmPassword);
 				this.passwordModalOpen = false;
 				this.$toast?.success?.('Mot de passe modifié avec succès.');
+				clearClientSession();
+				window.location.replace('/');
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);
 			} finally {
