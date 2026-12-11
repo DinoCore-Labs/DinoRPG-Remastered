@@ -1064,190 +1064,104 @@ model SignupIpMonthCounter {
 
 
 model User {
-
-  id          String    @id @default(uuid()) @db.Uuid
-
-  name        String    @unique
-
-  password    String
-
-  role        Role      @default(PLAYER) @unique(map: "User_single_super_admin", where: raw("(role = 'SUPER_ADMIN'::\"Role\")"))
-
-  createdDate DateTime  @default(now()) @db.Timestamptz(3)
-
-  updatedAt   DateTime? @updatedAt @db.Timestamptz(3)
-
-  lastLogin   DateTime  @default(now()) @db.Timestamptz(3)
-
-
+  id                       String           @id @default(uuid()) @db.Uuid
+  name                     String           @unique
+  password                 String
+  role                     Role             @default(PLAYER) @unique(map: "User_single_super_admin", where: raw("(role = 'SUPER_ADMIN'::\"Role\")"))
+  createdDate              DateTime         @default(now()) @db.Timestamptz(3)
+  updatedAt                DateTime?        @updatedAt @db.Timestamptz(3)
+  lastLogin                DateTime         @default(now()) @db.Timestamptz(3)
 
   gameRulesAcceptedVersion String?
-
   gameRulesAcceptedAt      DateTime?
 
+  email                    String?          @unique
+  emailVerifiedAt          DateTime?        @db.Timestamptz(3)
+  sessionVersion           Int              @default(0)  
+  securityToken            UserSecurityToken[]
 
+  clanId                   Int?
+  clan                     Clan?            @relation(fields: [clanId], references: [id], onDelete: SetNull)
+  leaderOf                 Clan?            @relation("leader")
+  ClanHistory              ClanHistory[]
+  ClanJoinRequest          ClanJoinRequest? @relation("clanRequest")
+  ClanMember               ClanMember?
+  ClanMessage              ClanMessage[]
 
-  clanId          Int?
-
-  clan            Clan?            @relation(fields: [clanId], references: [id], onDelete: SetNull)
-
-  leaderOf        Clan?            @relation("leader")
-
-  ClanHistory     ClanHistory[]
-
-  ClanJoinRequest ClanJoinRequest? @relation("clanRequest")
-
-  ClanMember      ClanMember?
-
-  ClanMessage     ClanMessage[]
-
-
-
-  devourerAttacksLeft Int               @default(3)
-
-  devourerControls    DevourerControl[]
-
-
+  devourerAttacksLeft      Int              @default(3)
+  devourerControls         DevourerControl[]
 
   gathers       UserGather[]
-
   ingredients   UserIngredients[]
-
   items         UserItems[]
-
   profile       UserProfile?
-
   ranking       Ranking?
-
   rewards       UserRewards[]
   tournamentPayments TournamentRewardPayment[]
   scenarios     UserScenario[]
-
   statsTracking UserTracking[]
-
   tags          UserTag[]
-
   wallets       UserWallet[]
 
-
-
   marketOffers Offer[]    @relation("OfferSeller")
-
   marketBids   OfferBid[]
 
-
-
   dinoz     Dinoz[]
-
   dinozShop UserDinozShop[]
 
-
-
   leader      Boolean @default(false)
-
   engineer    Boolean @default(false)
-
   cooker      Boolean @default(false)
-
   shopKeeper  Boolean @default(false)
-
   merchant    Boolean @default(false)
-
   priest      Boolean @default(false)
-
   teacher     Boolean @default(false)
-
   matelasseur Boolean @default(false)
-
   messie      Boolean @default(false)
-
-
 
   keepSeedReincarnationCount Int @default(0)
   classicReincarnationCount  Int @default(0)
 
-
-
   newsLikes NewsLike[]
-
   pollVotes PollVote[]
 
-
-
   createdConversations Conversation[] @relation("CreatedConversations")
-
   conversationLinks    Participant[]
-
   sentMessages         Message[]
 
-
-
   logs      GameLog[] @relation("GameLogUser")
-
   actedLogs GameLog[] @relation("GameLogActor")
-
-
 
   discoveredSkills Int[] @default([])
 
-
-
   bankSavings BankSaving[]
 
-
-
   bannedUntil DateTime? @db.Timestamptz(3)
-
   mutedUntil  DateTime? @db.Timestamptz(3)
-
   banReason   String?
-
   muteReason  String?
-
-
-
   reportsMade Report[] @relation("ReportReporter")
-
   reports     Report[] @relation("ReportReportedUser")
-
-
 
   notifications Notification[]
 
-
-
   forumTopics        ForumTopic[]        @relation("ForumTopicAuthor")
-
   forumMessages      ForumMessage[]      @relation("ForumMessageAuthor")
-
   forumFavorites     ForumFavorite[]
-
   forumTopicReads    ForumTopicRead[]
-
   forumSubscriptions ForumSubscription[]
 
-
-
   dojo               Dojo?
-
   FightArchive       FightArchive[]      @relation("UserRelation")
-
   LeftFightArchives  FightArchive[]      @relation("LeftUserRelation")
-
   RightFightArchives FightArchive[]      @relation("RightUserRelation")
-
   FightWatched       FightWatched[]
 
-
-
   userEventTrackings UserEventTracking[]
-
-
 
   monsterHuntParticipants MonsterHuntParticipant[]
 
   mtDungeonRuns MtDungeonRun[]
-
   mtDungeonProgress MtDungeonProgress[]
 
   clinicTreatment ClinicTreatment?
@@ -1256,166 +1170,122 @@ model User {
 
 
 model Notification {
-
   id      String @id @default(uuid()) @db.Uuid
-
   userId  String @db.Uuid
-
   user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
-
   type    String
-
   content Json?
 
-
-
   @@index([userId])
-
   @@map("notification")
-
 }
 
-
-
 model UserDinozShop {
-
   id      Int     @id @default(autoincrement())
-
   raceId  Int
-
   display String  @db.VarChar
-
   userId  String? @db.Uuid
-
   user    User?   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-
-
   @@map("user_dinoz_shop")
-
 }
 
 
 
 model UserGather {
-
   id     Int     @id @default(autoincrement())
-
   place  Int
-
   type   Int
-
   grid   Int[]
-
   userId String? @db.Uuid
-
   user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-
-
   @@index([userId])
-
   @@map("user_gather")
-
 }
-
-
 
 model UserIngredients {
-
   id           Int    @default(autoincrement())
-
   ingredientId Int
-
   quantity     Int
-
   userId       String @db.Uuid
-
   user         User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-
-
   @@unique([ingredientId, userId])
-
   @@index([userId])
-
   @@map("user_ingredients")
-
 }
 
-
-
 model UserItems {
-
   id       Int    @default(autoincrement())
-
   itemId   Int
-
   quantity Int
-
   userId   String @db.Uuid
-
   user     User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-
-
   @@unique([itemId, userId])
-
   @@index([userId])
-
   @@map("user_items")
-
 }
 
 
 
 model UserProfile {
-
   id     String @id @default(cuid())
-
   userId String @unique @db.Uuid
-
   user   User   @relation(fields: [userId], references: [id])
-
-
-
   avatar      Bytes?
-
   avatarType  String?
-
   language    Language? @default(FR)
-
   gender      Gender?
-
   age         Int?
-
   description String?
-
   customText  String?
-
 }
 
-
-
 model UserRewards {
-
   id       Int     @id @default(autoincrement())
-
   rewardId Int
-
   userId   String? @db.Uuid
-
   user     User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-
-
   @@unique([rewardId, userId])
-
   @@index([userId])
 
 }
 
+enum UserSecurityTokenType {
+  EMAIL_VERIFICATION
+  EMAIL_CHANGE
+  PASSWORD_RESET
+}
 
+model UserSecurityToken {
+  id                   String                @id @default(uuid()) @db.Uuid
+
+  userId               String                @db.Uuid
+  user                 User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  type                 UserSecurityTokenType
+  tokenHash            String                @unique
+  targetEmail          String?
+
+  issuedSessionVersion Int
+
+  createdAt            DateTime              @default(now()) @db.Timestamptz(3)
+  expiresAt            DateTime              @db.Timestamptz(3)
+
+  @@unique([userId, type])
+  @@index([expiresAt])
+}
+
+model SecurityRateLimit {
+  key          String   @id
+  count        Int      @default(0)
+  expiresAt    DateTime @db.Timestamptz(3)
+
+  @@index([expiresAt])
+}
 
 model DinozSurgery {
   dinozId    Int       @id
