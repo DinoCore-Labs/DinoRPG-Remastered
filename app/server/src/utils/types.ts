@@ -20,6 +20,7 @@ type UserPayload = {
 	name: string;
 	role?: Role;
 	gameRulesAcceptedVersion?: string | null;
+	sessionVersion?: number;
 };
 
 declare module '@fastify/jwt' {

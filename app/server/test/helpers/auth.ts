@@ -7,6 +7,7 @@ type TestAuthenticatedUser = {
 	name: string;
 	role: string;
 	gameRulesAcceptedVersion: string | null;
+	sessionVersion?: number;
 };
 
 export function createAuthCookie(server: FastifyInstance, user: TestAuthenticatedUser): string {
@@ -15,7 +16,8 @@ export function createAuthCookie(server: FastifyInstance, user: TestAuthenticate
 			id: user.id,
 			name: user.name,
 			role: user.role,
-			gameRulesAcceptedVersion: user.gameRulesAcceptedVersion
+			gameRulesAcceptedVersion: user.gameRulesAcceptedVersion,
+			sessionVersion: user.sessionVersion ?? 0
 		},
 		{
 			expiresIn: '7d'

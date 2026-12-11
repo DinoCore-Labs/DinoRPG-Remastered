@@ -36,7 +36,8 @@ export async function loginUser(
 		id: user.id,
 		name: user.name,
 		role: user.role,
-		gameRulesAcceptedVersion: user.gameRulesAcceptedVersion
+		gameRulesAcceptedVersion: user.gameRulesAcceptedVersion,
+		sessionVersion: user.sessionVersion
 	};
 	const token = req.jwt.sign(payload, { expiresIn: '7d' });
 	reply.setCookie(ACCESS_TOKEN_COOKIE, token, {

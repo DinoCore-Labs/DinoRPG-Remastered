@@ -219,10 +219,11 @@ async function buildServer(options: BuildServerOptions = {}) {
 				},
 				select: {
 					role: true,
-					bannedUntil: true
+					bannedUntil: true,
+					sessionVersion: true
 				}
 			});
-			if (!dbUser) {
+			if (!dbUser || (decoded.sessionVersion ?? 0) !== dbUser.sessionVersion) {
 				return reply.status(401).send({
 					message: 'Invalid token'
 				});
@@ -240,7 +241,8 @@ async function buildServer(options: BuildServerOptions = {}) {
 			 */
 			req.user = {
 				...decoded,
-				role: dbUser.role
+				role: dbUser.role,
+				sessionVersion: dbUser.sessionVersion
 			};
 
 			if (!isGameRulesExempt && decoded.gameRulesAcceptedVersion !== GAME_RULES_VERSION) {
@@ -260,7 +262,28 @@ async function buildServer(options: BuildServerOptions = {}) {
 		}
 		try {
 			const decoded = req.jwt.verify<FastifyJWT['user']>(token);
-			req.user = decoded;
+			const dbUser = await prisma.user.findUnique({
+				where: {
+					id: decoded.id
+				},
+				select: {
+					role: true,
+					bannedUntil: true,
+					sessionVersion: true
+				}
+			});
+			if (
+				!dbUser ||
+				(decoded.sessionVersion ?? 0) !== dbUser.sessionVersion ||
+				(dbUser.bannedUntil && dbUser.bannedUntil > new Date())
+			) {
+				return;
+			}
+			req.user = {
+				...decoded,
+				role: dbUser.role,
+				sessionVersion: dbUser.sessionVersion
+			};
 		} catch {
 			return;
 		}
