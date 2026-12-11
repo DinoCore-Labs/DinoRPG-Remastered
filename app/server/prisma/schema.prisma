@@ -302,170 +302,84 @@ model ForumSubscription {
 
 
 model ForumModerationAction {
-
   id Int @id @default(autoincrement())
-
-
-
   topicId   Int
-
   messageId Int?
 
-
-
   actorId   String? @db.Uuid
-
   actorName String
 
-
-
   action ForumModerationActionType
-
-
-
   reason String? @db.VarChar(500)
 
-
-
   createdAt DateTime @default(now()) @db.Timestamptz(3)
-
-
 
   @@index([topicId, createdAt])
-
   @@index([messageId])
-
   @@index([actorId, createdAt])
-
   @@index([action, createdAt])
-
   @@map("forum_moderation_action")
-
 }
 
-
-
 model GameLog {
-
   id        BigInt           @id @default(autoincrement())
-
   type      GameLogType
-
   retention GameLogRetention @default(TEMPORARY)
-
-
-
   values   String[] @default([])
-
   metadata Json?
 
-
-
   userId String? @db.Uuid
-
   user   User?   @relation("GameLogUser", fields: [userId], references: [id], onDelete: SetNull)
 
-
-
   dinozId Int?
-
   dinoz   Dinoz? @relation("GameLogDinoz", fields: [dinozId], references: [id], onDelete: SetNull)
 
-
-
   actorUserId String? @db.Uuid
-
   actorUser   User?   @relation("GameLogActor", fields: [actorUserId], references: [id], onDelete: SetNull)
 
-
-
   userNameSnapshot  String?
-
   dinozNameSnapshot String?
-
   actorNameSnapshot String?
-
-
 
   createdAt DateTime @default(now()) @db.Timestamptz(3)
 
-
-
   @@index([userId, dinozId, type])
-
   @@index([type, createdAt])
-
   @@index([retention, createdAt])
-
   @@index([createdAt])
-
   @@index([userId, createdAt])
-
   @@index([dinozId, createdAt])
-
   @@index([actorUserId, createdAt])
-
   @@map("game_log")
-
 }
-
-
 
 model GameLogHourly {
-
   id        BigInt      @id @default(autoincrement())
-
   type      GameLogType
-
   bucketAt  DateTime    @db.Timestamptz(3)
-
   total     Int         @default(0)
-
   createdAt DateTime    @default(now()) @db.Timestamptz(3)
-
   updatedAt DateTime    @updatedAt @db.Timestamptz(3)
-
-
 
   @@unique([type, bucketAt])
-
   @@index([bucketAt])
-
   @@index([type, bucketAt])
-
   @@map("game_log_hourly")
-
 }
-
-
 
 model GameLogDaily {
-
   id        BigInt      @id @default(autoincrement())
-
   type      GameLogType
-
   day       DateTime    @db.Date
-
   total     Int         @default(0)
-
   createdAt DateTime    @default(now()) @db.Timestamptz(3)
-
   updatedAt DateTime    @updatedAt @db.Timestamptz(3)
 
-
-
   @@unique([type, day])
-
   @@index([day])
-
   @@index([type, day])
-
   @@map("game_log_daily")
-
 }
-
-
 
 model JobDefinition {
 

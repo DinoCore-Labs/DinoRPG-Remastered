@@ -10,6 +10,20 @@ export interface DiscordConfig {
 	logWebhookUrl: string;
 }
 
+export interface AccountSecurityConfig {
+	enabled: boolean;
+	rateLimitSecret: string;
+	smtp: {
+		host: string;
+		port: number;
+		secure: boolean;
+		user: string;
+		password: string;
+		from: string;
+		fromName: string;
+	};
+}
+
 export interface Config {
 	readonly env: 'development' | 'production' | 'test';
 	readonly isProduction: boolean;
@@ -20,6 +34,7 @@ export interface Config {
 	readonly salt: string;
 	readonly secrets: Secrets;
 	readonly discord: DiscordConfig;
+	readonly accountSecurity: AccountSecurityConfig;
 }
 
 const MIN_SECRET_LENGTH = 32;
@@ -100,9 +115,38 @@ export function config(env: Record<string, string | undefined>): Config {
 		deviceCookie: env.DEVICE_COOKIE ?? 'dz_device'
 	};
 
+	// Discord configuration
 	const discord: DiscordConfig = {
 		logWebhookUrl: env.DISCORD_LOG_WEBHOOK_URL ?? ''
 	};
+
+	// Account security configuration
+	const accountSecurity: AccountSecurityConfig = {
+		enabled: readBoolean(env.ACCOUNT_RECOVERY_ENABLED),
+		rateLimitSecret: env.SECURITY_RATE_LIMIT_SECRET ?? '',
+		smtp: {
+			host: env.SMTP_HOST ?? '',
+			port: readPort(env.SMTP_PORT, 465),
+			secure: readBoolean(env.SMTP_SECURE ?? 'true'),
+			user: env.SMTP_USER ?? '',
+			password: env.SMTP_PASSWORD ?? '',
+			from: env.SMTP_FROM ?? '',
+			fromName: env.SMTP_FROM_NAME ?? 'DinoRPG Remastered'
+		}
+	};
+
+	if (accountSecurity.enabled) {
+		const { smtp, rateLimitSecret } = accountSecurity;
+		if (!smtp.host || !smtp.user || !smtp.password || !smtp.from) {
+			throw new Error('[config] Missing SMTP configuration');
+		}
+		if (rateLimitSecret.length < 32) {
+			throw new Error('[config] SECURITY_RATE_LIMIT_SECRET must contain at least 32 characters');
+		}
+		if (isProduction && selfUrl.protocol !== 'https:') {
+			throw new Error('[config] Account recovery requires HTTPS');
+		}
+	}
 
 	return {
 		env: environment,
@@ -113,7 +157,8 @@ export function config(env: Record<string, string | undefined>): Config {
 		databaseUrl,
 		salt: salt,
 		secrets,
-		discord
+		discord,
+		accountSecurity
 	};
 }
 
