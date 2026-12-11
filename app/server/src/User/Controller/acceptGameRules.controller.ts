@@ -36,7 +36,8 @@ export async function acceptGameRules(
 			id: user.id,
 			name: user.name,
 			role: user.role,
-			gameRulesAcceptedVersion: GAME_RULES_VERSION
+			gameRulesAcceptedVersion: GAME_RULES_VERSION,
+			sessionVersion: req.user.sessionVersion ?? 0
 		},
 		{
 			expiresIn: '7d'

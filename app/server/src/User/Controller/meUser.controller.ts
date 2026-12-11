@@ -282,7 +282,8 @@ export async function meUser(req: FastifyRequest, reply: FastifyReply) {
 					id: user.id,
 					name: user.name,
 					role: user.role,
-					gameRulesAcceptedVersion: user.gameRulesAcceptedVersion
+					gameRulesAcceptedVersion: user.gameRulesAcceptedVersion,
+					sessionVersion: req.user.sessionVersion ?? 0
 				},
 				{
 					expiresIn: '7d'
