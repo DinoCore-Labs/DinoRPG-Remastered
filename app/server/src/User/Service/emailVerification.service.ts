@@ -19,27 +19,28 @@ export async function getAccountSecurity(userId: string) {
 			role: true,
 			email: true,
 			emailVerifiedAt: true,
-			securityTokens: {
-				where: {
-					type: {
-						in: ['EMAIL_VERIFICATION', 'EMAIL_CHANGE']
-					},
-					expiresAt: {
-						gt: new Date()
-					}
-				},
-				orderBy: {
-					createdAt: 'desc'
-				},
-				take: 1,
-				select: {
-					targetEmail: true,
-					expiresAt: true
-				}
-			}
+			sessionVersion: true
 		}
 	});
-	const pending = user.securityTokens[0];
+	const pending = await prisma.userSecurityToken.findFirst({
+		where: {
+			userId,
+			type: {
+				in: ['EMAIL_VERIFICATION', 'EMAIL_CHANGE']
+			},
+			issuedSessionVersion: user.sessionVersion,
+			expiresAt: {
+				gt: new Date()
+			}
+		},
+		orderBy: {
+			createdAt: 'desc'
+		},
+		select: {
+			targetEmail: true,
+			expiresAt: true
+		}
+	});
 	return {
 		enabled: loadConfig().accountSecurity.enabled && user.role === 'PLAYER',
 		email: user.email,
