@@ -382,100 +382,51 @@ model GameLogDaily {
 }
 
 model JobDefinition {
-
   id      String  @id @default(cuid())
-
   key     String  @unique // ex: "reset-dinoz-shop"
-
   name    String
-
   type    JobType
-
   enabled Boolean @default(true)
 
-
-
   // Scheduling
-
   timezone    String @default("UTC")
-
   dailyHour   Int?
-
   dailyMinute Int?
-
   intervalMs  Int?
 
-
-
   // State
-
   status    JobStatus @default(IDLE)
-
   lastRunAt DateTime? @db.Timestamptz(3)
-
   nextRunAt DateTime? @db.Timestamptz(3)
-
   lastError String?
 
-
-
   // Locking (multi-instance safe)
-
   lockedAt     DateTime? @db.Timestamptz(3)
-
   lockedBy     String?
-
   lockTimeoutS Int       @default(300)
-
-
 
   runs JobRun[]
 
-
-
   createdAt DateTime @default(now()) @db.Timestamptz(3)
-
   updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
-
-
   @@index([enabled, nextRunAt])
-
   @@map("job_definition")
-
 }
-
-
 
 model JobRun {
-
   id    String        @id @default(cuid())
-
   jobId String
-
   job   JobDefinition @relation(fields: [jobId], references: [id], onDelete: Cascade)
-
-
-
   startedAt   DateTime  @default(now()) @db.Timestamptz(3)
-
   endedAt     DateTime? @db.Timestamptz(3)
-
   success     Boolean?
-
   error       String?
-
   triggeredBy String?
 
-
-
   @@index([jobId, startedAt])
-
   @@map("job_run")
-
 }
-
-
 
 model News {
 
