@@ -22,6 +22,10 @@ import {
 	TOURNAMENT_POOLS_R2_JOB_KEY,
 	TOURNAMENT_POOLS_START_JOB_KEY
 } from '../utils/tournamentManager.js';
+import {
+	ACCOUNT_SECURITY_CLEANUP_INTERVAL_MS,
+	ACCOUNT_SECURITY_CLEANUP_JOB_KEY
+} from './handlers/accountSecurityCleanup.js';
 import { CHRISTMAS_DAILY_RESET_JOB_KEY } from './handlers/resetChristmasDailyProgress.js';
 import { nextDailyAtUtc, nextWeeklyAtUtc } from './helpers/time.js';
 
@@ -117,6 +121,28 @@ export async function ensureJobsExist() {
 			enabled: true
 		},
 		update: {}
+	});
+	// Account security cleanup
+	await prisma.jobDefinition.upsert({
+		where: {
+			key: ACCOUNT_SECURITY_CLEANUP_JOB_KEY
+		},
+		create: {
+			key: ACCOUNT_SECURITY_CLEANUP_JOB_KEY,
+			name: 'Purge expired account security data',
+			type: 'INTERVAL',
+			timezone: 'UTC',
+			intervalMs: ACCOUNT_SECURITY_CLEANUP_INTERVAL_MS,
+			nextRunAt: new Date(),
+			lockTimeoutS: 60,
+			enabled: true
+		},
+		update: {
+			type: 'INTERVAL',
+			intervalMs: ACCOUNT_SECURITY_CLEANUP_INTERVAL_MS,
+			lockTimeoutS: 60,
+			enabled: true
+		}
 	});
 	// Offers Market
 	const nextMarketExpiration = await getNextMarketOfferExpirationDate();
@@ -216,30 +242,23 @@ export async function ensureJobsExist() {
 	});
 	// Monster Hunt
 	const nextMonsterHuntLifecycle = await MonsterHuntManager.getNextLifecycleDate();
-
 	await prisma.jobDefinition.upsert({
 		where: {
 			key: MONSTER_HUNT_LIFECYCLE_JOB_KEY
 		},
-
 		create: {
 			key: MONSTER_HUNT_LIFECYCLE_JOB_KEY,
 			name: 'Monster Hunt — lifecycle',
-
 			type: 'INTERVAL',
 			timezone: 'UTC',
-
 			/*
 			 * The handler explicitly returns the next transition date.
 			 */
 			intervalMs: null,
-
 			nextRunAt: nextMonsterHuntLifecycle ?? new Date(Date.now() + 24 * 60 * 60 * 1000),
-
 			lockTimeoutS: 60,
 			enabled: true
 		},
-
 		update: {
 			type: 'INTERVAL',
 			intervalMs: null,

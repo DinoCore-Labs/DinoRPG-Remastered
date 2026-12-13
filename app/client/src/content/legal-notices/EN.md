@@ -45,6 +45,106 @@ The data controller is the non-professional publisher of DinoRPG Remastered. The
 
 DinoRPG Remastered processes only the data necessary for account creation and management, game operation, progress saving, messaging, moderation, security, and support.
 
+### Data Collected
+
+A username and password are required to create and secure an account.
+
+- Account data: username, email address when provided, email verification date, internal identifier, password stored in hashed form, role, account creation and login dates.
+- Game data: progress, Dinoz, inventory, virtual currencies, missions, scenarios, rankings, profile, and history of actions performed in the game.
+- Communication data: private messages, participants, sending dates, read status, and any reports required for moderation.
+- Technical and security data: IP address, connection information, server logs, technical errors, hashed security tokens, temporary pseudonymized abuse prevention counters, and information necessary for session management.
+
+### Email Address and Account Recovery
+
+Providing an email address is optional. When provided, it is used exclusively for account verification, security, and recovery, as well as for sending account security notifications.
+
+It is not displayed publicly or used for advertising or commercial purposes.
+
+Players can add, change, or remove their email address from their personal account settings. Any new email address must be verified before it is permanently associated with the account.
+
+For security reasons, password recovery becomes available 24 hours after a new email address has been verified, provided that the account is eligible.
+
+Without a verified email address, automatic password recovery is unavailable.
+
+Email verification links are valid for 24 hours. Password reset links are valid for 30 minutes. These links can only be used once, and their tokens are stored in hashed form in the game's database.
+
+Changing or resetting a password invalidates previously issued authentication sessions.
+
+### Purposes and Legal Bases
+
+The data is used to provide the requested service, authenticate players, save their progress, enable communications, provide support, enforce the rules, and protect the website against errors, abuse, and unauthorized access.
+
+Processing necessary for account management, game operation, messaging, and recovery features expressly requested by the player is based on the performance of the service, in accordance with Article 6(1)(b) of the GDPR.
+
+Processing related to security, abuse prevention, and moderation is based on the publisher's legitimate interest in protecting the project and its users, in accordance with Article 6(1)(f) of the GDPR.
+
+### Data Recipients and Technical Service Providers
+
+Data may be accessible to the publisher and strictly authorized persons when their intervention is necessary, as well as to technical service providers required for hosting, security, and operation of the project.
+
+The main data is hosted on IONOS infrastructure.
+
+The SMTP email service provided by IONOS is also used to send transactional emails from contact@dinorpg.fr.
+
+For this purpose, the recipient's email address, message content, and technical data necessary for delivery are transmitted to IONOS.
+
+These messages relate exclusively to email address verification, password recovery, and account security notifications.
+
+DinoRPG Remastered does not include tracking pixels, email open tracking, or advertising click tracking mechanisms in these messages.
+
+Personal data is neither sold nor used for advertising purposes.
+
+### Data Retention Periods
+
+Account data, progress, and messages are retained for the lifetime of the account, subject to applicable erasure requests.
+
+After an account deletion request, data is removed from the active database within a maximum of 30 days and progressively disappears from backups within a maximum of 90 days, unless a legal obligation or legitimate reason justifies the limited retention of certain data.
+
+Account security data is retained for the following periods:
+
+- Verified email address: until it is removed, replaced, or the account is deleted.
+- Email address pending verification: 24 hours.
+- Email verification token: 24 hours.
+- Password reset token: 30 minutes.
+- Used or revoked security token: removed from the active database without delay.
+- Temporary abuse prevention counters: for the period necessary to enforce request limits.
+
+Expired tokens and temporary counters are removed by an automatic cleanup task that runs every hour, subject to service availability.
+
+Active database cleanup periods do not directly apply to backup copies, which follow their own retention cycle.
+
+Technical and security logs are retained for a maximum of 12 months. Support and moderation data is retained for a maximum of 12 months after the request or case is closed.
+
+Technical data necessary for email delivery may also be retained by the email service provider in accordance with the retention periods applicable to its service.
+
+### Cookies and Local Storage
+
+The website exclusively uses cookies and local storage necessary for its operation or for features expressly requested by the player:
+
+- Authentication cookie: keeps the player's session active and secures access to their account. Its maximum lifetime is seven days, subject to earlier invalidation for security reasons.
+- Language preference: stores the selected language on the device being used.
+- Local game preferences: store certain interface and animation settings selected by the player.
+
+These trackers are not used for advertising, audience measurement, or tracking browsing on other websites. As they are strictly necessary for the service or requested preferences, they are not subject to prior consent.
+
+Players can delete cookies and local data from their browser settings. Doing so may log them out and reset their preferences.
+
+### Data Subject Rights
+
+Each player may request access to, rectification of, or erasure of their data, as well as restriction of certain processing, data portability where applicable, or object to certain processing where permitted by law.
+
+Players can also change or remove their email address directly from their personal account settings.
+
+Requests must make it possible to identify the account concerned. Additional information that is strictly necessary may be requested where there are reasonable doubts regarding the identity of the requester.
+
+To exercise these rights or ask a question about personal data: [contact@dinorpg.fr](mailto:contact@dinorpg.fr)
+
+A complaint may also be submitted to the [Commission nationale de l'informatique et des libertés (CNIL)](https://www.cnil.fr) or any other competent supervisory authority.
+
+The data controller is the non-professional publisher of DinoRPG Remastered. They can be contacted at the email address indicated below.
+
+DinoRPG Remastered processes only the data necessary for account creation and management, game operation, progress saving, messaging, moderation, security, and support.
+
 The username and password are required to create and secure the account. The email address is optional when it is not required by the registration form. Without an email address, certain features, particularly password recovery and account-related communications, may be unavailable.
 
 - Account data: username, email address when provided, internal identifier, password stored in hashed form, role, and account creation and login dates.

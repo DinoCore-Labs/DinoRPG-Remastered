@@ -45,7 +45,115 @@ Le responsable du traitement est l'éditeur non professionnel de DinoRPG Remaste
 
 DinoRPG Remastered traite uniquement les données nécessaires à la création et à la gestion des comptes, au fonctionnement du jeu, à la sauvegarde de la progression, à la messagerie, à la modération, à la sécurité et au support.
 
-Le pseudonyme et le mot de passe sont nécessaires à la création et à la sécurisation du compte. L'adresse électronique est facultative lorsqu'elle n'est pas exigée par le formulaire d'inscription. En l'absence d'adresse électronique, certaines fonctionnalités, notamment la récupération du mot de passe et les communications relatives au compte, peuvent être indisponibles.
+### Données collectées
+
+Le pseudonyme et le mot de passe sont nécessaires à la création et à la sécurisation du compte.
+
+- Données de compte : pseudonyme, adresse électronique lorsqu'elle est fournie, date de vérification de l'adresse électronique, identifiant interne, mot de passe conservé sous forme hachée, rôle, dates de création et de connexion.
+- Données de jeu : progression, Dinoz, inventaire, monnaies virtuelles, missions, scénarios, classements, profil et historique des actions réalisées dans le jeu.
+- Données de communication : messages privés, participants, dates d'envoi, statut de lecture et éventuels signalements nécessaires à la modération.
+- Données techniques et de sécurité : adresse IP, informations de connexion, journaux du serveur, erreurs techniques, jetons de sécurité hachés, compteurs temporaires pseudonymisés de prévention des abus et informations nécessaires à la gestion des sessions.
+
+### Adresse électronique et récupération du compte
+
+L'adresse électronique est facultative. Lorsqu'elle est fournie, elle est utilisée exclusivement pour la vérification, la sécurisation et la récupération du compte, ainsi que pour l'envoi de notifications relatives à sa sécurité.
+
+Elle n'est pas affichée publiquement, ni utilisée à des fins publicitaires ou commerciales.
+
+Le joueur peut ajouter, modifier ou supprimer son adresse électronique depuis son espace personnel. Toute nouvelle adresse doit être vérifiée avant d'être définitivement associée au compte.
+
+Par mesure de sécurité, la récupération du mot de passe devient disponible 24 heures après la vérification d'une nouvelle adresse électronique, sous réserve de l'éligibilité du compte.
+
+En l'absence d'une adresse électronique vérifiée, la récupération automatique du mot de passe n'est pas disponible.
+
+Les liens de vérification sont valables pendant 24 heures. Les liens de réinitialisation du mot de passe sont valables pendant 30 minutes. Ces liens sont à usage unique et leurs jetons sont conservés sous forme hachée dans la base de données du jeu.
+
+La modification ou la réinitialisation du mot de passe entraîne l'invalidation des sessions d'authentification précédemment délivrées.
+
+### Finalités et bases légales
+
+Les données sont utilisées pour fournir le service demandé, authentifier les joueurs, enregistrer leur progression, permettre les communications, assurer le support, faire respecter le règlement et protéger le site contre les erreurs, abus et accès non autorisés.
+
+Les traitements nécessaires à la gestion du compte, au fonctionnement du jeu, à la messagerie et aux fonctionnalités de récupération expressément demandées par le joueur reposent sur l'exécution du service, conformément à l'article 6, paragraphe 1, point b du RGPD.
+
+Les traitements liés à la sécurité, à la prévention des abus et à la modération reposent sur l'intérêt légitime de l'éditeur à protéger le projet et ses utilisateurs, conformément à l'article 6, paragraphe 1, point f du RGPD.
+
+### Destinataires des données et prestataires techniques
+
+Les données peuvent être accessibles à l'éditeur et aux personnes strictement habilitées lorsque leur intervention est nécessaire, ainsi qu'aux prestataires techniques nécessaires à l'hébergement, à la sécurité et au fonctionnement du projet.
+
+Les données principales sont hébergées sur l'infrastructure IONOS.
+
+Le service de messagerie SMTP fourni par IONOS est également utilisé pour l'envoi des courriers électroniques transactionnels depuis l'adresse contact@dinorpg.fr.
+
+Dans le cadre de cet envoi, l'adresse électronique du destinataire, le contenu du message et les données techniques nécessaires à son acheminement sont transmis à IONOS.
+
+Ces messages concernent exclusivement la vérification des adresses électroniques, la récupération des mots de passe et les notifications relatives à la sécurité des comptes.
+
+DinoRPG Remastered n'intègre dans ces messages aucun pixel de suivi, dispositif de mesure des ouvertures ou mécanisme de suivi publicitaire des clics.
+
+Les données personnelles ne sont ni vendues ni utilisées à des fins publicitaires.
+
+### Durées de conservation
+
+Les données du compte, la progression et les messages sont conservés pendant l'existence du compte, sous réserve des demandes d'effacement applicables.
+
+Après une demande de suppression du compte, les données sont supprimées de la base active dans un délai maximal de 30 jours et disparaissent progressivement des sauvegardes dans un délai maximal de 90 jours, sauf obligation légale ou motif légitime justifiant une conservation limitée de certaines données.
+
+Les données relatives à la sécurité des comptes sont conservées selon les durées suivantes :
+
+- Adresse électronique vérifiée : jusqu'à sa suppression, son remplacement ou la suppression du compte.
+- Adresse électronique en attente de vérification : 24 heures.
+- Jeton de vérification d'adresse électronique : 24 heures.
+- Jeton de réinitialisation du mot de passe : 30 minutes.
+- Jeton de sécurité utilisé ou révoqué : suppression sans délai de la base active.
+- Compteurs temporaires de prévention des abus : pendant la durée nécessaire à l'application des limites de demandes.
+
+Les jetons expirés et les compteurs temporaires arrivés à expiration sont supprimés par une tâche de nettoyage automatique exécutée toutes les heures, sous réserve de la disponibilité du service.
+
+Les délais de purge de la base active ne s'appliquent pas directement aux copies de sauvegarde, qui suivent leur propre cycle de conservation.
+
+Les journaux techniques et de sécurité sont conservés pendant une durée maximale de 12 mois. Les données relatives au support et à la modération sont conservées pendant une durée maximale de 12 mois après la clôture de la demande ou du dossier.
+
+Les données techniques nécessaires à l'acheminement des courriers électroniques peuvent également être conservées par le prestataire de messagerie selon les durées applicables à son service.
+
+### Cookies et stockage local
+
+Le site utilise exclusivement des cookies et des stockages locaux nécessaires à son fonctionnement ou aux fonctionnalités expressément demandées par le joueur :
+
+- Cookie d'authentification : il permet de maintenir la session du joueur et de sécuriser l'accès à son compte. Sa durée maximale est de sept jours, sous réserve d'une invalidation anticipée pour des raisons de sécurité.
+- Préférence de langue : elle permet de conserver la langue choisie sur l'appareil utilisé.
+- Préférences locales du jeu : elles permettent de mémoriser certains réglages d'interface et d'animation choisis par le joueur.
+
+Ces traceurs ne sont utilisés ni à des fins publicitaires, ni pour mesurer l'audience, ni pour suivre la navigation sur d'autres sites. Étant strictement nécessaires au service ou aux préférences demandées, ils ne font pas l'objet d'une demande de consentement préalable.
+
+Le joueur peut supprimer les cookies et données locales depuis les paramètres de son navigateur. Cette suppression peut entraîner sa déconnexion et la réinitialisation de ses préférences.
+
+### Droits des personnes concernées
+
+Chaque joueur peut demander l'accès, la rectification ou l'effacement de ses données, ainsi que la limitation de certains traitements, leur portabilité lorsqu'elle est applicable, ou s'opposer à certains traitements lorsque la loi le permet.
+
+Le joueur peut également modifier ou supprimer son adresse électronique directement depuis son espace personnel.
+
+La demande doit permettre d'identifier le compte concerné. Des informations complémentaires strictement nécessaires peuvent être demandées en cas de doute raisonnable sur l'identité du demandeur.
+
+Pour exercer ces droits ou poser une question relative aux données personnelles : [contact@dinorpg.fr](mailto:contact@dinorpg.fr)
+
+Une réclamation peut également être adressée à la [Commission nationale de l'informatique et des libertés (CNIL)](https://www.cnil.fr) ou à toute autre autorité de contrôle compétente.
+
+Le responsable du traitement est l'éditeur non professionnel de DinoRPG Remastered. Il peut être contacté à l'adresse électronique indiquée ci-dessous.
+
+DinoRPG Remastered traite uniquement les données nécessaires à la création et à la gestion des comptes, au fonctionnement du jeu, à la sauvegarde de la progression, à la messagerie, à la modération, à la sécurité et au support.
+
+Le pseudonyme et le mot de passe sont nécessaires à la création et à la sécurisation du compte. L'adresse électronique est facultative. Lorsqu'elle est fournie, elle est utilisée exclusivement pour la vérification, la sécurisation et la récupération du compte, ainsi que pour l'envoi de notifications relatives à sa sécurité. Elle n'est ni publique, ni utilisée à des fins publicitaires ou commerciales.
+
+Le joueur peut ajouter, modifier ou supprimer son adresse électronique depuis son espace personnel. Toute nouvelle adresse doit être vérifiée avant d'être associée au compte. En l'absence d'une adresse électronique vérifiée, la récupération automatique du mot de passe n'est pas disponible.
+
+Les liens de vérification sont valables pendant 24 heures. Les liens de réinitialisation du mot de passe sont valables pendant 30 minutes. Ces liens sont à usage unique et leurs jetons sont conservés sous forme hachée.
+
+Les adresses en attente de vérification, les jetons expirés et les compteurs temporaires de prévention des abus sont automatiquement supprimés au plus tard dans l'heure suivant leur expiration, sous réserve de la disponibilité du service. L'adresse électronique vérifiée est conservée jusqu'à sa suppression par le joueur ou à la suppression de son compte, conformément aux délais de conservation des sauvegardes indiqués dans la présente politique.
+
+L'envoi des messages électroniques de sécurité nécessite la transmission de l'adresse électronique du destinataire et du contenu du message au prestataire de messagerie chargé de leur acheminement. Ces messages ne contiennent aucun dispositif de suivi publicitaire ou comportemental.
 
 - Données de compte : pseudonyme, adresse électronique lorsqu'elle est fournie, identifiant interne, mot de passe conservé sous forme hachée, rôle, dates de création et de connexion.
 - Données de jeu : progression, Dinoz, inventaire, monnaies virtuelles, missions, scénarios, classements, profil et historique des actions réalisées dans le jeu.
