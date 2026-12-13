@@ -10,7 +10,10 @@ import {
 	requestEmailVerification,
 	verifyEmail
 } from '../../src/User/Service/emailVerification.service.js';
-import { requestPasswordReset } from '../../src/User/Service/passwordRecovery.service.js';
+import {
+	requestPasswordReset,
+	resetPassword as resetPasswordService
+} from '../../src/User/Service/passwordRecovery.service.js';
 import { generateSecurityToken } from '../../src/User/Service/securityToken.service.js';
 import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
@@ -259,6 +262,3 @@ describe('password recovery', () => {
 		expect(tokens).toHaveLength(0);
 	});
 });
-function resetPasswordService(arg0: { token: any; newPassword: string; confirmPassword: string }) {
-	throw new Error('Function not implemented.');
-}
