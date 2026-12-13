@@ -31,6 +31,7 @@ import { reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import DZInput from '../utils/DZInput.vue';
 import DZButton from '../utils/DZButton.vue';
+import { isNewPasswordValid } from '../../utils/accountSecurity.ts';
 
 const { t } = useI18n();
 
@@ -68,6 +69,10 @@ const form = reactive({
 
 function submit() {
 	localError.value = null;
+	if (!isNewPasswordValid(form.newPassword)) {
+		localError.value = t('accountSecurity.passwordPolicy');
+		return;
+	}
 	if (props.withOldPassword && !form.oldPassword) {
 		localError.value = t('password.errors.oldPasswordRequired');
 		return;
