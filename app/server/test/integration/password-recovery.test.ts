@@ -5,10 +5,16 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vites
 import { accountSecurityCleanupJob } from '../../src/jobs/handlers/accountSecurityCleanup.js';
 import { prisma } from '../../src/prisma.js';
 import buildServer from '../../src/server.js';
+import {
+	getAccountSecurity,
+	requestEmailVerification,
+	verifyEmail
+} from '../../src/User/Service/emailVerification.service.js';
+import { requestPasswordReset } from '../../src/User/Service/passwordRecovery.service.js';
 import { generateSecurityToken } from '../../src/User/Service/securityToken.service.js';
 import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { createTestUser, TEST_USER_PASSWORD } from '../helpers/factories/user.factory.js';
 
 vi.hoisted(() => {
 	vi.stubEnv('ACCOUNT_RECOVERY_ENABLED', 'true');
@@ -159,20 +165,87 @@ describe('password recovery', () => {
 		expect(response.statusCode).toBe(400);
 	});
 
-	it('rejects administrator password recovery', async () => {
-		const user = await createRecoveryUser();
-		const token = await createResetToken(user.id, user.sessionVersion);
-		await prisma.user.update({
-			where: {
-				id: user.id
-			},
-			data: {
-				role: 'ADMIN'
+	it.each(['PLAYER', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN'] as const)(
+		'allows email verification and password recovery for %s accounts',
+		async role => {
+			const user = await createTestUser({ role });
+			const email = `${user.id}@example.com`;
+			// Email management is available for every role
+			const security = await getAccountSecurity(user.id);
+			expect(security.enabled).toBe(true);
+			expect(security.email).toBeNull();
+			// Request email verification
+			const verification = await requestEmailVerification(user.id, user.sessionVersion, {
+				email,
+				password: TEST_USER_PASSWORD,
+				language: 'FR'
+			});
+			expect(verification).not.toBeNull();
+			if (!verification) {
+				throw new Error('Email verification token was not issued');
 			}
-		});
-		const response = await resetPassword(token);
-		expect(response.statusCode).toBe(400);
-	});
+			// Verify the email address
+			const verified = await verifyEmail(verification.token);
+			expect(verified).not.toBeNull();
+			const verifiedUser = await prisma.user.findUniqueOrThrow({
+				where: {
+					id: user.id
+				}
+			});
+			expect(verifiedUser.email).toBe(email);
+			expect(verifiedUser.emailVerifiedAt).not.toBeNull();
+			// Recovery must remain unavailable during the security delay
+			const earlyRecovery = await requestPasswordReset({
+				email,
+				language: 'FR'
+			});
+			expect(earlyRecovery).toBeNull();
+			// Simulate the expiration of the 24-hour security delay
+			await prisma.user.update({
+				where: {
+					id: user.id
+				},
+				data: {
+					emailVerifiedAt: new Date(Date.now() - 48 * 60 * 60 * 1000)
+				}
+			});
+			// Request password recovery
+			const recovery = await requestPasswordReset({
+				email,
+				language: 'FR'
+			});
+			expect(recovery).not.toBeNull();
+			if (!recovery) {
+				throw new Error('Password reset token was not issued');
+			}
+			// Reset the password
+			const result = await resetPasswordService({
+				token: recovery.token,
+				newPassword: NEW_PASSWORD,
+				confirmPassword: NEW_PASSWORD
+			});
+			expect(result).not.toBeNull();
+			const updated = await prisma.user.findUniqueOrThrow({
+				where: {
+					id: user.id
+				}
+			});
+			expect(await bcrypt.compare(NEW_PASSWORD, updated.password)).toBe(true);
+			expect(await bcrypt.compare(TEST_USER_PASSWORD, updated.password)).toBe(false);
+			// Password recovery must never modify the account role
+			expect(updated.role).toBe(role);
+			// Previously issued sessions must be invalidated
+			expect(updated.sessionVersion).toBe(user.sessionVersion + 1);
+			// Security tokens must be removed
+			expect(
+				await prisma.userSecurityToken.count({
+					where: {
+						userId: user.id
+					}
+				})
+			).toBe(0);
+		}
+	);
 
 	it('automatically removes expired tokens', async () => {
 		const user = await createRecoveryUser();
@@ -186,3 +259,6 @@ describe('password recovery', () => {
 		expect(tokens).toHaveLength(0);
 	});
 });
+function resetPasswordService(arg0: { token: any; newPassword: string; confirmPassword: string }) {
+	throw new Error('Function not implemented.');
+}
