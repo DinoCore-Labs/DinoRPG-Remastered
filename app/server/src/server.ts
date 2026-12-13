@@ -149,8 +149,12 @@ async function buildServer(options: BuildServerOptions = {}) {
 	//-------------------------------------------------------
 	// 1. CORS
 	//-------------------------------------------------------
+	const allowedOrigins = [cfg.selfUrl.origin];
+	if (cfg.adminUrl) {
+		allowedOrigins.push(cfg.adminUrl.origin);
+	}
 	server.register(cors, {
-		origin: cfg.selfUrl.origin,
+		origin: allowedOrigins,
 		credentials: true,
 		methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
 		allowedHeaders: ['Content-Type', 'Authorization']

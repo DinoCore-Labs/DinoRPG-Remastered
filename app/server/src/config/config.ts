@@ -30,6 +30,7 @@ export interface Config {
 	readonly port: number;
 	readonly apiUrl: URL;
 	readonly selfUrl: URL;
+	readonly adminUrl: URL | null;
 	readonly databaseUrl: string;
 	readonly salt: string;
 	readonly secrets: Secrets;
@@ -98,6 +99,11 @@ export function config(env: Record<string, string | undefined>): Config {
 
 	const apiUrl = readUrl(env.API_URL, 'http://localhost:8081/');
 	const selfUrl = readUrl(env.SELF_URL, 'http://localhost:8080/');
+	const adminUrl = env.ADMIN_URL?.trim() ? new URL(env.ADMIN_URL.trim()) : null;
+
+	if (isProduction && adminUrl && adminUrl.protocol !== 'https:') {
+		throw new Error('[config] ADMIN_URL requires HTTPS');
+	}
 
 	const databaseUrl = env.DATABASE_URL ?? '';
 
@@ -154,6 +160,7 @@ export function config(env: Record<string, string | undefined>): Config {
 		port,
 		apiUrl,
 		selfUrl,
+		adminUrl,
 		databaseUrl,
 		salt: salt,
 		secrets,
