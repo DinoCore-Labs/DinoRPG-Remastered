@@ -5,6 +5,9 @@ import { loadConfig } from '../../config/config.js';
 let transporter: ReturnType<typeof nodemailer.createTransport> | undefined;
 
 function getTransporter() {
+	if (process.env.NODE_ENV === 'test') {
+		throw new Error('Real SMTP connections are forbidden in test environment');
+	}
 	const config = loadConfig().accountSecurity;
 	if (!config.enabled) {
 		throw new Error('Transactional email is disabled');
