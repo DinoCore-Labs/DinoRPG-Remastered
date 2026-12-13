@@ -46,6 +46,7 @@ jobs:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: postgres
           POSTGRES_DB: dinorpg_test
+          ACCOUNT_RECOVERY_ENABLED: 'false'
 
         ports:
           - 5432:5432
