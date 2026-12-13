@@ -10,6 +10,18 @@ import { createAuthCookie } from '../helpers/auth.js';
 import { cleanDatabase } from '../helpers/database.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
 
+vi.hoisted(() => {
+	vi.stubEnv('ACCOUNT_RECOVERY_ENABLED', 'true');
+	vi.stubEnv('SECURITY_RATE_LIMIT_SECRET', 'test_security_rate_limit_secret_1234567890');
+	vi.stubEnv('SMTP_HOST', 'smtp.example.invalid');
+	vi.stubEnv('SMTP_PORT', '465');
+	vi.stubEnv('SMTP_SECURE', 'true');
+	vi.stubEnv('SMTP_USER', 'test@example.invalid');
+	vi.stubEnv('SMTP_PASSWORD', 'test-only-password');
+	vi.stubEnv('SMTP_FROM', 'test@example.invalid');
+	vi.stubEnv('SMTP_FROM_NAME', 'DinoRPG Test');
+});
+
 vi.mock('../../src/Mail/Service/securityMail.service.js', () => ({
 	sendSecurityMail: vi.fn().mockResolvedValue(undefined)
 }));
@@ -58,12 +70,6 @@ function resetPassword(token: string) {
 }
 
 beforeAll(async () => {
-	vi.stubEnv('ACCOUNT_RECOVERY_ENABLED', 'true');
-	vi.stubEnv('SECURITY_RATE_LIMIT_SECRET', 'test-only-security-secret-1234567890');
-	vi.stubEnv('SMTP_HOST', 'smtp.example.com');
-	vi.stubEnv('SMTP_USER', 'test@example.com');
-	vi.stubEnv('SMTP_PASSWORD', 'test-password');
-	vi.stubEnv('SMTP_FROM', 'test@example.com');
 	server = await buildServer({
 		startBackgroundJobs: false
 	});
@@ -75,8 +81,11 @@ beforeEach(async () => {
 });
 
 afterAll(async () => {
-	await server.close();
-	vi.unstubAllEnvs();
+	try {
+		await server?.close();
+	} finally {
+		vi.unstubAllEnvs();
+	}
 });
 
 describe('password recovery', () => {
