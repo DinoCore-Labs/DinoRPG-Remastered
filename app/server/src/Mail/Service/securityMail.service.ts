@@ -114,7 +114,7 @@ export async function sendSecurityMail(
 			throw new Error('Missing security token');
 		}
 		const path = kind === 'verifyEmail' ? '/verify-email' : '/reset-password';
-		const url = new URL(path, loadConfig().selfUrl.origin);
+		const url = new URL(path, loadConfig().publicUrl.origin);
 		url.hash = new URLSearchParams({
 			token
 		}).toString();

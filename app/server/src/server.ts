@@ -149,7 +149,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	//-------------------------------------------------------
 	// 1. CORS
 	//-------------------------------------------------------
-	const allowedOrigins = [cfg.selfUrl.origin];
+	const allowedOrigins = [cfg.selfUrl.origin, cfg.publicUrl.origin];
 	if (cfg.adminUrl) {
 		allowedOrigins.push(cfg.adminUrl.origin);
 	}
