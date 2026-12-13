@@ -13,6 +13,7 @@ import {
 import { loginUser } from '../Controller/loginUser.controller.js';
 import { logoutUser } from '../Controller/logoutUser.controller.js';
 import { meUser } from '../Controller/meUser.controller.js';
+import { forgotPasswordController, resetPasswordController } from '../Controller/passwordRecovery.controller.js';
 import { resetUser } from '../Controller/resetUser.controller.js';
 import { searchUsersByName } from '../Controller/searchUsersByName.controller.js';
 import { userToolTip } from '../Controller/toolTipInfosUser.controller.js';
@@ -24,8 +25,10 @@ import {
 } from '../Controller/userProfile.controller.js';
 import {
 	accountSecurityResponseSchema,
+	forgotPasswordSchema,
 	removeEmailSchema,
 	requestEmailVerificationSchema,
+	resetPasswordSchema,
 	verifyEmailSchema
 } from '../Schema/accountSecurity.schema.js';
 import {
@@ -173,6 +176,39 @@ export async function userRoutes(app: FastifyInstance) {
 			}
 		},
 		removeEmailController
+	);
+	// Password recovery
+	app.post(
+		'/password/forgot',
+		{
+			config: {
+				rateLimit: {
+					max: 5,
+					timeWindow: '15 minutes'
+				}
+			},
+			schema: {
+				tags: ['Users'],
+				body: forgotPasswordSchema
+			}
+		},
+		forgotPasswordController
+	);
+	app.post(
+		'/password/reset',
+		{
+			config: {
+				rateLimit: {
+					max: 10,
+					timeWindow: '15 minutes'
+				}
+			},
+			schema: {
+				tags: ['Users'],
+				body: resetPasswordSchema
+			}
+		},
+		resetPasswordController
 	);
 	// Check name of account creation
 	app.get(

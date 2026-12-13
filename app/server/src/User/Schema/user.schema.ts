@@ -3,10 +3,12 @@ import { GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
 import { Gender } from '@dinorpg/core/models/user/userGender.js';
 import { z } from 'zod';
 
+import { newPasswordSchema } from './accountSecurity.schema.js';
+
 // Data needed to register a user
 export const createUserSchema = z.object({
 	name: z.string().min(3).max(20),
-	password: z.string().min(6),
+	password: newPasswordSchema,
 	gameRulesVersion: z.literal(GAME_RULES_VERSION)
 });
 
@@ -80,9 +82,9 @@ export type UserIdParamInput = z.infer<typeof userIdParamSchema>;
 
 export const changeUserPasswordSchema = z
 	.object({
-		oldPassword: z.string().min(6),
-		newPassword: z.string().min(6),
-		confirmPassword: z.string().min(6)
+		oldPassword: z.string().min(1).max(1024),
+		newPassword: newPasswordSchema,
+		confirmPassword: newPasswordSchema
 	})
 	.refine(data => data.newPassword === data.confirmPassword, {
 		message: 'Les mots de passe ne correspondent pas',
