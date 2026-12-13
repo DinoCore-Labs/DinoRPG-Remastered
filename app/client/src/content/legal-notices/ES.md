@@ -39,7 +39,107 @@ Certains éléments graphiques et contenus originaux provenant de DinoRPG sont m
 
 Le code source, les licences et les attributions sont disponibles sur le [dépôt GitHub de DinoRPG Remastered](https://github.com/DinoCore-Labs/DinoRPG-Remastered).
 
-## 5. Données personnelles et cookies
+## 5. Datos personales y cookies
+
+El responsable del tratamiento es el editor no profesional de DinoRPG Remastered. Se puede contactar con él a través de la dirección de correo electrónico indicada más abajo.
+
+DinoRPG Remastered trata únicamente los datos necesarios para la creación y gestión de cuentas, el funcionamiento del juego, el almacenamiento del progreso, la mensajería, la moderación, la seguridad y la asistencia.
+
+### Datos recopilados
+
+El nombre de usuario y la contraseña son necesarios para crear y proteger una cuenta.
+
+- Datos de la cuenta: nombre de usuario, dirección de correo electrónico cuando se proporciona, fecha de verificación del correo electrónico, identificador interno, contraseña almacenada mediante hash, rol y fechas de creación de la cuenta e inicio de sesión.
+- Datos del juego: progreso, Dinoz, inventario, monedas virtuales, misiones, escenarios, clasificaciones, perfil e historial de las acciones realizadas en el juego.
+- Datos de comunicación: mensajes privados, participantes, fechas de envío, estado de lectura y posibles denuncias necesarias para la moderación.
+- Datos técnicos y de seguridad: dirección IP, información de conexión, registros del servidor, errores técnicos, tokens de seguridad almacenados mediante hash, contadores temporales seudonimizados para prevenir abusos e información necesaria para gestionar las sesiones.
+
+### Correo electrónico y recuperación de la cuenta
+
+Proporcionar una dirección de correo electrónico es opcional. Cuando se proporciona, se utiliza exclusivamente para la verificación, protección y recuperación de la cuenta, así como para el envío de notificaciones relacionadas con su seguridad.
+
+No se muestra públicamente ni se utiliza con fines publicitarios o comerciales.
+
+El jugador puede añadir, modificar o eliminar su dirección de correo electrónico desde su espacio personal. Toda nueva dirección debe verificarse antes de asociarse definitivamente a la cuenta.
+
+Por motivos de seguridad, la recuperación de la contraseña estará disponible 24 horas después de verificar una nueva dirección de correo electrónico, siempre que la cuenta cumpla las condiciones necesarias.
+
+Sin una dirección de correo electrónico verificada, la recuperación automática de la contraseña no está disponible.
+
+Los enlaces de verificación del correo electrónico son válidos durante 24 horas. Los enlaces de restablecimiento de contraseña son válidos durante 30 minutos. Estos enlaces son de un solo uso y sus tokens se almacenan mediante hash en la base de datos del juego.
+
+La modificación o el restablecimiento de la contraseña invalida las sesiones de autenticación emitidas anteriormente.
+
+### Finalidades y bases jurídicas
+
+Los datos se utilizan para prestar el servicio solicitado, autenticar a los jugadores, guardar su progreso, permitir las comunicaciones, proporcionar asistencia, hacer cumplir las normas y proteger el sitio web contra errores, abusos y accesos no autorizados.
+
+Los tratamientos necesarios para la gestión de la cuenta, el funcionamiento del juego, la mensajería y las funciones de recuperación solicitadas expresamente por el jugador se basan en la ejecución del servicio, de conformidad con el artículo 6, apartado 1, letra b del RGPD.
+
+Los tratamientos relacionados con la seguridad, la prevención de abusos y la moderación se basan en el interés legítimo del editor de proteger el proyecto y a sus usuarios, de conformidad con el artículo 6, apartado 1, letra f del RGPD.
+
+### Destinatarios de los datos y proveedores técnicos
+
+Los datos pueden ser accesibles para el editor y las personas estrictamente autorizadas cuando su intervención sea necesaria, así como para los proveedores técnicos necesarios para el alojamiento, la seguridad y el funcionamiento del proyecto.
+
+Los datos principales se alojan en la infraestructura de IONOS.
+
+El servicio de correo electrónico SMTP proporcionado por IONOS también se utiliza para enviar correos electrónicos transaccionales desde contact@dinorpg.fr.
+
+Para este fin, la dirección de correo electrónico del destinatario, el contenido del mensaje y los datos técnicos necesarios para su entrega se transmiten a IONOS.
+
+Estos mensajes se refieren exclusivamente a la verificación de direcciones de correo electrónico, la recuperación de contraseñas y las notificaciones relacionadas con la seguridad de las cuentas.
+
+DinoRPG Remastered no incluye en estos mensajes píxeles de seguimiento, mecanismos de seguimiento de aperturas ni sistemas de seguimiento publicitario de clics.
+
+Los datos personales no se venden ni se utilizan con fines publicitarios.
+
+### Plazos de conservación
+
+Los datos de la cuenta, el progreso y los mensajes se conservan durante la existencia de la cuenta, sin perjuicio de las solicitudes de supresión aplicables.
+
+Tras una solicitud de eliminación de la cuenta, los datos se eliminan de la base de datos activa en un plazo máximo de 30 días y desaparecen progresivamente de las copias de seguridad en un plazo máximo de 90 días, salvo que una obligación legal o un motivo legítimo justifique la conservación limitada de determinados datos.
+
+Los datos relacionados con la seguridad de las cuentas se conservan durante los siguientes plazos:
+
+- Dirección de correo electrónico verificada: hasta su eliminación, sustitución o eliminación de la cuenta.
+- Dirección de correo electrónico pendiente de verificación: 24 horas.
+- Token de verificación del correo electrónico: 24 horas.
+- Token de restablecimiento de contraseña: 30 minutos.
+- Token de seguridad utilizado o revocado: eliminación sin demora de la base de datos activa.
+- Contadores temporales de prevención de abusos: durante el tiempo necesario para aplicar los límites de solicitudes.
+
+Los tokens caducados y los contadores temporales que hayan expirado se eliminan mediante una tarea de limpieza automática que se ejecuta cada hora, siempre que el servicio esté disponible.
+
+Los plazos de limpieza de la base de datos activa no se aplican directamente a las copias de seguridad, que siguen su propio ciclo de conservación.
+
+Los registros técnicos y de seguridad se conservan durante un máximo de 12 meses. Los datos relacionados con la asistencia y la moderación se conservan durante un máximo de 12 meses después del cierre de la solicitud o del expediente.
+
+Los datos técnicos necesarios para la entrega de los correos electrónicos también pueden ser conservados por el proveedor de correo electrónico de acuerdo con los plazos aplicables a su servicio.
+
+### Cookies y almacenamiento local
+
+El sitio web utiliza exclusivamente cookies y almacenamiento local necesarios para su funcionamiento o para las funcionalidades solicitadas expresamente por el jugador:
+
+- Cookie de autenticación: permite mantener activa la sesión del jugador y proteger el acceso a su cuenta. Su duración máxima es de siete días, salvo invalidación anticipada por motivos de seguridad.
+- Preferencia de idioma: permite conservar el idioma seleccionado en el dispositivo utilizado.
+- Preferencias locales del juego: permiten guardar determinados ajustes de interfaz y animación seleccionados por el jugador.
+
+Estos mecanismos no se utilizan con fines publicitarios, para medir la audiencia ni para rastrear la navegación en otros sitios web. Al ser estrictamente necesarios para el servicio o las preferencias solicitadas, no requieren consentimiento previo.
+
+El jugador puede eliminar las cookies y los datos locales desde la configuración de su navegador. Esta eliminación puede provocar el cierre de su sesión y el restablecimiento de sus preferencias.
+
+### Derechos de las personas interesadas
+
+Cada jugador puede solicitar el acceso, la rectificación o la supresión de sus datos, así como la limitación de determinados tratamientos, la portabilidad de los datos cuando sea aplicable, u oponerse a determinados tratamientos cuando la legislación lo permita.
+
+El jugador también puede modificar o eliminar su dirección de correo electrónico directamente desde su espacio personal.
+
+La solicitud debe permitir identificar la cuenta correspondiente. En caso de dudas razonables sobre la identidad del solicitante, podrá solicitarse información adicional estrictamente necesaria.
+
+Para ejercer estos derechos o realizar consultas relacionadas con los datos personales: [contact@dinorpg.fr](mailto:contact@dinorpg.fr)
+
+También puede presentarse una reclamación ante la [Commission nationale de l'informatique et des libertés (CNIL)](https://www.cnil.fr) o cualquier otra autoridad de control competente.
 
 Le responsable du traitement est l'éditeur non professionnel de DinoRPG Remastered. Il peut être contacté à l'adresse électronique indiquée ci-dessous.
 
