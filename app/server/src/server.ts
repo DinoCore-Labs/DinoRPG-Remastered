@@ -41,6 +41,7 @@ import { gatherRoutes } from './Gather/Routes/gather.routes.js';
 import { inventoryRoutes } from './Inventory/Routes/inventory.routes.js';
 import { ensureJobsExist } from './jobs/ensureJobs.js';
 import { ensureSecretsExist } from './jobs/ensureSecrets.js';
+import { ACCOUNT_SECURITY_CLEANUP_JOB_KEY, accountSecurityCleanupJob } from './jobs/handlers/accountSecurityCleanup.js';
 import { devourerMidnightResetJob } from './jobs/handlers/devourerMidnightReset.js';
 import { checkEventNews } from './jobs/handlers/eventNews.js';
 import { expireDueMarketOffersJob } from './jobs/handlers/expireMarketOffers.js';
@@ -90,7 +91,23 @@ async function buildServer(options: BuildServerOptions = {}) {
 		logger: {
 			level: process.env.LOG_LEVEL ?? 'info',
 			redact: {
-				paths: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'],
+				paths: [
+					'req.headers.authorization',
+					'req.headers.cookie',
+					'res.headers["set-cookie"]',
+					'req.body.password',
+					'req.body.oldPassword',
+					'req.body.newPassword',
+					'req.body.confirmPassword',
+					'req.body.token',
+					'req.body.email',
+					'body.password',
+					'body.oldPassword',
+					'body.newPassword',
+					'body.confirmPassword',
+					'body.token',
+					'body.email'
+				],
 				censor: '[REDACTED]'
 			}
 		},
@@ -421,6 +438,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 					const result = await rechargeScalesJob();
 					server.log.info(result, '[jobs] recharge-magic-scales processed');
 				},
+				[ACCOUNT_SECURITY_CLEANUP_JOB_KEY]: accountSecurityCleanupJob,
 				[MARKET_EXPIRATION_JOB_KEY]: () => expireDueMarketOffersJob(server.log),
 				[GAME_LOG_MAINTENANCE_JOB_KEY]: () => gameLogMaintenanceJob(server.log),
 				[BANK_EXCHANGE_RATE_JOB_KEY]: () => refreshBankExchangeRateJob(server.log),
@@ -465,6 +483,25 @@ async function buildServer(options: BuildServerOptions = {}) {
 				code: err.code,
 				message: err.message,
 				params: err.params ?? {}
+			});
+		}
+		const path = req.url.split('?')[0];
+		const isSecurityRoute =
+			path.startsWith('/api/users/password/') ||
+			path === '/api/users/email/verify' ||
+			path === '/api/users/me/email' ||
+			path === '/api/users/me/security' ||
+			path === '/api/users/me/password';
+		if (isSecurityRoute) {
+			req.log.error(
+				{
+					requestId: req.id,
+					path
+				},
+				'[security] Account operation failed'
+			);
+			return reply.code(500).send({
+				code: 'Security_operation_failed'
 			});
 		}
 		// 2) Erreurs Fastify / validation

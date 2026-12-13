@@ -48,7 +48,7 @@ import TitleHeader from '../components/utils/TitleHeader.vue';
 import { parseLegalNoticesMarkdown, type LegalNoticesSection } from '../utils/parseLegalNoticesMarkdown';
 import { getImgURL } from '../utils/getImgURL';
 
-const LEGAL_NOTICES_UPDATED_AT = '2026-07-05';
+const LEGAL_NOTICES_UPDATED_AT = '2026-12-13';
 
 const { locale } = useI18n();
 
