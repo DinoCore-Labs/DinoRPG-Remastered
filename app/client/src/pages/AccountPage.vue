@@ -3,7 +3,6 @@
 	<div id="account_page" class="wrapper" v-if="dataLoaded && profile">
 		<div class="profile">
 			<ProfileCard :profile="profile" :isOwner="isOwner" @updated="onProfileUpdated" />
-			<AccountSecurityCard v-if="isOwner && !$route.params.id" />
 		</div>
 		<div class="cards">
 			<GoalsCard :profileStats="profile.stats" :isOwner="isOwner" />
@@ -44,7 +43,6 @@ import { sessionStore } from '../store/sessionStore';
 import type { UserProfile } from '@dinorpg/core/models/user/userProfile.js';
 import { getImgURL } from '../utils/getImgURL';
 import { useTutorialStore } from '../store/tutorialStore';
-import AccountSecurityCard from '../components/account/AccountSecurityCard.vue';
 
 export default defineComponent({
 	name: 'AccountPage',
@@ -67,8 +65,7 @@ export default defineComponent({
 		GoalsCard,
 		ProfileGame,
 		EpicRewardsCard,
-		MyDinoz,
-		AccountSecurityCard
+		MyDinoz
 	},
 	computed: {
 		accountTitle(): string {
