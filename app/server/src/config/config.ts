@@ -103,9 +103,6 @@ export function config(env: Record<string, string | undefined>): Config {
 	const publicUrl = env.PUBLIC_URL?.trim() ? new URL(env.PUBLIC_URL.trim()) : selfUrl;
 	const adminUrl = env.ADMIN_URL?.trim() ? new URL(env.ADMIN_URL.trim()) : null;
 
-	if (isProduction && (!env.PUBLIC_URL?.trim() || publicUrl.protocol !== 'https:')) {
-		throw new Error('[config] Account recovery requires a public HTTPS URL');
-	}
 	if (isProduction && adminUrl && adminUrl.protocol !== 'https:') {
 		throw new Error('[config] ADMIN_URL requires HTTPS');
 	}
@@ -154,8 +151,8 @@ export function config(env: Record<string, string | undefined>): Config {
 		if (rateLimitSecret.length < 32) {
 			throw new Error('[config] SECURITY_RATE_LIMIT_SECRET must contain at least 32 characters');
 		}
-		if (isProduction && selfUrl.protocol !== 'https:') {
-			throw new Error('[config] Account recovery requires HTTPS');
+		if (isProduction && (!env.PUBLIC_URL?.trim() || publicUrl.protocol !== 'https:')) {
+			throw new Error('[config] Account recovery requires a public HTTPS URL');
 		}
 	}
 
