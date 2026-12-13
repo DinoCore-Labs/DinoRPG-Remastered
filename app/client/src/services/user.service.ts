@@ -1,4 +1,5 @@
 import type { GameRulesAcceptance } from '@dinorpg/core/models/game/gameRules.js';
+import type { AccountSecurity, SecurityLanguage } from '@dinorpg/core/models/user/accountSecurity.js';
 import type { CheckNameResponse } from '@dinorpg/core/models/user/checkNameResponse.js';
 import type { UserData } from '@dinorpg/core/models/user/userData.js';
 import type { UserProfile } from '@dinorpg/core/models/user/userProfile.js';
@@ -82,5 +83,50 @@ export const UserService = {
 		return api.post<void>('/users/me/reset', {
 			password
 		});
+	},
+	getAccountSecurity(): Promise<AccountSecurity> {
+		return api.get<AccountSecurity>('/users/me/security');
+	},
+	requestEmailVerification(email: string, password: string, language: SecurityLanguage): Promise<{ success: true }> {
+		return api.post('/users/me/email', {
+			email,
+			password,
+			language
+		});
+	},
+	verifyEmail(token: string): Promise<void> {
+		return api.post<void>('/users/email/verify', { token }, { skipAuthRedirect: true });
+	},
+	removeEmail(password: string): Promise<void> {
+		return api.delete<void>('/users/me/email', {
+			data: {
+				password
+			}
+		});
+	},
+	forgotPassword(email: string, language: SecurityLanguage): Promise<{ success: true }> {
+		return api.post(
+			'/users/password/forgot',
+			{
+				email,
+				language
+			},
+			{
+				skipAuthRedirect: true
+			}
+		);
+	},
+	resetPassword(token: string, newPassword: string, confirmPassword: string): Promise<void> {
+		return api.post<void>(
+			'/users/password/reset',
+			{
+				token,
+				newPassword,
+				confirmPassword
+			},
+			{
+				skipAuthRedirect: true
+			}
+		);
 	}
 };

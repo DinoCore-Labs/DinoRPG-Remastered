@@ -49,6 +49,14 @@
 					<button type="submit" :disabled="!canSubmit">
 						{{ mode === 'register' ? $t('topBar.createAccount') : $t('topBar.login') }}
 					</button>
+					<RouterLink
+						v-if="mode === 'login'"
+						:to="{ name: 'ForgotPasswordPage' }"
+						class="forgotPasswordLink"
+						@click="close"
+					>
+						{{ $t('accountSecurity.forgotTitle') }}
+					</RouterLink>
 				</form>
 			</div>
 		</div>
@@ -60,6 +68,7 @@ import { defineComponent } from 'vue';
 import eventBus from '../../events';
 import { UserService } from '../../services';
 import { GAME_RULES_VERSION } from '@dinorpg/core/models/game/gameRules.js';
+import { isNewPasswordValid } from '../../utils/accountSecurity';
 
 export default defineComponent({
 	name: 'AuthMenu',
@@ -80,7 +89,10 @@ export default defineComponent({
 			if (this.mode === 'login') return true;
 			// mode register → pseudo dispo + password ok
 			return (
-				this.name.length >= 3 && this.password.length >= 6 && this.nameStatus?.available === true && this.rulesAccepted
+				this.name.length >= 3 &&
+				isNewPasswordValid(this.password) &&
+				this.nameStatus?.available === true &&
+				this.rulesAccepted
 			);
 		}
 	},
@@ -344,7 +356,6 @@ button[type='submit'] {
 	align-items: flex-start;
 	margin-top: 4px;
 }
-
 .rulesAcceptanceLabel {
 	display: flex;
 	align-items: flex-start;
@@ -356,7 +367,6 @@ button[type='submit'] {
 	letter-spacing: normal;
 	text-transform: none;
 	cursor: pointer;
-
 	input[type='checkbox'] {
 		appearance: none;
 		flex: 0 0 auto;
@@ -375,7 +385,6 @@ button[type='submit'] {
 			border-color 0.2s ease,
 			background-color 0.2s ease,
 			box-shadow 0.2s ease;
-
 		&::before {
 			width: 10px;
 			height: 6px;
@@ -385,42 +394,45 @@ button[type='submit'] {
 			transform: rotate(-45deg) scale(0);
 			transition: transform 0.15s ease;
 		}
-
 		&:hover {
 			border-color: rgba(254, 181, 0, 0.65);
 			background-color: rgba(255, 255, 255, 0.1);
 		}
-
 		&:focus-visible {
 			outline: none;
 			border-color: rgb(254, 181, 0);
 			box-shadow: 0 0 0 3px rgba(254, 181, 0, 0.15);
 		}
-
 		&:checked {
 			border-color: rgb(254, 125, 0);
 			background-color: rgb(254, 125, 0);
-
 			&::before {
 				transform: translateY(-1px) rotate(-45deg) scale(1);
 			}
 		}
-
 		&:disabled {
 			opacity: 0.5;
 			cursor: not-allowed;
 		}
 	}
-
 	a {
 		color: rgb(254, 181, 0);
 		font-weight: 600;
 		text-decoration: underline;
 		text-underline-offset: 2px;
-
 		&:hover {
 			color: rgb(255, 150, 40);
 		}
+	}
+}
+.forgotPasswordLink {
+	display: block;
+	text-align: center;
+	text-decoration: underline;
+	font-size: 13px;
+	color: #feb500;
+	&:hover {
+		color: #fff1ad;
 	}
 }
 .slide-enter-active,
