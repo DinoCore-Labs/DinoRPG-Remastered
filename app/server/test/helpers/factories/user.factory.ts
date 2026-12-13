@@ -5,7 +5,7 @@ import type { Role } from '../../../../prisma/index.js';
 import gameConfig from '../../../src/config/game.config.js';
 import { prisma } from '../../../src/prisma.js';
 
-export const TEST_USER_PASSWORD = 'test-password';
+export const TEST_USER_PASSWORD = 'DinoRPG-Test-Password-2026!';
 
 const TEST_BCRYPT_ROUNDS = 4;
 
