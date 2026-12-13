@@ -37,13 +37,7 @@ export async function requestPasswordReset(input: ForgotPasswordInput) {
 	}
 	return prisma.$transaction(async tx => {
 		const user = await lockSecurityUser(tx, candidate.id);
-		if (
-			!user ||
-			user.role !== 'PLAYER' ||
-			!user.email ||
-			user.email !== input.email ||
-			!isRecoveryEmailEligible(user.emailVerifiedAt)
-		) {
+		if (!user || !user.email || user.email !== input.email || !isRecoveryEmailEligible(user.emailVerifiedAt)) {
 			return null;
 		}
 		const token = await issueSecurityToken(tx, {
@@ -77,7 +71,7 @@ export async function resetPassword(input: ResetPasswordInput) {
 	const passwordHash = await bcrypt.hash(input.newPassword, SALT_ROUNDS);
 	return prisma.$transaction(async tx => {
 		const user = await lockSecurityUser(tx, candidate.userId);
-		if (!user || user.role !== 'PLAYER' || !user.email || !isRecoveryEmailEligible(user.emailVerifiedAt)) {
+		if (!user || !user.email || !isRecoveryEmailEligible(user.emailVerifiedAt)) {
 			return null;
 		}
 		const token = await tx.userSecurityToken.findUnique({
