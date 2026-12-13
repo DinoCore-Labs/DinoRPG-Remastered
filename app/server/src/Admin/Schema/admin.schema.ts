@@ -2,6 +2,7 @@ import { ScenarioKey, scenarioList } from '@dinorpg/core/models/scenarios/scenar
 import { z } from 'zod';
 
 import { MoneyType, Role } from '../../../../prisma/index.js';
+import { newPasswordSchema } from '../../User/Schema/accountSecurity.schema.js';
 
 export const adminJobKeyParamsSchema = z.object({
 	key: z.string().min(1)
@@ -71,8 +72,8 @@ export const updateAdminUserRewardsSchema = z.object({
 
 export const updateAdminUserPasswordSchema = z
 	.object({
-		newPassword: z.string().min(6),
-		confirmPassword: z.string().min(6)
+		newPassword: newPasswordSchema,
+		confirmPassword: newPasswordSchema
 	})
 	.refine(data => data.newPassword === data.confirmPassword, {
 		message: 'Les mots de passe ne correspondent pas',

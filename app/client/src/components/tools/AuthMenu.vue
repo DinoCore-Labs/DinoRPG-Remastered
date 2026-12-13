@@ -106,7 +106,6 @@ export default defineComponent({
 					typeof this.$route.query.returnUrl === 'string' && this.$route.query.returnUrl.startsWith('/')
 						? this.$route.query.returnUrl
 						: '/news';
-
 				if (this.mode === 'register') {
 					await UserService.register(this.name, this.password, GAME_RULES_VERSION);
 					await UserService.login(this.name, this.password);

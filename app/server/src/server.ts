@@ -477,7 +477,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	// EXTRA: Errors
 	//------------------------------------------------------
 	server.setErrorHandler((err, req, reply) => {
-		// 1) Erreurs "attendues"
+		// Expected errors
 		if (err instanceof ExpectedError) {
 			return reply.code(err.statusCode).send({
 				code: err.code,
@@ -491,21 +491,18 @@ async function buildServer(options: BuildServerOptions = {}) {
 			path === '/api/users/email/verify' ||
 			path === '/api/users/me/email' ||
 			path === '/api/users/me/security' ||
-			path === '/api/users/me/password';
-		if (isSecurityRoute) {
-			req.log.error(
-				{
-					requestId: req.id,
-					path
-				},
-				'[security] Account operation failed'
-			);
-			return reply.code(500).send({
-				code: 'Security_operation_failed'
-			});
-		}
-		// 2) Erreurs Fastify / validation
+			path === '/api/users/me/password' ||
+			path === '/api/users/register' ||
+			path === '/api/users/login' ||
+			/^\/api\/admin\/user\/[^/]+\/password$/.test(path);
+		// Validation errors
 		if (hasZodFastifySchemaValidationErrors(err)) {
+			if (isSecurityRoute) {
+				return reply.code(400).send({
+					code: 'request.invalid',
+					message: 'Invalid request payload'
+				});
+			}
 			const firstValidation = err.validation[0];
 			const isCustomCode =
 				typeof firstValidation?.message === 'string' &&
@@ -518,14 +515,28 @@ async function buildServer(options: BuildServerOptions = {}) {
 				errors: err.validation
 			});
 		}
+		// Fastify HTTP errors
 		const fe = err as FastifyError;
-		if (typeof fe?.statusCode === 'number') {
+		if (typeof fe?.statusCode === 'number' && fe.statusCode >= 400 && fe.statusCode < 500) {
 			return reply.code(fe.statusCode).send({
 				code: 'request.invalid',
-				message: fe.message
+				message: isSecurityRoute ? 'Invalid request' : fe.message
 			});
 		}
-		// 3) Fallback 500
+		// Sensitive operations
+		if (isSecurityRoute) {
+			req.log.error(
+				{
+					requestId: req.id,
+					path
+				},
+				'[security] Account operation failed'
+			);
+			return reply.code(500).send({
+				code: 'Security_operation_failed'
+			});
+		}
+		// Unexpected errors
 		const errorId = randomUUID();
 		reply.code(500);
 		req.log.error({ err, errorId }, 'Unhandled server error');

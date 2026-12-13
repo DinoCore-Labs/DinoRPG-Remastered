@@ -70,21 +70,6 @@ export async function requestEmailVerification(
 		if (user.email === input.email) {
 			return null;
 		}
-		/*
-		 * Ne pas révéler si l'adresse appartient
-		 * déjà à un autre compte.
-		 */
-		const existingUser = await tx.user.findUnique({
-			where: {
-				email: input.email
-			},
-			select: {
-				id: true
-			}
-		});
-		if (existingUser) {
-			return null;
-		}
 		const allowed = await consumeSecurityRateLimit('security-mail-recipient', input.email, 3, ONE_HOUR_MS);
 		if (!allowed) {
 			return null;
