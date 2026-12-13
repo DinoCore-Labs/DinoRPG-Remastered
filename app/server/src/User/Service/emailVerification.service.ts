@@ -42,7 +42,7 @@ export async function getAccountSecurity(userId: string) {
 		}
 	});
 	return {
-		enabled: loadConfig().accountSecurity.enabled && user.role === 'PLAYER',
+		enabled: loadConfig().accountSecurity.enabled,
 		email: user.email,
 		emailVerifiedAt: user.emailVerifiedAt?.toISOString() ?? null,
 		pendingEmail: pending?.targetEmail ?? null,
@@ -60,7 +60,7 @@ export async function requestEmailVerification(
 	}
 	return prisma.$transaction(async tx => {
 		const user = await lockSecurityUser(tx, userId);
-		if (!user || user.sessionVersion !== sessionVersion || user.role !== 'PLAYER') {
+		if (!user || user.sessionVersion !== sessionVersion) {
 			throw new ExpectedError('Security_operation_unavailable', { statusCode: 403 });
 		}
 		const passwordValid = await bcrypt.compare(input.password, user.password);
@@ -112,7 +112,7 @@ export async function verifyEmail(token: string) {
 	try {
 		return await prisma.$transaction(async tx => {
 			const user = await lockSecurityUser(tx, candidate.userId);
-			if (!user || user.role !== 'PLAYER') {
+			if (!user) {
 				return null;
 			}
 			const storedToken = await tx.userSecurityToken.findUnique({
