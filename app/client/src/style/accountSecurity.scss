@@ -1,0 +1,83 @@
+.securityPanel {
+	box-sizing: border-box;
+	width: min(100%, 520px);
+
+	margin: 16px auto;
+	padding: 20px;
+
+	background-color: #ecbd84;
+	border: 2px solid #bc683c;
+
+	color: #7b3f22;
+
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	h3 {
+		margin: 0;
+		color: #9a4029;
+	}
+
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	label {
+		font-weight: bold;
+	}
+
+	input {
+		box-sizing: border-box;
+		width: 100%;
+
+		padding: 8px;
+
+		background: #ae6139;
+		color: #ffee92;
+
+		border: 1px solid #9a4029;
+
+		&:focus {
+			outline: 2px solid #fff1ad;
+		}
+	}
+
+	button {
+		padding: 10px;
+
+		background: #9a4029;
+		color: #fff1ad;
+
+		border: 1px solid #7b3f22;
+
+		font-weight: bold;
+		cursor: pointer;
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+	}
+
+	a {
+		color: #7b3f22;
+		text-decoration: underline;
+	}
+
+	.verified {
+		color: #326517;
+		font-weight: bold;
+	}
+
+	.hint {
+		font-size: 0.85rem;
+	}
+
+	[role='alert'] {
+		color: #8f1d12;
+		font-weight: bold;
+	}
+}

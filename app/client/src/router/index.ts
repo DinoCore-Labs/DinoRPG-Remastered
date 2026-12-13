@@ -29,6 +29,7 @@ import DungeonPage from '../pages/DungeonPage.vue';
 import FAQPage from '../pages/FAQPage.vue';
 import FightPage from '../pages/FightPage.vue';
 import ForcebrutPage from '../pages/ForcebrutPage.vue';
+import ForgotPasswordPage from '../pages/ForgotPasswordPage.vue';
 import GatherPage from '../pages/GatherPage.vue';
 import HelpPage from '../pages/HelpPage.vue';
 import HomePage from '../pages/HomePage.vue';
@@ -43,12 +44,14 @@ import MissionsPage from '../pages/MissionsPage.vue';
 import ModerationPage from '../pages/Moderation/ModerationPage.vue';
 import NewsPage from '../pages/NewsPage.vue';
 import RankingPage from '../pages/RankingPage.vue';
+import ResetPasswordPage from '../pages/ResetPasswordPage.vue';
 import RulesPage from '../pages/RulesPage.vue';
 import ShopDinoz from '../pages/ShopDinoz.vue';
 import ShopItems from '../pages/ShopItems.vue';
 import ShopItinerant from '../pages/ShopItinerant.vue';
 import SkillTreesPage from '../pages/SkillTreesPage.vue';
 import TrainingCenterPage from '../pages/TrainingCenterPage.vue';
+import VerifyEmailPage from '../pages/VerifyEmailPage.vue';
 import { UserService } from '../services/user.service.js';
 import { dinozStore } from '../store/dinozStore';
 import { userStore } from '../store/userStore';
@@ -89,6 +92,36 @@ const routes: RouteRecord[] = [
 				path: '/legal-notices',
 				name: 'LegalNoticesPage',
 				component: LegalNoticePage,
+				meta: {
+					public: true,
+					showLeftPanel: false,
+					rulesExempt: true
+				}
+			},
+			{
+				path: '/forgot-password',
+				name: 'ForgotPasswordPage',
+				component: ForgotPasswordPage,
+				meta: {
+					public: true,
+					showLeftPanel: false,
+					rulesExempt: true
+				}
+			},
+			{
+				path: '/reset-password',
+				name: 'ResetPasswordPage',
+				component: ResetPasswordPage,
+				meta: {
+					public: true,
+					showLeftPanel: false,
+					rulesExempt: true
+				}
+			},
+			{
+				path: '/verify-email',
+				name: 'VerifyEmailPage',
+				component: VerifyEmailPage,
 				meta: {
 					public: true,
 					showLeftPanel: false,
