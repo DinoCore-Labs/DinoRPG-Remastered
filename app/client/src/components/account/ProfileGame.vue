@@ -108,6 +108,9 @@
 				<DZButton class="no-first-letter btn-wide" @click="openPasswordModal">{{
 					$t(`accountPage.options.mdp`)
 				}}</DZButton>
+				<DZButton v-if="canManageAccountSecurity" class="no-first-letter btn-wide" @click="openAccountSecurityModal">
+					{{ $t('accountSecurity.title') }}
+				</DZButton>
 				<DZButton class="no-first-letter btn-wide" @click="openResetModal">{{
 					$t(`accountPage.options.reset`)
 				}}</DZButton>
@@ -125,6 +128,10 @@
 		:with-old-password="true"
 		@close="closePasswordModal"
 		@submit="submitPasswordChange"
+	/>
+	<AccountSecurityModal
+		v-if="accountSecurityModalOpen && canManageAccountSecurity"
+		@close="closeAccountSecurityModal"
 	/>
 	<ConfirmActionModal
 		v-if="confirmActionModalOpen"
@@ -149,6 +156,7 @@ import { type UserProfile } from '@dinorpg/core/models/user/userProfile.js';
 import ChangePasswordModal from '../modal/ChangePasswordModal.vue';
 import { UserService } from '../../services/user.service.js';
 import { clearClientSession } from '../../utils/clearSession.ts';
+import AccountSecurityModal from '../modal/AccountSecurityModal.vue';
 
 export default defineComponent({
 	name: 'Profile',
@@ -165,6 +173,7 @@ export default defineComponent({
 			passwordModalOpen: false,
 			passwordLoading: false,
 			passwordError: null as string | null,
+			accountSecurityModalOpen: false,
 			confirmActionModalOpen: false,
 			confirmActionLoading: false,
 			confirmActionError: null as string | null,
@@ -179,6 +188,7 @@ export default defineComponent({
 		DZUser: defineAsyncComponent(() => import('../utils/DZUser.vue')),
 		DZButton,
 		ChangePasswordModal,
+		AccountSecurityModal,
 		ConfirmActionModal: defineAsyncComponent(() => import('../modal/ConfirmActionModal.vue'))
 	},
 	props: {
@@ -240,6 +250,13 @@ export default defineComponent({
 			} finally {
 				this.passwordLoading = false;
 			}
+		},
+		openAccountSecurityModal() {
+			if (!this.canManageAccountSecurity) return;
+			this.accountSecurityModalOpen = true;
+		},
+		closeAccountSecurityModal() {
+			this.accountSecurityModalOpen = false;
 		},
 		openResetModal() {
 			this.confirmActionConfig = {
@@ -319,29 +336,6 @@ export default defineComponent({
 		hasPMI(): boolean {
 			return this.accountData.epicRewards.includes(Reward.PMI);
 		}*/
-		/*
-		async resetAccount() {
-			const res: boolean = await this.$confirm({
-				message: this.$t('popup.confirm'),
-				header: 'Attention',
-				icon: 'pi pi-trash'
-			});
-			EventBus.emit('isLoading', true);
-			if (res) {
-				try {
-					const channel = import.meta.env.VITE_API_RELEASE_CHANNEL;
-					await PlayerService.resetAccount();
-					deleteCookie(`x-drpg-${channel}-token`);
-					this.dinozStore.$reset();
-					this.playerStore.$reset();
-					this.$router.go(0);
-				} catch (err) {
-					errorHandler.handle(err, this.$toast);
-					return;
-				}
-			}
-			EventBus.emit('isLoading', true);
-		},*/
 		goToClan(id: number) {
 			this.$router.push({ name: 'Clan', params: { id } });
 		}
@@ -349,6 +343,9 @@ export default defineComponent({
 	computed: {
 		canEditProfileDescription(): boolean {
 			return this.isMyAccount() && this.uStore.canEditProfileDescription;
+		},
+		canManageAccountSecurity(): boolean {
+			return this.isOwner && this.isMyAccount() && !this.$route.params.id;
 		},
 		keepSeedReincarnationDisplay(): string {
 			const count = this.profile.keepSeedReincarnationCount ?? this.uStore.keepSeedReincarnationCount ?? 0;
@@ -372,6 +369,11 @@ export default defineComponent({
 				this.customText = customText ?? '';
 				this.customTextEdit = customText ?? '';
 				this.isEditOn = false;
+			}
+		},
+		canManageAccountSecurity(allowed: boolean) {
+			if (!allowed) {
+				this.accountSecurityModalOpen = false;
 			}
 		}
 	}
