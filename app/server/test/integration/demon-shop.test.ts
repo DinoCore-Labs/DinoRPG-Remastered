@@ -165,22 +165,6 @@ describe('Demon Shop integration', () => {
 		const meBody = meRes.json();
 		expect(meBody.demonTicket).toBe(calculateDemonTickets(10));
 		expect(meBody.dinoz.map((d: { id: number }) => d.id)).toEqual([keeper.id]);
-
-		// Inventory should also expose Demon Tickets & Treasure Coupons synced from the wallet
-		await prisma.userWallet.upsert({
-			where: { userId_type: { userId: user.id, type: MoneyType.TREASURE_TICKET } },
-			create: { userId: user.id, type: MoneyType.TREASURE_TICKET, amount: 42 },
-			update: { amount: 42 }
-		});
-		const invRes = await server.inject({
-			method: 'GET',
-			url: '/api/inventory/all/items',
-			headers: { cookie }
-		});
-		expect(invRes.statusCode).toBe(200);
-		const invItems = invRes.json() as Array<{ id: number; quantity: number }>;
-		expect(invItems.find(i => i.id === Item.DEMON_TICKET)?.quantity).toBe(calculateDemonTickets(10));
-		expect(invItems.find(i => i.id === Item.TREASURE_COUPON)?.quantity).toBe(42);
 	});
 
 	it('buys a Demon Dinoz (resetting only Demon Shop) and revives a sacrificed Dinoz', async () => {

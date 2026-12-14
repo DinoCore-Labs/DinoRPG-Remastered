@@ -146,6 +146,9 @@
 			"treasureTicket": "Treasury Note",
 			"demonTicket": "Demon Tickets"
 		},
+		"resources": {
+			"title": "Resources"
+		},
 		"dinozCapacity": "Dinoz: {current}/{max}"
 	},
 	"footer": {
@@ -2382,8 +2385,7 @@
 			"box_rare": "Rare box",
 			"box_epic": "Epic box",
 			"box_legendary": "Legendary box",
-			"undefined": "Unknown",
-			"treasure_coupon": "Treasury Note"
+			"undefined": "Unknown"
 		},
 		"description": {
 			"gold": "{quantity} gold coins.",
@@ -2512,8 +2514,7 @@
 			"box_epic": "This magnificent box seems to contain something extraordinary.",
 			"box_legendary": "Could this legendary box contain a legend?",
 			"empty": "There is no item at this spot.",
-			"undefined": "This object is unknown, it is rare and it will strongly make developers curious about its existence.",
-			"treasure_coupon": "A Treasury Note is worth **1,000 Gold Coins** and allows you to bid on Market Place auctions. Use it to go to the Bank and convert it into gold coins."
+			"undefined": "This object is unknown, it is rare and it will strongly make developers curious about its existence."
 		},
 		"empty": "This slot is empty, choose an item from the inventory to equip.&&//The equipped items can be used by your Dinoz in combat.//",
 		"scaleDischargedNotice": "//This item is currently discharged. It will automatically recharge at midnight.//",
@@ -2930,7 +2931,7 @@
 			"racialSkillLabel": "Racial skill:",
 			"levelStepLabel": "Lv. {level}:",
 			"unlockStep": "Unlock",
-			"confirmSacrifice": "Are you sure you want to sacrifice {name} for {tickets} Demon Tickets? Equipped items will be returned to your inventory.",
+			"confirmSacrifice": "Are you sure you want to sacrifice {name} for {tickets} Demon Tickets?",
 			"confirmBuyDemon": "Are you sure you want to buy this level 10 {race} for {price} Demon Tickets?",
 			"confirmRevive": "Are you sure you want to buy back {name} for {price} Demon Tickets?",
 			"sacrificeSuccess": "{name} has been sacrificed! You earned +{tickets} Demon Tickets.",

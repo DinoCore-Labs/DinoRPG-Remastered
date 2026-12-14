@@ -9,7 +9,6 @@ import {
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { MoneyType } from '../../../../prisma/index.js';
 import { getUserInventoryDataRequest } from '../Controller/getUserInventory.controller.js';
 
 type ItemMaxQuantityUser = {
@@ -41,41 +40,18 @@ export async function getAllItemsData(req: FastifyRequest, reply: FastifyReply) 
 			return reply.status(404).send({ error: 'No inventory data found for user' });
 		}
 		const itemsById = new Map(Object.values(itemList).map(item => [item.itemId, item]));
-		const dto = userInventoryData.items
-			.filter(i => i.itemId !== Item.DEMON_TICKET && i.itemId !== Item.TREASURE_COUPON)
-			.map(i => {
-				const item = itemsById.get(i.itemId);
-				if (!item) {
-					throw new ExpectedError(`Item ${i.itemId} does not exist`);
-				}
-				return {
-					id: item.itemId,
-					price: item.price,
-					quantity: i.quantity,
-					maxQuantity: getItemMaxQuantity(userInventoryData, item)
-				};
-			});
-
-		const walletAmounts = new Map(userInventoryData.wallets.map(wallet => [wallet.type, wallet.amount]));
-		const virtualWalletItems: Array<{ moneyType: MoneyType; itemId: Item }> = [
-			{ moneyType: MoneyType.DEMON_TICKET, itemId: Item.DEMON_TICKET },
-			{ moneyType: MoneyType.TREASURE_TICKET, itemId: Item.TREASURE_COUPON }
-		];
-		for (const { moneyType, itemId } of virtualWalletItems) {
-			const amount = walletAmounts.get(moneyType) ?? 0;
-			if (amount > 0) {
-				const virtualItem = itemsById.get(itemId);
-				if (virtualItem) {
-					dto.push({
-						id: virtualItem.itemId,
-						price: virtualItem.price,
-						quantity: amount,
-						maxQuantity: getItemMaxQuantity(userInventoryData, virtualItem)
-					});
-				}
+		const dto = userInventoryData.items.map(i => {
+			const item = itemsById.get(i.itemId);
+			if (!item) {
+				throw new ExpectedError(`Item ${i.itemId} does not exist`);
 			}
-		}
-
+			return {
+				id: item.itemId,
+				price: item.price,
+				quantity: i.quantity,
+				maxQuantity: getItemMaxQuantity(userInventoryData, item)
+			};
+		});
 		return reply.status(200).send(dto);
 	} catch (err) {
 		if (err instanceof ExpectedError) {
