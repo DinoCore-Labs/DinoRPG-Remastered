@@ -141,7 +141,7 @@ export default defineComponent({
 	computed: {
 		dinozList(): Array<DinozFiche> {
 			const activeDinoz = (this.dinozStore.getDinozList as Array<DinozFiche>).filter(
-				dinoz => dinoz.state !== DINOZ_STATE.frozen
+				dinoz => dinoz.state !== DINOZ_STATE.frozen && dinoz.state !== DINOZ_STATE.sacrificed
 			);
 			return orderDinozList(activeDinoz, { keepFollowersAfterLeader: true });
 		},
