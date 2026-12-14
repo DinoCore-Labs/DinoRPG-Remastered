@@ -80,7 +80,7 @@
 		"newClanJoinRequest": "El jugador {name} ha solicitado unirse al clan.",
 		"newReward": "Has recibido una recompensa: {rewards}",
 		"xmasReward": "¡Fin del evento, feliz Navidad!<br><br>{rewards}",
-		"marketOfferWin": "Ganaste la subasta con {value} :ticket:",
+		"marketOfferWin": "¡Has ganado una subasta por un importe de {price} bonos!",
 		"marketOfferSold": "¡Se ha vendido tu subasta! Has ganado {price} monedas de oro.",
 		"marketOfferUnsold": "Su oferta no encontró comprador.",
 		"ok": "OK",
@@ -449,7 +449,7 @@
 				"CLAN_CREATED": "El clan ha sido creado.",
 				"PLAYER_JOIN": "Un jugador se ha unido al clan.",
 				"PLAYER_LEAVE": "Este jugador decidió dejar el clan.",
-				"PLAYER_EXCLUSION": "Este jugador ha sido expulsado del clan.",
+				"PLAYER_EXCLUSION": "El jugador {msg} ha sido expulsado del clan.",
 				"NEW_LEADER": "El jefe del clan ha cambiado.",
 				"NEW_NAME": "El nombre del clan {msg} ha cambiado."
 			}
@@ -496,7 +496,7 @@
 	},
 	"createClan": {
 		"title": "Crear un clan",
-		"information": "Por favor completa la información a continuación para crear tu Clan. La creación de un Clan te costará **{cost}** :gold:",
+		"information": "Completa la información que aparece a continuación para crear tu clan. Para crear un clan, debes tener al menos **15 puntos en la clasificación**, disponer de al menos **{cost}** :gold: y no pertenecer a ningún clan.",
 		"clan_name": "Nombre del Clan",
 		"clan_langs": "Idiomas del Clan",
 		"clan_description": "Descripción del Clan"
@@ -525,6 +525,7 @@
 		"dailyResetTooltip": "Te quedan {qty} series.&&Durante las clasificaciones, se añaden 5 series de desafíos cada día a medianoche y se conservan si no las utilizas.&&Por cada serie completada, obtienes un :ticket:.",
 		"dailyReset": "Estás en la oleada {qty} de desafíos.&&Por cada oleada completada, ganas un :ticket:.&&//Puedes completar un máximo de {max} oleadas por día.//",
 		"soon": "Pronto",
+		"watch": "Ver",
 		"seeFight": "Ver el combate entre {playerA} y {playerB}",
 		"deleteTeam": "Eliminar mi equipo",
 		"poison": "Veneno",
@@ -539,7 +540,7 @@
 			"cashPrice": "¡¡:gold: El premio en oro para este torneo es de {cashPrice} :gold:!!",
 			"noTeam": "No has inscrito un equipo para este torneo."
 		},
-		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por **{team} Dinos** con un **nivel máximo de {level}**. Las razas de Dinos disponibles son **{races}**. Estas razas ya están filtradas para tu selección.",
+		"createTournamentTeam": "No tienes un equipo para el próximo torneo. El equipo debe estar compuesto por exactamente **{team} Dinos** con un **nivel máximo de {level}** y al menos **{racesMin} razas diferentes**. Las razas de Dinos admitidas son **{races}**. Estas razas ya están filtradas para tu selección.",
 		"qualification": "Tienes hasta el **{qualificationEnd}** para estar entre los 64 primeros en el ranking de Dojos, y así clasificarte para la fase de grupos. La fase de grupos comenzará el **{poolsStart}**, ¡prepárate!&&El premio en oro es actualmente de **{cashPrice}** :gold:.",
 		"pools": "La fase de grupos está en curso y terminará el {finalsStart}.&&El premio en oro es ahora de **{cashPrice}** :gold:.",
 		"finals": "Y aquí está la tan esperada fase final.&&El premio en oro es ahora de **{cashPrice}** :gold:.",
@@ -594,7 +595,7 @@
 		"challenge": {
 			"selectChampions": "Elige a tus campeones",
 			"selectTeam": "Selecciona tu equipo de Dinos para los desafíos de hoy",
-			"disclaimer": "Debes seleccionar **entre 5 y 10** Dinos de nivel mayor o igual a 10 para tu equipo. Elige bien. No podrás modificar tu selección hasta mañana.",
+			"disclaimer": "Debes seleccionar **entre 5 y 10** Dinos de nivel 10 o superior para tu equipo. Elige bien: tu equipo se conserva durante el día, salvo que abandones la serie en curso.",
 			"validate": "Validar mi selección",
 			"edit": "Modificar mi selección",
 			"launch": "Comenzar el combate",
@@ -1113,7 +1114,7 @@
 		"missingIrma": "Necesitas más pociones de la Bruja Lola para realizar esta acción.",
 		"dinozCannotLvlUp": "El Dino no puede subir de nivel.",
 		"dead": "Tu Dino está muerto.",
-		"backpackFull": "Tu Dino ya no tiene espacio suficiente en su equipamiento {dinozId}.",
+		"backpackFull": "Tu Dino ya no tiene espacios de equipamiento libres.",
 		"OnlyLettersAndNumbers": "¡Nombre incorrecto! Debes usar entre 3 y 32 caracteres, que pueden ser números o letras.",
 		"tooManyActiveDinoz": "Ya tienes demasiados Dinos activos.",
 		"notEnoughIngredients": "No tienes suficientes ingredientes.",
