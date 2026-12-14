@@ -304,6 +304,7 @@
 </template>
 
 <script lang="ts">
+import { DINOZ_STATE } from '@dinorpg/core/models/dinoz/dinozState.js';
 import { raceList } from '@dinorpg/core/models/dinoz/raceList.js';
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import type { DemonShopDinozSummary, DemonShopOfferFiche } from '@dinorpg/core/models/shop/demonShop.js';
@@ -436,8 +437,23 @@ export default defineComponent({
 						tickets: beautifulNumber(res.ticketsGained)
 					}).toString()
 				);
-				await this.dStore.refreshDinozMenu({ silent: true });
-				await this.loadShop();
+				const remainingAtCemetery = this.sacrificeCandidates.filter(candidate => candidate.id !== dinoz.id);
+				await this.dStore.refreshDinozMenu({ silent: true }, { force: true });
+
+				if (remainingAtCemetery.length > 0) {
+					if (this.dStore.getCurrentDinozId === dinoz.id) {
+						this.dStore.setCurrentDinozId(remainingAtCemetery[0].id);
+					}
+					await this.loadShop();
+				} else {
+					const firstActive = this.dStore.getDinozList.find(
+						d => d.state !== DINOZ_STATE.frozen && d.state !== DINOZ_STATE.sacrificed
+					);
+					if (this.dStore.getCurrentDinozId === dinoz.id && firstActive) {
+						this.dStore.setCurrentDinozId(firstActive.id);
+					}
+					await this.$router.push({ name: 'NewsPage' });
+				}
 			} catch (err) {
 				errorHandler.handle(err, this.$toast);
 			} finally {
@@ -463,7 +479,7 @@ export default defineComponent({
 			try {
 				const res = await ShopService.buyDemonDinoz(offer.id);
 				this.uStore.setDemonTicket(res.demonTickets);
-				await this.dStore.refreshDinozMenu({ silent: true });
+				await this.dStore.refreshDinozMenu({ silent: true }, { force: true });
 				this.$toast.success(this.$t('shop.demon.buyDemonSuccess', { race: raceName }).toString());
 				await this.$router.push({
 					name: 'DinozPage',
@@ -493,7 +509,7 @@ export default defineComponent({
 			try {
 				const res = await ShopService.reviveSacrificedDinoz(dinoz.id);
 				this.uStore.setDemonTicket(res.demonTickets);
-				await this.dStore.refreshDinozMenu({ silent: true });
+				await this.dStore.refreshDinozMenu({ silent: true }, { force: true });
 				this.$toast.success(this.$t('shop.demon.reviveSuccess', { name: dinoz.name }).toString());
 				await this.$router.push({
 					name: 'DinozPage',
@@ -506,9 +522,14 @@ export default defineComponent({
 			}
 		},
 		async goBack(): Promise<void> {
-			const currentId = this.dStore.getCurrentDinozId ?? this.dStore.getDinozList[0]?.id;
-			if (currentId) {
-				await this.$router.push({ name: 'DinozPage', params: { id: currentId } });
+			const activeDinoz = this.dStore.getDinozList.filter(
+				d => d.state !== DINOZ_STATE.frozen && d.state !== DINOZ_STATE.sacrificed
+			);
+			const currentId = this.dStore.getCurrentDinozId;
+			const targetId =
+				(currentId && activeDinoz.some(d => d.id === currentId) ? currentId : activeDinoz[0]?.id) ?? undefined;
+			if (targetId) {
+				await this.$router.push({ name: 'DinozPage', params: { id: targetId } });
 			} else {
 				await this.$router.push({ name: 'NewsPage' });
 			}
@@ -522,6 +543,7 @@ export default defineComponent({
 	display: flex;
 	flex-direction: column;
 	gap: 14px;
+	padding-left: 10px;
 	padding-bottom: 16px;
 }
 
@@ -612,7 +634,7 @@ export default defineComponent({
 }
 
 .dinoz-visual {
-	width: 135px;
+	width: 130px;
 	height: 76px;
 	flex-shrink: 0;
 	position: relative;
@@ -620,12 +642,14 @@ export default defineComponent({
 	align-items: center;
 	justify-content: center;
 	pointer-events: none;
+	transform: scale(0.9);
+	transform-origin: center center;
 }
 
 .dino-img {
 	position: relative;
-	bottom: 24px;
-	left: -8px;
+	bottom: 20px;
+	left: -6px;
 }
 
 .visual-loading {

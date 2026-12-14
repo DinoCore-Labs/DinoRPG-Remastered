@@ -1,3 +1,4 @@
+import { DinozState } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
 
 export async function getDinozMenuRequest(userId: string) {
@@ -40,6 +41,9 @@ export async function getDinozMenuRequest(userId: string) {
 				}
 			},
 			dinoz: {
+				where: {
+					OR: [{ state: null }, { state: { not: DinozState.sacrificed } }]
+				},
 				orderBy: [
 					{
 						order: 'asc'
