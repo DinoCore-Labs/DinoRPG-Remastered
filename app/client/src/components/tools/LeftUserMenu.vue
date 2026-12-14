@@ -18,8 +18,11 @@
 	<Transition name="slide">
 		<div v-show="menuCalled" class="root" @click="closeOnMenuLinkClick">
 			<div class="player">
-				<div class="money">{{ beautifulMoney }} <img :src="getImgURL('icons', 'small_gold')" alt="or" /></div>
-				<div class="money">{{ beautifulTreasureTicket }} <img :src="getImgURL('icons', 'ticket')" alt="ticket" /></div>
+				<div class="money">
+					<span>{{ beautifulMoney }} <img :src="getImgURL('icons', 'small_gold')" alt="or" /></span>
+					<span>{{ beautifulTreasureTicket }} <img :src="getImgURL('icons', 'ticket')" alt="ticket" /></span>
+					<span>{{ beautifulDemonTicket }} <img :src="getImgURL('icons', 'demon_ticket')" alt="demon" /></span>
+				</div>
 				<div class="close">
 					<button @click="close" class="burgerClose">
 						<svg class="svgIcon" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="MenuIcon">
@@ -239,21 +242,18 @@ export default defineComponent({
 		Action() {
 			return Action;
 		},
-		beautifulMoney(): string | undefined {
-			if (!this.userStore.gold) {
-				return;
-			}
-			return beautifulNumber(this.userStore.gold);
+		beautifulMoney(): string {
+			return beautifulNumber(this.userStore.gold ?? 0);
 		},
-		beautifulTreasureTicket(): string | undefined {
-			if (!this.userStore.treasureTicket) {
-				return;
-			}
-			return beautifulNumber(this.userStore.treasureTicket);
+		beautifulTreasureTicket(): string {
+			return beautifulNumber(this.userStore.treasureTicket ?? 0);
+		},
+		beautifulDemonTicket(): string {
+			return beautifulNumber(this.userStore.demonTicket ?? 0);
 		},
 		dinozList(): Array<DinozFiche> {
 			const activeDinoz = (this.dinozStore.getDinozList as Array<DinozFiche>).filter(
-				dinoz => dinoz.state !== DINOZ_STATE.frozen
+				dinoz => dinoz.state !== DINOZ_STATE.frozen && dinoz.state !== DINOZ_STATE.sacrificed
 			);
 			return orderDinozList(activeDinoz, { keepFollowersAfterLeader: true });
 		},
@@ -261,7 +261,9 @@ export default defineComponent({
 			return parseInt(this.$route.params.id as string);
 		},
 		activeDinozCount(): number {
-			return this.dinozStore.getDinozList.filter(dinoz => dinoz.state !== DINOZ_STATE.frozen).length;
+			return this.dinozStore.getDinozList.filter(
+				dinoz => dinoz.state !== DINOZ_STATE.frozen && dinoz.state !== DINOZ_STATE.sacrificed
+			).length;
 		}
 	},
 	methods: {
@@ -440,18 +442,31 @@ export default defineComponent({
 }
 .money {
 	margin: 0px;
-	font-size: 20px;
+	font-size: 14px;
 	letter-spacing: -0.24px;
-	padding-top: 3px;
+	padding: 6px 10px;
 	font-family: arial, sans-serif;
 	line-height: 1.2;
 	font-weight: 600;
-	text-align: right;
 	background-color: rgb(254, 125, 0);
 	-moz-box-flex: 1;
 	flex-grow: 1;
-	padding-left: 16px;
-	padding-right: 16px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	span {
+		display: inline-flex;
+		align-items: center;
+		gap: 3px;
+		white-space: nowrap;
+	}
+	img {
+		width: 12px;
+		height: 12px;
+		object-fit: contain;
+		image-rendering: pixelated;
+	}
 }
 .burgerClose {
 	position: relative;

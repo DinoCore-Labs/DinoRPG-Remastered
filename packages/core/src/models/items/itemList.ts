@@ -163,7 +163,6 @@ export enum Item {
 	BATTERY = 142,
 	VOID_SPHERE = 143,
 	SCALE_DISCHARGED = 145,
-	TREASURE_COUPON = 146,
 	BOX_HANDLER = 992,
 	BOX_COMMON = 993,
 	BOX_RARE = 994,
@@ -315,7 +314,6 @@ export const itemNames = [
 	'STEPPE_METAL',
 	'ICE_SHRED',
 	'BATTERY',
-	'TREASURE_COUPON',
 	'BOX_HANDLER',
 	'BOX_COMMON',
 	'BOX_RARE',
@@ -2558,19 +2556,6 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		sellable: true,
 		price: 10000, // TODO double check
 		display: 'void_sphere'
-	},
-	// Treasure Coupon (wallet-backed display item redirecting to the Bank)
-	[Item.TREASURE_COUPON]: {
-		itemId: 146,
-		name: 'treasure_coupon',
-		canBeEquipped: false,
-		canBeUsedNow: true,
-		itemType: ItemType.CLASSIC,
-		isRare: false,
-		maxQuantity: 9999,
-		sellable: false,
-		price: 0,
-		display: 'tix'
 	},
 	// Handler Box
 	[Item.BOX_HANDLER]: {
