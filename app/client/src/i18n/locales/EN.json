@@ -496,7 +496,7 @@
 	},
 	"createClan": {
 		"title": "Create a clan",
-		"information": "Please fill out the information below to create your Clan. Creating a Clan will cost you **{cost}** :gold:",
+		"information": "Please fill in the information below to create your Clan. To create a Clan, you must have at least **15 ranking points**, at least **{cost}** :gold:, and not belong to any Clan.",
 		"clan_name": "Name",
 		"clan_langs": "Languages",
 		"clan_description": "Description"
@@ -525,6 +525,7 @@
 		"dailyResetTooltip": "You have {qty} series remaining.&&During the qualifiers, 5 challenge series are added every day at midnight, and unused series carry over.&&For each completed series, you earn a :ticket:.",
 		"dailyReset": "You are at the challenge wave {qty}.&&For each wave finished, you win a :ticket:.&&//You can finish up to {max} waves per day maximum.//",
 		"soon": "Soon",
+		"watch": "Watch",
 		"seeFight": "Watch the fight between {playerA} and {playerB}",
 		"deleteTeam": "Delete my team",
 		"poison": "Poison",
@@ -539,7 +540,7 @@
 			"cashPrice": ":gold: The cash prize for this tournament is {cashPrice} :gold:!!",
 			"noTeam": "You have not registered a team for this tournament."
 		},
-		"createTournamentTeam": "You do not have a team for the next tournament. The team must be made up of {team} Dinoz at maximum level {level}. Accepted Dinoz races are **{races}**. They have already been filtered for you.",
+		"createTournamentTeam": "You do not have a team for the next tournament. The team must consist of exactly **{team} Dinoz** at a maximum of **level {level}**, with at least **{racesMin} different races**. Accepted Dinoz races are **{races}**. They have already been filtered for you.",
 		"qualification": "You have until **{qualificationEnd}** to be amongst the 64 first players in the Dojo ranking in order to qualify for the group phase of the tournament. The group phase will start at **{poolsStart}**, get ready!&&The cash prize is currently **{cashPrice}** :gold:.",
 		"pools": "The group stages are underway, and will finish on {finalsStart}. &&The cash price is now **{cashPrice}** :gold:.",
 		"finals": "And here are the long-awaited final stages && The cash price has been set at **{cashPrice}** :gold:.",
@@ -594,7 +595,7 @@
 		"challenge": {
 			"selectChampions": "Choose your champions",
 			"selectTeam": "Select your Dinoz team for today's challenges",
-			"disclaimer": "You need to select **between 5 and 10** Dinoz level 10 or above for your team. Choose carefully, you won't be able to change your selection until tomorrow.",
+			"disclaimer": "You need to select **between 5 and 10** Dinoz of level 10 or above for your team. Choose carefully: your team is kept for the day unless you abandon the current series.",
 			"validate": "Validate selection",
 			"edit": "Modify my selection",
 			"launch": "Start the fight",
@@ -1102,7 +1103,7 @@
 		"Too_many_accounts_created_from_this_device_this_month": "Too many accounts were created from this browser this month. Please try again next month.",
 		"Too_many_accounts_created_from_this_network_this_month": "Too many accounts were created from this network this month. Please try again next month.",
 		"userNotFound": "Player {userId} has been deleted or no longer exists.",
-		"dinozNotFound": "The Dinoz {{id}} was not found.",
+		"dinozNotFound": "The Dinoz {dinozId} was not found.",
 		"dinozDoesNotBelongToUser": "Dinoz {dinozId} doesn't belong to player {userId}.",
 		"invalidId": "id was not found.",
 		"invalidSkillId": "Skill id is invalid",
@@ -2785,7 +2786,7 @@
 			"advice": "**Daily Tip:**",
 			"advice_1": "Do you want to play again without having to wait for tomorrow? Madam Irma's potion is here for you!",
 			"buy": "Buy",
-			"sell": "Sell for {gold} :gold:",
+			"sell": "Sell for {sell} :gold:",
 			"title": "Merchant: ",
 			"price": "Price:",
 			"flying": {
