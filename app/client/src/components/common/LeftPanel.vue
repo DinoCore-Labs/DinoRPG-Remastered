@@ -17,6 +17,45 @@
 			<span class="moneyValue">{{ beautifulNumber(user.gold ?? 0) }}</span>
 			<img class="wallet-icon" :src="getImgURL('icons', 'gold')" alt="gold" />
 		</div>
+		<div class="resourcesMenu" :class="{ expanded: resourcesExpanded }">
+			<button
+				type="button"
+				class="resourcesToggle"
+				:aria-expanded="resourcesExpanded"
+				@click="resourcesExpanded = !resourcesExpanded"
+			>
+				<span class="resourcesLabel">{{ $t('leftPanel.resources.title') }}</span>
+				<span class="resourcesArrow">{{ resourcesExpanded ? '▴' : '▾' }}</span>
+			</button>
+			<div v-if="!resourcesExpanded" class="resourcesHoverPopover" role="tooltip">
+				<div class="popoverRow">
+					<span class="resourceValue">{{ beautifulNumber(user.treasureTicket ?? 0) }}</span>
+					<img class="resourceIcon" :src="getImgURL('icons', 'ticket')" :alt="$t('leftPanel.wallets.treasureTicket')" />
+				</div>
+				<div class="popoverRow">
+					<span class="resourceValue">{{ beautifulNumber(user.demonTicket ?? 0) }}</span>
+					<img
+						class="resourceIcon"
+						:src="getImgURL('icons', 'demon_ticket')"
+						:alt="$t('leftPanel.wallets.demonTicket')"
+					/>
+				</div>
+			</div>
+			<div v-if="resourcesExpanded" class="resourcesDropdown">
+				<div class="resourceBox" v-tippy="{ content: $t('leftPanel.wallets.treasureTicket'), theme: 'small' }">
+					<span class="resourceValue">{{ beautifulNumber(user.treasureTicket ?? 0) }}</span>
+					<img class="resourceIcon" :src="getImgURL('icons', 'ticket')" :alt="$t('leftPanel.wallets.treasureTicket')" />
+				</div>
+				<div class="resourceBox" v-tippy="{ content: $t('leftPanel.wallets.demonTicket'), theme: 'small' }">
+					<span class="resourceValue">{{ beautifulNumber(user.demonTicket ?? 0) }}</span>
+					<img
+						class="resourceIcon"
+						:src="getImgURL('icons', 'demon_ticket')"
+						:alt="$t('leftPanel.wallets.demonTicket')"
+					/>
+				</div>
+			</div>
+		</div>
 		<div class="iconMenu">
 			<RouterLink to="/bank" class="link" :title="$t('button.bank')">
 				<img :src="getImgURL('act', 'act_shop')" alt="shop" />
@@ -94,6 +133,7 @@ export default defineComponent({
 		return {
 			user: userStore(),
 			dinoz: dinozStore(),
+			resourcesExpanded: false,
 			isRefreshingDinozMenu: false,
 			lastDinozMenuRefreshAt: 0
 		};
@@ -261,12 +301,16 @@ export default defineComponent({
 		color: #8e3a20;
 	}
 	.money {
-		margin: 10px auto 10px;
+		margin: 10px auto 6px;
 		width: 137px;
-		height: 25px;
-		padding: 6px 0 0;
-		text-align: center;
+		height: 31px;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
 		font-size: 10pt !important;
+		line-height: 1;
 		color: #ffee92;
 		border: 0px;
 		background-color: transparent;
@@ -275,9 +319,104 @@ export default defineComponent({
 		cursor: help;
 		font-weight: bold;
 		img {
-			vertical-align: -5%;
-			margin-left: 4px;
+			display: block;
 		}
+	}
+	.resourcesMenu {
+		position: relative;
+		width: 137px;
+		margin: 0 auto 10px;
+		&:hover .resourcesHoverPopover {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+	.resourcesToggle {
+		position: relative;
+		width: 100%;
+		height: 22px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0 18px 0 12px;
+		background: linear-gradient(180deg, #b55a34 0%, #943d22 100%);
+		border: 1px solid #6b2814;
+		border-radius: 3px;
+		box-shadow: inset 0 0 0 1px rgba(247, 217, 155, 0.85);
+		color: #ffee92;
+		font-size: 9pt;
+		font-weight: bold;
+		cursor: pointer;
+		box-sizing: border-box;
+		&:hover {
+			filter: brightness(108%);
+		}
+	}
+	.resourcesArrow {
+		position: absolute;
+		right: 7px;
+		font-size: 8pt;
+		line-height: 1;
+	}
+	.resourcesDropdown {
+		display: flex;
+		flex-direction: column;
+		gap: 3px;
+		margin-top: 3px;
+	}
+	.resourceBox {
+		width: 100%;
+		height: 22px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 5px;
+		padding: 0 8px;
+		background: linear-gradient(180deg, #b55a34 0%, #943d22 100%);
+		border: 1px solid #6b2814;
+		border-radius: 3px;
+		box-shadow: inset 0 0 0 1px rgba(247, 217, 155, 0.85);
+		color: #ffee92;
+		font-size: 9.5pt;
+		font-weight: bold;
+		cursor: help;
+		box-sizing: border-box;
+		white-space: nowrap;
+	}
+	.resourcesHoverPopover {
+		position: absolute;
+		top: 0;
+		left: calc(100% + 6px);
+		min-width: 78px;
+		padding: 5px 8px;
+		background: #bc683c;
+		border: 2px solid #86401e;
+		border-radius: 3px;
+		box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		z-index: 40;
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transition: opacity 0.12s ease;
+	}
+	.popoverRow {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 5px;
+		color: #ffee92;
+		font-size: 9.5pt;
+		font-weight: bold;
+		white-space: nowrap;
+	}
+	.resourceIcon {
+		width: 12px;
+		height: 12px;
+		object-fit: contain;
+		image-rendering: pixelated;
 	}
 	.iconMenu {
 		width: 143px;
