@@ -1,7 +1,7 @@
 <template>
 	<div class="ingredient-requests">
 		<div class="section-header">
-			<h3>{{ $t('clan.ingredientRequests.title') }}</h3>
+			<p>{{ $t('clan.ingredientRequests.title') }}</p>
 
 			<DZButton size="small" :disabled="busy" @click="refresh">
 				{{ $t('clan.ingredientRequests.refresh') }}
@@ -116,7 +116,7 @@
 				</p>
 
 				<div class="request-actions">
-					<template v-if="canManage && !request.mine">
+					<template v-if="canManage && (!request.mine || isClanLeader)">
 						<DZButton
 							size="small"
 							:disabled="busy || !hasEnoughStock(request)"
@@ -188,6 +188,8 @@ import { ClanService } from '../../services/clan.service.js';
 import { errorHandler } from '../../utils/errorHandler.js';
 import DZButton from '../utils/DZButton.vue';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
+import { clanStore } from '../../store/clanStore.js';
+import { userStore } from '../../store/userStore.js';
 
 export default defineComponent({
 	name: 'ClanIngredientRequests',
@@ -218,11 +220,18 @@ export default defineComponent({
 			reason: '',
 			canManage: false,
 			busy: false,
-			loaded: false
+			loaded: false,
+			clanStore: clanStore(),
+			userStore: userStore()
 		};
 	},
 
 	computed: {
+		isClanLeader(): boolean {
+			const clan = this.clanStore.getClan;
+
+			return clan?.id === this.clanId && clan.leader.id === this.userStore.id;
+		},
 		pendingRequests(): ClanIngredientRequestDTO[] {
 			return this.requests.filter(request => request.status === 'PENDING');
 		},
@@ -396,7 +405,6 @@ export default defineComponent({
 	border-top: 2px solid #bc683c;
 	color: #783f24;
 }
-
 .section-header,
 .request-header {
 	display: flex;

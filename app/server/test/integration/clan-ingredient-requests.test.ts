@@ -457,4 +457,31 @@ describe('Clan ingredient requests', () => {
 			rights: [ClanMemberRight.MEMBER_EDIT]
 		});
 	});
+
+	it('allows the clan leader to approve their own request', async () => {
+		const { clan, leader } = await setupClan();
+
+		const created = await createRequest(leader, clan.id);
+
+		expect(created.statusCode).toBe(201);
+
+		const response = await resolveRequest(leader, clan.id, created.json().requestId);
+
+		expect(response.statusCode).toBe(200);
+
+		expect(await getInventoryStock(leader.id, fish)).toBe(5);
+
+		expect(await getTreasureStock(clan.id, fish)).toBe(5);
+
+		expect(
+			await prisma.clanIngredientRequest.findUnique({
+				where: {
+					id: created.json().requestId
+				}
+			})
+		).toMatchObject({
+			status: 'ACCEPTED',
+			resolvedById: leader.id
+		});
+	});
 });
