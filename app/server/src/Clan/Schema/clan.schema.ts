@@ -137,13 +137,34 @@ export const pageParamSchema = z.object({
 	page: z.coerce.number().int().positive()
 });
 
-export const giveIngredientBodySchema = z.object({
-	ingredients: z.array(
+const clanIngredientLinesSchema = z
+	.array(
 		z.object({
 			itemId: z.number().int().positive(),
 			quantity: z.number().int().positive()
 		})
 	)
+	.min(1)
+	.max(34)
+	.refine(ingredients => new Set(ingredients.map(i => i.itemId)).size === ingredients.length, {
+		message: 'clanIngredientRequest.duplicateIngredient'
+	});
+
+export const giveIngredientBodySchema = z.object({
+	ingredients: clanIngredientLinesSchema
+});
+
+export const createClanIngredientRequestSchema = z.object({
+	ingredients: clanIngredientLinesSchema,
+	reason: z.string().trim().max(500).optional()
+});
+
+export const clanIngredientRequestParamSchema = clanIdParamSchema.extend({
+	requestId: z.coerce.number().int().positive()
+});
+
+export const resolveClanIngredientRequestSchema = z.object({
+	decision: z.enum(['ACCEPTED', 'REFUSED', 'CANCELLED'])
 });
 
 export const createClanMessageSchema = z.object({

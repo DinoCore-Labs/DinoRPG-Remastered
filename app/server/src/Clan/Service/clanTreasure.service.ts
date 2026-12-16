@@ -5,6 +5,7 @@ import { FastifyReply, FastifyRequest } from 'fastify';
 import { prisma } from '../../prisma.js';
 import { isMember } from '../Controller/isMember.controller.js';
 import { clanIdParamSchema, giveIngredientBodySchema } from '../Schema/clan.schema.js';
+import { runClanTransaction } from './clanTransaction.service.js';
 
 export async function getClanTreasure(req: FastifyRequest, reply: FastifyReply) {
 	const { clanId } = clanIdParamSchema.parse(req.params);
@@ -25,62 +26,97 @@ export async function giveIngredient(req: FastifyRequest, reply: FastifyReply) {
 	const { clanId } = clanIdParamSchema.parse(req.params);
 	const { ingredients } = giveIngredientBodySchema.parse(req.body);
 
-	if (!(await isMember(userId, clanId))) {
-		throw new ExpectedError('notClanMember');
-	}
-
 	let totalDonationValue = 0;
-	const validatedIngredients = ingredients.map(({ itemId, quantity }) => {
-		const ingredientFiche = ingredientList[itemId as keyof typeof ingredientList];
-		if (!ingredientFiche) throw new ExpectedError('ingredientNotFound');
-		totalDonationValue += ingredientFiche.price * quantity;
-		return { ingredientId: itemId, quantity, price: ingredientFiche.price };
-	});
 
-	const userIngredients = await prisma.userIngredients.findMany({
-		where: {
-			userId,
-			ingredientId: { in: validatedIngredients.map(i => i.ingredientId) }
-		},
-		select: { ingredientId: true, quantity: true }
-	});
+	const validatedIngredients = ingredients
+		.map(({ itemId, quantity }) => {
+			const ingredient = ingredientList[itemId as keyof typeof ingredientList];
 
-	const stockMap = new Map(userIngredients.map(i => [i.ingredientId, i.quantity]));
-	for (const { ingredientId, quantity } of validatedIngredients) {
-		const stock = stockMap.get(ingredientId) ?? 0;
-		if (stock < quantity) throw new ExpectedError('insufficientIngredients');
-	}
+			if (!ingredient) {
+				throw new ExpectedError('ingredientNotFound');
+			}
 
-	await prisma.$transaction(async tx => {
-		await Promise.all(
-			validatedIngredients.map(({ ingredientId, quantity }) =>
-				tx.userIngredients.update({
-					where: { ingredientId_userId: { ingredientId, userId } },
-					data: { quantity: { decrement: quantity } }
-				})
+			totalDonationValue += ingredient.price * quantity;
+
+			return {
+				ingredientId: itemId,
+				quantity
+			};
+		})
+		.sort((a, b) => a.ingredientId - b.ingredientId);
+
+	await runClanTransaction(async tx => {
+		await tx.$executeRaw`
+			SELECT pg_advisory_xact_lock(
+				hashtextextended(${`gameplay:${userId}`}, 0::bigint)
 			)
-		);
+		`;
 
-		await Promise.all(
-			validatedIngredients.map(({ ingredientId, quantity }) =>
-				tx.clanIngredient.upsert({
-					where: { ingredientId_clanId: { ingredientId, clanId } },
-					create: { clanId, ingredientId, quantity },
-					update: { quantity: { increment: quantity } }
-				})
-			)
-		);
+		const member = await tx.clanMember.findUnique({
+			where: { userId },
+			select: { clanId: true }
+		});
 
+		if (!member || member.clanId !== clanId) {
+			throw new ExpectedError('notClanMember');
+		}
+
+		for (const { ingredientId, quantity } of validatedIngredients) {
+			const updated = await tx.userIngredients.updateMany({
+				where: {
+					userId,
+					ingredientId,
+					quantity: {
+						gte: quantity
+					}
+				},
+				data: {
+					quantity: {
+						decrement: quantity
+					}
+				}
+			});
+			if (updated.count !== 1) {
+				throw new ExpectedError('notEnoughIngredients');
+			}
+			await tx.clanIngredient.upsert({
+				where: {
+					ingredientId_clanId: {
+						ingredientId,
+						clanId
+					}
+				},
+				create: {
+					clanId,
+					ingredientId,
+					quantity
+				},
+				update: {
+					quantity: {
+						increment: quantity
+					}
+				}
+			});
+		}
 		await tx.clan.update({
 			where: { id: clanId },
-			data: { treasureValue: { increment: totalDonationValue } }
+			data: {
+				treasureValue: {
+					increment: totalDonationValue
+				}
+			}
 		});
-
 		await tx.clanMember.update({
-			where: { userId },
-			data: { donation: { increment: totalDonationValue } }
+			where: { userId, clanId },
+			data: {
+				donation: {
+					increment: totalDonationValue
+				}
+			}
 		});
 	});
-
-	return reply.send({ success: true, donationValue: totalDonationValue });
+	return reply.send({
+		success: true,
+		donationValue: totalDonationValue
+	});
 }
