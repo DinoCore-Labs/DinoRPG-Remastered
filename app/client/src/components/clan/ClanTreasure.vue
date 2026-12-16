@@ -6,70 +6,128 @@
   Copyright in the original contributions remains with the respective
   authors and contributors.
   
-  Modified by DinoRPG Remastered contributors on 2026-06-13.
+  Modified by DinoRPG Remastered contributors on 2026-12-16.
   See NOTICE.md and the Git history for provenance and modification details.
   
   SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 <template>
-	<div class="wrapper">
-		<DZDisclaimer round help :content="$t('clan.ingredients.help', { value: treasureValue })" />
-		<Tippy theme="normal" tag="div" v-for="ingredient in treasure" :key="ingredient.name" class="container">
-			<img :src="getImgURL('ingredients', ingredient.name)" :alt="ingredient.name" />
-			<p>x {{ ingredient.quantity }}</p>
-			<template #content>
-				<h1 v-html="formatContent($t(`ingredients.name.${ingredient.name}`))" />
-				<p v-html="formatContent($t(`ingredients.description.${ingredient.name}`))" />
-				<h2 v-html="formatContent($t(`clan.ingredients.price`, { price: ingredient.price }))" />
-			</template>
-		</Tippy>
-	</div>
+	<template v-if="clanId === userStore.getClanId">
+		<div class="wrapper">
+			<DZDisclaimer round help :content="$t('clan.ingredients.help', { value: treasureValue })" />
+			<Tippy v-for="ingredient in treasure" :key="ingredient.name" theme="normal" tag="div" class="container">
+				<img :src="getImgURL('ingredients', ingredient.name)" :alt="ingredient.name" />
+				<p>x {{ ingredient.quantity }}</p>
+				<template #content>
+					<h1 v-html="formatContent($t(`ingredients.name.${ingredient.name}`))" />
+					<p v-html="formatContent($t(`ingredients.description.${ingredient.name}`))" />
+					<h2
+						v-html="
+							formatContent(
+								$t('clan.ingredients.price', {
+									price: ingredient.price
+								})
+							)
+						"
+					/>
+				</template>
+			</Tippy>
+		</div>
+		<ClanIngredientRequests :key="clanId" :clan-id="clanId" :stock="stock" @changed="load" />
+	</template>
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
-import { ClanService } from '../../services/clan.service.ts';
-import { userStore } from '../../store/userStore.ts';
-import { errorHandler } from '../../utils/errorHandler.ts';
-import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
-import { beautifulNumber } from '../../utils/beautifulNumber.js';
-import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import type { IngredientFiche } from '@dinorpg/core/models/ingredients/ingredientFiche.js';
+import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
+import { defineComponent } from 'vue';
+
+import { ClanService } from '../../services/clan.service.js';
+import { clanStore } from '../../store/clanStore.js';
+import { userStore } from '../../store/userStore.js';
+import { beautifulNumber } from '../../utils/beautifulNumber.js';
+import { errorHandler } from '../../utils/errorHandler.js';
+import DZDisclaimer from '../utils/DZDisclaimer.vue';
+import ClanIngredientRequests from './ClanIngredientRequests.vue';
 
 export default defineComponent({
 	name: 'ClanTreasure',
-	components: { DZDisclaimer },
+	components: {
+		DZDisclaimer,
+		ClanIngredientRequests
+	},
 	data() {
 		return {
 			treasure: [] as Pick<IngredientFiche, 'name' | 'quantity' | 'price'>[],
-			userStore: userStore()
+			stock: [] as {
+				ingredientId: number;
+				quantity: number;
+			}[],
+			userStore: userStore(),
+			clanStore: clanStore()
 		};
 	},
 	computed: {
+		clanId(): number {
+			return Number(this.$route.params.id);
+		},
+		numericTreasureValue(): number {
+			return this.treasure.reduce((acc, cur) => acc + cur.price * (cur.quantity ?? 0), 0);
+		},
 		treasureValue(): string {
-			return beautifulNumber(this.treasure.reduce((acc, cur) => acc + cur.price * (cur.quantity ?? 0), 0));
+			return beautifulNumber(this.numericTreasureValue);
 		}
 	},
 	methods: {
-		async load() {
-			const clanId = this.userStore.getClanId;
-			if (!clanId) {
-				this.$toast.open({ message: this.$t('toast.error'), type: 'error' });
+		async load(): Promise<void> {
+			const clanId = this.clanId;
+
+			if (!clanId || clanId !== this.userStore.getClanId) {
 				return;
 			}
+
 			try {
 				const treasure = await ClanService.getClanTreasure(clanId);
-				treasure.forEach((t: { ingredientId: number; quantity: number }) => {
-					const ingredient = Object.values(ingredientList).find(i => i.ingredientId === t.ingredientId);
-					if (!ingredient) {
-						this.$toast.open({ message: this.$t('toast.error'), type: 'error' });
-						return;
-					}
-					this.treasure.push({ name: ingredient.name, quantity: t.quantity, price: ingredient.price });
+
+				if (this.clanId !== clanId) return;
+
+				this.stock = treasure.filter(item => item.quantity > 0);
+
+				this.treasure = this.stock.flatMap(item => {
+					const ingredient = ingredientList[item.ingredientId as keyof typeof ingredientList];
+
+					if (!ingredient) return [];
+
+					return [
+						{
+							name: ingredient.name,
+							quantity: item.quantity,
+							price: ingredient.price
+						}
+					];
 				});
-			} catch (e) {
-				errorHandler.handle(e, this.$toast);
+
+				const clan = this.clanStore.getClan;
+
+				if (clan?.id === clanId) {
+					clan.treasureValue = this.numericTreasureValue;
+				}
+
+				const myClan = this.clanStore.getMyclan;
+
+				if (myClan?.id === clanId) {
+					myClan.treasureValue = this.numericTreasureValue;
+				}
+			} catch (error) {
+				errorHandler.handle(error, this.$toast);
 			}
+		}
+	},
+	watch: {
+		clanId() {
+			this.treasure = [];
+			this.stock = [];
+			void this.load();
 		}
 	},
 	async created() {

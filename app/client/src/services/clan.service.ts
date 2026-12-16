@@ -1,5 +1,10 @@
 import type { ClanLite, treasureIngredient } from '@dinorpg/core/models/clan/clan.js';
 import type { ClanHistory } from '@dinorpg/core/models/clan/clanHistory.js';
+import type {
+	ClanIngredientRequestDecision,
+	ClanIngredientRequestsResponse,
+	CreateClanIngredientRequestBody
+} from '@dinorpg/core/models/clan/clanIngredientRequest.js';
 import type { JoinClanResponse, JoinRequestListResponse } from '@dinorpg/core/models/clan/clanJoinRequest.js';
 import type {
 	ClanMember,
@@ -38,9 +43,7 @@ export const ClanService = {
 			dinozId
 		});
 	},
-
 	//Clan
-
 	async createClan(name: string, description: string, languages: Language[]): Promise<ClanLite> {
 		return api.post<ClanLite>(`/clan/create`, { name, description, languages });
 	},
@@ -63,12 +66,10 @@ export const ClanService = {
 	async updateClanName(clanId: number, name: string): Promise<void> {
 		return api.put<void>(`/clan/${clanId}/edit/name`, { name });
 	},
-
 	//Clan History
 	async getClanHistory(id: number, page: number): Promise<{ history: ClanHistory[]; count: number }> {
 		return api.get<{ history: ClanHistory[]; count: number }>(`/clan/${id}/history/${page}`);
 	},
-
 	//Clan Member(s)
 	async getClanMember(clanId: number, memberId: number): Promise<GetClanMemberResponse> {
 		return api.get<GetClanMemberResponse>(`/clan/${clanId}/member/${memberId}`);
@@ -103,9 +104,7 @@ export const ClanService = {
 	async getSelfJoinRequest(): Promise<JoinClanResponse> {
 		return api.get<JoinClanResponse>(`/clan/joinRequest`);
 	},
-
 	//Clan pages
-
 	async getClanPage(pageId: number): Promise<ClanPage> {
 		return api.get<ClanPage>(`/clan/page/${pageId}`);
 	},
@@ -127,7 +126,6 @@ export const ClanService = {
 	async getClanPages(clanId: number): Promise<ClanPage[]> {
 		return api.get<ClanPage[]>(`/clan/${clanId}/pages`);
 	},
-
 	//Clan Treasure
 	async getClanTreasure(clanId: number): Promise<treasureIngredient[]> {
 		return api.get<treasureIngredient[]>(`/clan/${clanId}/treasure`);
@@ -135,7 +133,22 @@ export const ClanService = {
 	async giveIngredient(clanId: number, ingredients: ShopDTO[]): Promise<void> {
 		return api.post<void>(`/clan/${clanId}/give`, { ingredients: ingredients });
 	},
-
+	async getIngredientRequests(clanId: number): Promise<ClanIngredientRequestsResponse> {
+		return api.get<ClanIngredientRequestsResponse>(`/clan/${clanId}/treasure/requests`);
+	},
+	async createIngredientRequest(
+		clanId: number,
+		body: CreateClanIngredientRequestBody
+	): Promise<{ success: boolean; requestId: number }> {
+		return api.post<{ success: boolean; requestId: number }>(`/clan/${clanId}/treasure/requests`, body);
+	},
+	async resolveIngredientRequest(
+		clanId: number,
+		requestId: number,
+		decision: ClanIngredientRequestDecision
+	): Promise<void> {
+		return api.patch<void>(`/clan/${clanId}/treasure/requests/${requestId}`, { decision });
+	},
 	//Clan list
 	async getClansList(page: number): Promise<ClanLite[]> {
 		return api.get<ClanLite[]>(`/clan/all/${page}`);
@@ -143,7 +156,6 @@ export const ClanService = {
 	async searchClansByName(name: string, page: number): Promise<ClanLite[]> {
 		return api.get<ClanLite[]>(`/clan/search/${name}/${page}`);
 	},
-
 	// Clan Discussion
 	async getClanMessages(clanId: number, page: number): Promise<ClanMessage[]> {
 		return api.get<ClanMessage[]>(`/clan/${clanId}/messages?page=${page}`);

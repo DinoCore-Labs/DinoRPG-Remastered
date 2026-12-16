@@ -20,7 +20,12 @@
 		/>
 		<div class="panel dz-box">
 			<div class="right-line" v-for="right in rights" :key="right.name">
-				<DZCheckbox :id="right.name" :label="$t(`clan.members.edit.right.${right.name}`)" v-model="right.selected" />
+				<DZCheckbox
+					:id="right.name"
+					:label="$t(`clan.members.edit.right.${right.name}`)"
+					v-model="right.selected"
+					:disabled="right.name === ClanMemberRight.TREASURE_MANAGE_REQUESTS && !isClanLeader"
+				/>
 			</div>
 			<DZInput
 				v-if="clanMember"
@@ -42,6 +47,7 @@ import { errorHandler } from '../../utils/errorHandler.js';
 import DZInput from '../../components/utils/DZInput.vue';
 import DZDisclaimer from '../utils/DZDisclaimer.vue';
 import DZCheckbox from '../utils/DZCheckbox.vue';
+import { userStore } from '../../store/userStore.js';
 
 export default defineComponent({
 	name: 'ClanMemberEdit',
@@ -53,7 +59,9 @@ export default defineComponent({
 	data() {
 		return {
 			clanMember: null as GetClanMemberResponse,
-			rights: [] as { name: ClanMemberRight; selected: boolean }[]
+			rights: [] as { name: ClanMemberRight; selected: boolean }[],
+			isClanLeader: false,
+			userStore: userStore()
 		};
 	},
 	methods: {
@@ -95,8 +103,22 @@ export default defineComponent({
 			}
 		}
 	},
+	computed: {
+		ClanMemberRight() {
+			return ClanMemberRight;
+		}
+	},
 	async created() {
 		await this.getClanMember();
+
+		try {
+			const clan = await ClanService.getClan(Number(this.$route.params.id));
+
+			this.isClanLeader = clan.leader.id === this.userStore.id;
+		} catch (error) {
+			errorHandler.handle(error, this.$toast);
+		}
+
 		this.fillRights();
 	}
 });
