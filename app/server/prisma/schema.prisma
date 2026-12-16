@@ -1426,128 +1426,101 @@ model Message {
 
 
 model Clan {
-
   id            Int               @id @default(autoincrement())
-
   name          String            @unique
-
   treasureValue Int               @default(0)
-
   creationDate  DateTime          @default(now()) @db.Timestamp(6)
-
   banner        Bytes?
-
   leaderId      String            @unique @db.Uuid
-
   langs         Language[]
-
   leader        User              @relation("leader", fields: [leaderId], references: [id])
-
   history       ClanHistory[]
-
   joinRequests  ClanJoinRequest[]
-
   members       ClanMember[]      @relation("member")
-
   pages         ClanPage[]
-
   ingredients   ClanIngredient[]
-
   discussion    ClanMessage[]
-
   actions       ClanActionProgress[]
-
   users         User[]
-
-
-
-  reports            Report[]            @relation("ReportReportedClan")
-
+  reports       Report[]            @relation("ReportReportedClan")
 }
-
-
 
 model ClanJoinRequest {
-
   id     Int      @id @default(autoincrement())
-
   clanId Int
-
   date   DateTime @default(now()) @db.Timestamp(6)
-
   userId String   @unique @db.Uuid
-
   clan   Clan     @relation(fields: [clanId], references: [id])
-
   user   User     @relation("clanRequest", fields: [userId], references: [id], onDelete: Cascade)
-
 }
-
-
 
 model ClanIngredient {
-
   id           Int  @id @default(autoincrement())
-
   ingredientId Int
-
   quantity     Int
-
   clanId       Int
-
   clan         Clan @relation(fields: [clanId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-
-
   @@unique([ingredientId, clanId])
-
   @@map("clan_ingredient")
-
 }
 
+enum ClanIngredientRequestStatus {
+  PENDING
+  ACCEPTED
+  REFUSED
+  CANCELLED
+}
+
+model ClanIngredientRequest {
+  id           Int                         @id @default(autoincrement())
+  memberId     Int
+  reason       String?                     @db.VarChar(500)
+  status       ClanIngredientRequestStatus @default(PENDING)
+  createdAt    DateTime                    @default(now()) @db.Timestamptz(3)
+  resolvedAt   DateTime?                   @db.Timestamptz(3)
+  resolvedById String?                     @db.Uuid
+
+  member ClanMember                  @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  items  ClanIngredientRequestItem[]
+
+  @@index([memberId, status])
+  @@index([status, createdAt])
+  @@map("clan_ingredient_requests")
+}
+
+model ClanIngredientRequestItem {
+  requestId    Int
+  ingredientId Int
+  quantity     Int
+
+  request ClanIngredientRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@id([requestId, ingredientId])
+  @@map("clan_ingredient_request_items")
+}
 
 
 model ClanMessage {
-
   id         Int      @id @default(autoincrement())
-
   clanId     Int
-
   date       DateTime @default(now()) @db.Timestamp(6)
-
   content    String
-
   authorId   String?  @db.Uuid
-
   authorName String
-
   author     User?    @relation(fields: [authorId], references: [id])
-
   clan       Clan     @relation(fields: [clanId], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-
-
   @@unique([id, clanId])
-
   @@index([clanId])
-
   @@map("clan_messages")
-
 }
-
-
 
 enum ReportStatus {
-
   PENDING
-
   RESOLVED
-
   REJECTED
-
 }
-
-
 
 model Report {
 
@@ -1632,32 +1605,19 @@ model ClanHistory {
 
 
 model ClanMember {
-
   id       Int      @id @default(autoincrement())
-
   clanId   Int
-
   dateJoin DateTime @default(now()) @db.Timestamp(6)
-
   nickname String?
-
   rights   String[] @default([])
-
   donation Int      @default(0)
-
+  ingredientRequests ClanIngredientRequest[]
   userId   String   @unique @db.Uuid
-
   clan     Clan     @relation("member", fields: [clanId], references: [id])
-
   user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-
-
   @@index([clanId])
-
 }
-
-
 
 model ClanPage {
 
