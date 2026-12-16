@@ -10,6 +10,7 @@ import { isLeader } from '../Controller/isLeader.controller.js';
 import { isMember } from '../Controller/isMember.controller.js';
 import { memberHasRight } from '../Controller/memberHasRight.controller.js';
 import { clanIdParamSchema, updateClanMemberRequestBodySchema } from '../Schema/clan.schema.js';
+import { runClanTransaction } from './clanTransaction.service.js';
 
 export async function getMemberHasRight(req: FastifyRequest, reply: FastifyReply) {
 	try {
@@ -50,19 +51,59 @@ export async function getClanMember(req: FastifyRequest, reply: FastifyReply) {
 }
 
 export async function updateClanMember(req: FastifyRequest, reply: FastifyReply) {
-	const params = clanIdParamSchema.parse(req.params);
-	const body = updateClanMemberRequestBodySchema.parse(req.body);
+	const { clanId } = clanIdParamSchema.parse(req.params);
+	const { clanMember } = updateClanMemberRequestBodySchema.parse(req.body);
+	const userId = req.user.id;
+	await runClanTransaction(async tx => {
+		const actor = await tx.clanMember.findUnique({
+			where: { userId },
+			select: {
+				clanId: true,
+				rights: true,
+				clan: {
+					select: {
+						leaderId: true
+					}
+				}
+			}
+		});
 
-	if (!(await memberHasRight(req.user.id, params.clanId, ClanMemberRight.MEMBER_EDIT))) {
-		throw new ExpectedError('Permission denied');
-	}
-
-	await prisma.clanMember.update({
-		where: { id: body.clanMember.id },
-		data: {
-			nickname: body.clanMember.nickname,
-			rights: body.clanMember.rights
+		if (!actor || actor.clanId !== clanId) {
+			throw new ExpectedError('clanIngredientRequest.permissionDenied', { statusCode: 403 });
 		}
+		const isClanLeader = actor.clan.leaderId === userId;
+		if (!isClanLeader && !actor.rights.includes(ClanMemberRight.MEMBER_EDIT)) {
+			throw new ExpectedError('clanIngredientRequest.permissionDenied', { statusCode: 403 });
+		}
+		const target = await tx.clanMember.findFirst({
+			where: {
+				id: clanMember.id,
+				clanId
+			},
+			select: {
+				id: true,
+				rights: true
+			}
+		});
+		if (!target) {
+			throw new ExpectedError('clanIngredientRequest.notMember', { statusCode: 404 });
+		}
+		const treasureRight = ClanMemberRight.TREASURE_MANAGE_REQUESTS;
+		const hadTreasureRight = target.rights.includes(treasureRight);
+		const wantsTreasureRight = clanMember.rights.includes(treasureRight);
+		if (!isClanLeader && hadTreasureRight !== wantsTreasureRight) {
+			throw new ExpectedError('clanIngredientRequest.onlyLeaderCanGrant', { statusCode: 403 });
+		}
+		await tx.clanMember.update({
+			where: {
+				id: target.id,
+				clanId
+			},
+			data: {
+				nickname: clanMember.nickname,
+				rights: [...new Set(clanMember.rights)]
+			}
+		});
 	});
 	return reply.send({ success: true });
 }
@@ -225,49 +266,57 @@ export async function getClanMembersList(req: FastifyRequest, reply: FastifyRepl
 }
 
 export async function updateClanLeader(req: FastifyRequest, reply: FastifyReply) {
-	const { clanId, id } = req.params as { clanId: number; id: string };
-	const userId = id;
-
-	if (!(await isLeader(req.user.id, clanId))) {
-		throw new ExpectedError('Permission denied');
-	}
-
-	const newLeader = await prisma.$transaction(async tx => {
+	const { clanId, id: userId } = req.params as {
+		clanId: number;
+		id: string;
+	};
+	await runClanTransaction(async tx => {
+		const clan = await tx.clan.findUnique({
+			where: { id: clanId },
+			select: {
+				leaderId: true
+			}
+		});
+		if (!clan || clan.leaderId !== req.user.id) {
+			throw new ExpectedError('clanIngredientRequest.permissionDenied', { statusCode: 403 });
+		}
+		const target = await tx.clanMember.findUnique({
+			where: { userId },
+			select: {
+				clanId: true
+			}
+		});
+		if (!target || target.clanId !== clanId) {
+			throw new ExpectedError('clanIngredientRequest.notMember', { statusCode: 403 });
+		}
+		if (userId === req.user.id) {
+			return;
+		}
 		await tx.clan.update({
 			where: {
-				id: clanId
+				id: clanId,
+				leaderId: req.user.id
 			},
-			data: {
-				leaderId: userId
-			}
+			data: { leaderId: userId }
 		});
-
 		await tx.clanMember.update({
-			where: {
-				userId: req.user.id
-			},
-			data: {
-				rights: []
-			}
+			where: { userId: req.user.id, clanId },
+			data: { rights: [] }
 		});
-
 		await tx.clanMember.update({
-			where: {
-				userId: userId
-			},
+			where: { userId, clanId },
 			data: {
 				rights: Object.values(ClanMemberRight)
 			}
 		});
-
 		await tx.clanHistory.create({
 			data: {
-				clanId: clanId,
+				clanId,
 				authorId: userId,
 				type: ClanHistoryType.NEW_LEADER,
 				authorMessage: req.user.name
 			}
 		});
 	});
-	return reply.send(newLeader);
+	return reply.send({ success: true });
 }

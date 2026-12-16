@@ -4,10 +4,12 @@ import { userIdParamSchema } from '../../User/Schema/user.schema.js';
 import {
 	clanHistoryPageSchema,
 	clanIdParamSchema,
+	clanIngredientRequestParamSchema,
 	clanMemberIdSchema,
 	clanMessagesQuerySchema,
 	clanNameSchema,
 	clanRightParamSchema,
+	createClanIngredientRequestSchema,
 	createClanMessageSchema,
 	createClanPageSchema,
 	createClanSchema,
@@ -16,6 +18,7 @@ import {
 	messageIdParamSchema,
 	pageIdParamSchema,
 	pageParamSchema,
+	resolveClanIngredientRequestSchema,
 	searchClansSchema,
 	updateClanLangsResponseSchema,
 	updateClanLangsSchema,
@@ -42,6 +45,11 @@ import {
 	getClanMessagesCount
 } from '../Service/clanDiscussion.service.js';
 import { getClanHistory } from '../Service/clanHistory.service.js';
+import {
+	createClanIngredientRequest,
+	getClanIngredientRequests,
+	resolveClanIngredientRequest
+} from '../Service/clanIngredientRequest.service.js';
 import {
 	acceptJoinClanRequest,
 	denyJoinClanRequest,
@@ -396,6 +404,42 @@ export async function clanRoutes(app: FastifyInstance) {
 			}
 		},
 		giveIngredient
+	);
+	app.get(
+		'/:clanId/treasure/requests',
+		{
+			preHandler: app.authenticate,
+			schema: {
+				tags: ['Clan'],
+				params: clanIdParamSchema
+			}
+		},
+		getClanIngredientRequests
+	);
+
+	app.post(
+		'/:clanId/treasure/requests',
+		{
+			preHandler: app.authenticate,
+			schema: {
+				tags: ['Clan'],
+				params: clanIdParamSchema,
+				body: createClanIngredientRequestSchema
+			}
+		},
+		createClanIngredientRequest
+	);
+	app.patch(
+		'/:clanId/treasure/requests/:requestId',
+		{
+			preHandler: app.authenticate,
+			schema: {
+				tags: ['Clan'],
+				params: clanIngredientRequestParamSchema,
+				body: resolveClanIngredientRequestSchema
+			}
+		},
+		resolveClanIngredientRequest
 	);
 	// discussion forum routes
 	app.get(
