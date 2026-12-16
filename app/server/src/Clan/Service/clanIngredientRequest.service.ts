@@ -274,7 +274,9 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 				throw new ExpectedError('clanIngredientRequest.permissionDenied', { statusCode: 403 });
 			}
 
-			if (isOwnRequest) {
+			const isClanLeader = actor.clan.leaderId === userId;
+
+			if (isOwnRequest && !isClanLeader) {
 				throw new ExpectedError('clanIngredientRequest.selfApproval', { statusCode: 403 });
 			}
 		}
