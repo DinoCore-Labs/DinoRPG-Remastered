@@ -407,7 +407,8 @@
 					"DISCUSSION_DELETE_MESSAGE": "Kann Nachrichten im Diskussionsverlauf löschen",
 					"CLAN_EDIT_BANNER": "Kann das Banner des Klans ändern",
 					"CLAN_EDIT_LANG": "Kann die Sprache des Klans ändern",
-					"CLAN_EDIT_NAME": "Kann den Namen des Klans ändern"
+					"CLAN_EDIT_NAME": "Kann den Namen des Klans ändern",
+					"TREASURE_MANAGE_REQUESTS": "Darf Zutatenanfragen für den Clanschatz verwalten"
 				},
 				"nickname": "Spitzname des Spielers",
 				"save": "Speichern",
@@ -451,7 +452,8 @@
 				"PLAYER_LEAVE": "Ein Spieler hat den Klan verlassen.",
 				"PLAYER_EXCLUSION": "Der Spieler {msg} wurde aus dem Klan ausgeschlossen.",
 				"NEW_LEADER": "Der Klanführer wurde gewechselt.",
-				"NEW_NAME": "Der Name des Klans {msg} wurde geändert."
+				"NEW_NAME": "Der Name des Klans {msg} wurde geändert.",
+				"TREASURE_DISTRIBUTION": "Zutaten aus dem Clanschatz an {msg} verteilt."
 			}
 		},
 		"settings": {
@@ -473,6 +475,36 @@
 			},
 			"action": {
 				"delete": "Klan löschen"
+			}
+		},
+		"ingredientRequests": {
+			"title": "Zutatenanfragen",
+			"refresh": "Aktualisieren",
+			"create": "Zutaten anfragen",
+			"selectIngredient": "Zutat auswählen",
+			"quantity": "Menge",
+			"addIngredient": "Zutat hinzufügen",
+			"removeIngredient": "Diese Zutat entfernen",
+			"reason": "Grund der Anfrage (optional)",
+			"submit": "Anfrage senden",
+			"pendingHelp": "Du hast bereits eine offene Anfrage.",
+			"pending": "Offene Anfragen",
+			"empty": "Keine offenen Anfragen.",
+			"available": "Verfügbar: {quantity}",
+			"accept": "Annehmen",
+			"refuse": "Ablehnen",
+			"cancel": "Abbrechen",
+			"history": "Zuletzt bearbeitete Anfragen",
+			"status": {
+				"PENDING": "Offen",
+				"ACCEPTED": "Angenommen",
+				"REFUSED": "Abgelehnt",
+				"CANCELLED": "Storniert"
+			},
+			"confirm": {
+				"ACCEPTED": "Möchtest du diese Zutaten verteilen?",
+				"REFUSED": "Möchtest du diese Anfrage ablehnen?",
+				"CANCELLED": "Möchtest du diese Anfrage stornieren?"
 			}
 		}
 	},
@@ -1182,7 +1214,24 @@
 		"fearFactorDesequip": "Du kannst den Angstmesser nicht ablegen, solange dieser Dinoz in einer Gruppe ist.",
 		"tutorialMovementRestricted": "Das Tutorial verlangt, dass du vorerst einen anderen Weg einschlägst.",
 		"tournamentMaxLevelLimitReached": "Dein Dinoz darf die für das Turnier zulässige Höchststufe nicht überschreiten.",
-		"Session_expired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an."
+		"Session_expired": "Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.",
+		"clanIngredientRequest": {
+			"created": "Deine Anfrage wurde erfolgreich gesendet.",
+			"resolved": "Die Anfrage wurde bearbeitet.",
+			"notMember": "Dieser Spieler gehört nicht zum Clan.",
+			"permissionDenied": "Du hast nicht die erforderlichen Rechte.",
+			"invalidIngredient": "Diese Zutat existiert nicht.",
+			"duplicateIngredient": "Jede Zutat kann nur einmal ausgewählt werden.",
+			"alreadyPending": "Du hast bereits eine offene Anfrage.",
+			"alreadyResolved": "Diese Anfrage wurde bereits bearbeitet.",
+			"notFound": "Diese Anfrage existiert nicht mehr.",
+			"insufficientTreasure": "Der Clanschatz enthält nicht genügend Zutaten.",
+			"inventoryFull": "Die maximale Inventarkapazität würde überschritten.",
+			"selfApproval": "Du kannst deine eigene Anfrage nicht bearbeiten.",
+			"onlyLeaderCanGrant": "Nur der Clanleiter darf dieses Recht ändern.",
+			"invalidTreasureValue": "Der Wert des Clanschatzes ist inkonsistent.",
+			"concurrentUpdate": "Ein anderer Vorgang läuft bereits. Bitte versuche es erneut."
+		}
 	},
 	"tooltip": {
 		"gold": "Mit Gold kann man neue **Dinoz** oder **Gegenstände** in der Boutique kaufen.",

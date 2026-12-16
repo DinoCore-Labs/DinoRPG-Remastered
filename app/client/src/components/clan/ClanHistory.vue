@@ -17,11 +17,14 @@
 			<div class="history-header">
 				<img :src="getImgURL('icons', 'small_edit')" alt="Fil de discussion" />
 				<DZUser
-					v-if="evt.authorId && evt.author.name"
+					v-if="evt.authorId && evt.author?.name"
 					:user="{ id: evt.authorId, name: evt.author.name }"
 					:leader="!!evt.author.leaderOf?.id"
 				/>
-				<div v-else class="author">{{ evt.author.name }}</div>
+
+				<div v-else class="author">
+					{{ evt.author?.name ?? '—' }}
+				</div>
 				<div class="date">{{ DateToString(evt.date) }}</div>
 			</div>
 			<div class="message">
@@ -48,6 +51,7 @@ import { userStore } from '../../store/userStore.js';
 import { ClanService } from '../../services/clan.service.js';
 import { errorHandler } from '../../utils/errorHandler.js';
 import DZUser from '../utils/DZUser.vue';
+import { ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
 
 export default defineComponent({
 	name: 'ClanHistory',
@@ -71,6 +75,32 @@ export default defineComponent({
 			return new Date(date).toLocaleString('fr-FR', { timeZone: 'GMT' });
 		},
 		GetHistoryMessageFromType(type: ClanHistoryType, variables?: Record<string, any>) {
+			if (type === ClanHistoryType.TREASURE_DISTRIBUTION && typeof variables?.msg === 'string') {
+				try {
+					const distribution = JSON.parse(variables.msg) as {
+						recipient: string;
+						items: {
+							ingredientId: number;
+							quantity: number;
+						}[];
+					};
+
+					const items = distribution.items.map(item => {
+						const ingredient = ingredientList[item.ingredientId as keyof typeof ingredientList];
+
+						const name = ingredient ? this.$t(`ingredients.name.${ingredient.name}`) : String(item.ingredientId);
+
+						return `${name} × ${item.quantity}`;
+					});
+
+					return this.$t('clan.history.type.TREASURE_DISTRIBUTION', {
+						msg: `${distribution.recipient} — ${items.join(', ')}`
+					});
+				} catch {
+					return this.$t('clan.history.type.TREASURE_DISTRIBUTION', { msg: '' });
+				}
+			}
+
 			if (variables) {
 				return this.$t('clan.history.type.' + type, variables);
 			}

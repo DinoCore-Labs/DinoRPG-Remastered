@@ -407,7 +407,8 @@
 					"DISCUSSION_DELETE_MESSAGE": "Can delete messages from discussion thread",
 					"CLAN_EDIT_BANNER": "Can change the Clan banner",
 					"CLAN_EDIT_LANG": "Can change the language of the Clan",
-					"CLAN_EDIT_NAME": "Can change the Clan name"
+					"CLAN_EDIT_NAME": "Can change the Clan name",
+					"TREASURE_MANAGE_REQUESTS": "Can manage clan treasure ingredient requests"
 				},
 				"nickname": "Player's nickname",
 				"save": "Save",
@@ -451,7 +452,8 @@
 				"PLAYER_LEAVE": "This player decided to leave the clan.",
 				"PLAYER_EXCLUSION": "Player {msg} has been excluded from the clan.",
 				"NEW_LEADER": "The Clan Leader has changed.",
-				"NEW_NAME": "Clan name {msg} has changed."
+				"NEW_NAME": "Clan name {msg} has changed.",
+				"TREASURE_DISTRIBUTION": "Treasure ingredients distributed to {msg}."
 			}
 		},
 		"settings": {
@@ -473,6 +475,36 @@
 			},
 			"action": {
 				"delete": "Delete clan"
+			}
+		},
+		"ingredientRequests": {
+			"title": "Ingredient requests",
+			"refresh": "Refresh",
+			"create": "Request ingredients",
+			"selectIngredient": "Select an ingredient",
+			"quantity": "Quantity",
+			"addIngredient": "Add an ingredient",
+			"removeIngredient": "Remove this ingredient",
+			"reason": "Reason for the request (optional)",
+			"submit": "Submit request",
+			"pendingHelp": "You already have a pending request.",
+			"pending": "Pending requests",
+			"empty": "No pending requests.",
+			"available": "Available: {quantity}",
+			"accept": "Accept",
+			"refuse": "Decline",
+			"cancel": "Cancel",
+			"history": "Recently processed requests",
+			"status": {
+				"PENDING": "Pending",
+				"ACCEPTED": "Accepted",
+				"REFUSED": "Declined",
+				"CANCELLED": "Cancelled"
+			},
+			"confirm": {
+				"ACCEPTED": "Do you want to distribute these ingredients?",
+				"REFUSED": "Do you want to decline this request?",
+				"CANCELLED": "Do you want to cancel this request?"
 			}
 		}
 	},
@@ -1182,7 +1214,24 @@
 		"fearFactorDesequip": "You cannot unequip the Fear Meter while this Dinoz is in a group.",
 		"tutorialMovementRestricted": "The tutorial requires you to follow a different path for now.",
 		"tournamentMaxLevelLimitReached": "Your Dinoz cannot exceed the maximum level allowed for the tournament.",
-		"Session_expired": "Your session has expired. Please log in again."
+		"Session_expired": "Your session has expired. Please log in again.",
+		"clanIngredientRequest": {
+			"created": "Your request has been submitted.",
+			"resolved": "The request has been processed.",
+			"notMember": "This player is not a clan member.",
+			"permissionDenied": "You do not have the required permissions.",
+			"invalidIngredient": "This ingredient does not exist.",
+			"duplicateIngredient": "An ingredient can only be selected once.",
+			"alreadyPending": "You already have a pending request.",
+			"alreadyResolved": "This request has already been processed.",
+			"notFound": "This request no longer exists.",
+			"insufficientTreasure": "There are not enough ingredients in the treasure.",
+			"inventoryFull": "The maximum inventory capacity would be exceeded.",
+			"selfApproval": "You cannot process your own request.",
+			"onlyLeaderCanGrant": "Only the clan leader can change this permission.",
+			"invalidTreasureValue": "The treasure value is inconsistent.",
+			"concurrentUpdate": "Another operation is in progress. Please try again."
+		}
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -7114,7 +7163,9 @@
 		"surgeryVerifying": "The surgery wait is over. Checking the new appearance…"
 	},
 	"scenarios": {
-		"clinik": { "name": "Dinoland Clinic" },
+		"clinik": {
+			"name": "Dinoland Clinic"
+		},
 		"clinic_surgery": {
 			"name": "Cosmetic surgery"
 		},
