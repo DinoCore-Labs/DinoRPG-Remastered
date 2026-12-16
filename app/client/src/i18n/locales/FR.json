@@ -407,7 +407,8 @@
 					"DISCUSSION_DELETE_MESSAGE": "Peut supprimer des messages du fil de discussion",
 					"CLAN_EDIT_BANNER": "Peut changer la bannière du Clan",
 					"CLAN_EDIT_LANG": "Peut changer la langue du Clan",
-					"CLAN_EDIT_NAME": "Peut changer le nom du Clan"
+					"CLAN_EDIT_NAME": "Peut changer le nom du Clan",
+					"TREASURE_MANAGE_REQUESTS": "Peut gérer les demandes d'ingrédients du trésor"
 				},
 				"nickname": "Surnom du joueur",
 				"save": "Enregistrer",
@@ -451,7 +452,8 @@
 				"PLAYER_LEAVE": "Un joueur a quitté le clan.",
 				"PLAYER_EXCLUSION": "Le joueur {msg} a été exclu du clan.",
 				"NEW_LEADER": "Le chef du clan a changé.",
-				"NEW_NAME": "Le nom du clan {msg} a changé."
+				"NEW_NAME": "Le nom du clan {msg} a changé.",
+				"TREASURE_DISTRIBUTION": "Distribution d'ingrédients du trésor à {msg}."
 			}
 		},
 		"settings": {
@@ -473,6 +475,36 @@
 			},
 			"action": {
 				"delete": "Supprimer le clan"
+			}
+		},
+		"ingredientRequests": {
+			"title": "Demandes d'ingrédients",
+			"refresh": "Actualiser",
+			"create": "Demander des ingrédients",
+			"selectIngredient": "Choisir un ingrédient",
+			"quantity": "Quantité",
+			"addIngredient": "Ajouter un ingrédient",
+			"removeIngredient": "Retirer cet ingrédient",
+			"reason": "Motif de la demande (facultatif)",
+			"submit": "Envoyer la demande",
+			"pendingHelp": "Vous avez déjà une demande en attente.",
+			"pending": "Demandes en attente",
+			"empty": "Aucune demande en attente.",
+			"available": "Disponible : {quantity}",
+			"accept": "Accepter",
+			"refuse": "Refuser",
+			"cancel": "Annuler",
+			"history": "Dernières demandes traitées",
+			"status": {
+				"PENDING": "En attente",
+				"ACCEPTED": "Acceptée",
+				"REFUSED": "Refusée",
+				"CANCELLED": "Annulée"
+			},
+			"confirm": {
+				"ACCEPTED": "Voulez-vous distribuer ces ingrédients ?",
+				"REFUSED": "Voulez-vous refuser cette demande ?",
+				"CANCELLED": "Voulez-vous annuler cette demande ?"
 			}
 		}
 	},
@@ -1182,7 +1214,24 @@
 		"fearFactorDesequip": "Vous ne pouvez pas déséquiper le Trouillomètre tant que ce Dinoz est dans un groupe.",
 		"tutorialMovementRestricted": "Le tutoriel vous demande de suivre un autre chemin pour le moment.",
 		"tournamentMaxLevelLimitReached": "Votre dinoz ne peut pas dépasser le niveau maximum autorisé pour le tournoi.",
-		"Session_expired": "Votre session a expiré. Veuillez vous reconnecter."
+		"Session_expired": "Votre session a expiré. Veuillez vous reconnecter.",
+		"clanIngredientRequest": {
+			"created": "Votre demande a bien été envoyée.",
+			"resolved": "La demande a bien été traitée.",
+			"notMember": "Ce joueur ne fait pas partie du clan.",
+			"permissionDenied": "Vous ne disposez pas des droits nécessaires.",
+			"invalidIngredient": "Cet ingrédient n'existe pas.",
+			"duplicateIngredient": "Un ingrédient ne peut être sélectionné qu'une seule fois.",
+			"alreadyPending": "Vous avez déjà une demande en attente.",
+			"alreadyResolved": "Cette demande a déjà été traitée.",
+			"notFound": "Cette demande n'existe plus.",
+			"insufficientTreasure": "Le trésor ne contient pas assez d'ingrédients.",
+			"inventoryFull": "La capacité maximale de l'inventaire serait dépassée.",
+			"selfApproval": "Vous ne pouvez pas traiter votre propre demande.",
+			"onlyLeaderCanGrant": "Seul le chef peut modifier ce droit.",
+			"invalidTreasureValue": "La valeur du trésor est incohérente.",
+			"concurrentUpdate": "Une opération concurrente est en cours. Veuillez réessayer."
+		}
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",
@@ -7114,7 +7163,9 @@
 		"surgeryVerifying": "Le délai de chirurgie est écoulé. Vérification de la nouvelle apparence en cours…"
 	},
 	"scenarios": {
-		"clinik": { "name": "Clinique de Dinoland" },
+		"clinik": {
+			"name": "Clinique de Dinoland"
+		},
 		"clinic_surgery": {
 			"name": "Chirurgie esthétique"
 		},

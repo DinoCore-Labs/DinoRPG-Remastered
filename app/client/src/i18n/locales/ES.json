@@ -407,7 +407,8 @@
 					"DISCUSSION_DELETE_MESSAGE": "Puede eliminar mensajes del hilo de discusión",
 					"CLAN_EDIT_BANNER": "Puede cambiar el banner del Clan",
 					"CLAN_EDIT_LANG": "Puede cambiar el idioma del Clan",
-					"CLAN_EDIT_NAME": "Puede cambiar el nombre del Clan"
+					"CLAN_EDIT_NAME": "Puede cambiar el nombre del Clan",
+					"TREASURE_MANAGE_REQUESTS": "Puede gestionar las solicitudes de ingredientes del tesoro"
 				},
 				"nickname": "Apodo del jugador",
 				"save": "Guardar",
@@ -451,7 +452,8 @@
 				"PLAYER_LEAVE": "Este jugador decidió dejar el clan.",
 				"PLAYER_EXCLUSION": "El jugador {msg} ha sido expulsado del clan.",
 				"NEW_LEADER": "El jefe del clan ha cambiado.",
-				"NEW_NAME": "El nombre del clan {msg} ha cambiado."
+				"NEW_NAME": "El nombre del clan {msg} ha cambiado.",
+				"TREASURE_DISTRIBUTION": "Ingredientes del tesoro entregados a {msg}."
 			}
 		},
 		"settings": {
@@ -473,6 +475,36 @@
 			},
 			"action": {
 				"delete": "Eliminar clan"
+			}
+		},
+		"ingredientRequests": {
+			"title": "Solicitudes de ingredientes",
+			"refresh": "Actualizar",
+			"create": "Solicitar ingredientes",
+			"selectIngredient": "Seleccionar un ingrediente",
+			"quantity": "Cantidad",
+			"addIngredient": "Añadir un ingrediente",
+			"removeIngredient": "Quitar este ingrediente",
+			"reason": "Motivo de la solicitud (opcional)",
+			"submit": "Enviar solicitud",
+			"pendingHelp": "Ya tienes una solicitud pendiente.",
+			"pending": "Solicitudes pendientes",
+			"empty": "No hay solicitudes pendientes.",
+			"available": "Disponible: {quantity}",
+			"accept": "Aceptar",
+			"refuse": "Rechazar",
+			"cancel": "Cancelar",
+			"history": "Últimas solicitudes tramitadas",
+			"status": {
+				"PENDING": "Pendiente",
+				"ACCEPTED": "Aceptada",
+				"REFUSED": "Rechazada",
+				"CANCELLED": "Cancelada"
+			},
+			"confirm": {
+				"ACCEPTED": "¿Quieres entregar estos ingredientes?",
+				"REFUSED": "¿Quieres rechazar esta solicitud?",
+				"CANCELLED": "¿Quieres cancelar esta solicitud?"
 			}
 		}
 	},
@@ -1182,7 +1214,24 @@
 		"fearFactorDesequip": "No puedes desequipar el medidor de miedo mientras este Dinoz esté en un grupo.",
 		"tutorialMovementRestricted": "El tutorial te pide que sigas otro camino por ahora.",
 		"tournamentMaxLevelLimitReached": "Tu Dinoz no puede superar el nivel máximo permitido para el torneo.",
-		"Session_expired": "Tu sesión ha expirado. Vuelve a iniciar sesión."
+		"Session_expired": "Tu sesión ha expirado. Vuelve a iniciar sesión.",
+		"clanIngredientRequest": {
+			"created": "Tu solicitud se ha enviado correctamente.",
+			"resolved": "La solicitud se ha tramitado correctamente.",
+			"notMember": "Este jugador no pertenece al clan.",
+			"permissionDenied": "No tienes los permisos necesarios.",
+			"invalidIngredient": "Este ingrediente no existe.",
+			"duplicateIngredient": "Cada ingrediente solo se puede seleccionar una vez.",
+			"alreadyPending": "Ya tienes una solicitud pendiente.",
+			"alreadyResolved": "Esta solicitud ya ha sido tramitada.",
+			"notFound": "Esta solicitud ya no existe.",
+			"insufficientTreasure": "No hay suficientes ingredientes en el tesoro.",
+			"inventoryFull": "Se superaría la capacidad máxima del inventario.",
+			"selfApproval": "No puedes tramitar tu propia solicitud.",
+			"onlyLeaderCanGrant": "Solo el jefe del clan puede modificar este permiso.",
+			"invalidTreasureValue": "El valor del tesoro es incoherente.",
+			"concurrentUpdate": "Hay otra operación en curso. Inténtalo de nuevo."
+		}
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",

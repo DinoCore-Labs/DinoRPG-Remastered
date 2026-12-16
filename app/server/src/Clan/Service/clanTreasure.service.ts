@@ -3,7 +3,6 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
 import { prisma } from '../../prisma.js';
-import { isMember } from '../Controller/isMember.controller.js';
 import { clanIdParamSchema, giveIngredientBodySchema } from '../Schema/clan.schema.js';
 import { runClanTransaction } from './clanTransaction.service.js';
 
