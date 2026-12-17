@@ -1,5 +1,11 @@
 # @dinorpg/core
 
+## 0.48.0
+
+### Minor Changes
+
+- 765ad64: Add clan treasure ingredient requests with permission-based approval, secure inventory transfers, and accepted or refused requests recorded in the clan history.
+
 ## 0.47.0
 
 ### Minor Changes
