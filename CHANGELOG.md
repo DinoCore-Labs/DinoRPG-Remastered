@@ -2,6 +2,12 @@
 
 ## 🔹 Core
 
+## 0.48.0
+
+### Minor Changes
+
+- 765ad64: Add clan treasure ingredient requests with permission-based approval, secure inventory transfers, and accepted or refused requests recorded in the clan history.
+
 ## 0.47.0
 
 ### Minor Changes
@@ -812,6 +818,17 @@
 - [ab4441c](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/ab4441c): configure bot discord
 
 ## 🔹 Server
+
+## 0.51.0
+
+### Minor Changes
+
+- 765ad64: Add clan treasure ingredient requests with permission-based approval, secure inventory transfers, and accepted or refused requests recorded in the clan history.
+
+### Patch Changes
+
+- Updated dependencies [765ad64]
+  - @dinorpg/core@0.48.0
 
 ## 0.50.0
 
@@ -1909,6 +1926,12 @@
 - [26f9f95](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/26f9f95): initialize server package with Fastify, TypeScript, tsc-watch, and dev/start scripts
 
 ## 🔹 Client
+
+## 0.49.0
+
+### Minor Changes
+
+- 765ad64: Add clan treasure ingredient requests with permission-based approval, secure inventory transfers, and accepted or refused requests recorded in the clan history.
 
 ## 0.48.0
 
