@@ -453,7 +453,8 @@
 				"PLAYER_EXCLUSION": "Player {msg} has been excluded from the clan.",
 				"NEW_LEADER": "The Clan Leader has changed.",
 				"NEW_NAME": "Clan name {msg} has changed.",
-				"TREASURE_DISTRIBUTION": "Treasure ingredients distributed to {msg}."
+				"TREASURE_DISTRIBUTION": "Ingredient request accepted for {msg}.",
+				"TREASURE_REQUEST_REFUSED": "Ingredient request declined for {msg}."
 			}
 		},
 		"settings": {

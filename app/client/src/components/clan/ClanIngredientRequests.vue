@@ -135,42 +135,6 @@
 					</DZButton>
 				</div>
 			</div>
-
-			<template v-if="resolvedRequests.length > 0">
-				<h4>{{ $t('clan.ingredientRequests.history') }}</h4>
-
-				<div v-for="request in resolvedRequests" :key="request.id" class="request-panel resolved">
-					<div class="request-header">
-						<strong>{{ request.requesterName }}</strong>
-
-						<span class="request-status" :class="request.status.toLowerCase()">
-							{{ $t(`clan.ingredientRequests.status.${request.status}`) }}
-						</span>
-					</div>
-
-					<div class="request-items">
-						<div v-for="item in request.items" :key="item.ingredientId" class="requested-ingredient">
-							<img
-								:src="getImgURL('ingredients', getIngredientName(item.ingredientId))"
-								:alt="getIngredientName(item.ingredientId)"
-							/>
-
-							<span>
-								{{ $t(`ingredients.name.${getIngredientName(item.ingredientId)}`) }}
-								× {{ item.quantity }}
-							</span>
-						</div>
-					</div>
-
-					<p v-if="request.reason" class="reason">
-						{{ request.reason }}
-					</p>
-
-					<small v-if="request.resolvedAt">
-						{{ formatDate(request.resolvedAt) }}
-					</small>
-				</div>
-			</template>
 		</template>
 	</div>
 </template>
@@ -235,24 +199,16 @@ export default defineComponent({
 		pendingRequests(): ClanIngredientRequestDTO[] {
 			return this.requests.filter(request => request.status === 'PENDING');
 		},
-
-		resolvedRequests(): ClanIngredientRequestDTO[] {
-			return this.requests.filter(request => request.status !== 'PENDING');
-		},
-
 		hasPendingRequest(): boolean {
 			return this.pendingRequests.some(request => request.mine);
 		},
-
 		isValidRequest(): boolean {
 			const ids = this.draft.map(line => line.itemId);
-
 			return (
 				this.draft.length > 0 &&
 				new Set(ids).size === ids.length &&
 				this.draft.every(line => {
 					const ingredient = this.catalog.find(item => item.ingredientId === line.itemId);
-
 					return (
 						!!ingredient &&
 						Number.isInteger(line.quantity) &&
@@ -263,50 +219,38 @@ export default defineComponent({
 			);
 		}
 	},
-
 	methods: {
 		getStock(ingredientId: number): number {
 			return this.stock.find(ingredient => ingredient.ingredientId === ingredientId)?.quantity ?? 0;
 		},
-
 		getIngredientName(ingredientId: number): string {
 			return ingredientList[ingredientId as keyof typeof ingredientList]?.name ?? String(ingredientId);
 		},
-
 		formatDate(date: string): string {
 			return new Date(date).toLocaleString();
 		},
-
 		isAlreadySelected(ingredientId: number, currentIndex: number): boolean {
 			return this.draft.some((line, index) => index !== currentIndex && line.itemId === ingredientId);
 		},
-
 		hasEnoughStock(request: ClanIngredientRequestDTO): boolean {
 			return request.items.every(item => this.getStock(item.ingredientId) >= item.quantity);
 		},
-
 		addIngredient(): void {
 			if (this.draft.length >= this.catalog.length) return;
-
 			this.draft.push({
 				itemId: 0,
 				quantity: 1
 			});
 		},
-
 		async load(): Promise<void> {
 			const response = await ClanService.getIngredientRequests(this.clanId);
-
 			this.requests = response.requests;
 			this.canManage = response.canManage;
 			this.loaded = true;
 		},
-
 		async refresh(): Promise<void> {
 			if (this.busy) return;
-
 			this.busy = true;
-
 			try {
 				await this.load();
 				this.$emit('changed');
@@ -316,14 +260,11 @@ export default defineComponent({
 				this.busy = false;
 			}
 		},
-
 		async submitRequest(): Promise<void> {
 			if (this.busy || !this.isValidRequest || this.hasPendingRequest) {
 				return;
 			}
-
 			this.busy = true;
-
 			try {
 				await ClanService.createIngredientRequest(this.clanId, {
 					ingredients: this.draft.map(line => ({
@@ -332,15 +273,12 @@ export default defineComponent({
 					})),
 					reason: this.reason.trim() || undefined
 				});
-
 				this.draft = [{ itemId: 0, quantity: 1 }];
 				this.reason = '';
-
 				this.$toast.open({
 					message: this.$t('toast.clanIngredientRequest.created'),
 					type: 'success'
 				});
-
 				await this.load();
 			} catch (error) {
 				errorHandler.handle(error, this.$toast);
@@ -348,12 +286,9 @@ export default defineComponent({
 				this.busy = false;
 			}
 		},
-
 		async resolveRequest(request: ClanIngredientRequestDTO, decision: ClanIngredientRequestDecision): Promise<void> {
 			if (this.busy) return;
-
 			this.busy = true;
-
 			try {
 				const confirmed = await this.$confirm({
 					message: this.$t(`clan.ingredientRequests.confirm.${decision}`),
@@ -361,26 +296,19 @@ export default defineComponent({
 					acceptLabel: this.$t('popup.accept'),
 					rejectLabel: this.$t('popup.reject')
 				});
-
 				if (!confirmed) return;
-
 				await ClanService.resolveIngredientRequest(this.clanId, request.id, decision);
-
 				this.$toast.open({
 					message: this.$t('toast.clanIngredientRequest.resolved'),
 					type: 'success'
 				});
-
 				this.$emit('changed');
-
 				await this.load();
 			} catch (error) {
 				errorHandler.handle(error, this.$toast);
-
 				// Actualiser les stocks si un autre membre
 				// a traité une demande entre-temps.
 				this.$emit('changed');
-
 				try {
 					await this.load();
 				} catch (refreshError) {
@@ -391,7 +319,6 @@ export default defineComponent({
 			}
 		}
 	},
-
 	async created() {
 		await this.refresh();
 	}
@@ -412,11 +339,9 @@ export default defineComponent({
 	justify-content: space-between;
 	gap: 8px;
 }
-
 .section-header {
 	flex-wrap: wrap;
 }
-
 .request-panel {
 	margin: 8px 0;
 	padding: 10px;
@@ -424,23 +349,19 @@ export default defineComponent({
 	border: 1px solid #d29a62;
 	border-radius: 6px;
 }
-
 .ingredient-line {
 	display: flex;
 	align-items: center;
 	gap: 6px;
 	margin-bottom: 6px;
-
 	select {
 		flex: 1;
 		min-width: 0;
 	}
-
 	input {
 		width: 65px;
 	}
 }
-
 select,
 input,
 textarea {
@@ -451,7 +372,6 @@ textarea {
 	border: 1px solid #bc683c;
 	border-radius: 4px;
 }
-
 textarea {
 	display: block;
 	width: 100%;
@@ -459,7 +379,6 @@ textarea {
 	margin: 10px 0;
 	resize: vertical;
 }
-
 .remove-button {
 	cursor: pointer;
 	background-color: #bc683c;
@@ -468,36 +387,30 @@ textarea {
 	color: white;
 	font-weight: bold;
 }
-
 .request-items {
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
 	margin: 8px 0;
 }
-
 .requested-ingredient {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 5px;
-
 	img {
 		object-fit: contain;
 		width: 24px;
 		height: 24px;
 	}
-
 	small {
 		margin-left: auto;
 	}
 }
-
 .request-header span,
 .empty {
 	font-size: 12px;
 }
-
 .reason {
 	padding: 6px;
 	background-color: #fce3bb;
@@ -506,7 +419,6 @@ textarea {
 	white-space: pre-wrap;
 	overflow-wrap: anywhere;
 }
-
 .request-actions {
 	display: flex;
 	justify-content: flex-end;
@@ -514,25 +426,7 @@ textarea {
 	gap: 6px;
 	margin-top: 10px;
 }
-
-.request-status {
-	font-weight: bold;
-}
-
-.accepted {
-	color: #46742f;
-}
-
-.refused,
 .insufficient-stock {
 	color: #a53426;
-}
-
-.cancelled {
-	color: #777;
-}
-
-.resolved {
-	background-color: #fce3bb;
 }
 </style>

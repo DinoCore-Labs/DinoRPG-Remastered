@@ -453,7 +453,8 @@
 				"PLAYER_EXCLUSION": "Le joueur {msg} a été exclu du clan.",
 				"NEW_LEADER": "Le chef du clan a changé.",
 				"NEW_NAME": "Le nom du clan {msg} a changé.",
-				"TREASURE_DISTRIBUTION": "Distribution d'ingrédients du trésor à {msg}."
+				"TREASURE_DISTRIBUTION": "Demande d'ingrédients acceptée pour {msg}.",
+				"TREASURE_REQUEST_REFUSED": "Demande d'ingrédients refusée pour {msg}."
 			}
 		},
 		"settings": {
