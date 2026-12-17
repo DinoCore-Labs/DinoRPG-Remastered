@@ -453,7 +453,8 @@
 				"PLAYER_EXCLUSION": "Der Spieler {msg} wurde aus dem Klan ausgeschlossen.",
 				"NEW_LEADER": "Der Klanführer wurde gewechselt.",
 				"NEW_NAME": "Der Name des Klans {msg} wurde geändert.",
-				"TREASURE_DISTRIBUTION": "Zutaten aus dem Clanschatz an {msg} verteilt."
+				"TREASURE_DISTRIBUTION": "Zutatenanfrage für {msg} angenommen.",
+				"TREASURE_REQUEST_REFUSED": "Zutatenanfrage für {msg} abgelehnt."
 			}
 		},
 		"settings": {

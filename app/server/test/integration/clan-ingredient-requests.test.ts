@@ -484,4 +484,38 @@ describe('Clan ingredient requests', () => {
 			resolvedById: leader.id
 		});
 	});
+
+	it('records refused ingredient requests in clan history', async () => {
+		const { clan, leader, member } = await setupClan();
+
+		const created = await createRequest(member, clan.id);
+
+		expect(created.statusCode).toBe(201);
+
+		const response = await resolveRequest(leader, clan.id, created.json().requestId, 'REFUSED');
+
+		expect(response.statusCode).toBe(200);
+
+		const history = await prisma.clanHistory.findFirstOrThrow({
+			where: {
+				clanId: clan.id,
+				type: ClanHistoryType.TREASURE_REQUEST_REFUSED
+			}
+		});
+
+		expect(history.authorId).toBe(leader.id);
+
+		expect(JSON.parse(history.authorMessage)).toEqual({
+			recipient: member.name,
+			items: [
+				{
+					ingredientId: fish,
+					quantity: 5
+				}
+			]
+		});
+
+		expect(await getTreasureStock(clan.id, fish)).toBe(10);
+		expect(await getInventoryStock(member.id, fish)).toBe(0);
+	});
 });

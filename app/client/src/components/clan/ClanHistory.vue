@@ -28,7 +28,14 @@
 				<div class="date">{{ DateToString(evt.date) }}</div>
 			</div>
 			<div class="message">
-				<p>{{ GetHistoryMessageFromType(evt.type, { msg: evt.authorMessage }) }}</p>
+				<p
+					:class="{
+						'treasure-accepted': evt.type === ClanHistoryType.TREASURE_DISTRIBUTION,
+						'treasure-refused': evt.type === ClanHistoryType.TREASURE_REQUEST_REFUSED
+					}"
+				>
+					{{ GetHistoryMessageFromType(evt.type, { msg: evt.authorMessage }) }}
+				</p>
 			</div>
 		</div>
 		<div class="switch-page-container">
@@ -75,7 +82,10 @@ export default defineComponent({
 			return new Date(date).toLocaleString('fr-FR', { timeZone: 'GMT' });
 		},
 		GetHistoryMessageFromType(type: ClanHistoryType, variables?: Record<string, any>) {
-			if (type === ClanHistoryType.TREASURE_DISTRIBUTION && typeof variables?.msg === 'string') {
+			if (
+				(type === ClanHistoryType.TREASURE_DISTRIBUTION || type === ClanHistoryType.TREASURE_REQUEST_REFUSED) &&
+				typeof variables?.msg === 'string'
+			) {
 				try {
 					const distribution = JSON.parse(variables.msg) as {
 						recipient: string;
@@ -93,19 +103,17 @@ export default defineComponent({
 						return `${name} × ${item.quantity}`;
 					});
 
-					return this.$t('clan.history.type.TREASURE_DISTRIBUTION', {
+					return this.$t(`clan.history.type.${type}`, {
 						msg: `${distribution.recipient} — ${items.join(', ')}`
 					});
 				} catch {
-					return this.$t('clan.history.type.TREASURE_DISTRIBUTION', { msg: '' });
+					return this.$t(`clan.history.type.${type}`, {
+						msg: ''
+					});
 				}
 			}
 
-			if (variables) {
-				return this.$t('clan.history.type.' + type, variables);
-			}
-
-			return this.$t('clan.history.type.' + type);
+			return this.$t(`clan.history.type.${type}`, variables ?? {});
 		},
 		async getClanHistory(): Promise<void> {
 			try {
@@ -184,5 +192,11 @@ export default defineComponent({
 			cursor: pointer;
 		}
 	}
+}
+.treasure-accepted {
+	color: #46742f;
+}
+.treasure-refused {
+	color: #a53426;
 }
 </style>

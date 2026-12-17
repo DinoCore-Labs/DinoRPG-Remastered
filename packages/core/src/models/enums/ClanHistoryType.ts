@@ -6,7 +6,7 @@
  * Copyright in the original contributions remains with the respective
  * authors and contributors.
  *
- * Modified by DinoRPG Remastered contributors from 2026-06-13 through 2026-06-29.
+ * Modified by DinoRPG Remastered contributors from 2026-06-13 through 2026-12-17.
  * See NOTICE.md and the Git history for provenance and modification details.
  *
  * SPDX-License-Identifier: AGPL-3.0-or-later
@@ -18,5 +18,6 @@ export enum ClanHistoryType {
 	PLAYER_EXCLUSION = 'PLAYER_EXCLUSION',
 	NEW_LEADER = 'NEW_LEADER',
 	NEW_NAME = 'NEW_NAME',
-	TREASURE_DISTRIBUTION = 'TREASURE_DISTRIBUTION'
+	TREASURE_DISTRIBUTION = 'TREASURE_DISTRIBUTION',
+	TREASURE_REQUEST_REFUSED = 'TREASURE_REQUEST_REFUSED'
 }
