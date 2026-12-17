@@ -96,16 +96,13 @@ async function assertInventoryCapacity(
 export async function getClanIngredientRequests(req: FastifyRequest, reply: FastifyReply) {
 	const { clanId } = clanIdParamSchema.parse(req.params);
 	const userId = req.user.id;
-
 	const result = await runClanTransaction(async tx => {
 		const member = await getMembership(tx, userId, clanId);
 		const canManage = canManageRequests(member);
-
 		const scope: Prisma.ClanIngredientRequestWhereInput = {
 			member: { clanId },
 			...(canManage ? {} : { memberId: member.id })
 		};
-
 		const include = {
 			items: {
 				orderBy: {
@@ -122,7 +119,6 @@ export async function getClanIngredientRequests(req: FastifyRequest, reply: Fast
 				}
 			}
 		};
-
 		const pending = await tx.clanIngredientRequest.findMany({
 			where: {
 				...scope,
@@ -131,18 +127,7 @@ export async function getClanIngredientRequests(req: FastifyRequest, reply: Fast
 			include,
 			orderBy: { createdAt: 'asc' }
 		});
-
-		const resolved = await tx.clanIngredientRequest.findMany({
-			where: {
-				...scope,
-				status: { not: 'PENDING' }
-			},
-			include,
-			orderBy: { resolvedAt: 'desc' },
-			take: 30
-		});
-
-		const requests: ClanIngredientRequestDTO[] = [...pending, ...resolved].map(request => ({
+		const requests: ClanIngredientRequestDTO[] = pending.map(request => ({
 			id: request.id,
 			memberId: request.memberId,
 			requesterName: request.member.user.name,
@@ -156,13 +141,11 @@ export async function getClanIngredientRequests(req: FastifyRequest, reply: Fast
 				quantity: item.quantity
 			}))
 		}));
-
 		return {
 			canManage,
 			requests
 		} satisfies ClanIngredientRequestsResponse;
 	});
-
 	return reply.send(result);
 }
 
@@ -225,14 +208,10 @@ export async function createClanIngredientRequest(req: FastifyRequest, reply: Fa
 // Acceptation, refus ou annulation
 export async function resolveClanIngredientRequest(req: FastifyRequest, reply: FastifyReply) {
 	const { clanId, requestId } = clanIngredientRequestParamSchema.parse(req.params);
-
 	const { decision } = resolveClanIngredientRequestSchema.parse(req.body);
-
 	const userId = req.user.id;
-
 	const result = await runClanTransaction(async tx => {
 		const actor = await getMembership(tx, userId, clanId);
-
 		const request = await tx.clanIngredientRequest.findFirst({
 			where: {
 				id: requestId,
@@ -258,13 +237,10 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 				}
 			}
 		});
-
 		if (!request) {
 			throw new ExpectedError('clanIngredientRequest.notFound', { statusCode: 404 });
 		}
-
 		const isOwnRequest = request.memberId === actor.id;
-
 		if (decision === 'CANCELLED') {
 			if (!isOwnRequest) {
 				throw new ExpectedError('clanIngredientRequest.permissionDenied', { statusCode: 403 });
@@ -273,18 +249,14 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 			if (!canManageRequests(actor)) {
 				throw new ExpectedError('clanIngredientRequest.permissionDenied', { statusCode: 403 });
 			}
-
 			const isClanLeader = actor.clan.leaderId === userId;
-
 			if (isOwnRequest && !isClanLeader) {
 				throw new ExpectedError('clanIngredientRequest.selfApproval', { statusCode: 403 });
 			}
 		}
-
 		if (request.status !== 'PENDING') {
 			throw new ExpectedError('clanIngredientRequest.alreadyResolved', { statusCode: 409 });
 		}
-
 		// Réserver la résolution dans cette transaction.
 		const updatedRequest = await tx.clanIngredientRequest.updateMany({
 			where: {
@@ -297,20 +269,32 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 				resolvedById: userId
 			}
 		});
-
 		if (updatedRequest.count !== 1) {
 			throw new ExpectedError('clanIngredientRequest.alreadyResolved', { statusCode: 409 });
 		}
-
 		if (decision !== 'ACCEPTED') {
+			if (decision === 'REFUSED') {
+				await tx.clanHistory.create({
+					data: {
+						clanId,
+						authorId: userId,
+						type: ClanHistoryType.TREASURE_REQUEST_REFUSED,
+						authorMessage: JSON.stringify({
+							recipient: request.member.user.name,
+							items: request.items.map(item => ({
+								ingredientId: item.ingredientId,
+								quantity: item.quantity
+							}))
+						})
+					}
+				});
+			}
 			return {
 				success: true,
 				status: decision
 			};
 		}
-
 		const recipientId = request.member.userId;
-
 		// Même verrou gameplay que les actions de clan.
 		await tx.$executeRaw`
 			SELECT pg_advisory_xact_lock(
@@ -320,15 +304,11 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 				)
 			)
 		`;
-
 		await assertInventoryCapacity(tx, recipientId, request.items);
-
 		let distributionValue = 0;
-
 		for (const item of request.items) {
 			const { ingredientId, quantity } = item;
 			const ingredient = getIngredient(ingredientId);
-
 			// Retrait sécurisé du trésor.
 			const removed = await tx.clanIngredient.updateMany({
 				where: {
@@ -344,11 +324,9 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 					}
 				}
 			});
-
 			if (removed.count !== 1) {
 				throw new ExpectedError('clanIngredientRequest.insufficientTreasure', { statusCode: 409 });
 			}
-
 			await tx.clanIngredient.deleteMany({
 				where: {
 					clanId,
@@ -356,7 +334,6 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 					quantity: 0
 				}
 			});
-
 			// Initialiser la ligne d'inventaire si nécessaire.
 			await tx.userIngredients.upsert({
 				where: {
@@ -372,9 +349,7 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 				},
 				update: {}
 			});
-
 			const max = getMaxQuantity(ingredientId, request.member.user.shopKeeper);
-
 			// Vérification atomique de la capacité.
 			const credited = await tx.userIngredients.updateMany({
 				where: {
@@ -390,14 +365,11 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 					}
 				}
 			});
-
 			if (credited.count !== 1) {
 				throw new ExpectedError('clanIngredientRequest.inventoryFull', { statusCode: 409 });
 			}
-
 			distributionValue += ingredient.price * quantity;
 		}
-
 		// Mise à jour du classement du trésor.
 		const updatedClan = await tx.clan.updateMany({
 			where: {
@@ -412,11 +384,9 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 				}
 			}
 		});
-
 		if (updatedClan.count !== 1) {
 			throw new ExpectedError('clanIngredientRequest.invalidTreasureValue', { statusCode: 409 });
 		}
-
 		await tx.clanHistory.create({
 			data: {
 				clanId,
@@ -431,13 +401,11 @@ export async function resolveClanIngredientRequest(req: FastifyRequest, reply: F
 				})
 			}
 		});
-
 		return {
 			success: true,
 			status: decision,
 			distributionValue
 		};
 	});
-
 	return reply.send(result);
 }
