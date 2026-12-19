@@ -1,9 +1,15 @@
 import { ClanMemberRight } from '@dinorpg/core/models/enums/ClanMemberRight.js';
 
+import type { Prisma } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
 
-export async function memberHasRight(userId: string, clanId: number, right: ClanMemberRight): Promise<boolean> {
-	const member = await prisma.clanMember.findUnique({
+export async function memberHasRight(
+	userId: string,
+	clanId: number,
+	right: ClanMemberRight,
+	db: Prisma.TransactionClient = prisma
+): Promise<boolean> {
+	const member = await db.clanMember.findUnique({
 		where: {
 			userId: userId
 		},
