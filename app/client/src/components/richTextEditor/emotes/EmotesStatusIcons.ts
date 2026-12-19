@@ -77,6 +77,7 @@ export enum EmotesStatusEnum {
 	STATUS_VKILL = 'vkill',
 	STATUS_WCHARM = 'wcharm',
 	STATUS_WPURE = 'wpure',
+	STATUS_TID_CHAMPION = 'tidchamp',
 	// Special stats
 	STATUS_ACID_BLOOD_DAMAGE = 'acid_blood_damage',
 	STATUS_ARMOR = 'armor',
