@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { advanceMtTrail, mtFollowerPositions } from '../../src/components/dungeon/dungeonPartyTrail.js';
+import { advanceMtTrail, mtFollowerPositions } from '../../../src/components/dungeon/dungeonPartyTrail.js';
 
 const p = (x: number, y: number, mapId = 'stepp_0', l = 0) => ({ mapId, x, y, l });
 

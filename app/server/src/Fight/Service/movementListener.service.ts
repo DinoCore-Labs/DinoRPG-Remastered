@@ -7,11 +7,11 @@ import { monsterByKey } from '@dinorpg/core/models/monster/monsterKeyMap.js';
 import { placeListv2 } from '@dinorpg/core/models/place/placeListv2.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
-import { DinozMissions, User } from '../../../../prisma/index.js';
+import { DinozMissions, type Prisma, User } from '../../../../prisma/index.js';
 import { updateMultipleDinoz } from '../../Dinoz/Controller/updateDinoz.controller.js';
 import { advanceDinozMissionOnFight, advanceDinozMissionOnMove } from '../../Mission/Controller/mission.progress.js';
 import { resolveCurrentMission } from '../../Mission/Service/missionCurrent.service.js';
-import { prisma } from '../../prisma.js';
+import { joinTransaction } from '../../transaction.js';
 import { DinozToGetFighter } from '../../utils/fight/fight.mapper.js';
 import { UserForConditionCheck } from '../../utils/user/userConditionCheck.js';
 import { calculateFightVsMonsters, type DinozToRewardFight, rewardFightVsMonsters } from './fight.service.js';
@@ -33,6 +33,7 @@ type MovementListenerUser = Pick<User, 'id' | 'teacher' | 'cooker'> &
 type MovementListenerDinoz = DinozToGetFighter & DinozToRewardFight & DinozToCheckMissionFight;
 
 type MovementListenerOptions = {
+	tx?: Prisma.TransactionClient;
 	autoReequip?: boolean;
 	/**
 	 * Lieu réellement sélectionné par le joueur avant l'application
@@ -107,7 +108,8 @@ async function processTowerGuardianFight(
 	const monsters = [bossList[Boss.TOWER_GUARDIAN]];
 	const fightResult = calculateFightVsMonsters(team, user, finalPlace, monsters);
 	const result = await rewardFightVsMonsters(team, monsters, fightResult, finalPlace, user, {
-		autoReequip: options.autoReequip
+		autoReequip: options.autoReequip,
+		tx: options.tx
 	});
 	const winner = fightResult.outcome === FightOutcome.AttackerWin;
 	if (!winner) {
@@ -131,7 +133,7 @@ async function processTowerGuardianFight(
 	 * Le statut et le déplacement sont appliqués dans une seule
 	 * transaction afin d'éviter un état partiellement enregistré.
 	 */
-	await prisma.$transaction(async tx => {
+	await joinTransaction(options.tx, async tx => {
 		for (const dinozId of teamIds) {
 			await tx.dinozStatus.upsert({
 				where: {
@@ -204,16 +206,17 @@ export async function movementListener(
 	});
 	const fightResult = calculateFightVsMonsters(team, user, finalPlace, monsters);
 	const result = await rewardFightVsMonsters(team, monsters, fightResult, finalPlace, user, {
-		autoReequip: options.autoReequip
+		autoReequip: options.autoReequip,
+		tx: options.tx
 	});
 	const winner = fightResult.outcome === FightOutcome.AttackerWin;
 	if (winner) {
 		const teamIds = team.map(dinoz => dinoz.id);
-		await updateMultipleDinoz(teamIds, { placeId: finalPlace });
+		await updateMultipleDinoz(teamIds, { placeId: finalPlace }, options.tx);
 		const dinozIdsToAdvance = triggeredFights
 			.filter(fight => sameTriggeredFight(fight, triggeredFight))
 			.map(fight => fight.dinozId);
-		await prisma.$transaction(async tx => {
+		await joinTransaction(options.tx, async tx => {
 			for (const dinozId of dinozIdsToAdvance) {
 				await advanceDinozMissionOnMove(tx, {
 					dinozId,

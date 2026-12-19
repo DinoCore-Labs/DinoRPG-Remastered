@@ -1,7 +1,11 @@
 import { prisma } from '../../prisma.js';
 
-export async function getDinozFightDataRequest(dinozId: number, userId: string) {
-	const user = await prisma.user.findUnique({
+export async function getDinozFightDataRequest(
+	dinozId: number,
+	userId: string,
+	db: Pick<typeof prisma, 'user'> = prisma
+) {
+	const user = await db.user.findUnique({
 		where: { id: userId },
 		select: {
 			id: true,

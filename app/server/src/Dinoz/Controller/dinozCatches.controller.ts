@@ -15,8 +15,13 @@ import { Monster } from '@dinorpg/core/models/monster/monsterList.js';
 
 import { prisma } from '../../prisma.js';
 
-export function createCatch(dinozId: number, monsterId: Monster, hp: number) {
-	return prisma.dinozCatch.create({
+export function createCatch(
+	dinozId: number,
+	monsterId: Monster,
+	hp: number,
+	db: Pick<typeof prisma, 'dinozCatch'> = prisma
+) {
+	return db.dinozCatch.create({
 		data: {
 			dinozId,
 			monsterId,
@@ -25,15 +30,15 @@ export function createCatch(dinozId: number, monsterId: Monster, hp: number) {
 	});
 }
 
-export async function updateCatch(id: number, hp: number) {
-	await prisma.dinozCatch.update({
+export async function updateCatch(id: number, hp: number, db: Pick<typeof prisma, 'dinozCatch'> = prisma) {
+	await db.dinozCatch.update({
 		where: { id },
 		data: { hp }
 	});
 }
 
-export async function removeCatch(id: number) {
-	await prisma.dinozCatch.delete({
+export async function removeCatch(id: number, db: Pick<typeof prisma, 'dinozCatch'> = prisma) {
+	await db.dinozCatch.delete({
 		where: { id }
 	});
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { loadMtDungeonActorFrames } from '../../src/components/dungeon/mtDungeonActorFrames.js';
+import { loadMtDungeonActorFrames } from '../../../src/components/dungeon/mtDungeonActorFrames.js';
 
 vi.mock('@eternaltwin/dinorpg_animations', () => ({
 	sdino: class {

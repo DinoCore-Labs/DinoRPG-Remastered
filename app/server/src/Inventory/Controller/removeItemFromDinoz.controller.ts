@@ -13,8 +13,12 @@
  */
 import { prisma } from '../../prisma.js';
 
-export async function removeItemFromDinoz(dinozId: number, itemId: number) {
-	const item = await prisma.dinozItems.findFirst({
+export async function removeItemFromDinoz(
+	dinozId: number,
+	itemId: number,
+	db: Pick<typeof prisma, 'dinozItems'> = prisma
+) {
+	const item = await db.dinozItems.findFirst({
 		where: {
 			itemId,
 			dinozId
@@ -28,7 +32,7 @@ export async function removeItemFromDinoz(dinozId: number, itemId: number) {
 		return;
 	}
 
-	await prisma.dinozItems.delete({
+	await db.dinozItems.delete({
 		where: { id: item.id }
 	});
 }

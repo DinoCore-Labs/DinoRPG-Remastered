@@ -1,7 +1,9 @@
 import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
 
+import type { Prisma } from '../../../../prisma/index.js';
 import { getGameCalendarYear } from '../../GameEvent/Service/gameEvent.service.js';
 import { prisma } from '../../prisma.js';
+import { joinTransaction } from '../../transaction.js';
 
 export function getUtcDayStart(now = new Date()): Date {
 	return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
@@ -33,9 +35,10 @@ export async function incrementUserEventProgression(
 	userId: string,
 	eventId: string,
 	amount: number,
-	edition = getEventEdition()
+	edition = getEventEdition(),
+	db?: Prisma.TransactionClient
 ) {
-	const user = await prisma.user.findUnique({
+	const user = await (db ?? prisma).user.findUnique({
 		where: {
 			id: userId
 		},
@@ -49,7 +52,7 @@ export async function incrementUserEventProgression(
 			}
 		}
 	});
-	await prisma.$transaction(async tx => {
+	await joinTransaction(db, async tx => {
 		const now = new Date();
 		// Reset an outdated daily counter before recording today's kills.
 		const reset = await tx.userEventTracking.updateMany({
@@ -116,8 +119,13 @@ export async function incrementUserEventProgression(
 	});
 }
 
-export async function getUserEventTracking(userId: string, eventId: string, edition = getEventEdition()) {
-	const tracking = await prisma.userEventTracking.findUnique({
+export async function getUserEventTracking(
+	userId: string,
+	eventId: string,
+	edition = getEventEdition(),
+	db: Prisma.TransactionClient = prisma
+) {
+	const tracking = await db.userEventTracking.findUnique({
 		where: {
 			eventId_edition_userId: {
 				eventId,

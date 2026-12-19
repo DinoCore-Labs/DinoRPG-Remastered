@@ -1,5 +1,6 @@
 import { GameLogRetention, GameLogType, Prisma } from '../../../../prisma/index.js';
 import { prisma } from '../../prisma.js';
+import { deferUntilCommit } from '../../transaction.js';
 
 type GameLogDb = {
 	gameLog: {
@@ -102,7 +103,8 @@ export async function createGameLog(input: CreateGameLogInput, db: GameLogDb = p
 	});
 }
 
-export function safeCreateGameLog(input: CreateGameLogInput, log?: { error: Function }) {
+export function safeCreateGameLog(input: CreateGameLogInput, log?: { error: Function }): Promise<unknown> {
+	if (deferUntilCommit(() => safeCreateGameLog(input, log))) return Promise.resolve();
 	let task: Promise<unknown>;
 	task = createGameLog(input)
 		.catch(error => {

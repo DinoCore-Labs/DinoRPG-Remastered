@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { getClinicNoticeKey } from '../../src/utils/clinicNotice.js';
+import { getClinicNoticeKey } from '../../../src/utils/clinicNotice.js';
 
 describe('clinic operation labels', () => {
 	it('shows the healing label during a treatment and while checking completion', () => {
