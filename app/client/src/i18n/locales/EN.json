@@ -2150,6 +2150,7 @@
 			"63": "Demon",
 			"65": "Curse of Cuzcous",
 			"66": "Capture Glove",
+			"70": "Champions' Star",
 			"75": "Special Reincarnation"
 		},
 		"description": {
@@ -2203,6 +2204,7 @@
 			"63": "This Dinoz is a real demon... but where do they come from? ...",
 			"65": "Your Dinoz has been Cursed by the Guardian of Cuzcous...",
 			"66": "Thanks to this very useful tool, your Dinoz can capture Monsters that will help him in all his fights!",
+			"70": "This Dinoz has etched its name into the history of Dinoland by winning the Inter-Dojo Tournament!",
 			"75": "This Dinoz has been reincarnated while keeping its destiny. Beware! He is very powerful!"
 		}
 	},

@@ -171,7 +171,7 @@ async function reincarnateUnlocked(req: ReincarnateRequest) {
 			promises.push(addSkillToDinoz(dinoz.id, skill));
 		}
 	}
-	promises.push(removeAllStatusFromDinoz(dinoz.id));
+	promises.push(removeAllStatusFromDinoz(dinoz.id, [DinozStatusId.TID_CHAMPION]));
 	promises.push(removeAllMissionsFromDinoz(dinoz.id));
 	promises.push(removeAllUnlockableSkillsFromDinoz(dinoz.id));
 	promises.push(updatePoints(authed.id, -dinoz.level));

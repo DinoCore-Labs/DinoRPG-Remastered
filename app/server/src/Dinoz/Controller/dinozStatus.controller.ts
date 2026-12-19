@@ -51,8 +51,17 @@ export async function addMultipleStatusToDinoz(dinozId: number, statusIds: numbe
 	});
 }
 
-export async function removeAllStatusFromDinoz(dinozId: number) {
+export async function removeAllStatusFromDinoz(dinozId: number, preservedStatusIds: number[] = []) {
 	await prisma.dinozStatus.deleteMany({
-		where: { dinozId: dinozId }
+		where: {
+			dinozId,
+			...(preservedStatusIds.length > 0
+				? {
+						statusId: {
+							notIn: preservedStatusIds
+						}
+					}
+				: {})
+		}
 	});
 }
