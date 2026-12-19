@@ -1,0 +1,726 @@
+diff --git a/app/server/src/Gather/Controller/createGrid.controller.ts b/app/server/src/Gather/Controller/createGrid.controller.ts
+index 1cc54b1..42f014e 100644
+--- a/app/server/src/Gather/Controller/createGrid.controller.ts
++++ b/app/server/src/Gather/Controller/createGrid.controller.ts
+@@ -1,8 +1,7 @@
+ import { Prisma } from '../../../../prisma/index.js';
+-import { prisma } from '../../prisma.js';
+ 
+-export async function createGrid(grid: Prisma.UserGatherCreateInput) {
+-	return prisma.userGather.create({
++export async function createGrid(tx: Prisma.TransactionClient, grid: Prisma.UserGatherCreateInput) {
++	return tx.userGather.create({
+ 		data: grid,
+ 		include: {
+ 			user: { select: { id: true } }
+diff --git a/app/server/src/Gather/Controller/getDinozGatherData.controller.ts b/app/server/src/Gather/Controller/getDinozGatherData.controller.ts
+index 2fd96a5..dcf53a0 100644
+--- a/app/server/src/Gather/Controller/getDinozGatherData.controller.ts
++++ b/app/server/src/Gather/Controller/getDinozGatherData.controller.ts
+@@ -1,7 +1,11 @@
+ import { prisma } from '../../prisma.js';
+ 
+-export async function getDinozGatherData(dinozId: number, userId: string) {
+-	const user = await prisma.user.findUnique({
++export async function getDinozGatherData(
++	dinozId: number,
++	userId: string,
++	db: Pick<typeof prisma, 'user'> = prisma
++) {
++	const user = await db.user.findUnique({
+ 		where: { id: userId },
+ 		select: {
+ 			id: true,
+@@ -14,7 +18,7 @@ export async function getDinozGatherData(dinozId: number, userId: string) {
+ 			rewards: { select: { rewardId: true } },
+ 			ingredients: true,
+ 			//quests: { select: { questId: true, progression: true } },
+-			ranking: { select: { dinozCount: true, points: true } },
++			ranking: { select: { dinozCount: true, points: true, completion: true } },
+ 			dinoz: {
+ 				select: {
+ 					id: true,
+diff --git a/app/server/src/Gather/Controller/getGatherInfo.controller.ts b/app/server/src/Gather/Controller/getGatherInfo.controller.ts
+index ca6d7fa..78dcdf5 100644
+--- a/app/server/src/Gather/Controller/getGatherInfo.controller.ts
++++ b/app/server/src/Gather/Controller/getGatherInfo.controller.ts
+@@ -1,7 +1,7 @@
+ import { prisma } from '../../prisma.js';
+ 
+-export async function getCommonGatherInfo(userId: string) {
+-	const gathers = await prisma.userGather.findMany({
++export async function getCommonGatherInfo(userId: string, db: Pick<typeof prisma, 'userGather'> = prisma) {
++	const gathers = await db.userGather.findMany({
+ 		where: {
+ 			userId: userId
+ 		},
+diff --git a/app/server/src/Gather/Controller/updateGrid.controller.ts b/app/server/src/Gather/Controller/updateGrid.controller.ts
+index 28cf14d..f1b60c9 100644
+--- a/app/server/src/Gather/Controller/updateGrid.controller.ts
++++ b/app/server/src/Gather/Controller/updateGrid.controller.ts
+@@ -1,31 +1,18 @@
+-import { GameLogType, Prisma } from '../../../../prisma/index.js';
+-import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
+-import { prisma } from '../../prisma.js';
++import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
++
++import type { Prisma } from '../../../../prisma/index.js';
+ 
+ export async function updateGrid(
++	tx: Prisma.TransactionClient,
+ 	userId: string,
+-	dinozId: number,
+-	gridId: number,
+-	grid: Omit<Prisma.UserGatherUpdateInput, 'id'>
++	previous: { id: number; grid: number[] },
++	grid: number[]
+ ) {
+-	const newGrid = prisma.userGather.update({
+-		where: {
+-			id: gridId
+-		},
+-		data: grid,
+-		include: {
+-			user: { select: { id: true } }
+-		}
+-	});
+-	safeCreateGameLog({
+-		type: GameLogType.Gather,
+-		userId,
+-		dinozId,
+-		values: [],
+-		metadata: {
+-			gridId
+-		}
++	const { count } = await tx.userGather.updateMany({
++		where: { id: previous.id, userId, grid: { equals: previous.grid } },
++		data: { grid }
+ 	});
+-
+-	return newGrid;
++	if (count !== 1) {
++		throw new ExpectedError('Gather grid changed', { statusCode: 409 });
++	}
+ }
+diff --git a/app/server/src/Gather/Service/gatherTransaction.service.ts b/app/server/src/Gather/Service/gatherTransaction.service.ts
+new file mode 100644
+index 0000000..de4a1a6
+--- /dev/null
++++ b/app/server/src/Gather/Service/gatherTransaction.service.ts
+@@ -0,0 +1,30 @@
++import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
++
++import { Prisma } from '../../../../prisma/index.js';
++import { type CreateGameLogInput, safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
++import { prisma } from '../../prisma.js';
++
++export async function runGatherTransaction<T>(
++	userId: string,
++	work: (tx: Prisma.TransactionClient, logs: CreateGameLogInput[]) => Promise<T>
++): Promise<T> {
++	const logs: CreateGameLogInput[] = [];
++	try {
++		const result = await prisma.$transaction(
++			async tx => {
++				// Grids and tickets are shared by all Dinoz of the same player.
++				const key = `gather:${userId}`;
++				await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${key}, 0::bigint))`;
++				return work(tx, logs);
++			},
++			{ isolationLevel: Prisma.TransactionIsolationLevel.ReadCommitted }
++		);
++		for (const log of logs) safeCreateGameLog(log);
++		return result;
++	} catch (error) {
++		if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2034') {
++			throw new ExpectedError('Gather conflict', { statusCode: 409 });
++		}
++		throw error;
++	}
++}
+diff --git a/app/server/src/Gather/Service/gatherWithDinoz.service.ts b/app/server/src/Gather/Service/gatherWithDinoz.service.ts
+index 4086175..8b5d892 100644
+--- a/app/server/src/Gather/Service/gatherWithDinoz.service.ts
++++ b/app/server/src/Gather/Service/gatherWithDinoz.service.ts
+@@ -7,15 +7,12 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
+ import { actualPlace } from '@dinorpg/core/utils/dinozUtils.js';
+ import { FastifyReply, FastifyRequest } from 'fastify';
+ 
+-import { GameLogType } from '../../../../prisma/index.js';
+-import { updateDinoz } from '../../Dinoz/Controller/updateDinoz.controller.js';
+-import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
++import { GameLogType, type Prisma } from '../../../../prisma/index.js';
++import type { CreateGameLogInput } from '../../Gamelog/Controller/gamelog.controller.js';
+ import { addIngredientToInventory } from '../../Inventory/Controller/addIngredient.controller.js';
+ import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
+-import { removeItem } from '../../Inventory/Controller/removeItem.controller.js';
+-import { getPlayerCompletion } from '../../Ranking/Controller/getPlayerCompletion.controller.js';
+ import { incrementUserStat } from '../../Stats/stats.service.js';
+-import { addMoney } from '../../User/Controller/money.controller.js';
++import { addMoneyTx } from '../../User/Controller/money.controller.js';
+ import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
+ import { checkCondition } from '../../utils/conditions/checkCondition.js';
+ import { getNumberOfGatheringTries } from '../../utils/dinoz/getNumberOfGatheringTries.js';
+@@ -26,6 +23,7 @@ import { selectBox } from '../../utils/gather/selectBox.js';
+ import { getDinozGatherData } from '../Controller/getDinozGatherData.controller.js';
+ import { getCommonGatherInfo } from '../Controller/getGatherInfo.controller.js';
+ import { updateGrid } from '../Controller/updateGrid.controller.js';
++import { runGatherTransaction } from './gatherTransaction.service.js';
+ 
+ type GatherWithDinozParams = {
+ 	id: string;
+@@ -62,7 +60,7 @@ const sanitizeBoxesToOpen = (boxes: number[][], grid: number[], size: number): [
+ 		seen.add(key);
+ 		const index = x * size + y;
+ 		if (grid[index] === OPENED_GATHER_CELL) {
+-			throw new ExpectedError(`This square is already opened`);
++			throw new ExpectedError(`This square is already opened`, { statusCode: 409 });
+ 		}
+ 		sanitizedBoxes.push([x, y]);
+ 	}
+@@ -72,10 +70,18 @@ const sanitizeBoxesToOpen = (boxes: number[][], grid: number[], size: number): [
+ export async function gatherWithDinozHandler(
+ 	req: FastifyRequest<{ Params: GatherWithDinozParams; Body: GatherWithDinozBody }>,
+ 	_reply: FastifyReply
++) {
++	return runGatherTransaction(req.user.id, (tx, logs) => claimGather(req, tx, logs));
++}
++
++async function claimGather(
++	req: FastifyRequest<{ Params: GatherWithDinozParams; Body: GatherWithDinozBody }>,
++	tx: Prisma.TransactionClient,
++	logs: CreateGameLogInput[]
+ ) {
+ 	const authed = req.user;
+ 	const dinozId = Number(req.params.id);
+-	const user = await getDinozGatherData(dinozId, authed.id);
++	const user = await getDinozGatherData(dinozId, authed.id, tx);
+ 	if (!user) {
+ 		throw new ExpectedError('userNotFound', { params: { userId: authed.id } });
+ 	}
+@@ -95,27 +101,18 @@ export async function gatherWithDinozHandler(
+ 	if (!gather) {
+ 		throw new ExpectedError(`This type of grid doesn't exist`);
+ 	}
+-	const userGrid = await getCommonGatherInfo(authed.id);
++	const userGrid = await getCommonGatherInfo(authed.id, tx);
+ 	const myGrid = userGrid.find(grid => grid.place === place.placeId && grid.type === gather.type);
+ 	if (!myGrid) {
+ 		throw new ExpectedError(`You don't have generated any grid.`);
+ 	}
+ 	if (!dinozData.gather && !gather.cost) {
+-		throw new ExpectedError(`Dinoz don't have action to gather`);
++		throw new ExpectedError(`Dinoz don't have action to gather`, { statusCode: 409 });
+ 	}
+ 	const conditionContext = buildConditionContext(user, dinozId, defaultConditionKeyMaps);
+ 	if (!checkCondition(gather.condition, conditionContext)) {
+ 		throw new ExpectedError(`Dinoz don't have the required conditions to gather at this place`);
+ 	}
+-	const gatherCost = gather.cost;
+-	if (gatherCost) {
+-		const userToken = user.items.find(item => item.itemId === gatherCost.itemId);
+-		if (!userToken || userToken.quantity < 1) {
+-			throw new ExpectedError(`You don't have the needed token to gather here.`);
+-		}
+-		await removeItem(user.id, gatherCost.itemId, 1);
+-		await incrementUserStat(StatTracking.ITEM_USED, user.id, 1);
+-	}
+ 	const size = getGridSize(myGrid);
+ 	const boxToOpen = sanitizeBoxesToOpen(req.body.box, myGrid.grid, size);
+ 	if (boxToOpen.length > getNumberOfGatheringTries(dinozData, gather)) {
+@@ -123,21 +120,44 @@ export async function gatherWithDinozHandler(
+ 	}
+ 	const returnGrid = discoverBox(myGrid, gather, conditionContext, ...boxToOpen);
+ 	const nextGridState = saveGrid(myGrid, ...boxToOpen);
+-	await updateGrid(user.id, dinozId, myGrid.id, nextGridState);
++	await updateGrid(tx, user.id, myGrid, nextGridState.grid);
++	logs.push({ type: GameLogType.Gather, userId: user.id, dinozId, values: [], metadata: { gridId: myGrid.id } });
++
++	if (gather.cost) {
++		const itemId = gather.cost.itemId;
++		const token = user.items.find(item => item.itemId === itemId);
++		if (!token || token.quantity < 1) {
++			throw new ExpectedError(`You don't have the needed token to gather here.`);
++		}
++		const spent = await tx.userItems.updateMany({
++			where: { userId: user.id, itemId, quantity: { gte: 1 } },
++			data: { quantity: { decrement: 1 } }
++		});
++		if (spent.count !== 1) throw new ExpectedError('Gather ticket unavailable', { statusCode: 409 });
++		token.quantity -= 1;
++		await tx.userItems.deleteMany({ where: { userId: user.id, itemId, quantity: 0 } });
++		await incrementUserStat(StatTracking.ITEM_USED, user.id, 1, tx);
++	} else {
++		const spent = await tx.dinoz.updateMany({
++			where: { id: dinozId, userId: user.id, placeId: dinozData.placeId, gather: true },
++			data: { gather: false }
++		});
++		if (spent.count !== 1) throw new ExpectedError('Gather action unavailable', { statusCode: 409 });
++	}
++
+ 	for (const [index, rewardedItem] of returnGrid.rewards.item.entries()) {
+ 		const existingItem = user.items.find(item => item.itemId === rewardedItem.id);
+ 		if (rewardedItem.id === Item.BOX_HANDLER) {
+-			const completion = await getPlayerCompletion(user.id);
+-			if (completion?.ranking?.completion === undefined) {
++			if (user.ranking?.completion === undefined) {
+ 				throw new ExpectedError(`Failed to find completion.`);
+ 			}
+-			const box = selectBox(completion.ranking.completion);
++			const box = selectBox(user.ranking.completion);
+ 			const rewardedBox = user.items.find(item => item.itemId === box.itemId);
+ 			if (rewardedBox) {
+-				await addItemToInventory(user.id, rewardedBox.itemId, 1);
++				await addItemToInventory(user.id, rewardedBox.itemId, 1, tx);
+ 				rewardedBox.quantity += 1;
+ 			} else {
+-				user.items.push(await addItemToInventory(user.id, box.itemId, 1));
++				user.items.push(await addItemToInventory(user.id, box.itemId, 1, tx));
+ 			}
+ 			returnGrid.rewards.item[index] = {
+ 				id: box.itemId,
+@@ -148,14 +168,14 @@ export async function gatherWithDinozHandler(
+ 			continue;
+ 		}
+ 		if (existingItem && existingItem.quantity < rewardedItem.maxQuantity) {
+-			await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity);
++			await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity, tx);
+ 			existingItem.quantity += rewardedItem.quantity;
+ 		} else if (!existingItem) {
+-			user.items.push(await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity));
++			user.items.push(await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity, tx));
+ 		}
+ 	}
+ 	if (returnGrid.rewards.gold > 0) {
+-		await addMoney(user.id, returnGrid.rewards.gold);
++		logs.push((await addMoneyTx(tx, user.id, returnGrid.rewards.gold)).log);
+ 	}
+ 	const ingredientQuantityBefore = new Map<number, number>();
+ 	for (const ingredient of returnGrid.rewards.ingredients) {
+@@ -169,7 +189,7 @@ export async function gatherWithDinozHandler(
+ 				if (!ingredientToReward.userId) {
+ 					throw new ExpectedError(`Ingredient ${ingredientToReward.ingredientId} doesn't belong to any player.`);
+ 				}
+-				await addIngredientToInventory(ingredientToReward.userId, ingredientToReward.ingredientId, 1);
++				await addIngredientToInventory(ingredientToReward.userId, ingredientToReward.ingredientId, 1, tx);
+ 				currentQuantity += 1;
+ 				ingredientToReward.quantity = currentQuantity;
+ 				continue;
+@@ -178,7 +198,7 @@ export async function gatherWithDinozHandler(
+ 				currentQuantity = ingredientToReward.quantity;
+ 				continue;
+ 			}
+-			ingredientToReward = await addIngredientToInventory(user.id, ingredient.ingredientId, 1);
++			ingredientToReward = await addIngredientToInventory(user.id, ingredient.ingredientId, 1, tx);
+ 			user.ingredients.push(ingredientToReward);
+ 			currentQuantity = ingredientToReward.quantity;
+ 		}
+@@ -198,9 +218,6 @@ export async function gatherWithDinozHandler(
+ 			});
+ 		}
+ 	}
+-	if (!gather.cost) {
+-		await updateDinoz(dinozId, { gather: false });
+-	}
+ 
+ 	if (nextGridState.grid.every(box => box === -1)) {
+ 		returnGrid.isGridComplete = true;
+@@ -210,17 +227,17 @@ export async function gatherWithDinozHandler(
+ 
+ 		if (rewardGold > 0) {
+ 			returnGrid.gridCompletionGoldReward = rewardGold;
+-			await addMoney(user.id, rewardGold);
++			logs.push((await addMoneyTx(tx, user.id, rewardGold)).log);
+ 		}
+ 
+ 		if (gather.type === GatherType.DAILY) {
+ 			const voidSphereItem = itemList[Item.VOID_SPHERE];
+ 			const existingItem = user.items.find(item => item.itemId === voidSphereItem.itemId);
+ 			if (existingItem && existingItem.quantity < voidSphereItem.maxQuantity) {
+-				await addItemToInventory(user.id, voidSphereItem.itemId, 1);
++				await addItemToInventory(user.id, voidSphereItem.itemId, 1, tx);
+ 				existingItem.quantity += 1;
+ 			} else if (!existingItem) {
+-				user.items.push(await addItemToInventory(user.id, voidSphereItem.itemId, 1));
++				user.items.push(await addItemToInventory(user.id, voidSphereItem.itemId, 1, tx));
+ 			}
+ 
+ 			returnGrid.rewards.item.push({
+@@ -231,56 +248,39 @@ export async function gatherWithDinozHandler(
+ 			});
+ 		}
+ 
+-		safeCreateGameLog(
+-			{
+-				type: GameLogType.GridFinished,
+-				userId: dinozData.user.id,
+-				dinozId,
+-				values: [],
+-				metadata: {
+-					gridId: myGrid.id,
+-					gatherType: myGrid.type,
+-					placeId: myGrid.place,
+-					reward: rewardGold
+-				}
+-			},
+-			req.log
+-		);
+-	}
+-	switch (gather.type) {
+-		case 0:
+-		default:
+-			break;
+-	}
+-	switch (gather.type) {
+-		case gather.type:
+-			break;
+-	}
+-	// Stats
+-	switch (gather.type) {
+-		case 0:
+-			break;
++		logs.push({
++			type: GameLogType.GridFinished,
++			userId: user.id,
++			dinozId,
++			values: [],
++			metadata: {
++				gridId: myGrid.id,
++				gatherType: myGrid.type,
++				placeId: myGrid.place,
++				reward: rewardGold
++			}
++		});
+ 	}
+ 	// Explicit stats mapping
+ 	if (String(gather.action).toLowerCase() === String(req.body.type).toLowerCase()) {
+ 		switch (String(gather.action).toLowerCase()) {
+ 			case 'cueille':
+-				await incrementUserStat(StatTracking.CUEILLE, user.id, 1);
++				await incrementUserStat(StatTracking.CUEILLE, user.id, 1, tx);
+ 				break;
+ 			case 'energy':
+-				await incrementUserStat(StatTracking.ENERGY, user.id, 1);
++				await incrementUserStat(StatTracking.ENERGY, user.id, 1, tx);
+ 				break;
+ 			case 'fish':
+ 			case 'peche':
+-				await incrementUserStat(StatTracking.FISH, user.id, 1);
++				await incrementUserStat(StatTracking.FISH, user.id, 1, tx);
+ 				break;
+ 			case 'seek':
+ 			case 'fouiller':
+-				await incrementUserStat(StatTracking.SEEK, user.id, 1);
++				await incrementUserStat(StatTracking.SEEK, user.id, 1, tx);
+ 				break;
+ 			case 'hunt':
+ 			case 'chasse':
+-				await incrementUserStat(StatTracking.CHASSE, user.id, 1);
++				await incrementUserStat(StatTracking.CHASSE, user.id, 1, tx);
+ 				break;
+ 			default:
+ 				break;
+diff --git a/app/server/src/Gather/Service/getGatherGrid.service.ts b/app/server/src/Gather/Service/getGatherGrid.service.ts
+index e70cf77..43e5a63 100644
+--- a/app/server/src/Gather/Service/getGatherGrid.service.ts
++++ b/app/server/src/Gather/Service/getGatherGrid.service.ts
+@@ -4,6 +4,8 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
+ import { actualPlace } from '@dinorpg/core/utils/dinozUtils.js';
+ import { FastifyReply, FastifyRequest } from 'fastify';
+ 
++import { GameLogType, type Prisma } from '../../../../prisma/index.js';
++import type { CreateGameLogInput } from '../../Gamelog/Controller/gamelog.controller.js';
+ import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
+ import { checkCondition } from '../../utils/conditions/checkCondition.js';
+ import { getNumberOfGatheringTries } from '../../utils/dinoz/getNumberOfGatheringTries.js';
+@@ -13,6 +15,7 @@ import { createGrid } from '../Controller/createGrid.controller.js';
+ import { getDinozGatherData } from '../Controller/getDinozGatherData.controller.js';
+ import { getCommonGatherInfo } from '../Controller/getGatherInfo.controller.js';
+ import { updateGrid } from '../Controller/updateGrid.controller.js';
++import { runGatherTransaction } from './gatherTransaction.service.js';
+ 
+ type GetGatherGridParams = {
+ 	id: string;
+@@ -22,11 +25,19 @@ type GetGatherGridParams = {
+ export async function getGatherGridHandler(
+ 	req: FastifyRequest<{ Params: GetGatherGridParams }>,
+ 	_reply: FastifyReply
++): Promise<GatherPublicGrid> {
++	return runGatherTransaction(req.user.id, (tx, logs) => loadGrid(req, tx, logs));
++}
++
++async function loadGrid(
++	req: FastifyRequest<{ Params: GetGatherGridParams }>,
++	tx: Prisma.TransactionClient,
++	logs: CreateGameLogInput[]
+ ): Promise<GatherPublicGrid> {
+ 	const authed = req.user;
+ 	const dinozId = Number(req.params.id);
+ 
+-	const user = await getDinozGatherData(dinozId, authed.id);
++	const user = await getDinozGatherData(dinozId, authed.id, tx);
+ 	if (!user) {
+ 		throw new ExpectedError('userNotFound', { params: { userId: authed.id } });
+ 	}
+@@ -56,21 +67,21 @@ export async function getGatherGridHandler(
+ 		throw new ExpectedError(`Dinoz don't have the required conditions to gather at this place`);
+ 	}
+ 
+-	const userGrid = await getCommonGatherInfo(authed.id);
++	const userGrid = await getCommonGatherInfo(authed.id, tx);
+ 
+ 	let myGrid = userGrid.find(grid => grid.place === place.placeId && grid.type === gather.type) ?? null;
+ 
+ 	if (!myGrid) {
+-		myGrid = await createGrid(initializeGatherGrid(authed.id, place.placeId, gather, conditionContext));
++		myGrid = await createGrid(tx, initializeGatherGrid(authed.id, place.placeId, gather, conditionContext));
+ 	}
+ 
+ 	if (myGrid.grid.every(box => box === -1)) {
+-		myGrid = await updateGrid(
+-			authed.id,
+-			dinozId,
+-			myGrid.id,
+-			initializeGatherGrid(authed.id, place.placeId, gather, conditionContext)
+-		);
++		const next = initializeGatherGrid(authed.id, place.placeId, gather, conditionContext);
++		const grid = Array.isArray(next.grid) ? next.grid : next.grid?.set;
++		if (!grid) throw new ExpectedError('Invalid gather grid');
++		await updateGrid(tx, authed.id, myGrid, grid);
++		myGrid = { ...myGrid, grid };
++		logs.push({ type: GameLogType.Gather, userId: authed.id, dinozId, values: [], metadata: { gridId: myGrid.id } });
+ 	}
+ 
+ 	const hiddenGrid = hideGridIngredients(myGrid.grid);
+diff --git a/app/server/src/Inventory/Controller/addIngredient.controller.ts b/app/server/src/Inventory/Controller/addIngredient.controller.ts
+index 1abccb7..6997a0e 100644
+--- a/app/server/src/Inventory/Controller/addIngredient.controller.ts
++++ b/app/server/src/Inventory/Controller/addIngredient.controller.ts
+@@ -1,7 +1,12 @@
+ import { prisma } from '../../prisma.js';
+ 
+-export function addIngredientToInventory(userId: string, ingredientId: number, quantity: number) {
+-	return prisma.userIngredients.upsert({
++export function addIngredientToInventory(
++	userId: string,
++	ingredientId: number,
++	quantity: number,
++	db: Pick<typeof prisma, 'userIngredients'> = prisma
++) {
++	return db.userIngredients.upsert({
+ 		where: { ingredientId_userId: { ingredientId, userId } },
+ 		create: { userId, ingredientId, quantity: quantity },
+ 		update: { quantity: { increment: quantity } }
+diff --git a/app/server/src/Inventory/Controller/addItem.controller.ts b/app/server/src/Inventory/Controller/addItem.controller.ts
+index 4c4235b..48a3558 100644
+--- a/app/server/src/Inventory/Controller/addItem.controller.ts
++++ b/app/server/src/Inventory/Controller/addItem.controller.ts
+@@ -1,7 +1,12 @@
+ import { prisma } from '../../prisma.js';
+ 
+-export function addItemToInventory(userId: string, itemId: number, quantity: number) {
+-	return prisma.userItems.upsert({
++export function addItemToInventory(
++	userId: string,
++	itemId: number,
++	quantity: number,
++	db: Pick<typeof prisma, 'userItems'> = prisma
++) {
++	return db.userItems.upsert({
+ 		where: { itemId_userId: { itemId, userId } },
+ 		create: { userId, itemId, quantity: quantity },
+ 		update: { quantity: { increment: quantity } }
+diff --git a/app/server/src/User/Controller/money.controller.ts b/app/server/src/User/Controller/money.controller.ts
+index 7ccb3e7..5d23e49 100644
+--- a/app/server/src/User/Controller/money.controller.ts
++++ b/app/server/src/User/Controller/money.controller.ts
+@@ -1,11 +1,17 @@
+ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
+ 
+ import { GameLogType, MoneyType, Prisma } from '../../../../prisma/index.js';
+-import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
++import { type CreateGameLogInput, safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
+ import { prisma } from '../../prisma.js';
+ 
+ export async function addMoney(userId: string, money: number) {
+-	const wallet = await prisma.userWallet.update({
++	const { wallet, log } = await addMoneyTx(prisma, userId, money);
++	safeCreateGameLog(log);
++	return wallet;
++}
++
++export async function addMoneyTx(tx: Prisma.TransactionClient, userId: string, money: number) {
++	const wallet = await tx.userWallet.update({
+ 		where: {
+ 			userId_type: {
+ 				userId,
+@@ -18,7 +24,7 @@ export async function addMoney(userId: string, money: number) {
+ 			}
+ 		}
+ 	});
+-	safeCreateGameLog({
++	const log: CreateGameLogInput = {
+ 		type: GameLogType.GoldWon,
+ 		userId,
+ 		values: [String(money)],
+@@ -28,8 +34,8 @@ export async function addMoney(userId: string, money: number) {
+ 			previousAmount: wallet.amount - money,
+ 			newAmount: wallet.amount
+ 		}
+-	});
+-	return wallet;
++	};
++	return { wallet, log };
+ }
+ 
+ export async function addTreasureTicketTx(tx: Prisma.TransactionClient, userId: string, money: number) {
+diff --git a/app/server/test/integration/gather-atomicity.test.ts b/app/server/test/integration/gather-atomicity.test.ts
+new file mode 100644
+index 0000000..0b9b04c
+--- /dev/null
++++ b/app/server/test/integration/gather-atomicity.test.ts
+@@ -0,0 +1,144 @@
++import { GatherType } from '@dinorpg/core/models/enums/GatherType.js';
++import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
++import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
++import { GRID_FINISHED_GOLD_REWARD } from '@dinorpg/core/models/gather/gatherRewards.js';
++import { Ingredient, ingredientList } from '@dinorpg/core/models/ingredients/ingredientList.js';
++import { Item } from '@dinorpg/core/models/items/itemList.js';
++import { Skill, skillList } from '@dinorpg/core/models/skills/skillList.js';
++import type { FastifyInstance } from 'fastify';
++import { afterAll, beforeAll, beforeEach, expect, it } from 'vitest';
++
++import { prisma } from '../../src/prisma.js';
++import { encodeGold, encodeIngredient, OPENED_GATHER_CELL } from '../../src/utils/gather/gather.codec.js';
++import { getCompiledGather } from '../../src/utils/gather/gather.compiler.js';
++import { createAuthCookie } from '../helpers/auth.js';
++import { cleanDatabase } from '../helpers/database.js';
++import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
++import { createTestUser } from '../helpers/factories/user.factory.js';
++
++let server: FastifyInstance;
++const ingredientId = ingredientList[Ingredient.SILEX_TAILLE].ingredientId;
++
++beforeAll(async () => {
++	server = await buildServer({ startBackgroundJobs: false });
++	await server.ready();
++});
++
++beforeEach(async () => {
++	await cleanDatabase();
++});
++
++afterAll(async () => {
++	await server.close();
++});
++
++async function setup(daily = false, lastCell = false) {
++	const user = await createTestUser();
++	const userId = user.id;
++	const placeId = daily ? PlaceEnum.UNIVERSITE : PlaceEnum.DINOVILLE;
++	const type = daily ? GatherType.DAILY : GatherType.SEEK;
++	const gather = getCompiledGather(type);
++	const addDinoz = async () => {
++		const dinoz = await createTestDinoz({ userId, placeId, gather: true });
++		if (!daily) {
++			await prisma.dinozSkills.create({ data: { dinozId: dinoz.id, skillId: skillList[Skill.FOUILLE].id } });
++		}
++		return dinoz.id;
++	};
++	const id = await addDinoz();
++	const cells = Array<number>(gather.size ** 2).fill(lastCell ? OPENED_GATHER_CELL : 0);
++	cells[0] = daily ? encodeGold(2500) : encodeIngredient(ingredientId);
++	const row = await prisma.userGather.create({ data: { userId, place: placeId, type, grid: cells } });
++	if (daily) {
++		await prisma.userItems.create({ data: { userId, itemId: Item.DAILY_TICKET, quantity: 2 } });
++	}
++	const cookie = createAuthCookie(server, user);
++	const claim = (target = id, box = [[0, 0]]) =>
++		server.inject({
++			method: 'PUT',
++			url: `/api/gather/${target}`,
++			headers: { cookie },
++			payload: { type: gather.action, box }
++		});
++	const grid = async () => (await prisma.userGather.findUniqueOrThrow({ where: { id: row.id } })).grid;
++	const stock = async () => (await prisma.userIngredients.findFirst({ where: { userId, ingredientId } }))?.quantity ?? 0;
++	const gold = async () => (await prisma.userWallet.findFirstOrThrow({ where: { userId, type: 'GOLD' } })).amount;
++	const tickets = async () =>
++		(await prisma.userItems.findFirst({ where: { userId, itemId: Item.DAILY_TICKET } }))?.quantity ?? 0;
++	return { userId, id, cells, addDinoz, claim, grid, stock, gold, tickets };
++}
++
++it('credits the last cell, completion gold and statistic once', async () => {
++	const { userId, id, claim, grid, stock, gold } = await setup(false, true);
++	await prisma.userIngredients.create({ data: { userId, ingredientId, quantity: 5 } });
++	const before = await gold();
++	const replies = await Promise.all([claim(), claim()]);
++	expect(replies.map(r => r.statusCode).sort()).toEqual([200, 409]);
++	expect(await stock()).toBe(6);
++	expect(await gold()).toBe(before + GRID_FINISHED_GOLD_REWARD);
++	expect((await grid())[0]).toBe(OPENED_GATHER_CELL);
++	expect((await prisma.dinoz.findUniqueOrThrow({ where: { id } })).gather).toBe(false);
++	expect(await prisma.userTracking.findFirst({ where: { userId, stat: StatTracking.SEEK } })).toMatchObject({
++		quantity: 1
++	});
++});
++
++it('preserves the losing Dinoz action on a shared grid', async () => {
++	const { userId, id, addDinoz, claim, stock } = await setup();
++	const other = await addDinoz();
++	const replies = await Promise.all([claim(), claim(other)]);
++	expect(replies.map(r => r.statusCode).sort()).toEqual([200, 409]);
++	expect(await stock()).toBe(1);
++	const loser = replies[0]?.statusCode === 409 ? id : other;
++	expect(await prisma.dinoz.count({ where: { userId, id: loser, gather: true } })).toBe(1);
++});
++
++it('does not spend a ticket for invalid or already claimed cells', async () => {
++	const { id, claim, grid, cells, tickets, gold } = await setup(true);
++	const before = await gold();
++	const invalid = await claim(id, [[0, 0], [0, 0]]);
++	expect(invalid.statusCode).toBeGreaterThanOrEqual(400);
++	expect(await tickets()).toBe(2);
++	expect(await grid()).toEqual(cells);
++	const replies = await Promise.all([claim(), claim()]);
++	expect(replies.map(r => r.statusCode).sort()).toEqual([200, 409]);
++	expect(await tickets()).toBe(1);
++	expect(await gold()).toBe(before + 2500);
++	expect((await prisma.dinoz.findUniqueOrThrow({ where: { id } })).gather).toBe(true);
++});
++
++it('rolls back the action, grid and ingredient when the completion credit fails', async () => {
++	const { userId, id, claim, grid, stock, cells } = await setup(false, true);
++	await prisma.userWallet.deleteMany({ where: { userId, type: 'GOLD' } });
++	expect((await claim()).statusCode).toBeGreaterThanOrEqual(400);
++	expect(await grid()).toEqual(cells);
++	expect(await stock()).toBe(0);
++	expect((await prisma.dinoz.findUniqueOrThrow({ where: { id } })).gather).toBe(true);
++});
++
++it('creates one grid when two views open at the same time', async () => {
++	const user = await createTestUser();
++	const userId = user.id;
++	const placeId = PlaceEnum.DINOVILLE;
++	const dinoz = await createTestDinoz({ userId, placeId, gather: true });
++	await prisma.dinozSkills.create({ data: { dinozId: dinoz.id, skillId: skillList[Skill.FOUILLE].id } });
++	const cookie = createAuthCookie(server, user);
++	const open = () =>
++		server.inject({
++			method: 'GET',
++			url: `/api/gather/grid/seek/${dinoz.id}`,
++			headers: { cookie }
++		});
++	const replies = await Promise.all([open(), open()]);
++	expect(replies.map(r => r.statusCode)).toEqual([200, 200]);
++	expect(await prisma.userGather.count({ where: { userId, place: placeId, type: GatherType.SEEK } })).toBe(1);
++});
++
++it('keeps both changes when two Dinoz open different cells', async () => {
++	const { id, addDinoz, claim, grid, stock } = await setup();
++	const other = await addDinoz();
++	const replies = await Promise.all([claim(id), claim(other, [[0, 1]])]);
++	expect(replies.map(r => r.statusCode)).toEqual([200, 200]);
++	expect((await grid()).slice(0, 2)).toEqual([OPENED_GATHER_CELL, OPENED_GATHER_CELL]);
++	expect(await stock()).toBe(1);
++});

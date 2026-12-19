@@ -1,7 +1,7 @@
 import { prisma } from '../../prisma.js';
 
-export async function getCommonGatherInfo(userId: string) {
-	const gathers = await prisma.userGather.findMany({
+export async function getCommonGatherInfo(userId: string, db: Pick<typeof prisma, 'userGather'> = prisma) {
+	const gathers = await db.userGather.findMany({
 		where: {
 			userId: userId
 		},
