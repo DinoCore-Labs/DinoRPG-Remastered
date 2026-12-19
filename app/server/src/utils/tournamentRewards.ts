@@ -1,10 +1,14 @@
+import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { TOURNAMENT_FINAL_STEP } from '@dinorpg/core/models/dojo/constants.js';
 import { RewardEnum } from '@dinorpg/core/models/enums/Parser.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
+import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
+import { FighterRecap } from '@dinorpg/core/models/fight/fightResult.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
 import { NotificationType } from '@dinorpg/core/models/notif/notifType.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 
-import { GameLogType, MoneyType } from '../../../prisma/index.js';
+import { GameLogType, MoneyType, Prisma } from '../../../prisma/index.js';
 import { createGameLog } from '../Gamelog/Controller/gamelog.controller.js';
 import { prisma } from '../prisma.js';
 import { incrementUserStat } from '../Stats/stats.service.js';
@@ -13,6 +17,50 @@ type TournamentPrize = {
 	gold: number;
 	items: Array<{ itemId: number; quantity: number }>;
 };
+
+async function grantTournamentChampionStatus(
+	tournamentId: string,
+	userId: string,
+	tx: Prisma.TransactionClient
+): Promise<void> {
+	const finalFight = await tx.fightArchive.findFirst({
+		where: {
+			tournamentId,
+			tournamentStep: TOURNAMENT_FINAL_STEP
+		},
+		select: {
+			result: true,
+			leftUserId: true,
+			rightUserId: true,
+			fighters: true
+		}
+	});
+	if (!finalFight) return;
+	const winnerId = finalFight.result ? finalFight.leftUserId : finalFight.rightUserId;
+	if (winnerId !== userId) return;
+	const fighters = JSON.parse(finalFight.fighters) as FighterRecap[];
+	const championIds = fighters
+		.filter(fighter => fighter.type === FighterType.DINOZ && fighter.attacker === finalFight.result)
+		.map(fighter => fighter.id);
+	const dinoz = await tx.dinoz.findMany({
+		where: {
+			id: {
+				in: championIds
+			}
+		},
+		select: {
+			id: true
+		}
+	});
+	if (dinoz.length === 0) return;
+	await tx.dinozStatus.createMany({
+		data: dinoz.map(({ id }) => ({
+			dinozId: id,
+			statusId: DinozStatusId.TID_CHAMPION
+		})),
+		skipDuplicates: true
+	});
+}
 
 // Keep the same rank thresholds and rewards as the original tournament rules.
 export function getTournamentPrize(rank: number, cashPrice: number): TournamentPrize {
@@ -96,6 +144,8 @@ export async function grantTournamentPrize(
 			if (badge.count === 1) {
 				notificationRewards.push({ rewardType: RewardEnum.EPIC, value: Reward.TID1 });
 			}
+
+			await grantTournamentChampionStatus(tournamentId, userId, tx);
 		}
 
 		notificationRewards.push({ rewardType: RewardEnum.GOLD, value: prize.gold });
