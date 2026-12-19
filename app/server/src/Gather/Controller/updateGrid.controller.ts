@@ -1,31 +1,18 @@
-import { GameLogType, Prisma } from '../../../../prisma/index.js';
-import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
-import { prisma } from '../../prisma.js';
+import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
+
+import type { Prisma } from '../../../../prisma/index.js';
 
 export async function updateGrid(
+	tx: Prisma.TransactionClient,
 	userId: string,
-	dinozId: number,
-	gridId: number,
-	grid: Omit<Prisma.UserGatherUpdateInput, 'id'>
+	previous: { id: number; grid: number[] },
+	grid: number[]
 ) {
-	const newGrid = prisma.userGather.update({
-		where: {
-			id: gridId
-		},
-		data: grid,
-		include: {
-			user: { select: { id: true } }
-		}
+	const { count } = await tx.userGather.updateMany({
+		where: { id: previous.id, userId, grid: { equals: previous.grid } },
+		data: { grid }
 	});
-	safeCreateGameLog({
-		type: GameLogType.Gather,
-		userId,
-		dinozId,
-		values: [],
-		metadata: {
-			gridId
-		}
-	});
-
-	return newGrid;
+	if (count !== 1) {
+		throw new ExpectedError('Gather grid changed', { statusCode: 409 });
+	}
 }
