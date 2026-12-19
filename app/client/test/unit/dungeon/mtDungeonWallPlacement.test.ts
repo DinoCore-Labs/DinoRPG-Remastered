@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { mtWallBounds, placeMtWall } from '../../src/components/dungeon/mtDungeonWallPlacement.js';
+import { mtWallBounds, placeMtWall } from '../../../src/components/dungeon/mtDungeonWallPlacement.js';
 
 describe('MT exported wall calibration for local diagnostics', () => {
 	it('preserves unmodified MT placement by default', () => {

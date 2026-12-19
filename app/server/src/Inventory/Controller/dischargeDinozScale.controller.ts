@@ -2,8 +2,8 @@ import { Item } from '@dinorpg/core/models/items/itemList.js';
 
 import { prisma } from '../../prisma.js';
 
-export async function dischargeDinozScale(dinozId: number) {
-	const item = await prisma.dinozItems.findFirst({
+export async function dischargeDinozScale(dinozId: number, db: Pick<typeof prisma, 'dinozItems'> = prisma) {
+	const item = await db.dinozItems.findFirst({
 		where: {
 			itemId: Item.SCALE,
 			dinozId
@@ -17,7 +17,7 @@ export async function dischargeDinozScale(dinozId: number) {
 		return;
 	}
 
-	await prisma.dinozItems.update({
+	await db.dinozItems.update({
 		where: { id: item.id },
 		data: { itemId: Item.SCALE_DISCHARGED }
 	});

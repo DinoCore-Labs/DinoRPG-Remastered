@@ -31,10 +31,17 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { calculatePvExp, getMaxXp } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { Dinoz, DinozMissions, DinozSkills, DinozStatus, GameLogType, User } from '../../../../prisma/index.js';
+import {
+	Dinoz,
+	DinozMissions,
+	DinozSkills,
+	DinozStatus,
+	GameLogType,
+	type Prisma,
+	User
+} from '../../../../prisma/index.js';
 import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActionKeys.service.js';
 import gameConfig from '../../config/game.config.js';
-import { assertDinozNotConcentrating } from '../../Dinoz/Controller/concentrationDinoz.controller.js';
 import { createCatch, removeCatch, updateCatch } from '../../Dinoz/Controller/dinozCatches.controller.js';
 import { addStatusToDinoz, removeStatusFromDinoz } from '../../Dinoz/Controller/dinozStatus.controller.js';
 import { getDinozFightDataRequest } from '../../Dinoz/Controller/getDinozFight.controller.js';
@@ -59,9 +66,9 @@ import {
 	getMonsterHuntDailyKills,
 	rewardMonsterHuntFight
 } from '../../MonsterHunt/Controller/monsterHunt.controller.js';
-import { prisma } from '../../prisma.js';
 import { advanceMerguezScenarioOnMerguezUsedTx } from '../../Scenario/Controller/merguezScenario.controller.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
+import { joinTransaction } from '../../transaction.js';
 import { addMoney, removeMoney } from '../../User/Controller/money.controller.js';
 import { calculateXPBonus, isAlive } from '../../utils/dinoz/dinozFiche.mapper.js';
 import { generateString, getRandomNumber } from '../../utils/dinoz/displayDinoz.js';
@@ -78,6 +85,7 @@ import weightedRandom from '../../utils/fight/weightedRandom.js';
 import { createXorShift32, hashStringToInt } from '../../utils/prng.js';
 import { ProcessFightInput } from '../Schema/fight.schema.js';
 import { resolveClinicFightBackground } from './clinicFightBackground.service.js';
+import { claimFightActions, runDirectFight } from './fightTransaction.service.js';
 import { movementListener } from './movementListener.service.js';
 
 /**
@@ -86,16 +94,55 @@ import { movementListener } from './movementListener.service.js';
  * @return FightResult
  */
 export async function processFight(req: FastifyRequest<{ Body: ProcessFightInput }>, reply: FastifyReply) {
+	const { fight, dinozData, teamSize, monsterKillCount } = await runDirectFight(
+		req.user.id,
+		tx => processDirectFightTx(req, tx),
+		error => req.log.error({ error }, 'Post-commit fight effect failed')
+	);
+	const dinozId = dinozData.id;
+	safeCreateGameLog(
+		{
+			type: fight.result ? GameLogType.FightWon : GameLogType.FightLost,
+			userId: req.user.id,
+			dinozId,
+			dinozNameSnapshot: dinozData.name,
+			values: [String(1)],
+			metadata: {
+				source: 'direct',
+				monsterCount: monsterKillCount
+			}
+		},
+		req.log
+	);
+	req.log.info(
+		{
+			category: 'fight',
+			action: 'fight_completed',
+			source: 'direct',
+			userId: req.user.id,
+			dinozId,
+			placeId: dinozData.placeId,
+			teamSize,
+			won: fight.result,
+			monsterCount: monsterKillCount,
+			requestId: req.id
+		},
+		'Fight completed'
+	);
+	return reply.send(fight);
+}
+
+async function processDirectFightTx(req: FastifyRequest<{ Body: ProcessFightInput }>, tx: Prisma.TransactionClient) {
 	const dinozId = req.body.dinozId;
 	const autoReequip = req.body.autoReequip ?? false;
 	const dayOfWeek = new Date().getDay();
 	const authed = req.user;
 	// Get Dinoz info
-	const user = await getDinozFightDataRequest(dinozId, authed.id);
+	const user = await getDinozFightDataRequest(dinozId, authed.id, tx);
 	if (!user) throw new ExpectedError('userNotFound', { params: { id: authed.id } });
 	const dinozData = user.dinoz.find(d => d.id === dinozId);
 	if (!dinozData) throw new ExpectedError('dinozNotFound', { params: { id: dinozId } });
-	await assertDinozNotConcentrating(dinozId);
+	if (dinozData.concentration) throw new ExpectedError('dinozConcentrating', { params: { dinozId } });
 	// Marais Collant - No fight days
 	if (
 		gameConfig.world.disableSwampFightRules &&
@@ -115,7 +162,7 @@ export async function processFight(req: FastifyRequest<{ Body: ProcessFightInput
 	const unavailableFollowers = team.filter(d => d.life <= 0 || d.state !== null);
 	if (unavailableFollowers.length > 0) {
 		for (const d of unavailableFollowers) {
-			await updateDinoz(d.id, { leader: { disconnect: true } });
+			await updateDinoz(d.id, { leader: { disconnect: true } }, tx);
 		}
 		team = orderFightTeamByActiveDinoz(
 			team.filter(d => d.life > 0 && d.state === null),
@@ -123,7 +170,7 @@ export async function processFight(req: FastifyRequest<{ Body: ProcessFightInput
 		);
 	}
 	if (team.some(d => !d.fight)) {
-		throw new ExpectedError(`missingIrma`);
+		throw new ExpectedError('missingIrma', { statusCode: 409 });
 	}
 	if (!isAlive(dinozData)) {
 		throw new ExpectedError(`dead`);
@@ -131,61 +178,27 @@ export async function processFight(req: FastifyRequest<{ Body: ProcessFightInput
 	// Lire l'état de construction avant de déclencher un combat : une erreur de lecture
 	// ne doit pas survenir après consommation des actions et attribution des récompenses.
 	const clinicClanActionKeys =
-		dinozData.placeId === PlaceEnum.CLINIQUE ? await getCompletedClanActionKeys(prisma, user.id) : [];
+		dinozData.placeId === PlaceEnum.CLINIQUE ? await getCompletedClanActionKeys(tx, user.id) : [];
+	await claimFightActions(tx, user.id, team);
 	// Look for a special action that happens on the fight.
-	let fight = await movementListener(user, team, dinozData.placeId, dinozId, { autoReequip });
+	let fight = await movementListener(user, team, dinozData.placeId, dinozId, { autoReequip, tx });
 	// If no fight happened, trigger a regular fight.
 	if (!fight) {
-		fight = await fightMonstersAtPlace(team, dinozData.placeId, user, { autoReequip });
-	}
-	// Consume fight action
-	for (const dino of team) {
-		await updateDinoz(dino.id, {
-			fight: false
-		});
+		fight = await fightMonstersAtPlace(team, dinozData.placeId, user, { autoReequip, tx });
 	}
 	// Update player stats
 	const monsterKillCount =
 		fight.monsterKillCount ??
 		fight.fighters.filter(fighter => fighter.type === FighterType.MONSTER || fighter.type === FighterType.BOSS).length;
 	if (fight.result) {
-		await incrementUserStat(StatTracking.KILL_M, user.id, monsterKillCount);
+		await incrementUserStat(StatTracking.KILL_M, user.id, monsterKillCount, tx);
 	}
-	safeCreateGameLog(
-		{
-			type: fight.result ? GameLogType.FightWon : GameLogType.FightLost,
-			userId: user.id,
-			dinozId,
-			dinozNameSnapshot: dinozData.name,
-			values: [String(1)],
-			metadata: {
-				source: 'direct',
-				monsterCount: monsterKillCount
-			}
-		},
-		req.log
-	);
-	req.log.info(
-		{
-			category: 'fight',
-			action: 'fight_completed',
-			source: 'direct',
-			userId: user.id,
-			dinozId,
-			placeId: dinozData.placeId,
-			teamSize: team.length,
-			won: fight.result,
-			monsterCount: monsterKillCount,
-			requestId: req.id
-		},
-		'Fight completed'
-	);
 	// Le lieu du combat reste 38, mais son décor peut être celui de l'alias 129.
 	// Les décors spécifiques d'un événement ou d'un scénario gardent la priorité.
 	if (fight.place === PlaceEnum.CLINIQUE && !fight.background) {
 		fight.background = resolveClinicFightBackground(fight.place, clinicClanActionKeys, fight.background);
 	}
-	return reply.send(fight);
+	return { fight, dinozData, teamSize: team.length, monsterKillCount };
 }
 
 /**
@@ -202,7 +215,8 @@ type DinozToCheckMissionFight = {
 	placeId: PlaceEnum | null;
 	missions: Pick<DinozMissions, 'id' | 'missionKey' | 'progression' | 'tracking' | 'isCompleted'>[];
 };
-type FightMonstersAtPlaceOptions = FightRewardOptions & {
+type FightOptions = FightRewardOptions & { tx?: Prisma.TransactionClient };
+type FightMonstersAtPlaceOptions = FightOptions & {
 	missionMoveDinozIds?: number[];
 	missionKillDinozIds?: number[];
 	missionSourceDinozId?: number;
@@ -216,7 +230,7 @@ export async function fightMonstersAtPlace(
 	options: FightMonstersAtPlaceOptions = {}
 ) {
 	const dayOfWeek = new Date().getDay();
-	let monsters = await generateMonsterList(team, placeId, options.missionSourceDinozId);
+	let monsters = await generateMonsterList(team, placeId, options.missionSourceDinozId, undefined, options.tx);
 	// Marais Collant - No fights days.
 	if (
 		gameConfig.world.disableSwampFightRules &&
@@ -239,7 +253,7 @@ export async function fightMonstersAtPlace(
 		// à la répartition des objectifs KILL.
 		const missionKillDinozIds = options.missionKillDinozIds ?? team.map(dinoz => dinoz.id);
 		if (missionMoveDinozIds.length > 0 || (defeatedMonsterKeys.length > 0 && missionKillDinozIds.length > 0)) {
-			await prisma.$transaction(async tx => {
+			await joinTransaction(options.tx, async tx => {
 				// Les objectifs AT restent individuels.
 				for (const dinozId of missionMoveDinozIds) {
 					await advanceDinozMissionOnMove(tx, {
@@ -430,7 +444,7 @@ export async function rewardFightVsMonsters(
 	fightResult: FightProcessResult,
 	place: PlaceEnum,
 	user: Pick<User, 'id' | 'teacher'> & { clanId?: number | null } & { items: { itemId: number; quantity: number }[] },
-	options: FightRewardOptions = {}
+	options: FightOptions = {}
 ) {
 	if (!team.length) {
 		throw new ExpectedError('userNotFound');
@@ -460,7 +474,7 @@ export async function rewardFightVsMonsters(
 
 	const monsterHuntResult =
 		victory && !options.disableMonsterHuntReward
-			? await rewardMonsterHuntFight(userId, monsters)
+			? await rewardMonsterHuntFight(userId, monsters, undefined, undefined, options.tx)
 			: {
 					loot: [],
 					rewards: []
@@ -528,14 +542,18 @@ export async function rewardFightVsMonsters(
 			throw new ExpectedError(`Attacker ${d.id} doesn't exist.`);
 		}
 
-		await updateDinoz(d.id, {
-			life: {
-				decrement: attacker.hpLost
+		await updateDinoz(
+			d.id,
+			{
+				life: {
+					decrement: attacker.hpLost
+				},
+				experience: {
+					increment: victory ? xp : 0
+				}
 			},
-			experience: {
-				increment: victory ? xp : 0
-			}
-		});
+			options.tx
+		);
 
 		const xpEarned = victory ? xp : 0;
 
@@ -586,14 +604,14 @@ export async function rewardFightVsMonsters(
 
 		// Log death if dinoz is dead
 		if (attacker.hpLost >= d.life) {
-			await incrementUserStat(StatTracking.DEATHS, userId, 1);
+			await incrementUserStat(StatTracking.DEATHS, userId, 1, options.tx);
 		}
 
 		// Add statuses
 		for (const status of attacker.statusGained) {
 			if (d.status.some(s => s.statusId === status)) continue;
 
-			await addStatusToDinoz(d.id, status);
+			await addStatusToDinoz(d.id, status, options.tx);
 		}
 
 		// Handle dinoz statuses
@@ -601,7 +619,7 @@ export async function rewardFightVsMonsters(
 			if (dinozStatus.statusId === DinozStatusId.FIRE_CHARM || dinozStatus.statusId === DinozStatusId.WATER_CHARM) {
 				// 1/11 chance to remove charm
 				if (randomBetween(0, 10) === 0) {
-					await removeStatusFromDinoz(d.id, dinozStatus.statusId);
+					await removeStatusFromDinoz(d.id, dinozStatus.statusId, options.tx);
 				}
 			}
 		}
@@ -643,7 +661,7 @@ export async function rewardFightVsMonsters(
 			getActiveGameEvents().some(active => active.event === event)
 		);
 		for (const event of activeMonsterEvents) {
-			await incrementUserEventProgression(userId, event, 1);
+			await incrementUserEventProgression(userId, event, 1, undefined, options.tx);
 
 			switch (event) {
 				case GameEvent.CHRISTMAS:
@@ -651,7 +669,7 @@ export async function rewardFightVsMonsters(
 						// 5% chance to get a ticket from a pigloo
 						itemWon = Item.CHRISTMAS_TICKET;
 						itemWonQuantity++;
-						await addItemToInventory(userId, Item.CHRISTMAS_TICKET, 1);
+						await addItemToInventory(userId, Item.CHRISTMAS_TICKET, 1, options.tx);
 					}
 					break;
 				default:
@@ -663,9 +681,9 @@ export async function rewardFightVsMonsters(
 	// If attackers won
 	if (!options.disableGoldReward) {
 		if (victory) {
-			await addMoney(userId, gold);
+			await addMoney(userId, gold, options.tx);
 		} else if (goldLost) {
-			await removeMoney(userId, goldLost);
+			await removeMoney(userId, goldLost, options.tx);
 		}
 	}
 
@@ -681,13 +699,13 @@ export async function rewardFightVsMonsters(
 			// Remove only consumable classic items.
 			// Golden Napodino and Bamboo Friend are permanent equipped items.
 			if (isConsumableClassicItem) {
-				await removeItemFromDinoz(fighter.dinozId, itemUsed);
+				await removeItemFromDinoz(fighter.dinozId, itemUsed, options.tx);
 				if (options.autoReequip && fighter.userId === user.id) {
 					const inventoryItem = user.items.find(i => i.itemId === itemUsed);
 					if (inventoryItem && inventoryItem.quantity > 0) {
 						inventoryItem.quantity--;
-						await removeItem(user.id, itemUsed, 1);
-						await addItemToDinoz(fighter.dinozId, itemUsed);
+						await removeItem(user.id, itemUsed, 1, options.tx);
+						await addItemToDinoz(fighter.dinozId, itemUsed, options.tx);
 						autoReequippedItems[itemUsed] = (autoReequippedItems[itemUsed] || 0) + 1;
 					} else {
 						missingReequipItems[itemUsed] = (missingReequipItems[itemUsed] || 0) + 1;
@@ -695,7 +713,7 @@ export async function rewardFightVsMonsters(
 				}
 			}
 			if (itemUsed === Item.SCALE && fighter.dinozId) {
-				await dischargeDinozScale(fighter.dinozId);
+				await dischargeDinozScale(fighter.dinozId, options.tx);
 			}
 			if (fighter.userId && itemUsed === Item.GOBLIN_MERGUEZ) {
 				if (!merguezPerPlayer[fighter.userId]) {
@@ -718,8 +736,8 @@ export async function rewardFightVsMonsters(
 
 	// Handle goblin merguez
 	for (const [userId, merguezUsed] of Object.entries(merguezPerPlayer)) {
-		await incrementUserStat(StatTracking.MERGUEZ, userId, merguezUsed);
-		await prisma.$transaction(tx =>
+		await incrementUserStat(StatTracking.MERGUEZ, userId, merguezUsed, options.tx);
+		await joinTransaction(options.tx, tx =>
 			advanceMerguezScenarioOnMerguezUsedTx(tx, {
 				userId,
 				usedCount: merguezUsed
@@ -734,16 +752,16 @@ export async function rewardFightVsMonsters(
 			// Ignore dead catch
 			if (dinozCatch.hp <= 0) continue;
 			// Create catch
-			await createCatch(dinozCatch.dinozId, dinozCatch.monsterId, dinozCatch.hp);
+			await createCatch(dinozCatch.dinozId, dinozCatch.monsterId, dinozCatch.hp, options.tx);
 		} else {
 			// Existing catch
 			// Delete catch if dead
 			if (dinozCatch.hp <= 0) {
-				await removeCatch(dinozCatch.id);
+				await removeCatch(dinozCatch.id, options.tx);
 				continue;
 			}
 			// Update catch
-			await updateCatch(dinozCatch.id, dinozCatch.hp);
+			await updateCatch(dinozCatch.id, dinozCatch.hp, options.tx);
 		}
 	}
 
@@ -877,7 +895,8 @@ export async function generateMonsterList(
 	})[],
 	placeOfFight: PlaceEnum,
 	missionSourceDinozId?: number,
-	dungeonMonsterKeys?: readonly string[]
+	dungeonMonsterKeys?: readonly string[],
+	db?: Prisma.TransactionClient
 ): Promise<MonsterFiche[]> {
 	const dungeonRoster = dungeonMonsterKeys === undefined ? null : new Set(dungeonMonsterKeys);
 	let teamPowerLevel = 0;
@@ -899,14 +918,14 @@ export async function generateMonsterList(
 	const activeEvents = getActiveGameEvents();
 	let eventMonsterKilled = 0;
 	if (activeEvents.length > 0 && team[0].userId) {
-		const playerEvent = await getUserEventTracking(team[0].userId, activeEvents[0].event);
+		const playerEvent = await getUserEventTracking(team[0].userId, activeEvents[0].event, undefined, db);
 		eventMonsterKilled = playerEvent?.daily ?? 0;
 	}
 	// Monster Hunt
-	const activeMonsterHunt = await getActiveMonsterHunt();
+	const activeMonsterHunt = await getActiveMonsterHunt(undefined, db);
 	let monsterHuntDailyKills = 0;
 	if (activeMonsterHunt && team[0].userId) {
-		monsterHuntDailyKills = await getMonsterHuntDailyKills(activeMonsterHunt.id, team[0].userId);
+		monsterHuntDailyKills = await getMonsterHuntDailyKills(activeMonsterHunt.id, team[0].userId, undefined, db);
 	}
 
 	// Donner la priorité au Dinoz actif, puis à ses suiveurs.

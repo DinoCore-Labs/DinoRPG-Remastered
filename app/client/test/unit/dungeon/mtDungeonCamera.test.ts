@@ -4,7 +4,7 @@ import {
 	easeMtCameraOffset,
 	mtCameraShift,
 	type MtCameraViewport
-} from '../../src/components/dungeon/mtDungeonCamera.js';
+} from '../../../src/components/dungeon/mtDungeonCamera.js';
 
 const start: MtCameraViewport = { ix: 10, iy: 20, level: 0, mapId: 'stepp_0' };
 

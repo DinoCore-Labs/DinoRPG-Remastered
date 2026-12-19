@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getClinicTreatmentCountdown } from '../../src/utils/clinicTreatmentCountdown.js';
+import { getClinicTreatmentCountdown } from '../../../src/utils/clinicTreatmentCountdown.js';
 
 describe('Clinic treatment visual countdown', () => {
 	const nowMs = Date.parse('2026-11-15T10:00:00.000Z');
