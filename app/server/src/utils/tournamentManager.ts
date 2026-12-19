@@ -1201,7 +1201,7 @@ export class TournamentManager {
 				),
 				steps: fight.steps ? JSON.stringify(fight.steps) : '[]',
 				seed: fight.seed,
-				result: fight.outcome === FightOutcome.AttackerWin,
+				result: leftWon,
 				tournamentStep: round,
 				Tournament: { connect: { id: tournamentId } },
 				metadata: JSON.stringify(metadata),
