@@ -29,7 +29,7 @@ export async function getClanMember(req: FastifyRequest, reply: FastifyReply) {
 	}
 
 	const member = await prisma.clanMember.findUnique({
-		where: { id: memberId },
+		where: { id: memberId, clanId },
 		select: {
 			id: true,
 			nickname: true,
@@ -44,7 +44,7 @@ export async function getClanMember(req: FastifyRequest, reply: FastifyReply) {
 	});
 
 	if (!member) {
-		throw new ExpectedError('Member not found');
+		throw new ExpectedError('Member not found', { statusCode: 404 });
 	}
 
 	return reply.send(member);
@@ -111,39 +111,39 @@ export async function updateClanMember(req: FastifyRequest, reply: FastifyReply)
 export async function excludeClanMember(req: FastifyRequest, reply: FastifyReply) {
 	const { clanId, memberId } = req.params as { clanId: number; memberId: number };
 
-	if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.MEMBER_EXCLUDE))) {
-		throw new ExpectedError('Permission denied');
-	}
-
-	const member = await prisma.clanMember.findUnique({
-		where: { id: memberId },
-		select: {
-			userId: true,
-			user: { select: { name: true } },
-			clan: { select: { leaderId: true } }
+	const userId = req.user.id;
+	await runClanTransaction(async tx => {
+		if (!(await memberHasRight(userId, clanId, ClanMemberRight.MEMBER_EXCLUDE, tx))) {
+			throw new ExpectedError('Permission denied', { statusCode: 403 });
 		}
-	});
 
-	if (!member) {
-		throw new ExpectedError('Member not found');
-	}
+		const member = await tx.clanMember.findUnique({
+			where: { id: memberId, clanId },
+			select: {
+				userId: true,
+				user: { select: { name: true } },
+				clan: { select: { leaderId: true } }
+			}
+		});
 
-	if (member.clan.leaderId === member.userId) {
-		throw new ExpectedError('Cannot exclude the leader');
-	}
+		if (!member) {
+			throw new ExpectedError('Member not found', { statusCode: 404 });
+		}
+		if (member.clan.leaderId === member.userId) {
+			throw new ExpectedError('Cannot exclude the leader', { statusCode: 403 });
+		}
 
-	await prisma.$transaction(async tx => {
 		await tx.clanMember.delete({
-			where: { id: memberId }
+			where: { id: memberId, clanId }
 		});
 		await tx.user.update({
-			where: { id: member.userId },
+			where: { id: member.userId, clanId },
 			data: { clanId: null }
 		});
 		await tx.clanHistory.create({
 			data: {
-				clanId: clanId,
-				authorId: req.user.id,
+				clanId,
+				authorId: userId,
 				type: ClanHistoryType.PLAYER_EXCLUSION,
 				authorMessage: member.user.name
 			}
