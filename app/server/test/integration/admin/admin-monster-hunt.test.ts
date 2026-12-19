@@ -2,12 +2,12 @@ import { MonsterHuntPresetKey } from '@dinorpg/core/models/monsterHunt/monsterHu
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-import { MonsterHuntStatus } from '../../../prisma/index.js';
-import { prisma } from '../../src/prisma.js';
-import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
-import { cleanDatabase } from '../helpers/database.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { MonsterHuntStatus } from '../../../../prisma/index.js';
+import { prisma } from '../../../src/prisma.js';
+import buildServer from '../../../src/server.js';
+import { createAuthCookie } from '../../helpers/auth.js';
+import { cleanDatabase } from '../../helpers/database.js';
+import { createTestUser } from '../../helpers/factories/user.factory.js';
 
 let server: FastifyInstance;
 
