@@ -23,3 +23,6 @@ export const POOL_MATCH_HOURS_UTC: { hour: number; minute: number }[] = [
 
 export const POOL_SCHEDULE_JOB_KEY_NOON = 'tournament-pool-schedule-noon';
 export const POOL_SCHEDULE_JOB_KEY_EVENING = 'tournament-pool-schedule-evening';
+
+export const FINALS_STEP_OFFSET = 10;
+export const TOURNAMENT_FINAL_STEP = FINALS_STEP_OFFSET + 4;

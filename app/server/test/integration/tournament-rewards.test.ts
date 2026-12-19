@@ -1,5 +1,8 @@
+import { DinozStatusId } from '@dinorpg/core/models/dinoz/statusList.js';
+import { TOURNAMENT_FINAL_STEP } from '@dinorpg/core/models/dojo/constants.js';
 import { RewardEnum } from '@dinorpg/core/models/enums/Parser.js';
 import { StatTracking } from '@dinorpg/core/models/enums/StatsTracking.js';
+import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
 import { Item } from '@dinorpg/core/models/items/itemList.js';
 import { Reward } from '@dinorpg/core/models/rewards/rewardList.js';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -8,6 +11,7 @@ import { MoneyType } from '../../../prisma/index.js';
 import { prisma } from '../../src/prisma.js';
 import { getTournamentPrize, grantTournamentPrize } from '../../src/utils/tournamentRewards.js';
 import { cleanDatabase } from '../helpers/database.js';
+import { createTestDinoz } from '../helpers/factories/dinoz.factory.js';
 import { createTestUser } from '../helpers/factories/user.factory.js';
 
 beforeEach(async () => {
@@ -177,5 +181,73 @@ describe('Tournament payouts', () => {
 		expect(await prisma.userRewards.count({ where: { userId: user.id } })).toBe(0);
 		expect(await tidWins(user.id)).toBe(0);
 		expect(await prisma.notification.count({ where: { userId: user.id } })).toBe(0);
+	});
+
+	it.each([true, false])('awards the champion status only to winning Dinoz (leftWon=%s)', async leftWon => {
+		const winner = await createTestUser();
+		const loser = await createTestUser();
+		const tournament = await createTournament();
+		const first = await createTestDinoz({
+			userId: winner.id
+		});
+		const second = await createTestDinoz({
+			userId: winner.id
+		});
+		const reserve = await createTestDinoz({
+			userId: winner.id
+		});
+		const opponent = await createTestDinoz({
+			userId: loser.id
+		});
+		await prisma.fightArchive.create({
+			data: {
+				tournamentId: tournament.id,
+				tournamentStep: TOURNAMENT_FINAL_STEP,
+				leftUserId: leftWon ? winner.id : loser.id,
+				rightUserId: leftWon ? loser.id : winner.id,
+				result: leftWon,
+				seed: 'test',
+				steps: '[]',
+				fighters: JSON.stringify([
+					{
+						id: first.id,
+						type: FighterType.DINOZ,
+						attacker: leftWon
+					},
+					{
+						id: second.id,
+						type: FighterType.DINOZ,
+						attacker: leftWon
+					},
+					{
+						id: opponent.id,
+						type: FighterType.DINOZ,
+						attacker: !leftWon
+					}
+				])
+			}
+		});
+		const input = {
+			tournamentId: tournament.id,
+			userId: winner.id,
+			rank: 1,
+			cashPrice: tournament.cashPrice
+		};
+		expect(await grantTournamentPrize(input)).toBe(true);
+		expect(await grantTournamentPrize(input)).toBe(false);
+		await grantTournamentPrize({
+			...input,
+			userId: loser.id,
+			rank: 2
+		});
+		const statuses = await prisma.dinozStatus.findMany({
+			where: {
+				statusId: DinozStatusId.TID_CHAMPION
+			}
+		});
+		expect(statuses).toHaveLength(2);
+		expect(statuses.map(status => status.dinozId)).toEqual(expect.arrayContaining([first.id, second.id]));
+		expect(statuses.map(status => status.dinozId)).not.toContain(reserve.id);
+		expect(statuses.map(status => status.dinozId)).not.toContain(opponent.id);
 	});
 });

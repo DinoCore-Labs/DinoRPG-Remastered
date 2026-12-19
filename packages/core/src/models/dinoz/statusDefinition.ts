@@ -93,6 +93,7 @@ export const DINOZ_STATUS_DEFINITIONS: Readonly<Record<DinozStatusId, DinozStatu
 	[DinozStatusId.JOVEBOZE]: hidden('joze'),
 	[DinozStatusId.SPHERE]: hidden('sphere'),
 	[DinozStatusId.FRETURN]: hidden('freturn'),
+	[DinozStatusId.TID_CHAMPION]: visible('tidchamp'),
 	[DinozStatusId.MAGNETITE_RANGER_SEEN]: hidden('rodtmp')
 };
 

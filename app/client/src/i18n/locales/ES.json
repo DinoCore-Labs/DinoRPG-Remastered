@@ -2150,6 +2150,7 @@
 			"63": "Demonio",
 			"65": "Maldición de Cuzcús",
 			"66": "Guante de Captura",
+			"70": "Estrella de los Campeones",
 			"75": "Reencarnación especial"
 		},
 		"description": {
@@ -2203,6 +2204,7 @@
 			"63": "Este Dino es un verdadero Demonio. ¿De dónde salen estos?",
 			"65": "Tu Dino ha sido maldecido por el Guardián de Cuzcús...",
 			"66": "Gracias a esta herramienta muy útil, ¡tu Dino podrá capturar Monstruos que irán a ayudarle en los combates!",
+			"70": "¡Este Dinoz ha inscrito su nombre en la historia de Dinoland al ganar el Torneo Inter-Dojo!",
 			"75": "Este Dino ha sido reencarnado conservando su destino. ¡Atención! ¡es un Dino muy poderoso!"
 		}
 	},
