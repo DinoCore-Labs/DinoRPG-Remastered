@@ -1,11 +1,17 @@
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { GameLogType, MoneyType, Prisma } from '../../../../prisma/index.js';
-import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
+import { type CreateGameLogInput, safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
 import { prisma } from '../../prisma.js';
 
 export async function addMoney(userId: string, money: number) {
-	const wallet = await prisma.userWallet.update({
+	const { wallet, log } = await addMoneyTx(prisma, userId, money);
+	safeCreateGameLog(log);
+	return wallet;
+}
+
+export async function addMoneyTx(tx: Prisma.TransactionClient, userId: string, money: number) {
+	const wallet = await tx.userWallet.update({
 		where: {
 			userId_type: {
 				userId,
@@ -18,7 +24,7 @@ export async function addMoney(userId: string, money: number) {
 			}
 		}
 	});
-	safeCreateGameLog({
+	const log: CreateGameLogInput = {
 		type: GameLogType.GoldWon,
 		userId,
 		values: [String(money)],
@@ -28,8 +34,8 @@ export async function addMoney(userId: string, money: number) {
 			previousAmount: wallet.amount - money,
 			newAmount: wallet.amount
 		}
-	});
-	return wallet;
+	};
+	return { wallet, log };
 }
 
 export async function addTreasureTicketTx(tx: Prisma.TransactionClient, userId: string, money: number) {
