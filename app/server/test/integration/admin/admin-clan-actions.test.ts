@@ -1,12 +1,12 @@
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
-import { getCompletedClanActionKeys } from '../../src/Clan/Service/completedClanActionKeys.service.js';
-import { prisma } from '../../src/prisma.js';
-import buildServer from '../../src/server.js';
-import { createAuthCookie } from '../helpers/auth.js';
-import { cleanDatabase } from '../helpers/database.js';
-import { createTestUser } from '../helpers/factories/user.factory.js';
+import { getCompletedClanActionKeys } from '../../../src/Clan/Service/completedClanActionKeys.service.js';
+import { prisma } from '../../../src/prisma.js';
+import buildServer from '../../../src/server.js';
+import { createAuthCookie } from '../../helpers/auth.js';
+import { cleanDatabase } from '../../helpers/database.js';
+import { createTestUser } from '../../helpers/factories/user.factory.js';
 
 type TestUser = Awaited<ReturnType<typeof createTestUser>>;
 let server: FastifyInstance;
