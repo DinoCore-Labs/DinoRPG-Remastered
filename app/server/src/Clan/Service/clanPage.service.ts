@@ -11,6 +11,7 @@ import {
 	pageIdParamSchema,
 	updateClanPageSchema
 } from '../Schema/clan.schema.js';
+import { runClanTransaction } from './clanTransaction.service.js';
 
 export async function getClanPage(req: FastifyRequest, reply: FastifyReply) {
 	const params = pageIdParamSchema.parse(req.params);
@@ -58,17 +59,23 @@ export async function updateClanPage(req: FastifyRequest, reply: FastifyReply) {
 	const { clanId, pageId } = req.params as { clanId: number; pageId: number };
 	const body = updateClanPageSchema.parse(req.body);
 
-	if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.PAGE_MANAGE))) {
-		throw new ExpectedError('Permission denied');
-	}
-	const updatedPage = await prisma.clanPage.update({
-		where: { id: pageId },
-		data: {
-			name: body.name,
-			content: body.content,
-			public: body.isPublic,
-			clanId: clanId
+	const updatedPage = await runClanTransaction(async tx => {
+		if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.PAGE_MANAGE, tx))) {
+			throw new ExpectedError('Permission denied', { statusCode: 403 });
 		}
+
+		const [page] = await tx.clanPage.updateManyAndReturn({
+			where: { id: pageId, clanId },
+			data: {
+				name: body.name,
+				content: body.content,
+				public: body.isPublic
+			}
+		});
+		if (!page) {
+			throw new ExpectedError('Page not found', { statusCode: 404 });
+		}
+		return page;
 	});
 	return reply.send(updatedPage);
 }
@@ -76,11 +83,17 @@ export async function updateClanPage(req: FastifyRequest, reply: FastifyReply) {
 export async function deleteClanPage(req: FastifyRequest, reply: FastifyReply) {
 	const { clanId, pageId } = req.params as { clanId: number; pageId: number };
 
-	if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.PAGE_MANAGE))) {
-		throw new ExpectedError('Permission denied');
-	}
-	await prisma.clanPage.delete({
-		where: { id: pageId }
+	await runClanTransaction(async tx => {
+		if (!(await memberHasRight(req.user.id, clanId, ClanMemberRight.PAGE_MANAGE, tx))) {
+			throw new ExpectedError('Permission denied', { statusCode: 403 });
+		}
+
+		const { count } = await tx.clanPage.deleteMany({
+			where: { id: pageId, clanId }
+		});
+		if (count !== 1) {
+			throw new ExpectedError('Page not found', { statusCode: 404 });
+		}
 	});
 	return reply.send({ success: true });
 }
