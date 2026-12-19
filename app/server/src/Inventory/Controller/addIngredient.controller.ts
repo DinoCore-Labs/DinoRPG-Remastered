@@ -1,7 +1,12 @@
 import { prisma } from '../../prisma.js';
 
-export function addIngredientToInventory(userId: string, ingredientId: number, quantity: number) {
-	return prisma.userIngredients.upsert({
+export function addIngredientToInventory(
+	userId: string,
+	ingredientId: number,
+	quantity: number,
+	db: Pick<typeof prisma, 'userIngredients'> = prisma
+) {
+	return db.userIngredients.upsert({
 		where: { ingredientId_userId: { ingredientId, userId } },
 		create: { userId, ingredientId, quantity: quantity },
 		update: { quantity: { increment: quantity } }

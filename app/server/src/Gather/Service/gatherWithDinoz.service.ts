@@ -7,15 +7,12 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import { actualPlace } from '@dinorpg/core/utils/dinozUtils.js';
 import { FastifyReply, FastifyRequest } from 'fastify';
 
-import { GameLogType } from '../../../../prisma/index.js';
-import { updateDinoz } from '../../Dinoz/Controller/updateDinoz.controller.js';
-import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
+import { GameLogType, type Prisma } from '../../../../prisma/index.js';
+import type { CreateGameLogInput } from '../../Gamelog/Controller/gamelog.controller.js';
 import { addIngredientToInventory } from '../../Inventory/Controller/addIngredient.controller.js';
 import { addItemToInventory } from '../../Inventory/Controller/addItem.controller.js';
-import { removeItem } from '../../Inventory/Controller/removeItem.controller.js';
-import { getPlayerCompletion } from '../../Ranking/Controller/getPlayerCompletion.controller.js';
 import { incrementUserStat } from '../../Stats/stats.service.js';
-import { addMoney } from '../../User/Controller/money.controller.js';
+import { addMoneyTx } from '../../User/Controller/money.controller.js';
 import { buildConditionContext } from '../../utils/conditions/buildConditionContext.js';
 import { checkCondition } from '../../utils/conditions/checkCondition.js';
 import { getNumberOfGatheringTries } from '../../utils/dinoz/getNumberOfGatheringTries.js';
@@ -26,6 +23,7 @@ import { selectBox } from '../../utils/gather/selectBox.js';
 import { getDinozGatherData } from '../Controller/getDinozGatherData.controller.js';
 import { getCommonGatherInfo } from '../Controller/getGatherInfo.controller.js';
 import { updateGrid } from '../Controller/updateGrid.controller.js';
+import { runGatherTransaction } from './gatherTransaction.service.js';
 
 type GatherWithDinozParams = {
 	id: string;
@@ -62,7 +60,7 @@ const sanitizeBoxesToOpen = (boxes: number[][], grid: number[], size: number): [
 		seen.add(key);
 		const index = x * size + y;
 		if (grid[index] === OPENED_GATHER_CELL) {
-			throw new ExpectedError(`This square is already opened`);
+			throw new ExpectedError(`This square is already opened`, { statusCode: 409 });
 		}
 		sanitizedBoxes.push([x, y]);
 	}
@@ -73,9 +71,17 @@ export async function gatherWithDinozHandler(
 	req: FastifyRequest<{ Params: GatherWithDinozParams; Body: GatherWithDinozBody }>,
 	_reply: FastifyReply
 ) {
+	return runGatherTransaction(req.user.id, (tx, logs) => claimGather(req, tx, logs));
+}
+
+async function claimGather(
+	req: FastifyRequest<{ Params: GatherWithDinozParams; Body: GatherWithDinozBody }>,
+	tx: Prisma.TransactionClient,
+	logs: CreateGameLogInput[]
+) {
 	const authed = req.user;
 	const dinozId = Number(req.params.id);
-	const user = await getDinozGatherData(dinozId, authed.id);
+	const user = await getDinozGatherData(dinozId, authed.id, tx);
 	if (!user) {
 		throw new ExpectedError('userNotFound', { params: { userId: authed.id } });
 	}
@@ -95,26 +101,17 @@ export async function gatherWithDinozHandler(
 	if (!gather) {
 		throw new ExpectedError(`This type of grid doesn't exist`);
 	}
-	const userGrid = await getCommonGatherInfo(authed.id);
+	const userGrid = await getCommonGatherInfo(authed.id, tx);
 	const myGrid = userGrid.find(grid => grid.place === place.placeId && grid.type === gather.type);
 	if (!myGrid) {
 		throw new ExpectedError(`You don't have generated any grid.`);
 	}
 	if (!dinozData.gather && !gather.cost) {
-		throw new ExpectedError(`Dinoz don't have action to gather`);
+		throw new ExpectedError(`Dinoz don't have action to gather`, { statusCode: 409 });
 	}
 	const conditionContext = buildConditionContext(user, dinozId, defaultConditionKeyMaps);
 	if (!checkCondition(gather.condition, conditionContext)) {
 		throw new ExpectedError(`Dinoz don't have the required conditions to gather at this place`);
-	}
-	const gatherCost = gather.cost;
-	if (gatherCost) {
-		const userToken = user.items.find(item => item.itemId === gatherCost.itemId);
-		if (!userToken || userToken.quantity < 1) {
-			throw new ExpectedError(`You don't have the needed token to gather here.`);
-		}
-		await removeItem(user.id, gatherCost.itemId, 1);
-		await incrementUserStat(StatTracking.ITEM_USED, user.id, 1);
 	}
 	const size = getGridSize(myGrid);
 	const boxToOpen = sanitizeBoxesToOpen(req.body.box, myGrid.grid, size);
@@ -123,21 +120,44 @@ export async function gatherWithDinozHandler(
 	}
 	const returnGrid = discoverBox(myGrid, gather, conditionContext, ...boxToOpen);
 	const nextGridState = saveGrid(myGrid, ...boxToOpen);
-	await updateGrid(user.id, dinozId, myGrid.id, nextGridState);
+	await updateGrid(tx, user.id, myGrid, nextGridState.grid);
+	logs.push({ type: GameLogType.Gather, userId: user.id, dinozId, values: [], metadata: { gridId: myGrid.id } });
+
+	if (gather.cost) {
+		const itemId = gather.cost.itemId;
+		const token = user.items.find(item => item.itemId === itemId);
+		if (!token || token.quantity < 1) {
+			throw new ExpectedError(`You don't have the needed token to gather here.`);
+		}
+		const spent = await tx.userItems.updateMany({
+			where: { userId: user.id, itemId, quantity: { gte: 1 } },
+			data: { quantity: { decrement: 1 } }
+		});
+		if (spent.count !== 1) throw new ExpectedError('Gather ticket unavailable', { statusCode: 409 });
+		token.quantity -= 1;
+		await tx.userItems.deleteMany({ where: { userId: user.id, itemId, quantity: 0 } });
+		await incrementUserStat(StatTracking.ITEM_USED, user.id, 1, tx);
+	} else {
+		const spent = await tx.dinoz.updateMany({
+			where: { id: dinozId, userId: user.id, placeId: dinozData.placeId, gather: true },
+			data: { gather: false }
+		});
+		if (spent.count !== 1) throw new ExpectedError('Gather action unavailable', { statusCode: 409 });
+	}
+
 	for (const [index, rewardedItem] of returnGrid.rewards.item.entries()) {
 		const existingItem = user.items.find(item => item.itemId === rewardedItem.id);
 		if (rewardedItem.id === Item.BOX_HANDLER) {
-			const completion = await getPlayerCompletion(user.id);
-			if (completion?.ranking?.completion === undefined) {
+			if (user.ranking?.completion === undefined) {
 				throw new ExpectedError(`Failed to find completion.`);
 			}
-			const box = selectBox(completion.ranking.completion);
+			const box = selectBox(user.ranking.completion);
 			const rewardedBox = user.items.find(item => item.itemId === box.itemId);
 			if (rewardedBox) {
-				await addItemToInventory(user.id, rewardedBox.itemId, 1);
+				await addItemToInventory(user.id, rewardedBox.itemId, 1, tx);
 				rewardedBox.quantity += 1;
 			} else {
-				user.items.push(await addItemToInventory(user.id, box.itemId, 1));
+				user.items.push(await addItemToInventory(user.id, box.itemId, 1, tx));
 			}
 			returnGrid.rewards.item[index] = {
 				id: box.itemId,
@@ -148,14 +168,14 @@ export async function gatherWithDinozHandler(
 			continue;
 		}
 		if (existingItem && existingItem.quantity < rewardedItem.maxQuantity) {
-			await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity);
+			await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity, tx);
 			existingItem.quantity += rewardedItem.quantity;
 		} else if (!existingItem) {
-			user.items.push(await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity));
+			user.items.push(await addItemToInventory(user.id, rewardedItem.id, rewardedItem.quantity, tx));
 		}
 	}
 	if (returnGrid.rewards.gold > 0) {
-		await addMoney(user.id, returnGrid.rewards.gold);
+		logs.push((await addMoneyTx(tx, user.id, returnGrid.rewards.gold)).log);
 	}
 	const ingredientQuantityBefore = new Map<number, number>();
 	for (const ingredient of returnGrid.rewards.ingredients) {
@@ -169,7 +189,7 @@ export async function gatherWithDinozHandler(
 				if (!ingredientToReward.userId) {
 					throw new ExpectedError(`Ingredient ${ingredientToReward.ingredientId} doesn't belong to any player.`);
 				}
-				await addIngredientToInventory(ingredientToReward.userId, ingredientToReward.ingredientId, 1);
+				await addIngredientToInventory(ingredientToReward.userId, ingredientToReward.ingredientId, 1, tx);
 				currentQuantity += 1;
 				ingredientToReward.quantity = currentQuantity;
 				continue;
@@ -178,7 +198,7 @@ export async function gatherWithDinozHandler(
 				currentQuantity = ingredientToReward.quantity;
 				continue;
 			}
-			ingredientToReward = await addIngredientToInventory(user.id, ingredient.ingredientId, 1);
+			ingredientToReward = await addIngredientToInventory(user.id, ingredient.ingredientId, 1, tx);
 			user.ingredients.push(ingredientToReward);
 			currentQuantity = ingredientToReward.quantity;
 		}
@@ -198,9 +218,6 @@ export async function gatherWithDinozHandler(
 			});
 		}
 	}
-	if (!gather.cost) {
-		await updateDinoz(dinozId, { gather: false });
-	}
 
 	if (nextGridState.grid.every(box => box === -1)) {
 		returnGrid.isGridComplete = true;
@@ -210,17 +227,17 @@ export async function gatherWithDinozHandler(
 
 		if (rewardGold > 0) {
 			returnGrid.gridCompletionGoldReward = rewardGold;
-			await addMoney(user.id, rewardGold);
+			logs.push((await addMoneyTx(tx, user.id, rewardGold)).log);
 		}
 
 		if (gather.type === GatherType.DAILY) {
 			const voidSphereItem = itemList[Item.VOID_SPHERE];
 			const existingItem = user.items.find(item => item.itemId === voidSphereItem.itemId);
 			if (existingItem && existingItem.quantity < voidSphereItem.maxQuantity) {
-				await addItemToInventory(user.id, voidSphereItem.itemId, 1);
+				await addItemToInventory(user.id, voidSphereItem.itemId, 1, tx);
 				existingItem.quantity += 1;
 			} else if (!existingItem) {
-				user.items.push(await addItemToInventory(user.id, voidSphereItem.itemId, 1));
+				user.items.push(await addItemToInventory(user.id, voidSphereItem.itemId, 1, tx));
 			}
 
 			returnGrid.rewards.item.push({
@@ -231,56 +248,39 @@ export async function gatherWithDinozHandler(
 			});
 		}
 
-		safeCreateGameLog(
-			{
-				type: GameLogType.GridFinished,
-				userId: dinozData.user.id,
-				dinozId,
-				values: [],
-				metadata: {
-					gridId: myGrid.id,
-					gatherType: myGrid.type,
-					placeId: myGrid.place,
-					reward: rewardGold
-				}
-			},
-			req.log
-		);
-	}
-	switch (gather.type) {
-		case 0:
-		default:
-			break;
-	}
-	switch (gather.type) {
-		case gather.type:
-			break;
-	}
-	// Stats
-	switch (gather.type) {
-		case 0:
-			break;
+		logs.push({
+			type: GameLogType.GridFinished,
+			userId: user.id,
+			dinozId,
+			values: [],
+			metadata: {
+				gridId: myGrid.id,
+				gatherType: myGrid.type,
+				placeId: myGrid.place,
+				reward: rewardGold
+			}
+		});
 	}
 	// Explicit stats mapping
 	if (String(gather.action).toLowerCase() === String(req.body.type).toLowerCase()) {
 		switch (String(gather.action).toLowerCase()) {
 			case 'cueille':
-				await incrementUserStat(StatTracking.CUEILLE, user.id, 1);
+				await incrementUserStat(StatTracking.CUEILLE, user.id, 1, tx);
 				break;
 			case 'energy':
-				await incrementUserStat(StatTracking.ENERGY, user.id, 1);
+				await incrementUserStat(StatTracking.ENERGY, user.id, 1, tx);
 				break;
 			case 'fish':
 			case 'peche':
-				await incrementUserStat(StatTracking.FISH, user.id, 1);
+				await incrementUserStat(StatTracking.FISH, user.id, 1, tx);
 				break;
 			case 'seek':
 			case 'fouiller':
-				await incrementUserStat(StatTracking.SEEK, user.id, 1);
+				await incrementUserStat(StatTracking.SEEK, user.id, 1, tx);
 				break;
 			case 'hunt':
 			case 'chasse':
-				await incrementUserStat(StatTracking.CHASSE, user.id, 1);
+				await incrementUserStat(StatTracking.CHASSE, user.id, 1, tx);
 				break;
 			default:
 				break;
