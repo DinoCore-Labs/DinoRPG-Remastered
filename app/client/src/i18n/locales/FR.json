@@ -2150,6 +2150,7 @@
 			"63": "Démon",
 			"65": "Malédiction de Cuzcous",
 			"66": "Gant de Capture",
+			"70": "Étoile des Champions",
 			"75": "Réincarnation spéciale"
 		},
 		"description": {
@@ -2203,6 +2204,7 @@
 			"63": "Ce Dinoz est un véritable Démon, mais d'où peuvent-ils bien venir ? ...",
 			"65": "Votre Dinoz a été Maudit par le Gardien de Cuzcous...",
 			"66": "Grâce à cet outil très utile, votre Dinoz peut capturer des Monstres qui viendront l'aider dans tous ses combats !",
+			"70": "Ce Dinoz a inscrit son nom dans l’histoire de Dinoland en remportant le Tournoi Inter-Dojo !",
 			"75": "Ce Dinoz a été réincarné avec un grand pouvoir en conservant sa destinée. Attention ! Il est très puissant !"
 		}
 	},

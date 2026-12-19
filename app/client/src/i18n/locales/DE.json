@@ -2150,6 +2150,7 @@
 			"63": "Dämon",
 			"65": "Fluch der Cuzcous",
 			"66": "Fang-Handschuh",
+			"70": "Stern der Champions",
 			"75": "Spezielle Reinkarnation"
 		},
 		"description": {
@@ -2203,6 +2204,7 @@
 			"63": "Dieser Dinoz ist ein wahrer Dämon, woher mag er wohl kommen?...",
 			"65": "Dein Dinoz wurde von der Cuzcous-Wache verflucht...",
 			"66": "Dank dieses sehr nützlichen Werkzeugs kann dein Dinoz Monster fangen, die ihm in allen Kämpfen helfen!",
+			"70": "Dieser Dinoz hat sich durch den Sieg beim Inter-Dojo-Turnier in der Geschichte Dinolands verewigt!",
 			"75": "Dieses Dinoz wurde mit großer Kraft wiedergeboren und hat sein Schicksal bewahrt. Achtung! Es ist sehr mächtig!"
 		}
 	},
