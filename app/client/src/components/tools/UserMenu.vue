@@ -278,7 +278,7 @@
 				</div>
 				<div class="notification" v-for="notification in nStore.notifications" :key="notification.id">
 					<div class="element">
-						<span v-html="formatText(formatNotificationText(notification))"></span>
+						<NotificationText :type="notification.type" :text="formatNotificationText(notification)" />
 					</div>
 					<div class="element notification-actions">
 						<a
@@ -300,7 +300,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { formatText } from '../../utils/formatText.js';
+import NotificationText from './NotificationText.vue';
 import EventBus from '../../events/index.js';
 import { userStore } from '../../store/userStore.js';
 import { UserService } from '../../services/user.service.js';
@@ -325,7 +325,7 @@ interface ForumTopicReplyNotificationContent {
 
 export default defineComponent({
 	name: 'UserMenu',
-	components: {},
+	components: { NotificationText },
 	data() {
 		return {
 			menuCalled: false,
@@ -339,7 +339,6 @@ export default defineComponent({
 		};
 	},
 	methods: {
-		formatText,
 		async logOff() {
 			const userName = this.uStore.getUserName;
 			startLogoutSession();
