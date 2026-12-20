@@ -114,7 +114,7 @@ pnpm check
 
 Before running the tests:
 
-- Node.js 22+
+- Node.js 24+
 - pnpm
 - PostgreSQL
 - project dependencies installed

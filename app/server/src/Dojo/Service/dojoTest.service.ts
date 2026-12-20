@@ -140,10 +140,11 @@ export async function archiveFight(
 	winner: boolean,
 	leftUserId: string,
 	rightUserId: string | null,
-	metaData?: string
+	metaData?: string,
+	db: Pick<typeof prisma, 'fightArchive'> = prisma
 ) {
 	const UserSelect = { select: { id: true, name: true } };
-	const archive = await prisma.fightArchive.create({
+	const archive = await db.fightArchive.create({
 		data: {
 			fighters: JSON.stringify(
 				fight.fighters.map(f => {
