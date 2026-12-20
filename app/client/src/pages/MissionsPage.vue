@@ -52,6 +52,7 @@
 
 <script lang="ts">
 import type { DinozMissionGroupItem } from '@dinorpg/core/models/missions/missionResponse.js';
+import { isAxiosError } from 'axios';
 import { defineComponent } from 'vue';
 
 import { MissionService } from '../services/mission.service.js';
@@ -125,9 +126,13 @@ export default defineComponent({
 			await this.loadMissions();
 		},
 		async loadMissions(): Promise<void> {
-			const dinozId = this.$route.params.id.toString();
+			const path = this.$route.path;
+			const { dinozId, group } = this;
+			this.closeInformation();
+			this.missionList = [];
 			try {
-				const response = await MissionService.getDinozMissionGroup(Number(dinozId), this.group);
+				const response = await MissionService.getDinozMissionGroup(dinozId, group);
+				if (path !== this.$route.path) return;
 				this.missionList = response.missions.map(mission => ({
 					missionId: mission.key,
 					missionKey: mission.key,
@@ -142,7 +147,11 @@ export default defineComponent({
 					tracking: mission.tracking
 				}));
 			} catch (err) {
+				if (path !== this.$route.path) return;
 				errorHandler.handle(err, this.$toast);
+				if (isAxiosError(err) && err.response?.status === 403) {
+					await this.$router.replace({ name: 'DinozPage', params: { id: dinozId } });
+				}
 			}
 		},
 		getLanguage() {
@@ -177,8 +186,13 @@ export default defineComponent({
 			return this.$t(`npc.${npcKey}.name`);
 		}
 	},
-	async mounted(): Promise<void> {
-		await this.loadMissions();
+	watch: {
+		'$route.path': {
+			immediate: true,
+			handler() {
+				if (this.$route.name === 'DinozMissions') void this.loadMissions();
+			}
+		}
 	}
 });
 </script>

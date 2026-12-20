@@ -7,6 +7,7 @@ import { DinozState, Prisma } from '../../../../prisma/index.js';
 import { advanceDinozMissionOnTalk } from '../../Mission/Controller/mission.progress.js';
 import { prisma } from '../../prisma.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
+import { lockDinozPlace } from '../../utils/dinoz/lockDinozPlace.js';
 import { buildDialogContext, getScenarioProgress } from '../Controller/dialog.context.js';
 import { applyDialogPhaseEffects } from '../Controller/dialog.effects.js';
 import { getDialogById, getDialogs } from '../Controller/dialog.registry.js';
@@ -95,14 +96,17 @@ async function lockDialogInteraction(
 	tx: DialogTransaction,
 	userId: string,
 	dinozId: number,
-	dialogId: string
+	dialog: RuntimeDialog
 ): Promise<void> {
-	const lockKey = `${userId}:${dinozId}:${dialogId}`;
+	const lockKey = `${userId}:${dinozId}:${dialog.id}`;
 	await tx.$executeRaw`
 		SELECT pg_advisory_xact_lock(
 			hashtextextended(${lockKey}, 0::bigint)
 		)
 	`;
+	if ((await lockDinozPlace(tx, userId, dinozId)) !== dialog.place) {
+		throw new ExpectedError('dialogNotAvailable', { statusCode: 403 });
+	}
 }
 
 export async function enterDialogPhase(
@@ -254,7 +258,7 @@ export async function listAvailableDialogs(params: {
 export async function startDialog(params: OpenDialogParams): Promise<DialogPhaseResponse> {
 	return prisma.$transaction(async tx => {
 		const dialog = getDialogById(params.dialogId);
-		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog.id);
+		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog);
 		await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, params.now);
 		const phase = getDialogPhase(dialog, dialog.first);
 		return enterDialogPhase(tx, dialog, phase, params.userId, params.dinozId, { now: params.now });
@@ -264,7 +268,7 @@ export async function startDialog(params: OpenDialogParams): Promise<DialogPhase
 export async function selectDialogLink(params: SelectDialogLinkParams): Promise<DialogPhaseResponse> {
 	return prisma.$transaction(async tx => {
 		const dialog = getDialogById(params.dialogId);
-		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog.id);
+		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog);
 		const currentPhase = getDialogPhase(dialog, params.phaseId);
 		const currentContext = await buildDialogContext(tx, {
 			userId: params.userId,
@@ -516,6 +520,7 @@ export async function resumeDialogPhase(params: {
 }): Promise<DialogPhaseResponse> {
 	return prisma.$transaction(async tx => {
 		const dialog = getDialogById(params.dialogId);
+		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog);
 		const phase = getDialogPhase(dialog, params.phaseId);
 		const context = await buildDialogContext(tx, {
 			userId: params.userId,

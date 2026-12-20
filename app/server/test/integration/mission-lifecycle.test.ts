@@ -1,3 +1,4 @@
+import { PlaceEnum } from '@dinorpg/core/models/enums/PlaceEnum.js';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
@@ -46,7 +47,8 @@ describe('mission lifecycle', () => {
 			withTutorial: false
 		});
 		const dinoz = await createTestDinoz({
-			userId: user.id
+			userId: user.id,
+			placeId: PlaceEnum.PAPY_JOE
 		});
 		const response = await startMission({
 			user,
@@ -85,7 +87,8 @@ describe('mission lifecycle', () => {
 			withTutorial: false
 		});
 		const dinoz = await createTestDinoz({
-			userId: user.id
+			userId: user.id,
+			placeId: PlaceEnum.PAPY_JOE
 		});
 		const firstResponse = await startMission({
 			user,
@@ -116,7 +119,8 @@ describe('mission lifecycle', () => {
 			withTutorial: false
 		});
 		const dinoz = await createTestDinoz({
-			userId: user.id
+			userId: user.id,
+			placeId: PlaceEnum.PAPY_JOE
 		});
 		await startMission({
 			user,
@@ -147,7 +151,8 @@ describe('mission lifecycle', () => {
 			withTutorial: false
 		});
 		const dinoz = await createTestDinoz({
-			userId: user.id
+			userId: user.id,
+			placeId: PlaceEnum.PAPY_JOE
 		});
 		const response = await startMission({
 			user,
@@ -175,7 +180,8 @@ describe('mission lifecycle', () => {
 			withTutorial: false
 		});
 		const dinoz = await createTestDinoz({
-			userId: user.id
+			userId: user.id,
+			placeId: PlaceEnum.PAPY_JOE
 		});
 		await prisma.dinozMissions.create({
 			data: {
@@ -243,7 +249,8 @@ describe('mission lifecycle', () => {
 			withTutorial: false
 		});
 		const dinoz = await createTestDinoz({
-			userId: user.id
+			userId: user.id,
+			placeId: PlaceEnum.PAPY_JOE
 		});
 		await startMission({
 			user,
