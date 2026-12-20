@@ -4,7 +4,7 @@
 
 Avant de lancer les tests :
 
-- Node.js 22+
+- Node.js 24+
 - pnpm
 - PostgreSQL
 - les dépendances du projet installées

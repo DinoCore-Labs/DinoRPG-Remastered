@@ -100,7 +100,7 @@ Package partagé contenant les **types, modèles et logique du jeu** utilisés p
 
 ### Requirements
 
-- Node.js >= 22
+- Node.js >= 24
 - pnpm
 - PostgreSQL
 
