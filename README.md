@@ -153,7 +153,7 @@ http://localhost:8080
 
 ### Prérequis
 
-- Node.js >= 20
+- Node.js >= 24
 - pnpm
 - PostgreSQL
 

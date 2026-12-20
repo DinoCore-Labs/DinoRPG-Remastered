@@ -29,24 +29,84 @@ import type { FastifyReply, FastifyRequest } from 'fastify';
 import { Prisma } from '../../../../prisma/index.js';
 import { calculateFightBetweenPlayers } from '../../Fight/Service/fight.service.js';
 import { prisma } from '../../prisma.js';
-import { addTreasureTicket, removeMoneyTx } from '../../User/Controller/money.controller.js';
+import { addTreasureTicketTx, removeMoneyTx } from '../../User/Controller/money.controller.js';
 import { DOJO_CHALLENGE_RULES } from '../../utils/fight/fight.mapper.js';
 import { TournamentManager } from '../../utils/tournamentManager.js';
 import { getDojo } from '../Controller/dojo.controller.js';
 import {
 	cleanCurrentOpponentTeam,
 	createOpponentTeam,
-	decrementDailyReset,
 	generateRandomChallenge,
 	getChallengeTeam,
 	getDojoChallengePreparationRequest,
-	getDojoDataForRanking,
 	getPlayerDinozInformationForTeam,
 	pickOpponentIds,
 	replaceMyTeam
 } from '../Controller/dojoChallenge.controller.js';
 import { challengeFightSchema, createMyTeamSchema, skipOpponentSchema } from '../Schema/dojo.schema.js';
 import { archiveFight, getDinozForDojoFight } from './dojoTest.service.js';
+
+type ChallengeMember = { id: string; dinozId: number };
+
+async function recordChallenge(
+	tx: Prisma.TransactionClient,
+	userId: string,
+	dojoId: string,
+	tournamentId: string,
+	opponent: ChallengeMember,
+	action: { type: 'skip' } | { type: 'fight'; fighter: ChallengeMember; victory: boolean }
+) {
+	// Serialize the last two opponents of a series, even if they are different.
+	const rows = await tx.$queryRaw<{ id: string }[]>`
+		SELECT id FROM dojo WHERE id = ${dojoId}::uuid AND "userId" = ${userId}::uuid FOR UPDATE
+	`;
+	if (!rows.length) throw new ExpectedError('dojo.tournament.dojoNotFound');
+	const dojo = await tx.dojo.findUniqueOrThrow({
+		where: { id: dojoId },
+		select: {
+			dailyReset: true,
+			activeChallenge: true,
+			reputation: true,
+			DojoChallengeHistory: { select: { victory: true } }
+		}
+	});
+	if (dojo.dailyReset <= 0) throw new ExpectedError('dojo.challenge.noSeriesLeft', { statusCode: 409 });
+
+	if (action.type === 'fight') {
+		const { fighter } = action;
+		const used = await tx.dojoTeam.updateMany({
+			where: { id: fighter.id, dojoId, dinozId: fighter.dinozId, fighted: false },
+			data: { fighted: true }
+		});
+		if (used.count !== 1) throw new ExpectedError('dinoz already fighted', { statusCode: 409 });
+	}
+
+	const achieved = action.type === 'skip' || action.victory;
+	const changed = await tx.dojoOpponents.updateMany({
+		where: {
+			id: opponent.id,
+			dojoId,
+			dinozId: opponent.dinozId,
+			achieved: false,
+			...(action.type === 'skip' ? { fighted: true } : {})
+		},
+		data: { fighted: true, achieved }
+	});
+	if (changed.count !== 1) throw new ExpectedError('opponent already defeated', { statusCode: 409 });
+	await removeMoneyTx(tx, userId, DOJO_FIGHT_COST);
+	await tx.tournament.update({
+		where: { id: tournamentId },
+		data: { cashPrice: { increment: DOJO_FIGHT_COST } }
+	});
+	if (achieved) {
+		const completed = await tx.dojoOpponents.count({ where: { dojoId, achieved: true } });
+		if (completed === DOJO_OPPONENT_IN_SERIE) {
+			await tx.dojo.update({ where: { id: dojoId }, data: { dailyReset: { decrement: 1 } } });
+			await addTreasureTicketTx(tx, userId, 1);
+		}
+	}
+	return dojo;
+}
 
 export async function skipOpponent(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
@@ -75,37 +135,18 @@ export async function skipOpponent(req: FastifyRequest, reply: FastifyReply) {
 	}
 
 	if (opponent.achieved) {
-		throw new ExpectedError('opponent already defeated');
+		throw new ExpectedError('opponent already defeated', { statusCode: 409 });
 	}
 
-	const ranking = await getDojoDataForRanking(userId);
-	const victory = ranking.DojoChallengeHistory.filter(h => h.victory).length;
-	const worth = victory / (ranking.DojoChallengeHistory.length + 1);
-
 	await prisma.$transaction(async tx => {
-		await removeMoneyTx(tx, userId, DOJO_FIGHT_COST);
-
-		await tx.tournament.update({
-			where: { id: tournament.id },
-			data: { cashPrice: { increment: DOJO_FIGHT_COST } }
-		});
-		await tx.dojoOpponents.update({
-			where: {
-				dojoId_dinozId: {
-					dinozId: body.dinozId,
-					dojoId: myDojo.id
-				}
-			},
-			data: {
-				fighted: true,
-				achieved: true
-			}
-		});
+		const ranking = await recordChallenge(tx, userId, myDojo.id, tournament.id, opponent, { type: 'skip' });
+		const victory = ranking.DojoChallengeHistory.filter(h => h.victory).length;
+		const worth = victory / (ranking.DojoChallengeHistory.length + 1);
 		await tx.dojoChallengeHistory.create({
 			data: {
 				myDinozId: 0, // A skip involves none of the player's dinoz
 				opponentId: body.dinozId,
-				challenge: JSON.stringify(myDojo.activeChallenge),
+				challenge: JSON.stringify(ranking.activeChallenge),
 				victory: false,
 				achieved: false,
 				dojo: { connect: { id: myDojo.id } }
@@ -117,12 +158,7 @@ export async function skipOpponent(req: FastifyRequest, reply: FastifyReply) {
 		});
 	});
 
-	// If skip generate new batch of opponent
-	if (myDojo.DojoOpponents.filter(d => d.achieved).length + 1 === DOJO_OPPONENT_IN_SERIE) {
-		await addTreasureTicket(userId, 1);
-
-		await decrementDailyReset(myDojo.id);
-	}
+	return reply.send();
 }
 
 export async function fightChallenge(req: FastifyRequest, reply: FastifyReply) {
@@ -148,7 +184,7 @@ export async function fightChallenge(req: FastifyRequest, reply: FastifyReply) {
 	}
 
 	if (myDinoz.fighted || opponent.achieved) {
-		throw new ExpectedError('dinoz already fighted');
+		throw new ExpectedError('dinoz already fighted', { statusCode: 409 });
 	}
 
 	const leftTeam = await getDinozForDojoFight([body.myDinozId]);
@@ -200,62 +236,24 @@ export async function fightChallenge(req: FastifyRequest, reply: FastifyReply) {
 		victory = true;
 	}
 
-	const fightArchive = await archiveFight(
-		fightResult,
-		victory,
-		userId,
-		rightTeam.length > 0 ? rightTeam[0].userId : null,
-		JSON.stringify({ placeId: PlaceEnum.DOJO })
-	);
-
-	let activeChallenge = user.dojo.activeChallenge as Challenge | null;
-	if (!activeChallenge) {
-		activeChallenge = generateRandomChallenge();
-	}
-	const challengeWon = parseChallenge(activeChallenge, fightResult.stats) <= 0 && victory;
-
+	const dojoId = user.dojo.id;
 	const newChallenge = generateRandomChallenge();
-	await prisma.$transaction(async tx => {
-		const dojo = await tx.dojo.findUniqueOrThrow({
-			where: { userId },
-			include: { DojoChallengeHistory: true }
+	const { fightArchive, activeChallenge, challengeWon } = await prisma.$transaction(async tx => {
+		const dojo = await recordChallenge(tx, userId, dojoId, tournament.id, opponent, {
+			type: 'fight',
+			fighter: myDinoz,
+			victory
 		});
-
-		await removeMoneyTx(tx, userId, DOJO_FIGHT_COST);
-
-		await tx.tournament.update({
-			where: {
-				id: tournament.id
-			},
-			data: {
-				cashPrice: {
-					increment: DOJO_FIGHT_COST
-				}
-			}
-		});
-		await tx.dojoTeam.update({
-			where: {
-				dojoId_dinozId: {
-					dojoId: dojo.id,
-					dinozId: body.myDinozId
-				}
-			},
-			data: {
-				fighted: true
-			}
-		});
-		await tx.dojoOpponents.update({
-			where: {
-				dojoId_dinozId: {
-					dinozId: body.opponentId,
-					dojoId: dojo.id
-				}
-			},
-			data: {
-				fighted: true,
-				achieved: fightArchive.result
-			}
-		});
+		const activeChallenge = (dojo.activeChallenge as Challenge | null) ?? generateRandomChallenge();
+		const challengeWon = parseChallenge(activeChallenge, fightResult.stats) <= 0 && victory;
+		const fightArchive = await archiveFight(
+			fightResult,
+			victory,
+			userId,
+			rightTeam.length > 0 ? rightTeam[0].userId : null,
+			JSON.stringify({ placeId: PlaceEnum.DOJO }),
+			tx
+		);
 
 		const addedReputation = victory ? DOJO_REPUTATION_WIN + (challengeWon ? DOJO_REPUTATION_CHALLENGE : 0) : 0;
 		const newReputation = dojo.reputation + addedReputation;
@@ -265,7 +263,7 @@ export async function fightChallenge(req: FastifyRequest, reply: FastifyReply) {
 		const newDojoPoints = Math.round(worth * newReputation);
 
 		await tx.dojo.update({
-			where: { id: dojo.id },
+			where: { id: dojoId },
 			data: {
 				reputation: { increment: addedReputation },
 				activeChallenge: newChallenge,
@@ -284,17 +282,8 @@ export async function fightChallenge(req: FastifyRequest, reply: FastifyReply) {
 			where: { userId },
 			data: { dojo: newDojoPoints }
 		});
+		return { fightArchive, activeChallenge, challengeWon };
 	});
-
-	// Grant the rewards only once the fight has been paid and recorded
-	const promises = [];
-
-	if (fightArchive.result && user.dojo.DojoOpponents.filter(o => o.achieved).length + 1 === DOJO_OPPONENT_IN_SERIE) {
-		promises.push(addTreasureTicket(userId, 1));
-		promises.push(decrementDailyReset(user.dojo.id));
-	}
-
-	await Promise.all(promises);
 
 	return reply.send({
 		fight: fightArchive,

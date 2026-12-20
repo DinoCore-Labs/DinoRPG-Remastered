@@ -53,12 +53,14 @@ export async function getDojoChallengePreparationRequest(userId: string) {
 					activeChallenge: true,
 					team: {
 						select: {
+							id: true,
 							dinozId: true,
 							fighted: true
 						}
 					},
 					DojoOpponents: {
 						select: {
+							id: true,
 							dinozId: true,
 							fighted: true,
 							achieved: true
