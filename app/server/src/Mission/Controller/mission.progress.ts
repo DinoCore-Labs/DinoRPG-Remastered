@@ -2,6 +2,7 @@ import { MapZone } from '@dinorpg/core/models/enums/MapZone.js';
 import type { MissionDefinition } from '@dinorpg/core/models/missions/mission.js';
 import type { MissionGoal, MissionKillGoal } from '@dinorpg/core/models/missions/missionGoal.js';
 import type { MonsterKey } from '@dinorpg/core/models/monster/monsterKey.js';
+import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import type { Prisma } from '../../../../prisma/index.js';
 import { getMissionDefinitionByKey } from './mission.registry.js';
@@ -18,6 +19,8 @@ export type MissionProgressResult = {
 
 type ActiveMissionState = {
 	savedMission: {
+		id: number;
+		updatedAt: Date;
 		missionKey: string;
 		progression: number;
 		tracking: number;
@@ -34,6 +37,8 @@ async function getActiveMissionState(tx: MissionTransaction, dinozId: number): P
 			isCompleted: false
 		},
 		select: {
+			id: true,
+			updatedAt: true,
 			missionKey: true,
 			progression: true,
 			tracking: true,
@@ -56,51 +61,38 @@ async function finalizeMissionProgress(
 	tx: MissionTransaction,
 	params: {
 		dinozId: number;
-		missionKey: string;
+		previous: ActiveMissionState['savedMission'];
 		nextProgression: number;
 		nextTracking: number;
 		definition: MissionDefinition;
 	}
 ): Promise<MissionProgressResult> {
-	const isCompleted = params.nextProgression >= params.definition.goals.length;
-	const updatedMission = await tx.dinozMissions.update({
-		where: {
-			missionKey_dinozId: {
-				missionKey: params.missionKey,
-				dinozId: params.dinozId
-			}
-		},
-		data: {
-			progression: params.nextProgression,
-			tracking: params.nextTracking,
-			isCompleted
-		},
-		select: {
-			missionKey: true,
-			progression: true,
-			tracking: true,
-			isCompleted: true
-		}
-	});
-	if (isCompleted) {
-		await applyMissionRewards(tx, {
-			dinozId: params.dinozId,
-			definition: params.definition
-		});
-	}
-	/*console.log('[missions] progress', {
-		missionKey: params.missionKey,
-		dinozId: params.dinozId,
-		nextProgression: params.nextProgression,
-		nextTracking: params.nextTracking,
-		isCompleted
-	});*/
-	return {
-		missionKey: updatedMission.missionKey,
-		progression: updatedMission.progression,
-		tracking: updatedMission.tracking,
-		isCompleted: updatedMission.isCompleted
+	const { previous, dinozId, definition } = params;
+	const next = {
+		progression: params.nextProgression,
+		tracking: params.nextTracking,
+		isCompleted: params.nextProgression >= definition.goals.length
 	};
+	// Only the transaction that advances the observed mission may award its rewards.
+	const { count } = await tx.dinozMissions.updateMany({
+		where: {
+			id: previous.id,
+			dinozId,
+			missionKey: previous.missionKey,
+			progression: previous.progression,
+			tracking: previous.tracking,
+			updatedAt: previous.updatedAt,
+			isCompleted: false
+		},
+		data: next
+	});
+	if (count !== 1) {
+		throw new ExpectedError('Mission has already progressed.', { statusCode: 409 });
+	}
+	if (next.isCompleted) {
+		await applyMissionRewards(tx, { dinozId, definition });
+	}
+	return { missionKey: previous.missionKey, ...next };
 }
 
 function countKilledMatches(goal: MissionKillGoal, defeatedMonsterKeys: MonsterKey[]): number {
@@ -130,7 +122,7 @@ export async function advanceDinozMissionOnMove(
 	}
 	return finalizeMissionProgress(tx, {
 		dinozId: params.dinozId,
-		missionKey: activeMission.savedMission.missionKey,
+		previous: activeMission.savedMission,
 		nextProgression: activeMission.savedMission.progression + 1,
 		nextTracking: 0,
 		definition: activeMission.definition
@@ -157,7 +149,7 @@ export async function advanceDinozMissionOnTalk(
 	}
 	return finalizeMissionProgress(tx, {
 		dinozId: params.dinozId,
-		missionKey: activeMission.savedMission.missionKey,
+		previous: activeMission.savedMission,
 		nextProgression: activeMission.savedMission.progression + 1,
 		nextTracking: 0,
 		definition: activeMission.definition
@@ -184,7 +176,7 @@ export async function advanceDinozMissionOnAction(
 	}
 	return finalizeMissionProgress(tx, {
 		dinozId: params.dinozId,
-		missionKey: activeMission.savedMission.missionKey,
+		previous: activeMission.savedMission,
 		nextProgression: activeMission.savedMission.progression + 1,
 		nextTracking: 0,
 		definition: activeMission.definition
@@ -207,7 +199,7 @@ export async function advanceDinozMissionOnFight(
 	}
 	return finalizeMissionProgress(tx, {
 		dinozId: params.dinozId,
-		missionKey: activeMission.savedMission.missionKey,
+		previous: activeMission.savedMission,
 		nextProgression: activeMission.savedMission.progression + 1,
 		nextTracking: 0,
 		definition: activeMission.definition
@@ -245,7 +237,7 @@ export async function advanceDinozMissionOnFightWon(
 	if (nextTracking < goal.kill.count) {
 		return finalizeMissionProgress(tx, {
 			dinozId: params.dinozId,
-			missionKey: activeMission.savedMission.missionKey,
+			previous: activeMission.savedMission,
 			nextProgression: activeMission.savedMission.progression,
 			nextTracking,
 			definition: activeMission.definition
@@ -253,7 +245,7 @@ export async function advanceDinozMissionOnFightWon(
 	}
 	return finalizeMissionProgress(tx, {
 		dinozId: params.dinozId,
-		missionKey: activeMission.savedMission.missionKey,
+		previous: activeMission.savedMission,
 		nextProgression: activeMission.savedMission.progression + 1,
 		nextTracking: 0,
 		definition: activeMission.definition
@@ -336,7 +328,7 @@ export async function advanceGroupDinozMissionsOnFightWon(
 		const goalCompleted = candidate.tracking >= candidate.goal.kill.count;
 		const result = await finalizeMissionProgress(tx, {
 			dinozId: candidate.dinozId,
-			missionKey: candidate.activeMission.savedMission.missionKey,
+			previous: candidate.activeMission.savedMission,
 			nextProgression: candidate.activeMission.savedMission.progression + (goalCompleted ? 1 : 0),
 			nextTracking: goalCompleted ? 0 : candidate.tracking,
 			definition: candidate.activeMission.definition
@@ -360,27 +352,14 @@ export async function advanceDinozMissionOnWait(
 	if (goal.type !== 'WAIT') {
 		return null;
 	}
-	const missionRecord = await tx.dinozMissions.findFirst({
-		where: {
-			dinozId,
-			missionKey: activeMission.savedMission.missionKey,
-			isCompleted: false
-		},
-		select: {
-			updatedAt: true
-		}
-	});
-	if (!missionRecord || !missionRecord.updatedAt) {
-		return null;
-	}
-	const elapsedSeconds = Math.floor((Date.now() - missionRecord.updatedAt.getTime()) / 1000);
+	const elapsedSeconds = Math.floor((Date.now() - activeMission.savedMission.updatedAt.getTime()) / 1000);
 	if (elapsedSeconds < goal.duration) {
 		return null;
 	}
 
 	return finalizeMissionProgress(tx, {
 		dinozId,
-		missionKey: activeMission.savedMission.missionKey,
+		previous: activeMission.savedMission,
 		nextProgression: activeMission.savedMission.progression + 1,
 		nextTracking: 0,
 		definition: activeMission.definition
@@ -406,7 +385,7 @@ export async function unlockDinozMission(
 	}
 	return finalizeMissionProgress(tx, {
 		dinozId: params.dinozId,
-		missionKey: activeMission.savedMission.missionKey,
+		previous: activeMission.savedMission,
 		nextProgression: activeMission.savedMission.progression + 1,
 		nextTracking: 0,
 		definition: activeMission.definition
