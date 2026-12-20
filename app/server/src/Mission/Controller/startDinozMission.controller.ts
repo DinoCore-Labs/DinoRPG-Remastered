@@ -3,8 +3,8 @@ import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import type { Prisma } from '../../../../prisma/index.js';
 import { refreshTutorialProgressTx } from '../../Tutorial/Controller/tutorial.controller.js';
-import { assertClinicMissionAccess } from './clinicMission.access.js';
-import { assertOwnedDinoz } from './mission.access.js';
+import { lockDinozPlace } from '../../utils/dinoz/lockDinozPlace.js';
+import { assertMissionNpcAccess, assertOwnedDinoz } from './mission.access.js';
 import { getMissionDefinitionByKey } from './mission.registry.js';
 import { assertMissionStartCondition } from './mission.startConditions.js';
 
@@ -18,11 +18,10 @@ export async function startDinozMissionService(
 		missionKey: string;
 	}
 ): Promise<StartDinozMissionResponse> {
+	await lockDinozPlace(tx, params.userId, params.dinozId);
 	const dinoz = await assertOwnedDinoz(tx, params.userId, params.dinozId);
 	const missionDefinition = getMissionDefinitionByKey(params.missionKey);
-	if (missionDefinition.group === 'infirmiere') {
-		await assertClinicMissionAccess(tx, params);
-	}
+	await assertMissionNpcAccess(tx, params, missionDefinition.group, dinoz.placeId);
 	const existingMission = await tx.dinozMissions.findUnique({
 		where: {
 			missionKey_dinozId: {

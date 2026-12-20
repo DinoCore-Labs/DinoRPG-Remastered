@@ -2,7 +2,7 @@ import type { DinozMissionDetailResponse, DinozMissionStatus } from '@dinorpg/co
 
 import type { Prisma } from '../../../../prisma/index.js';
 import { resolveDisplayedMissionGoal } from '../Service/missionCurrent.service.js';
-import { assertOwnedDinoz } from './mission.access.js';
+import { assertMissionNpcAccess, assertOwnedDinoz } from './mission.access.js';
 import { getMissionDefinitionByKey } from './mission.registry.js';
 import { checkMissionStartCondition } from './mission.startConditions.js';
 
@@ -85,6 +85,8 @@ export async function getDinozMissionDetail(
 			currentGoal: displayedGoal.currentGoal
 		};
 	}
+	// Une mission déjà acceptée reste consultable depuis la fiche du Dinoz.
+	await assertMissionNpcAccess(tx, params, definition.group, dinoz.placeId);
 	const isUnlocked = await checkMissionStartCondition(tx, {
 		dinoz,
 		condition: definition.condition

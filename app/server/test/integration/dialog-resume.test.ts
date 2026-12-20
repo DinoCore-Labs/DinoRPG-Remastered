@@ -42,6 +42,15 @@ async function setIntroProgression(userId: string, progression: number): Promise
 }
 
 describe('dialog post-fight resume', () => {
+	it('rejects a proven fight continuation away from the NPC', async () => {
+		const user = await createTestUser({ withTutorial: false });
+		const dinoz = await createTestDinoz({ userId: user.id, placeId: PlaceEnum.DINOVILLE });
+		await setIntroProgression(user.id, IntroProgression.TAURUS_DEFEATED);
+		const params = { userId: user.id, dinozId: dinoz.id, dialogId: 'intro_falls_taurus', phaseId: 'fight_win' };
+		await expect(resumeDialogPhase(params)).rejects.toMatchObject({ statusCode: 403 });
+		await expect(selectDialogLink({ ...params, linkId: 'ouf' })).rejects.toMatchObject({ statusCode: 403 });
+	});
+
 	it('allows Taurus dialog to resume after victory and removes it after completion', async () => {
 		const user = await createTestUser({
 			withTutorial: false

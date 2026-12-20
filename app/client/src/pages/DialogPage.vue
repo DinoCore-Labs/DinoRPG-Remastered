@@ -29,6 +29,7 @@
 
 <script setup lang="ts">
 import type { DialogPhaseResponse } from '@dinorpg/core/models/dialogs/dialogResponse.js';
+import { isAxiosError } from 'axios';
 import { computed, getCurrentInstance, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
@@ -201,7 +202,15 @@ async function handlePhaseActions(phase: DialogPhaseResponse) {
 	}
 }
 
+async function handleDialogError(err: unknown) {
+	errorHandler.handle(err, toast);
+	if (isAxiosError(err) && err.response?.status === 403 && err.response.data?.code === 'dialogNotAvailable') {
+		await navigateBackToDinoz();
+	}
+}
+
 async function loadDialog() {
+	const path = route.path;
 	if (!Number.isFinite(dinozId.value) || dinozId.value <= 0) {
 		dialogState.value = null;
 		loaded.value = false;
@@ -221,9 +230,11 @@ async function loadDialog() {
 		if (!dialogId.value) {
 			throw new Error('Dialogue invalide');
 		}
-		dialogState.value = phaseId.value
+		const phase = phaseId.value
 			? await DialogService.resumeDialog(dinozId.value, dialogId.value, phaseId.value)
 			: await DialogService.startDialog(dinozId.value, dialogId.value);
+		if (route.path !== path) return;
+		dialogState.value = phase;
 		loaded.value = true;
 		/*
 		 * Un retour fight_win peut avoir fait progresser
@@ -232,13 +243,13 @@ async function loadDialog() {
 		if (phaseId.value) {
 			await refreshTutorialState();
 		}
-		if (dialogState.value) {
-			await handlePhaseActions(dialogState.value);
+		if (route.path === path) {
+			await handlePhaseActions(phase);
 		}
 	} catch (err) {
-		errorHandler.handle(err, toast);
+		if (route.path === path) await handleDialogError(err);
 	} finally {
-		loading.value = false;
+		if (route.path === path) loading.value = false;
 	}
 }
 
@@ -251,6 +262,7 @@ async function refreshTutorialState(): Promise<void> {
 }
 
 async function chooseStep(linkId: string, confirmChoice: boolean) {
+	const path = route.path;
 	if (!dialogState.value || loading.value) {
 		return;
 	}
@@ -259,24 +271,26 @@ async function chooseStep(linkId: string, confirmChoice: boolean) {
 	}
 	loading.value = true;
 	try {
-		dialogState.value = await DialogService.selectDialogLink(
+		const phase = await DialogService.selectDialogLink(
 			dinozId.value,
 			dialogState.value.dialogId,
 			linkId,
 			dialogState.value.phaseId
 		);
+		if (route.path !== path) return;
+		dialogState.value = phase;
 		/*
 		 * Le dialogue peut avoir modifié la progression
 		 * du tutoriel côté serveur.
 		 */
 		await refreshTutorialState();
-		if (dialogState.value) {
-			await handlePhaseActions(dialogState.value);
+		if (route.path === path) {
+			await handlePhaseActions(phase);
 		}
 	} catch (err) {
-		errorHandler.handle(err, toast);
+		if (route.path === path) await handleDialogError(err);
 	} finally {
-		loading.value = false;
+		if (route.path === path) loading.value = false;
 	}
 }
 
