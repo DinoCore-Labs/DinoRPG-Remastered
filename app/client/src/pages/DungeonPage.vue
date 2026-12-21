@@ -4,7 +4,10 @@
 	<section class="mt-test" :aria-label="$t('dungeon.exploration')">
 		<!-- original eight-piece Motion Twin message box. -->
 		<MtDungeonMessageBox
-			v-if="activeMessage && !session"
+			v-if="activeMessage && (!session || activeMessage.kind === 'entry')"
+			placement="screen"
+			:dimmed="activeMessage.kind === 'entry'"
+			:dismiss-on-backdrop="activeMessage.kind === 'entry'"
 			:variant="
 				activeMessage.kind === 'entry' || activeMessage.kind === 'irma' || activeMessage.kind === 'pickup'
 					? 'notice'
@@ -49,7 +52,7 @@
 				<div v-else class="mt-test__placeholder">{{ $t('dungeon.loadingView') }}</div>
 				<!-- dialogue visible directement sur le donjon. -->
 				<MtDungeonMessageBox
-					v-if="activeMessage"
+					v-if="activeMessage && activeMessage.kind !== 'entry'"
 					placement="viewport"
 					:variant="
 						activeMessage.kind === 'entry' || activeMessage.kind === 'irma' || activeMessage.kind === 'pickup'
@@ -174,6 +177,11 @@ import { userStore } from '../store/userStore.js';
 import type { MtDungeonSession } from '@dinorpg/core/models/dungeon/dungeon.session.js';
 import type { DungeonCommand } from '@dinorpg/core/models/dungeon/dungeon.types.js';
 import { shouldShowMtDungeonHealNotice } from '../components/dungeon/mtDungeonHealNotice.js';
+import {
+	hasSeenMtDungeonEntry,
+	hasSeenMtDungeonExit,
+	markMtDungeonEntrySeen
+} from '../components/dungeon/mtDungeonEntrySeen.js';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -277,13 +285,13 @@ const language = computed(() =>
 		.slice(0, 2)
 );
 const isTowerDungeon = computed(() => MT_DUNGEON_DEFINITIONS.fr.find(d => d.id === dungeonId.value)?.tower ?? false);
-const stairDirections = computed(() => {
-	if (!view.value || !session.value) return [] as string[];
+const stairDirections = computed((): ('up' | 'down')[] => {
+	if (!view.value || !session.value) return [];
 	const here = session.value.position;
 	// stepp is not a tower: View.updateArrows() maps door.up=false to UP, true to DOWN.
 	return view.value.scene.features
 		.filter(f => f.kind === 'stair' && f.x === here.x && f.y === here.y)
-		.map(f => (f.kind === 'stair' ? (isTowerDungeon.value ? (f.up ? 'up' : 'down') : f.up ? 'down' : 'up') : ''));
+		.flatMap(f => (f.kind === 'stair' ? [isTowerDungeon.value ? (f.up ? 'up' : 'down') : f.up ? 'down' : 'up'] : []));
 });
 
 type MtNarrativeKind = 'entry' | 'scenario' | 'scenario-combat' | 'irma' | 'pickup';
@@ -345,7 +353,10 @@ function closeMessage(): void {
 		pickupIcon.value = null;
 	}
 	if (kind === 'irma') irmaMessage.value = null;
-	if (kind === 'entry') entryDismissed.value = true;
+	if (kind === 'entry') {
+		entryDismissed.value = true;
+		markMtDungeonEntrySeen(dungeonId.value, userStore().id);
+	}
 }
 function confirmMessage(): void {
 	const kind = activeMessage.value?.kind;
@@ -354,12 +365,16 @@ function confirmMessage(): void {
 		pickupIcon.value = null;
 	}
 	if (kind === 'irma') irmaMessage.value = null;
-	if (kind === 'entry') entryDismissed.value = true;
+	if (kind === 'entry') {
+		entryDismissed.value = true;
+		markMtDungeonEntrySeen(dungeonId.value, userStore().id);
+	}
 	if (kind === 'scenario') resolveScenario();
 	if (kind === 'scenario-combat') fight();
 }
 async function showOriginalEntryText(): Promise<void> {
 	try {
+		if (hasSeenMtDungeonEntry(dungeonId.value, userStore().id)) return;
 		// Public metadata contain introduction and exit only; no hidden scenario leaks.
 		const definition = catalog.value.find(value => value.id === dungeonId.value);
 		if (definition?.enter.text) {
@@ -577,12 +592,16 @@ async function settleMtBoundary(current: MtDungeonSession): Promise<boolean> {
 		return true;
 	}
 	const outcome = await MtDungeonService.worldExit(leaderId, current.revision, language.value);
+	const currentDungeonId = dungeonId.value;
+	const showExitMessage = !hasSeenMtDungeonExit(currentDungeonId, userStore().id);
 	// Commit the server exit before navigation.
 	// Carry the original MT message in Vue Router history state, never a URL parameter.
 	await router.replace({
 		name: 'DinozPage',
 		params: { id: String(leaderId) },
-		state: { mtDungeonExitMessage: outcome.text }
+		...(showExitMessage
+			? { state: { mtDungeonExitMessage: outcome.text, mtDungeonExitDungeonId: currentDungeonId } }
+			: {})
 	});
 	return true;
 }
@@ -633,6 +652,11 @@ function onKeyDown(event: KeyboardEvent): void {
 	const el = event.target;
 	if (el instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(el.tagName)) return;
 	const key = event.key.toLowerCase();
+	if (key === 'enter' && stairDirections.value.length === 1) {
+		event.preventDefault();
+		move(stairDirections.value[0]!);
+		return;
+	}
 	const moveByKey: Record<string, 'north' | 'south' | 'west' | 'east'> = {
 		arrowup: 'north',
 		z: 'north',
@@ -653,11 +677,9 @@ function onKeyDown(event: KeyboardEvent): void {
 onMounted(() => {
 	window.addEventListener('keydown', onKeyDown);
 	void (async () => {
-		await refresh();
-		try {
-			catalog.value = await MtDungeonService.getCatalog(language.value);
-		} catch {
-			/* API indisponible : afficher l'identifiant sans inventer de nom */
+		const [catalogResult] = await Promise.allSettled([MtDungeonService.getCatalog(language.value), refresh()]);
+		if (catalogResult.status === 'fulfilled') {
+			catalog.value = catalogResult.value;
 		}
 		if (route.query.mtEntry === '1' && session.value) {
 			await showOriginalEntryText();

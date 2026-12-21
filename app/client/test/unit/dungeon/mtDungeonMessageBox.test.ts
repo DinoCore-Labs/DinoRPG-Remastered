@@ -75,4 +75,38 @@ describe('Original MT message box (native msgbox sprites)', () => {
 		expect(wrapper.emitted('close')).toHaveLength(1);
 		expect(wrapper.emitted('confirm')).toBeUndefined();
 	});
+
+	it('dims the screen and dismisses on click anywhere or keyboard when opted in', async () => {
+		const wrapper = mount(MtDungeonMessageBox, {
+			props: { ...props, variant: 'notice', placement: 'screen', dimmed: true, dismissOnBackdrop: true }
+		});
+		expect(wrapper.get('.mt-msgbox-overlay').classes()).toContain('mt-msgbox-overlay--dimmed');
+		expect(wrapper.get('.mt-msgbox-overlay').classes()).toContain('mt-msgbox-overlay--dismissible');
+		expect(wrapper.get('[role="dialog"]').attributes('aria-modal')).toBe('true');
+
+		await wrapper.get('.mt-msgbox-overlay').trigger('click');
+		expect(wrapper.emitted('confirm')).toHaveLength(1);
+
+		await wrapper.get('.mt-msgbox').trigger('click');
+		expect(wrapper.emitted('confirm')).toHaveLength(2);
+
+		await wrapper.get('.mt-msgbox__notice-button').trigger('click');
+		expect(wrapper.emitted('confirm')).toHaveLength(3);
+
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		expect(wrapper.emitted('confirm')).toHaveLength(4);
+
+		wrapper.unmount();
+	});
+
+	it('ignores backdrop click and keyboard dismiss while busy even when dismissOnBackdrop is enabled', async () => {
+		const wrapper = mount(MtDungeonMessageBox, {
+			props: { ...props, variant: 'notice', dimmed: true, dismissOnBackdrop: true, busy: true }
+		});
+		await wrapper.get('.mt-msgbox-overlay').trigger('click');
+		await wrapper.get('.mt-msgbox').trigger('click');
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+		expect(wrapper.emitted('confirm')).toBeUndefined();
+		wrapper.unmount();
+	});
 });

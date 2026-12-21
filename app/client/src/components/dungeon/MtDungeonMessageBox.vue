@@ -1,11 +1,21 @@
 <template>
-	<div class="mt-msgbox-overlay" :class="`mt-msgbox-overlay--${placement}`" @click.self="dismissOutside">
+	<div
+		class="mt-msgbox-overlay"
+		:class="[
+			`mt-msgbox-overlay--${placement}`,
+			{
+				'mt-msgbox-overlay--dimmed': dimmed,
+				'mt-msgbox-overlay--dismissible': dismissOnBackdrop && !busy
+			}
+		]"
+		@click.self="dismissOutside"
+	>
 		<section
 			class="mt-msgbox"
 			:class="`mt-msgbox--${variant}`"
-			@click="confirmStoryOnFrame"
+			@click="onFrameClick"
 			role="dialog"
-			:aria-modal="variant === 'dialog' ? 'true' : 'false'"
+			:aria-modal="variant === 'dialog' || dimmed ? 'true' : 'false'"
 			:aria-label="title || text"
 		>
 			<img v-if="iconUrl" class="mt-msgbox__tab" :src="iconUrl" alt="" aria-hidden="true" />
@@ -24,7 +34,7 @@
 					class="mt-msgbox__notice-button"
 					:disabled="busy"
 					:aria-label="confirmLabel"
-					@click="emit('confirm')"
+					@click.stop="emit('confirm')"
 				>
 					<span class="mt-msgbox__text">{{ text }}</span>
 				</button>
@@ -50,7 +60,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, onMounted } from 'vue';
 
 // MT's original scene/message icons; never interpolate untrusted strings into asset URLs.
 const ITEM_ICONS: Readonly<Record<string, string>> = {
@@ -70,8 +80,10 @@ const props = withDefaults(
 		variant?: 'notice' | 'dialog' | 'story';
 		placement?: 'screen' | 'viewport';
 		icon?: string | null;
+		dimmed?: boolean;
+		dismissOnBackdrop?: boolean;
 	}>(),
-	{ variant: 'dialog', placement: 'screen', busy: false }
+	{ variant: 'dialog', placement: 'screen', busy: false, dimmed: false, dismissOnBackdrop: false }
 );
 const iconUrl = computed(() => {
 	const filename = props.icon ? ITEM_ICONS[props.icon] : undefined;
@@ -80,15 +92,32 @@ const iconUrl = computed(() => {
 const emit = defineEmits<{ confirm: []; close: [] }>();
 const pieces = ['topleft', 'top', 'topright', 'left', 'right', 'bottomleft', 'bottom', 'bottomright'] as const;
 
-function confirmStoryOnFrame(): void {
-	if (props.variant === 'story' && !props.busy) emit('confirm');
+function onFrameClick(): void {
+	if (props.busy) return;
+	if (props.variant === 'story' || (props.variant === 'notice' && props.dismissOnBackdrop)) emit('confirm');
 }
 
 function dismissOutside(): void {
+	if (props.busy) return;
+	if (props.dismissOnBackdrop) {
+		emit('confirm');
+		return;
+	}
 	// Narrative rewards must never be settled by a click outside the window.
 	// Only an explicit cancelable dialog may be dismissed this way.
-	if (props.variant === 'dialog' && props.cancelLabel && !props.busy) emit('close');
+	if (props.variant === 'dialog' && props.cancelLabel) emit('close');
 }
+
+function onKeyDown(event: KeyboardEvent): void {
+	if (!props.dismissOnBackdrop || props.busy) return;
+	if (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') {
+		event.preventDefault();
+		emit('confirm');
+	}
+}
+
+onMounted(() => window.addEventListener('keydown', onKeyDown));
+onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown));
 </script>
 
 <style scoped>
@@ -109,6 +138,13 @@ function dismissOutside(): void {
 .mt-msgbox-overlay--viewport {
 	position: absolute;
 	z-index: 50;
+}
+.mt-msgbox-overlay--dimmed {
+	background: rgba(9, 9, 45, 0.6);
+	z-index: 9999;
+}
+.mt-msgbox-overlay--dismissible {
+	cursor: pointer;
 }
 .mt-msgbox {
 	--mt-corner-x: 77px;
