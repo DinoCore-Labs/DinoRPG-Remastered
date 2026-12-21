@@ -28,6 +28,7 @@ import { clanRoutes } from './Clan/Routes/clan.routes.js';
 import { loadConfig } from './config/config.js';
 import { healthcheckResponseSchema } from './config/healthcheck.schema.js';
 import { configRoutes } from './config/Routes/config.routes.js';
+import { trustLocalProxy } from './config/trustProxy.js';
 import { devourerRoutes } from './Devourer/Routes/devourer.routes.js';
 import { loadDialogs } from './Dialog/Controller/dialog.registry.js';
 import { dialogRoutes } from './Dialog/Routes/dialog.routes.js';
@@ -114,7 +115,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 		logController: new LogController({
 			disableRequestLogging: true
 		}),
-		trustProxy: true
+		trustProxy: trustLocalProxy
 	}).withTypeProvider<ZodTypeProvider>();
 	server.addHook('onResponse', async (request, reply) => {
 		const statusCode = reply.statusCode;
