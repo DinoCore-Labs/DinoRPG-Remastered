@@ -10,7 +10,8 @@ import type { AxiosRequestConfig } from 'axios';
 import { api } from '../utils/http';
 
 export const UserService = {
-	register(name: string, password: string, gameRulesVersion: string): Promise<{ id: string; name: string }> {
+	async register(name: string, password: string, gameRulesVersion: string): Promise<{ id: string; name: string }> {
+		await api.get<void>('/users/signup-device');
 		return api.post<{ id: string; name: string }>('/users/register', {
 			name,
 			password,

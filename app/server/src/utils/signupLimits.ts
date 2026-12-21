@@ -26,9 +26,3 @@ export function getClientIp(req: FastifyRequest): string | null {
 	if (!ip) return null;
 	return ip.startsWith('::ffff:') ? ip.slice(7) : ip;
 }
-
-export function getDeviceId(req: FastifyRequest): string | null {
-	const deviceId = (req as any).deviceId ?? req.cookies?.dz_device;
-	if (!deviceId || typeof deviceId !== 'string') return null;
-	return deviceId;
-}
