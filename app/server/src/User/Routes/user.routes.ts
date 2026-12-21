@@ -47,6 +47,11 @@ import {
 import { changeUserPassword } from '../Service/changeUserPassword.service.js';
 
 export async function userRoutes(app: FastifyInstance) {
+	// Le hook de cookie prépare le navigateur avant la première inscription.
+	app.get('/signup-device', async (_req, reply) => {
+		return reply.header('Cache-Control', 'no-store').code(204).send();
+	});
+
 	// Routes GET
 	// Me infos
 	app.get(

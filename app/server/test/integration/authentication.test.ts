@@ -34,11 +34,18 @@ afterAll(async () => {
 	await server.close();
 });
 
+async function signupCookie() {
+	const response = await server.inject({ method: 'GET', url: '/api/users/signup-device' });
+	expect(response.statusCode).toBe(204);
+	return extractCookie(response.headers['set-cookie'], process.env.DEVICE_COOKIE ?? 'dz_device');
+}
+
 describe('authentication', () => {
 	it('registers a new player', async () => {
 		const response = await server.inject({
 			method: 'POST',
 			url: '/api/users/register',
+			headers: { cookie: await signupCookie() },
 			payload: {
 				name: 'RegisterPlayer',
 				password: TEST_USER_PASSWORD,
@@ -169,6 +176,7 @@ describe('authentication', () => {
 		const response = await server.inject({
 			method: 'POST',
 			url: '/api/users/register',
+			headers: { cookie: await signupCookie() },
 			payload: {
 				name: user.name,
 				password: TEST_USER_PASSWORD,

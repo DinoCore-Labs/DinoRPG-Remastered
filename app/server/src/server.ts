@@ -4,7 +4,6 @@ import { GAME_LOG_MAINTENANCE_JOB_KEY } from '@dinorpg/core/models/gamelog/const
 import { MARKET_EXPIRATION_JOB_KEY } from '@dinorpg/core/models/market/constants.js';
 import { UserRole } from '@dinorpg/core/models/user/userRole.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
-import fCookie from '@fastify/cookie';
 import cors from '@fastify/cors';
 import fjwt, { FastifyJWT } from '@fastify/jwt';
 import multipart from '@fastify/multipart';
@@ -26,6 +25,7 @@ import { adminRoutes } from './Admin/Routes/admin.routes.js';
 import { bankRoutes } from './Bank/Routes/bank.routes.js';
 import { clanRoutes } from './Clan/Routes/clan.routes.js';
 import { loadConfig } from './config/config.js';
+import { registerDeviceCookie } from './config/deviceCookie.js';
 import { healthcheckResponseSchema } from './config/healthcheck.schema.js';
 import { configRoutes } from './config/Routes/config.routes.js';
 import { trustLocalProxy } from './config/trustProxy.js';
@@ -186,25 +186,7 @@ async function buildServer(options: BuildServerOptions = {}) {
 	//------------------------------------------------------
 	// 2. Cookies (avant JWT)
 	//------------------------------------------------------
-	server.register(fCookie, {
-		secret: cfg.secrets.cookie,
-		hook: 'preHandler'
-	});
-	server.addHook('preHandler', async (req, reply) => {
-		const DEVICE_COOKIE = cfg.secrets.deviceCookie;
-		let deviceId = req.cookies?.[DEVICE_COOKIE];
-		if (!deviceId || typeof deviceId !== 'string') {
-			deviceId = randomUUID();
-			reply.setCookie(DEVICE_COOKIE, deviceId, {
-				path: '/',
-				httpOnly: true,
-				sameSite: 'lax',
-				secure: cfg.isProduction,
-				maxAge: 60 * 60 * 24 * 400
-			});
-		}
-		(req as any).deviceId = deviceId;
-	});
+	await registerDeviceCookie(server, cfg.secrets.deviceCookie, cfg.secrets.cookie, cfg.isProduction);
 	//------------------------------------------------------
 	// 3. JWT
 	//------------------------------------------------------
@@ -470,13 +452,6 @@ async function buildServer(options: BuildServerOptions = {}) {
 			truncated: file?.file.truncated
 		});
 		reply.send({ ok: true });
-	});
-	server.get('/debug-device', async req => {
-		return {
-			cookieIn: req.cookies?.dz_device ?? null,
-			deviceId: (req as FastifyRequest & { deviceId?: string }).deviceId ?? null,
-			ip: req.ip
-		};
 	});
 	//------------------------------------------------------
 	// EXTRA: Errors
