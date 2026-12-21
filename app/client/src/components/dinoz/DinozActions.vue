@@ -13,15 +13,6 @@
 -->
 <template>
 	<div class="actions">
-		<MtDungeonMessageBox
-			variant="notice"
-			v-if="dungeonEntryMessage"
-			:title="dungeonEntryMessage.title"
-			:text="dungeonEntryMessage.text"
-			confirm-label="Continuer"
-			@confirm="dungeonEntryMessage = null"
-			@close="dungeonEntryMessage = null"
-		/>
 		<Resurrect :enabled="resurrect" @close="resurrect = false" />
 		<Reincarnate :enabled="reincarnate" :dinoz="dinoz" @close="reincarnate = false" />
 		<MissionTalkModal
@@ -311,7 +302,7 @@ import GatherRewardModal from '../modal/GatherRewardModal.vue';
 import type { GatherResult } from '@dinorpg/core/models/gather/gatherResult.js';
 import { DojoService } from '../../services/dojo.service.ts';
 import { MtDungeonService } from '../../services/mtDungeon.service.js';
-import MtDungeonMessageBox from '../dungeon/MtDungeonMessageBox.vue';
+import { hasSeenMtDungeonEntry } from '../dungeon/mtDungeonEntrySeen.js';
 import DinozMini from './DinozMini.vue';
 
 export default defineComponent({
@@ -342,7 +333,6 @@ export default defineComponent({
 			reincarnate: false as boolean,
 			fastGatherOver: false,
 			fastGatherResult: null as GatherResult | null,
-			dungeonEntryMessage: null as { title: string; text: string } | null,
 			clanActionBusy: false,
 			groupAccordionOpen: false as boolean
 		};
@@ -356,7 +346,6 @@ export default defineComponent({
 		DZFollow,
 		Reincarnate,
 		GatherRewardModal,
-		MtDungeonMessageBox,
 		DinozMini
 	},
 	props: {
@@ -644,14 +633,17 @@ export default defineComponent({
 				}
 				case Action.DUNGEON_ENTER:
 					try {
-						// Charger la phrase d'origine AVANT la création : une réponse vide ne doit pas créer une session silencieuse.
 						const session = await MtDungeonService.startDungeon(this.dinozId);
-						const dungeonId = session.mapId.split('_')[0];
-						const definitions = await MtDungeonService.getCatalog(String(this.localStore.getLanguage ?? 'fr'));
-						const definition = definitions.find(entry => entry.id === dungeonId);
-						if (!definition) throw new Error('Donjon MT inconnu dans le catalogue.');
+						const dungeonId = session.mapId.replace(/_[0-9]+$/, '');
+						const shouldShowEntry = !hasSeenMtDungeonEntry(dungeonId, this.uStore.id);
 						await this.refreshDinoz();
-						this.dungeonEntryMessage = { title: definition.name, text: definition.enter.text };
+						await this.$router.push({
+							name: 'DungeonPage',
+							params: {
+								id: String(this.dinoz.leaderId ?? this.dinozId)
+							},
+							...(shouldShowEntry ? { query: { mtEntry: '1' } } : {})
+						});
 					} catch (error) {
 						errorHandler.handle(error, this.$toast);
 						await this.refreshDinoz();

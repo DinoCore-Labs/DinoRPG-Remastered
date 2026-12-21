@@ -16,9 +16,13 @@
 	<MtDungeonMessageBox
 		v-if="dungeonExitMessage"
 		variant="notice"
+		placement="screen"
+		dimmed
+		dismiss-on-backdrop
 		:text="dungeonExitMessage"
 		:confirm-label="'Continuer'"
-		@confirm="dungeonExitMessage = null"
+		@confirm="dismissDungeonExitMessage"
+		@close="dismissDungeonExitMessage"
 	/>
 	<template v-if="nameChoosen === false">
 		<DinozName :dinozData="dinozData" @setNameChoosen="setNameChoosen" />
@@ -55,6 +59,7 @@ import DinozName from '../components/dinoz/DinozName.vue';
 import DinozActions from '../components/dinoz/DinozActions.vue';
 import TabPanels from '../components/common/TabPanels.vue';
 import MtDungeonMessageBox from '../components/dungeon/MtDungeonMessageBox.vue';
+import { hasSeenMtDungeonExit, markMtDungeonExitSeen } from '../components/dungeon/mtDungeonEntrySeen.js';
 import DinozElements from '../components/dinoz/DinozElements.vue';
 import DinozStatus from '../components/dinoz/DinozStatus.vue';
 import { localStore } from '../store/localStore.js';
@@ -72,7 +77,8 @@ export default defineComponent({
 			nameChoosen: undefined as boolean | undefined,
 			dinozData: {} as DinozFiche,
 			isReady: false as boolean,
-			dungeonExitMessage: null as string | null
+			dungeonExitMessage: null as string | null,
+			dungeonExitDungeonId: null as string | null
 		};
 	},
 	computed: {
@@ -98,6 +104,13 @@ export default defineComponent({
 		setNameChoosen(newName: string): void {
 			this.nameChoosen = true;
 			this.dinozData.name = newName;
+		},
+		dismissDungeonExitMessage(): void {
+			if (this.dungeonExitDungeonId) {
+				markMtDungeonExitSeen(this.dungeonExitDungeonId, this.userStore.id);
+			}
+			this.dungeonExitMessage = null;
+			this.dungeonExitDungeonId = null;
 		},
 		async getFiche(options: { silent?: boolean; keepReady?: boolean } = {}): Promise<void> {
 			const dinozId = parseInt(this.$route.params.id as string);
@@ -165,9 +178,18 @@ export default defineComponent({
 	async mounted(): Promise<void> {
 		// Read once from the new navigation entry; do not show it after refresh/back.
 		const exitText = window.history.state?.mtDungeonExitMessage;
+		const exitDungeonId = window.history.state?.mtDungeonExitDungeonId;
 		if (typeof exitText === 'string' && exitText.trim()) {
-			this.dungeonExitMessage = exitText;
-			const { mtDungeonExitMessage: _consumed, ...remainingState } = window.history.state ?? {};
+			const normalizedDungeonId = typeof exitDungeonId === 'string' ? exitDungeonId : null;
+			if (!normalizedDungeonId || !hasSeenMtDungeonExit(normalizedDungeonId, this.userStore.id)) {
+				this.dungeonExitMessage = exitText;
+				this.dungeonExitDungeonId = normalizedDungeonId;
+			}
+			const {
+				mtDungeonExitMessage: _consumed,
+				mtDungeonExitDungeonId: _consumedId,
+				...remainingState
+			} = window.history.state ?? {};
 			window.history.replaceState(remainingState, '');
 		}
 
