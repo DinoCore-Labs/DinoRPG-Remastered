@@ -20,82 +20,33 @@ export async function createUser(
 	reply: FastifyReply
 ) {
 	const { password, name, gameRulesVersion } = req.body;
-	// 1) Anti multi-signup protection
 	try {
-		await enforceSignupLimits(req);
-	} catch (e: any) {
-		if (e instanceof ExpectedError) {
-			return reply.code(e.statusCode ?? 400).send({ message: e.message });
-		}
-		req.log.error(e);
-		return reply.code(500).send({ message: 'Internal Server Error' });
-	}
-	// 2) Vérifier que le user n'existe pas déjà
-	const user = await prisma.user.findUnique({
-		where: {
-			name: name
-		}
-	});
-	if (user) {
-		return reply.code(401).send({
-			message: 'User already exists with this name'
-		});
-	}
-	try {
+		if (!req.deviceId) return reply.code(400).send({ message: 'Missing_device_cookie' });
+		// Hash before taking locks on the monthly counters.
 		const hash = await bcrypt.hash(password, SALT_ROUNDS);
-		// ➜ 1. Créer le user
-		const user = await prisma.user.create({
-			data: {
-				password: hash,
-				name,
-				gameRulesAcceptedVersion: gameRulesVersion,
-				gameRulesAcceptedAt: new Date(),
-				wallets: {
-					create: [
-						{
-							type: 'GOLD',
-							amount: gameConfig.general.initialMoney
-						},
-						{
-							type: 'TREASURE_TICKET',
-							amount: gameConfig.general.initialTreasureTicket
-						}
-					]
-				}
-			},
-			include: {
-				wallets: true
+		const { user, token } = await prisma.$transaction(async tx => {
+			await enforceSignupLimits(req, tx);
+			// Let the unique index arbitrate simultaneous registrations of the same name.
+			const [user] = await tx.user.createManyAndReturn({
+				data: [{ password: hash, name, gameRulesAcceptedVersion: gameRulesVersion, gameRulesAcceptedAt: new Date() }],
+				skipDuplicates: true,
+				select: { id: true, name: true, role: true, gameRulesAcceptedVersion: true, sessionVersion: true }
+			});
+			if (!user) throw new ExpectedError('User already exists with this name', { statusCode: 401 });
+			const userId = user.id;
+			await tx.userWallet.createMany({
+				data: [
+					{ userId, type: 'GOLD', amount: gameConfig.general.initialMoney },
+					{ userId, type: 'TREASURE_TICKET', amount: gameConfig.general.initialTreasureTicket }
+				]
+			});
+			await tx.ranking.create({ data: { userId } });
+			await tx.userProfile.create({ data: { userId, language: null } });
+			for (const starterItem of gameConfig.general.starterPack) {
+				await addItemToInventory(userId, starterItem.itemId, starterItem.quantity, tx);
 			}
-		});
-		// ➜ 2. Créer automatiquement le ranking associé
-		await prisma.ranking.create({
-			data: {
-				userId: user.id
-			}
-		});
-		// ➜ 3. Créer automatiquement le userProfile associé
-		await prisma.userProfile.create({
-			data: {
-				userId: user.id,
-				description: null,
-				language: null,
-				gender: null,
-				age: null,
-				avatar: null,
-				avatarType: null
-			}
-		});
-		// ➜ 4. Ajouter les items de départ dans l'inventaire
-		for (const starterItem of gameConfig.general.starterPack) {
-			await addItemToInventory(user.id, starterItem.itemId, starterItem.quantity);
-		}
-		// ➜ 5. Activer le tutoriel pour le nouvel utilisateur
-		await prisma.userScenario.create({
-			data: {
-				userId: user.id,
-				scenarioKey: 'tutorial',
-				progression: 0
-			}
+			await tx.userScenario.create({ data: { userId, scenarioKey: 'tutorial', progression: 0 } });
+			return { user, token: req.jwt.sign(user, { expiresIn: '7d' }) };
 		});
 		safeCreateGameLog(
 			{
@@ -105,24 +56,17 @@ export async function createUser(
 				metadata: {
 					ip: req.ip,
 					userAgent: req.headers['user-agent'] ?? null,
-					deviceId: (req as FastifyRequest & { deviceId?: string }).deviceId ?? null
+					deviceId: req.deviceId
 				}
 			},
 			req.log
 		);
-		const payload = {
-			id: user.id,
-			name: user.name,
-			role: user.role,
-			gameRulesAcceptedVersion: user.gameRulesAcceptedVersion,
-			sessionVersion: user.sessionVersion
-		};
-		const token = req.jwt.sign(payload, { expiresIn: '7d' });
-		reply.setCookie(ACCESS_TOKEN_COOKIE, token, {
-			...authCookieOptions
-		});
-		return reply.code(201).send(user);
-	} catch (e) {
-		return reply.code(500).send(e);
+
+		reply.setCookie(ACCESS_TOKEN_COOKIE, token, authCookieOptions);
+		return reply.code(201).send({ id: user.id, name: user.name });
+	} catch (error) {
+		if (error instanceof ExpectedError) return reply.code(error.statusCode ?? 400).send({ message: error.message });
+		req.log.error({ err: error }, 'Account creation failed');
+		return reply.code(500).send({ message: 'Internal Server Error' });
 	}
 }

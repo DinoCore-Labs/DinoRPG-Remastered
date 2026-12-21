@@ -3,16 +3,17 @@ import { isIP } from 'node:net';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 import type { FastifyRequest } from 'fastify';
 
-import { prisma } from '../../prisma.js';
+import type { Prisma } from '../../../../prisma/index.js';
+import { joinTransaction } from '../../transaction.js';
 import { addDays, endOfMonthUTC, getClientIp, hmacToken, monthKeyUTC } from '../../utils/signupLimits.js';
 
-async function purgeExpired(now: Date) {
+async function purgeExpired(tx: Prisma.TransactionClient, now: Date) {
 	// nettoyage opportuniste (léger)
-	await prisma.signupDeviceMonthCounter.deleteMany({ where: { expiresAt: { lt: now } } });
-	await prisma.signupIpMonthCounter.deleteMany({ where: { expiresAt: { lt: now } } });
+	await tx.signupDeviceMonthCounter.deleteMany({ where: { expiresAt: { lt: now } } });
+	await tx.signupIpMonthCounter.deleteMany({ where: { expiresAt: { lt: now } } });
 }
 
-export async function enforceSignupLimits(req: FastifyRequest) {
+export async function enforceSignupLimits(req: FastifyRequest, transaction?: Prisma.TransactionClient) {
 	const deviceId = req.deviceId;
 	if (!deviceId) throw new ExpectedError('Missing_device_cookie', { statusCode: 400 });
 	const ip = getClientIp(req);
@@ -32,8 +33,6 @@ export async function enforceSignupLimits(req: FastifyRequest) {
 	const monthKey = monthKeyUTC(now);
 	const expiresAt = addDays(endOfMonthUTC(now), GRACE_DAYS);
 
-	await purgeExpired(now);
-
 	const deviceToken = hmacToken(deviceSecret, deviceId);
 	const ipToken = hmacToken(ipSecret, ip);
 	if (!Number.isSafeInteger(MAX_DEVICE) || MAX_DEVICE < 0 || !Number.isSafeInteger(MAX_IP) || MAX_IP < 0) {
@@ -41,7 +40,8 @@ export async function enforceSignupLimits(req: FastifyRequest) {
 	}
 
 	// Les deux quotas sont réservés ensemble. Un refus réseau ne consomme pas le quota du navigateur.
-	await prisma.$transaction(async tx => {
+	await joinTransaction(transaction, async tx => {
+		await purgeExpired(tx, now);
 		const device = await tx.signupDeviceMonthCounter.upsert({
 			where: { monthKey_deviceToken: { monthKey, deviceToken } },
 			create: { monthKey, deviceToken, count: 1, expiresAt },
