@@ -146,10 +146,10 @@
 			"treasureTicket": "Schatzbrief",
 			"demonTicket": "Dämonen-Tickets"
 		},
-		"dinozCapacity": "Dinoz : {current}/{max}",
 		"resources": {
 			"title": "Ressourcen"
-		}
+		},
+		"dinozCapacity": "Dinoz : {current}/{max}"
 	},
 	"footer": {
 		"dev": "Entwickler:",
@@ -6813,792 +6813,816 @@
 					"begin": "Bei den Pignuit-Brüdern handelt es sich um Pigmou-Zwillingsbrüder, die sehr begabt im Umgang mit Feuer sind...",
 					"win": "Du hast die Pignuit-Brüder besiegt! Ihre Höhle steht dir nun offen..."
 				},
-				"text": "Ein Inselbewohner beteuert, die zwei übrig gebliebenen Korgonenrächer gesehen zu haben. Sie schienen in einem Affentempo gen Westen zu flüchten und trugen einen seltsamen Holzstab bei sich..."
+				"search": {
+					"name": "Die Höhle durchsuchen",
+					"text": "Nach einigem Suchen entdeckst du eine seltsame Paprikaschote, wie du noch keine zuvor gesehen hast... Sie glitzert im Dunkeln und scheint eine seltsame, magische Kraft zu besitzen..."
+				},
+				"end": "Ah! Er hat mir meine teure Superpaprika der Unbesiegbarkeit wieder gebracht! Jetzt kann ich endlich mein Super-Ratatouille kochen!"
 			},
-			"fight2": {
-				"name": "Gegen die Korgonenrächer kämpfen",
-				"begin": "Dir ist es endlich gelungen, den Anführer der Korgonenrächer einzuholen. Es ist der maskierte Korgone!",
-				"win": "Du hast die Korgonenrächer besiegt!!!"
+			"elmawood": {
+				"name": "Lektion 3 - Das Holz",
+				"begin": "Das Holzelement. Sicherlich eines der meistunterschätzten Elemente. Und das bei der Stärke...",
+				"elmaTalk1": "Ach! Das Holz erinnert mich an etwas... Vor schon langer Zeit bin ich zur geheimen Monsterinsel gereist. Es wimmelt dort von komischen Kreaturen, die sich Vegetox nennen. Sie sind halb Tier, halb Gemüse und beherrschen das Holz außerordentlich gut! Vielleicht wird er eines Tages selbst in der Lage sein, dorthin zu gehen... Aber ich habe meine Anweisungen ganz vergessen!",
+				"elmaTalk2": "Also! Um etwas über das Holz zu lernen, muss er in den Grumhel-Wald gehen, doch der ist etwas weit entfernt. Deswegen werden wir mit dem auskommen müssen, was uns zur Verfügung steht...",
+				"elmaTalk3": "Mir ist neulich zu Ohren gekommen, dass es eine geheimnisvolle Gruppe, die sich die \"Korgonenrächer\" nennt, geschafft hat, zur Großen Dauerhitze vorzustoßen, indem sie den Tunnel unter dem Ast benützt haben. Er sollte da mal hinschauen und mich auf dem Laufenden halten, denn ich habe wirklich keine Lust, da selbst vorbeizusehen...",
+				"find": {
+					"name": "Sich erkundigen",
+					"text": "Eine Gruppe von fünf Korgonenrächern wurde dabei beobachtet, wie sie den Tunnel verließen. Sie sind in Richtung Lavaloch aufgebrochen."
+				},
+				"elmaTalk4": "Was sagt er da?? Selbstverständlich weiß ich, dass sie hier vorbeigekommen sind! Diese kleinen dreckigen Korgonen haben mir meinen Stab aus verfluchtem Holz geklaut. Ich weiß nicht was sie damit vorhaben, aber ich muss mir den Stab um jeden Preis so schnell wie möglich wiederholen! Er soll sich darum kümmern, sie sind in Richtung Süden geflohen!",
+				"fight1": {
+					"name": "Gegen die Korgonenrächer kämpfen",
+					"begin": "Als du dich den fünf Korgonen näherst, teilen sie sich in zwei Gruppen: Zwei ergreifen die Flucht. Drei bleiben an Ort und Stelle, um sich dem Kampf zu stellen...",
+					"win": "Wohin ist wohl der Rest der Gruppe geflohen..."
+				},
+				"korven": {
+					"name": "Korgonenrächer",
+					"text": "Ein Inselbewohner beteuert, die zwei übrig gebliebenen Korgonenrächer gesehen zu haben. Sie schienen in einem Affentempo gen Westen zu flüchten und trugen einen seltsamen Holzstab bei sich..."
+				},
+				"fight2": {
+					"name": "Gegen die Korgonenrächer kämpfen",
+					"begin": "Dir ist es endlich gelungen, den Anführer der Korgonenrächer einzuholen. Es ist der maskierte Korgone!",
+					"win": "Du hast die Korgonenrächer besiegt!!!"
+				},
+				"wand": {
+					"name": "Zauberstab aufheben",
+					"text": "Diesem seltsamen Stab scheinen Kräfte innezuwohnen, die die jedes Normalsterblichen weit übertreffen... Es wäre besser, ihn so schnell wie möglich seinem Besitzer zurückzubringen, bevor er noch mehr Schaden anrichtet."
+				},
+				"end": "Ah! Mein Zauberstab! Das hat er gut gemacht! Dreckige Korgonen! Wenn er ein paar Nebenwirkungen spüren sollte, dann möge er mich später wieder besuchen..."
 			},
-			"wand": {
-				"name": "Zauberstab aufheben",
-				"text": "Diesem seltsamen Stab scheinen Kräfte innezuwohnen, die die jedes Normalsterblichen weit übertreffen... Es wäre besser, ihn so schnell wie möglich seinem Besitzer zurückzubringen, bevor er noch mehr Schaden anrichtet."
+			"elmaair": {
+				"name": "Lektion 4 - Die Luft",
+				"begin": "Sobald etwas verschwindet, nimmt die Luft seinen Platz ein. Bei diesem Element ist alles eine Frage der Dichte!",
+				"elmaTalk1": "Das Luftelement ist ein eher unbekanntes Element in Dinoville. Die Nähe der Großen Dauerhitze und der Atlantinischen Inseln begünstigt das Studium der Elemente Feuer und Wasser. Um meine Studien beenden zu können, musste ich deshalb bis zum Caushemesh gehen. Dort haben sie den Umgang mit dem Luftelement perfektioniert...",
+				"elmaTalk2": "Anstatt ihn jedoch zu bitten so weit zu reisen, wozu er sicherlich ohnehin nicht in der Lage wäre, ziehe ich es vor, ihn um einen Gefallen zu bitten... Er möge mir doch bitte diese Pergamentrollen bringen, die vor kurzem bei Bauarbeiten in Dinoplaza gefunden wurden. Ich würde sie gerne etwas eingehender studieren...",
+				"scrolls": {
+					"name": "Pergamentrollen besorgen",
+					"text": "Man erklärt dir, dass diese Pergamentrollen vor kurzem bei Ausgrabungen gefunden wurden. Nur ein Meister sei in der Lage sie zu entziffern..."
+				},
+				"fight1": {
+					"name": "Die Schriftrollen übergeben",
+					"begin": "Als du dich gerade auf dem Weg befindest, um dem Meister der Elemente die Pergamentrollen zu übergeben, tappst du in einen Hinterhalt!",
+					"win": "Offenbar hat jemand das Durcheinander des Kampfes genutzt, um dir die wertvollen Schriftrollen zu stehlen!"
+				},
+				"elmaTalk3": "Wie bitte?!? Er hat sich das, was ich ihn beauftragt hatte zu holen, stehlen lassen?!? Wie inkompetent!! Er weiß nicht einmal wie wertvoll diese Pergamentrollen sind! Er soll sie mir so schnell wie möglich wiederbringen! Die Diebe können nicht weit sein...",
+				"fight2": {
+					"name": "Schriftrollendiebe",
+					"begin": "Du stößt auf einen der Pergamentrollendiebe...",
+					"win": "Du hast eine Seite der Schriftrollen wiedergefunden... Wo sind wohl die anderen?!?"
+				},
+				"fight3": {
+					"name": "Schriftrollendiebe",
+					"begin": "Du stößt auf den Kopf der Pergamentrollendiebe...",
+					"win": "Dieser Dieb hatte zwei Seiten der Schriftrollen bei sich. Du hast drei von vier Seiten, und die letzte ist verschwunden. Vielleicht reicht das dem Meister?"
+				},
+				"elmaTalk4": "Er möge mir ein paar Augenblicke gewähren, um diese Pergamente hier näher zu untersuchen...",
+				"elmaTalk5": "........gut, ich bin fertig. Das ist eine unglaubliche Entdeckung: Diese Dokumente sprechen von einer Dracheninsel. Den Legenden mehrerer Länder zufolge, handelt es sich um eine Insel mit riesigen Flügeln, die imstande sei, sich fliegend fortzubewegen!",
+				"elmaTalk6": "Wenn diese Pergamente echt sind, dann würde das bedeuten, dass die Dracheninsel wirklich existiert... Eins ist jedoch seltsam... Die Erklärungen, die Aufschluss darüber geben, wie man diese Insel erreichen kann, brechen schlagartig ab, ganz so, als ob eine Seite fehlen würde...",
+				"elmaTalk7": "Wir werden bestimmt nicht mehr darüber herausfinden, solange wir keine neuen Beweise haben... Das ist wirklich schade. Ich hätte nur allzu gerne diese neue Insel erkundet!",
+				"elmaTalk8": "Doch zurück zu unserer Lektion über das Luftelement... Wir verlieren Zeit mit diesen ganzen Geschichten! Er soll mir so schnell wie möglich 2 Luftenergien bringen!",
+				"giveAirEnergy1": "2 Luftenergie geben",
+				"elmaTalk9": "Was? Das ist alles? Ich hatte ihm doch gesagt, dass er mir 5 Luftenergien bringen möge! Jetzt aber dalli, noch 3 weitere!!",
+				"giveAirEnergy2": "3 Luftenergie geben und die Mission abschließen",
+				"end": "Fein, fein, er schafft es schon, wenn er Lust hat. Es ist nur schade, dass man ständig alles wiederholen muss!"
 			},
-			"end": "Ah! Mein Zauberstab! Das hat er gut gemacht! Dreckige Korgonen! Wenn er ein paar Nebenwirkungen spüren sollte, dann möge er mich später wieder besuchen..."
-		},
-		"elmaair": {
-			"name": "Lektion 4 - Die Luft",
-			"begin": "Sobald etwas verschwindet, nimmt die Luft seinen Platz ein. Bei diesem Element ist alles eine Frage der Dichte!",
-			"elmaTalk1": "Das Luftelement ist ein eher unbekanntes Element in Dinoville. Die Nähe der Großen Dauerhitze und der Atlantinischen Inseln begünstigt das Studium der Elemente Feuer und Wasser. Um meine Studien beenden zu können, musste ich deshalb bis zum Caushemesh gehen. Dort haben sie den Umgang mit dem Luftelement perfektioniert...",
-			"elmaTalk2": "Anstatt ihn jedoch zu bitten so weit zu reisen, wozu er sicherlich ohnehin nicht in der Lage wäre, ziehe ich es vor, ihn um einen Gefallen zu bitten... Er möge mir doch bitte diese Pergamentrollen bringen, die vor kurzem bei Bauarbeiten in Dinoplaza gefunden wurden. Ich würde sie gerne etwas eingehender studieren...",
-			"scrolls": {
-				"name": "Pergamentrollen besorgen",
-				"text": "Man erklärt dir, dass diese Pergamentrollen vor kurzem bei Ausgrabungen gefunden wurden. Nur ein Meister sei in der Lage sie zu entziffern..."
-			},
-			"fight1": {
-				"name": "Die Schriftrollen übergeben",
-				"begin": "Als du dich gerade auf dem Weg befindest, um dem Meister der Elemente die Pergamentrollen zu übergeben, tappst du in einen Hinterhalt!",
-				"win": "Offenbar hat jemand das Durcheinander des Kampfes genutzt, um dir die wertvollen Schriftrollen zu stehlen!"
-			},
-			"elmaTalk3": "Wie bitte?!? Er hat sich das, was ich ihn beauftragt hatte zu holen, stehlen lassen?!? Wie inkompetent!! Er weiß nicht einmal wie wertvoll diese Pergamentrollen sind! Er soll sie mir so schnell wie möglich wiederbringen! Die Diebe können nicht weit sein...",
-			"fight2": {
-				"name": "Schriftrollendiebe",
-				"begin": "Du stößt auf einen der Pergamentrollendiebe...",
-				"win": "Du hast eine Seite der Schriftrollen wiedergefunden... Wo sind wohl die anderen?!?"
-			},
-			"fight3": {
-				"name": "Schriftrollendiebe",
-				"begin": "Du stößt auf den Kopf der Pergamentrollendiebe...",
-				"win": "Dieser Dieb hatte zwei Seiten der Schriftrollen bei sich. Du hast drei von vier Seiten, und die letzte ist verschwunden. Vielleicht reicht das dem Meister?"
-			},
-			"elmaTalk4": "Er möge mir ein paar Augenblicke gewähren, um diese Pergamente hier näher zu untersuchen...",
-			"elmaTalk5": "........gut, ich bin fertig. Das ist eine unglaubliche Entdeckung: Diese Dokumente sprechen von einer Dracheninsel. Den Legenden mehrerer Länder zufolge, handelt es sich um eine Insel mit riesigen Flügeln, die imstande sei, sich fliegend fortzubewegen!",
-			"elmaTalk6": "Wenn diese Pergamente echt sind, dann würde das bedeuten, dass die Dracheninsel wirklich existiert... Eins ist jedoch seltsam... Die Erklärungen, die Aufschluss darüber geben, wie man diese Insel erreichen kann, brechen schlagartig ab, ganz so, als ob eine Seite fehlen würde...",
-			"elmaTalk7": "Wir werden bestimmt nicht mehr darüber herausfinden, solange wir keine neuen Beweise haben... Das ist wirklich schade. Ich hätte nur allzu gerne diese neue Insel erkundet!",
-			"elmaTalk8": "Doch zurück zu unserer Lektion über das Luftelement... Wir verlieren Zeit mit diesen ganzen Geschichten! Er soll mir so schnell wie möglich 2 Luftenergien bringen!",
-			"giveAirEnergy1": "2 Luftenergie geben",
-			"elmaTalk9": "Was? Das ist alles? Ich hatte ihm doch gesagt, dass er mir 5 Luftenergien bringen möge! Jetzt aber dalli, noch 3 weitere!!",
-			"giveAirEnergy2": "3 Luftenergie geben und die Mission abschließen",
-			"end": "Fein, fein, er schafft es schon, wenn er Lust hat. Es ist nur schade, dass man ständig alles wiederholen muss!"
-		},
-		"elmawater": {
-			"name": "Lektion 5 - Das Wasser",
-			"begin": "Unsere letzte Lektion dreht sich um das Wasserelement...",
-			"elmaTalk1": "Ich hebe mir das Wasserelement immer bis zum Schluss auf... Ich mag es nämlich überhaupt nicht: Es ist kalt und nass! Aus diesem Grund bin ich übrigens auch zur Großen Dauerhitze gezogen...",
-			"elmaTalk2": "Obwohl ich das Wasserelement ausgezeichnet beherrsche, habe ich gar keine Lust, es ihm beizubringen. Er möge doch in meinem Auftrag Bao aufsuchen, um bei ihm in die Lehre zu gehen!",
-			"baoTalk1": "Mhhmm... Hier ist also der Schüler, von dem der Meister der Elemente gesprochen hatte. Du kommst gerade richtig. Ich hatte neulich ein paar Probleme mit einem leckenden Tor, das ich bewache. Monster, die nicht in diese Welt gehören, sind durchgesickert und habe sich auf den Inseln verteilt... Könntest du da mal ein bisschen aufräumen?",
-			"killpirao2": "Pirhan-os",
-			"baoTalk2": "Danke für dein Hilfe. Ich kann mich nur schlecht fortbewegen, wenn das Tor schwach bewacht ist. Es ist glaube ich besser, dass ich hier bleibe, falls eine weitaus stärkere Kreatur versuchen sollte, in diese Welt zu dringen...",
-			"baoTalk3": "Aber ich habe vielleicht schon zuviel verraten... Und wenn wir stattdessen vom Wasserelement sprechen würden?",
-			"baoTalk4": "Das Wasser kommt bei den Atlantinischen Insel sehr häufig vor. Es ist ein sehr mächtiges Element, um sich gegen den Blitz zu wappnen. Wusstest du übrigens, dass sich jenseits des Grumhel-Waldes die Magnetischen Steppen ausdehnen, in denen wiederum der Blitz das Hauptelement ist?",
-			"baoTalk5": "Mhmm... Das Wasser besitzt zahlreiche Kräfte. Eine der gefragtesten ist die Fähigkeit, sich eines Kämpfers zu bemächtigen und ihn gegen seine Gruppe vorgehen zu lassen. Diese Fähigkeit kann man nicht auf gewöhnliche Art erlernen. Aber wer weiß, vielleicht wird einer deiner Dinoz eines Tages imstande sein, sie zu beherrschen?",
-			"baoTalk6": "Mhhmm... Das ist so ziemlich alles, was ich dir zum Wasser sagen konnte. Ich werde dem Meister der Elemente sagen, dass du deine Lehre erfolgreich abgeschlossen hast...",
-			"elmaTalk3": "Na, wie geht es dem alten Bao? Ich hatte nicht allzu viele Gelegenheiten ihn zu sehen, seitdem er die Bewachung des Mandragore-Tores übernommen hat... Nun gut, sieht so aus, als ob deine Ausbildung zu Ende sei...",
-			"end": "Die letzte Lektion ist zu Ende. Er soll mich doch bitte aufsuchen und ansprechen. Ich möchte ihm noch etwas auf den Weg mitgeben..."
-		}
-	},
-	"requestOffice": {
-		"common": {
-			"soulefMoissa": {
-				"name": "Büroleiter Deha El"
-			},
-			"aliLabah": {
-				"name": "Aufklärer Ali Laber"
-			},
-			"guard": {
-				"name": "Wachhabender"
+			"elmawater": {
+				"name": "Lektion 5 - Das Wasser",
+				"begin": "Unsere letzte Lektion dreht sich um das Wasserelement...",
+				"elmaTalk1": "Ich hebe mir das Wasserelement immer bis zum Schluss auf... Ich mag es nämlich überhaupt nicht: Es ist kalt und nass! Aus diesem Grund bin ich übrigens auch zur Großen Dauerhitze gezogen...",
+				"elmaTalk2": "Obwohl ich das Wasserelement ausgezeichnet beherrsche, habe ich gar keine Lust, es ihm beizubringen. Er möge doch in meinem Auftrag Bao aufsuchen, um bei ihm in die Lehre zu gehen!",
+				"baoTalk1": "Mhhmm... Hier ist also der Schüler, von dem der Meister der Elemente gesprochen hatte. Du kommst gerade richtig. Ich hatte neulich ein paar Probleme mit einem leckenden Tor, das ich bewache. Monster, die nicht in diese Welt gehören, sind durchgesickert und habe sich auf den Inseln verteilt... Könntest du da mal ein bisschen aufräumen?",
+				"killpirao2": "Pirhan-os",
+				"baoTalk2": "Danke für dein Hilfe. Ich kann mich nur schlecht fortbewegen, wenn das Tor schwach bewacht ist. Es ist glaube ich besser, dass ich hier bleibe, falls eine weitaus stärkere Kreatur versuchen sollte, in diese Welt zu dringen...",
+				"baoTalk3": "Aber ich habe vielleicht schon zuviel verraten... Und wenn wir stattdessen vom Wasserelement sprechen würden?",
+				"baoTalk4": "Das Wasser kommt bei den Atlantinischen Insel sehr häufig vor. Es ist ein sehr mächtiges Element, um sich gegen den Blitz zu wappnen. Wusstest du übrigens, dass sich jenseits des Grumhel-Waldes die Magnetischen Steppen ausdehnen, in denen wiederum der Blitz das Hauptelement ist?",
+				"baoTalk5": "Mhmm... Das Wasser besitzt zahlreiche Kräfte. Eine der gefragtesten ist die Fähigkeit, sich eines Kämpfers zu bemächtigen und ihn gegen seine Gruppe vorgehen zu lassen. Diese Fähigkeit kann man nicht auf gewöhnliche Art erlernen. Aber wer weiß, vielleicht wird einer deiner Dinoz eines Tages imstande sein, sie zu beherrschen?",
+				"baoTalk6": "Mhhmm... Das ist so ziemlich alles, was ich dir zum Wasser sagen konnte. Ich werde dem Meister der Elemente sagen, dass du deine Lehre erfolgreich abgeschlossen hast...",
+				"elmaTalk3": "Na, wie geht es dem alten Bao? Ich hatte nicht allzu viele Gelegenheiten ihn zu sehen, seitdem er die Bewachung des Mandragore-Tores übernommen hat... Nun gut, sieht so aus, als ob deine Ausbildung zu Ende sei...",
+				"end": "Die letzte Lektion ist zu Ende. Er soll mich doch bitte aufsuchen und ansprechen. Ich möchte ihm noch etwas auf den Weg mitgeben..."
 			}
 		},
-		"dexplo": {
-			"name": "Den Weg zeigen",
-			"begin": "\"SUCHE : Söldner (m/w) zur Erforschung der Wüste und zur Wegesicherung. Nur für motivierte Bewerber.\"",
-			"takeNotesCrossroads": {
-				"name": "Notizen machen",
-				"description": "Du machst die ersten Notizen in deinem Bericht."
+		"requestOffice": {
+			"common": {
+				"soulefMoissa": {
+					"name": "Büroleiter Deha El"
+				},
+				"aliLabah": {
+					"name": "Aufklärer Ali Laber"
+				},
+				"guard": {
+					"name": "Wachhabender"
+				}
 			},
-			"takeNotesToutemba": {
-				"name": "Notizen machen",
-				"description": "Du fügst die Einzelheiten dieser Etappe deinem Bericht hinzu. Der Marsch scheint eher ruhig zu verlaufen..."
+			"dexplo": {
+				"name": "Den Weg zeigen",
+				"begin": "\"SUCHE : Söldner (m/w) zur Erforschung der Wüste und zur Wegesicherung. Nur für motivierte Bewerber.\"",
+				"takeNotesCrossroads": {
+					"name": "Notizen machen",
+					"description": "Du machst die ersten Notizen in deinem Bericht."
+				},
+				"takeNotesToutemba": {
+					"name": "Notizen machen",
+					"description": "Du fügst die Einzelheiten dieser Etappe deinem Bericht hinzu. Der Marsch scheint eher ruhig zu verlaufen..."
+				},
+				"climbCliff": {
+					"name": "Die Mauer hochklettern",
+					"description": "Nur mit großer Mühe erklimmst du das Plateau von Ganzdortoben. Die Aussicht ist herrlich!"
+				},
+				"takeMoreNotes": {
+					"name": "Weitere Notizen machen",
+					"begin": "Als du dich gerade niederlässt, um an dieser strategisch wichtigen Stelle ein paar Notizen zu machen, wirst du von einer Räuberbande angegriffen, die hier auf der Lauer lag!",
+					"win": "Uff, das war knapp! Ich muss ihre Position unbedingt dem Vorposten melden..."
+				},
+				"end": "Während du deinen Bericht vorliest, macht sich eine zunehmende Beklommenheit in den Gesichtern der zuhörenden Händler bemerkbar. Mehrere von ihnen beeilen sich, neue Arbeitsangebote einzureichen."
 			},
-			"climbCliff": {
-				"name": "Die Mauer hochklettern",
-				"description": "Nur mit großer Mühe erklimmst du das Plateau von Ganzdortoben. Die Aussicht ist herrlich!"
+			"dcarav": {
+				"name": "Die westliche Karawane",
+				"begin": "\"Händlervereinigung sucht qualifizierten Spediteur für regelmäßige Lieferungen. Interessierte wenden sich bitte an den Büroleiter Deha El. Wüstenplünderer bitte nicht bewerben.\"",
+				"soulefMoissaStart": {
+					"text": "Auftrag Nummer 51...Ok. Für die Karawane holst du bitte an der Krachenden Grenze eine Materialkistenlieferung ab. Das ist im Süden. Der Nächste, bitte!"
+				},
+				"carrier": {
+					"name": "Träger",
+					"text": "Hier sind die Kisten. Es ist echt komisch, ich könnte schwören ein Geräusch in ihnen gehört zu haben...Bring sie zu den Magnetitpylonen, ganz im Norden."
+				},
+				"pickUpCrates": {
+					"name": "Zu liefernde Kisten",
+					"description": "Du nimmst 4 kleine Kisten auf."
+				},
+				"citadelBreak": {
+					"name": "Eine Pause machen",
+					"description": "Wie schwer diese Kisten doch sind ...whooo!"
+				},
+				"deliveryService": {
+					"name": "Anlieferungsservice",
+					"text": "Ah perfekt! Allerdings brauche ich nur eine Kiste. Bring die andere Kisten bitte meinem Kollegen von Ganzdortunten. Nimm jedoch den Weg über den See, der ist nicht so gefährlich."
+				},
+				"syphonBreak": {
+					"name": "Eine Pause machen",
+					"description": "Das Gewicht der Kisten wird immer schwerer! Du legst eine kleine Pause ein, um mal ein bisschen durchzuschnaufen."
+				},
+				"suspiciousNoise": {
+					"name": "Verdächtiges Geräusch",
+					"begin": "Plötzlich zerspringen die Kisten mit einem lauten Krach! Dabei schleudert es haufenweise genervte und brüllende Korgonen heraus!",
+					"win": "Sieht so aus, als handle es sich bei dieser Lieferung um einen verdeckten Korgonenhandel ...Du solltest das dem Büroleiter melden.",
+					"lost": "Die Korgonen sind geflüchtet! Du musst sie wieder finden..."
+				},
+				"soulefMoissaEnd": {
+					"text": "Korgonen sagst du? Hmmm...Ich habs mir aufgeschrieben. Ich werde alles Nötige dazu veranlassen. Hol' dir jetzt dein Gehalt ab."
+				},
+				"end": "Du unterschreibst im Büro deinen Missionsbericht und erhältst deine Prämie:"
 			},
-			"takeMoreNotes": {
-				"name": "Weitere Notizen machen",
-				"begin": "Als du dich gerade niederlässt, um an dieser strategisch wichtigen Stelle ein paar Notizen zu machen, wirst du von einer Räuberbande angegriffen, die hier auf der Lauer lag!",
-				"win": "Uff, das war knapp! Ich muss ihre Position unbedingt dem Vorposten melden..."
+			"scorp1": {
+				"name": "Scorpwinkstachel",
+				"begin": "\"Skrupeloser Apotheker sucht einen Scorpwinkstachel in gutem Zustand für zweifelhafte Experimente. Einschlägige Erfahrung mit Giften von Vorteil.\"",
+				"soulefMoissa": {
+					"text": "Einen Stachel? Schon wieder? Schau dich mal bei der Verschlingerin im Ostens um. In den Felsen dort wimmelt es nur so von Scorpwinks."
+				},
+				"searchScorpwink": {
+					"name": "Einen Scorpwink suchen",
+					"begin": "Es vergeht kaum Zeit, da begegnest du schon einem Scorpwink...",
+					"win": "Leider hat der Stachel dieses Scorpwinks den Schock des Kampfes nicht überstanden. Du musst dir einen neuen suchen, der in einem besseren Zustand ist..."
+				},
+				"searchFurther": {
+					"name": "Weiter suchen",
+					"begin": "Nicht ohne Mühe gelangst du auf die Spitze eines Steinhaufens... und stößt dort auf einen Scorpwink, der sich gerade mitten im Kampf miteinem Langstein befindet! Beide drehen sich in deine Richtung und stürzen auf dich los."
+				},
+				"collectStinger": {
+					"name": "Den Stachel einsammeln",
+					"description": "Du sammelst einen Scorpwinkstachel ein."
+				},
+				"end": "Du übergibst dem Büroleiter den eingesammelten Stachel. Er wird sich darum kümmern, ihn dem Apotheker zu geben."
 			},
-			"end": "Während du deinen Bericht vorliest, macht sich eine zunehmende Beklommenheit in den Gesichtern der zuhörenden Händler bemerkbar. Mehrere von ihnen beeilen sich, neue Arbeitsangebote einzureichen."
-		},
-		"dcarav": {
-			"name": "Die westliche Karawane",
-			"begin": "\"Händlervereinigung sucht qualifizierten Spediteur für regelmäßige Lieferungen. Interessierte wenden sich bitte an den Büroleiter Deha El. Wüstenplünderer bitte nicht bewerben.\"",
-			"soulefMoissaStart": {
-				"text": "Auftrag Nummer 51...Ok. Für die Karawane holst du bitte an der Krachenden Grenze eine Materialkistenlieferung ab. Das ist im Süden. Der Nächste, bitte!"
+			"brig1": {
+				"name": "Die Kreuzung sichern",
+				"begin": "\"Das Konsortium der Vereinigten Gauner stellt ein! Wenn Sie jung und gesund sind und etwas erleben möchten, ist das genau das Richtige für Sie! Wenden Sie sich bitte an Ali Laber, den Aufklärer.\"",
+				"aliLabah": {
+					"text": "Du bist also hergekommen, um hier mal ein bisschen \"aufzuräumen\"? Hmm, ok.... Also gut. Dann kümmere dich mal um die Gegend an der Nomadenkreuzung. Folge der Route in den Süden. Wenn du angegriffen wirst, weißt du, dass du richtig bist."
+				},
+				"banditsToEliminate": "Räuber ausschalten",
+				"end": "Das Konsortium bedankt sich bei dir. Hier, das ist für deine Mühen!"
 			},
-			"carrier": {
-				"name": "Träger",
-				"text": "Hier sind die Kisten. Es ist echt komisch, ich könnte schwören ein Geräusch in ihnen gehört zu haben...Bring sie zu den Magnetitpylonen, ganz im Norden."
+			"kitchn": {
+				"name": "Der gefräßige Dieb",
+				"begin": "\"Suche schnellen Dinoz für kleine Arbeit in der Zitadelle. Kontaktieren Sie bitte Malika Ramhel.\"",
+				"guardStart": {
+					"text": "Malika befindet sich in den Küchenräumen des Palastes, ganz am Ende links."
+				},
+				"malikaRamhel": {
+					"name": "Malika Ramhel",
+					"startText": "Danke, dass Sie sich auf meine Anzeige gemeldet haben! Ein kleines Schlitzohr macht sich seit mehreren Tagen einen Spaß daraus, unsere ganzen Lebensmittelvorräte zu plündern...Das Problem muss so schnell wie möglich gelöst werden!",
+					"endText": "Herrje. Sie ist wirklich nicht mehr so wie sie einmal war, unsere gute alte Zitadelle. Jeder kommt und geht, wann es ihm gerade passt, es wird geschrien, man schlägt sich die Köpfe ein...Nun gut, danke trotzdem. Hole dir deinen Lohn am Rocky Vorposten ab."
+				},
+				"enterStoreroom": {
+					"name": "Zum Vorratsraum gehen",
+					"description": "Niemand hier. Du beschließt deinen Dinoz in der Dunkelheit zu verstecken..."
+				},
+				"waitInShadows": {
+					"name": "Im Schatten warten",
+					"begin": "Nach nur wenigen Minuten hörst du ein näher kommendes Geräusch...es ist ein Scorpwink! Er hält Lebensmittel zwischen seinen Zangen!",
+					"win": "Der Scorpwink ist in die verzweigten Gänge der Zitadelle geflüchtet!"
+				},
+				"chaseScorpwink": {
+					"name": "Den Scorpwink verfolgen",
+					"begin": "Warum kommt er mit leeren Händen zurück?... Hey...Schaut mal da hinten! Ein Eindringling!"
+				},
+				"end": "Du wirst von einem Angestellten des Arbeitsamts steif und humorlos empfangen. Wortlos überreicht er dir deine Prämie."
 			},
-			"pickUpCrates": {
-				"name": "Zu liefernde Kisten",
-				"description": "Du nimmst 4 kleine Kisten auf."
+			"worms": {
+				"name": "Wurmmittel",
+				"begin": "\"Das Unternehmen 'Karawanenwege des Ostens' sucht einen Wartungsmeister für den Unterhalt seiner Straßen. Wenden Sie sich bitte für mehr Informationen an den Polier La'af Schnella auf der Baustelle an der Krachenden Grenze.\"",
+				"fadoua": {
+					"name": "Polier La'af Schnella",
+					"startText": "Da bischd ja! Was machsch du ohne Helm uff meinr Bauschdell?",
+					"briefingText": "Bisch du de Wartungsmeischdr? Gud. Mir ham Probleme mit der Schdroß, die d' Magnetidpylonen im Norde durchkreuzd. A baar Langsteine führe Ogriffe durch. Würdsch du uns a G'falle dun und dord mol a bissle aufräume?",
+					"endText": "A Matriarchin... Des isch koi guds Zeiche. I hoff, dass d' Oisatz a weng für Ruhe sorge wird. Dankschee für doi Dienschtleischdung!"
+				},
+				"takeHelmet": {
+					"name": "Einen Helm aufsetzen",
+					"description": "Du setzt einen Baustellenhelm auf."
+				},
+				"worker": {
+					"name": "Arbeiter der Karawanenwege",
+					"startText": "Ah, da kommt endlich Hilfe! Wir haben heute morgen wieder eine Attacke durch die Langsteine erlitten. Das hält die Bauarbeiten ungemein auf! Was noch schlimmer ist: Sie zerstören die von uns gebauten Straßen durch Löcher, die sie hinterlassen...",
+					"holeText": "Danke für deine Hilfe! Aber...Was ist denn das für ein Geräusch?! Schau! Ein riesiges Loch hat sich am Boden aufgetan!",
+					"endText": "Ich dachte schon, dass wir für immer da bleiben würden... Danke für deine Hilfe! Karawanenwege wir dich zu entlohnen wissen! Bis bald!"
+				},
+				"longbriksToEliminate": "Zu beseitigende Langsteine",
+				"jumpIntoHole": {
+					"name": "In das Loch springen",
+					"begin": "Argh! Eine Langstein Matriarchin!"
+				},
+				"returnToFadoua": "Polier La'af Schnella wieder aufsuchen",
+				"end": "Die Firma \"Karawanenwege des Ostens\" dankt Ihnen für ihren Einsatz auf der Baustelle. Wir wünschen Ihnen noch eine gute Reise auf unseren Straßen!"
 			},
-			"citadelBreak": {
-				"name": "Eine Pause machen",
-				"description": "Wie schwer diese Kisten doch sind ...whooo!"
+			"brig2": {
+				"name": "Gesucht wird: Sahalami der Abschneider",
+				"begin": "\"GESUCHT WIRD: Sahalami, genannt der \"Gnadelose Abschneider\". Es handelt sich um eine SEHR gefährliche Person, die für zahlreiche Raubüberfälle verantwortlich ist. Hohe Belohnung bei erfolgreicher Auftragserfüllung! Schwache Dinoz bitte nicht melden!\"",
+				"findSahalamiTrail": "Sahalamis Spur finden",
+				"attackedCaravan": {
+					"name": "Überfallene Karawane",
+					"description": "Du stößt auf die Überreste einer Karawane, die, wie es scheint, erst vor kurzem angegriffen wurde..."
+				},
+				"findBandits": "Die Plünderer finden",
+				"stackedCrates": {
+					"name": "Gestapelte Kisten",
+					"description": "Du entdeckst am Eingang einer düsteren Höhle einen Haufen Gegenstände, bei denen es sich offensichtlich um Diebesgut handelt... Vielleicht verstecken sich die Täter ja im Inneren?"
+				},
+				"enterHideout": {
+					"name": "Das Versteck betreten",
+					"begin": "ALAAAARM! Ein Eindringling!",
+					"win": "Du hast die Wachtruppe ausgeschaltet."
+				},
+				"exploreHideout": {
+					"name": "Das Versteck erkunden",
+					"begin": "Na sieh mal einer an...Schaut her, wer uns bis hierher gefolgt ist...Greift ihn!",
+					"win": "Du hast Sahalami den Abschneider besiegt!"
+				},
+				"strangePendant": {
+					"name": "Seltsamer Anhänger",
+					"description": "Sahalami trug einen Anhänger in Form eines Küchenbeils. Komisch..."
+				},
+				"end": "Sahalami wird niemanden mehr terrorisieren. Jetzt muss nur noch das Geheimnis dieses Anhängers gelüftet werden..."
 			},
-			"deliveryService": {
-				"name": "Anlieferungsservice",
-				"text": "Ah perfekt! Allerdings brauche ich nur eine Kiste. Bring die andere Kisten bitte meinem Kollegen von Ganzdortunten. Nimm jedoch den Weg über den See, der ist nicht so gefährlich."
+			"penden": {
+				"name": "Ein sehr geheimnisvolles Halsband",
+				"begin": "Der Hackbeilanhänger, den du bei Sahalami gefunden hast ist doch ganz schön komisch...Du solltest ein paar Nachforschungen dazu anstellen.",
+				"soulefMoissa": {
+					"text": "Dieser Anhänger sagt mir gar nichts. Tut mir leid."
+				},
+				"aliLabah": {
+					"text": "Das ist höchst interessant...Ich habe diesen Anhänger auf meinen Expeditionen schon bei verschiedenen Chefs baumeln sehen. Man könnte fast meinen, dass sich bestimmte Diebesbanden zusammengeschlossen hätten! Hier, nimm! Das ist eine Liste aller Bandenchefs, die in Frage kommen..."
+				},
+				"takeList": {
+					"name": "Die Liste entgegennehmen",
+					"description": "Du erhälst die Namen mehrerer Räuberanführer. Sie haben bestimmt alle etwas mit dieser Diebesbande zu tun!"
+				},
+				"end": "Du hast die Informationen erhalten, die du gebraucht hast."
 			},
-			"syphonBreak": {
-				"name": "Eine Pause machen",
-				"description": "Das Gewicht der Kisten wird immer schwerer! Du legst eine kleine Pause ein, um mal ein bisschen durchzuschnaufen."
+			"hunt1": {
+				"name": "Gesucht wird: Gederm der Weiche",
+				"begin": "\"GESUCHT WIRD: Gederm, der weiche Plünderer der mondlosen Nächte. Den letzten Berichten zufolge, hat ein Angriff am Fuße der Verschlingerin des Nordens stattgefunden. Es handelt sich um eine sehr gefährliche Mission. Es darf mit einer stattlichen Belohnung gerechnet werden.\"",
+				"waitForAttack": {
+					"name": "Einen Angriff abwarten",
+					"description": "Du lässt dich am Fuße der Verschlingerin nieder, um auf einen eventuellen Angriff zu warten..."
+				},
+				"wait": {
+					"name": "Warten...",
+					"description": "Nach langem Warten...geschieht nichts."
+				},
+				"passingMerchant": {
+					"name": "Vorbeiziehender Händler",
+					"text": "Sie suchen Gederm? Nein, den habe ich heute noch nicht gesehen und darüber bin ich ziemlich froh!"
+				},
+				"waitAgain": {
+					"name": "Weiter warten...",
+					"description": "Du gehst im Kreis und nichts passiert..."
+				},
+				"keepWaiting": {
+					"name": "Immer weiter warten",
+					"description": "Weitere zähe Stunden vergehen. Nichts geschieht."
+				},
+				"passingAdventurer": {
+					"name": "Eine vorbeigehende Abenteuerin",
+					"text": "Gederm...Den Namen habe ich noch nie gehört, tut mir leid. Schönen Tag noch!"
+				},
+				"walkInCircles": {
+					"name": "Im Kreis gehen",
+					"description": "Müdigkeit übermannt dich. Das ist auch schon das Einzige was passiert..."
+				},
+				"waitLonger": {
+					"name": "Noch etwas warten...",
+					"begin": "Los Jungs, nehmt mir diesen Kasperl aus!",
+					"win": "Du bemerkst wie Gederm sich hinter seinen Männern zu verstecken versucht!"
+				},
+				"tripou": {
+					"name": "Gederm",
+					"taunt": "Du kommst gegen mich nicht an! Hau ab!"
+				},
+				"henchmen": {
+					"name": "Handlanger",
+					"begin": "Er darf hier nicht vorbei!"
+				},
+				"chargeTripou": {
+					"name": "Auf Tripou losstürmen!",
+					"begin": "Du bist mutig, aber das wird nicht reichen!...Bringen wir es hinter uns!",
+					"win": "Du hast Gederm, den weichen Plünderer der mondlosen Nächte besiegt!"
+				},
+				"cleaverPendant": {
+					"name": "Hackbeilanhänger",
+					"description": "Gederm trug tatsächlich einen der Anhänger, die du gesucht hast. Das ist mal ne gute Nachricht."
+				},
+				"end": "Dir ist es gelungen Gederm, den Weichen zu besiegen! Herzlichen Glückwunsch!"
 			},
-			"suspiciousNoise": {
-				"name": "Verdächtiges Geräusch",
-				"begin": "Plötzlich zerspringen die Kisten mit einem lauten Krach! Dabei schleudert es haufenweise genervte und brüllende Korgonen heraus!",
-				"win": "Sieht so aus, als handle es sich bei dieser Lieferung um einen verdeckten Korgonenhandel ...Du solltest das dem Büroleiter melden.",
-				"lost": "Die Korgonen sind geflüchtet! Du musst sie wieder finden..."
+			"hunt2": {
+				"name": "Gesucht wird: Bukan der Unbesiegbare",
+				"begin": "\"GESUCHT WIRD: Bukan, der unbesiegbare Folterknecht der unergründlichen Tiefen! Er hat sich in seiner Höhle im Äußersten Westen eingegraben. Es handelt sich um eine hochgefährliche Mission!\"",
+				"findBoukane": {
+					"name": "Boukané finden",
+					"begin": "Aah! Ich bin es nicht! Ich bin es nicht! Wenn Du Bukan suchst, er is mit seiner Bande zur Zitadelle aufgebrochen...Hab Erbarmen und lass mich gehen!",
+					"win": "Hmmm... Dieser Dieb sprach von der Zitadelle... Ich sollte da mal hingehen und selbst nachsehen."
+				},
+				"guard": {
+					"startText": "Bukan? Hier? Nein, das ist unmöglich. Aber du kannst ja mal reingehen und selbst nachsehen...",
+					"cellarText": "Hast du ihn gefunden? Tja, du kannst höchstens noch im Keller nachsehen. Da geht nie einer rein.",
+					"endText": "Na sowas...Bukan...bei uns...Zum Glück warst du da!"
+				},
+				"searchHall": {
+					"name": "Die Halle durchsuchen",
+					"description": "Sieht so aus, als ob hier niemand wäre..."
+				},
+				"searchRoof": {
+					"name": "Auf das Dach steigen",
+					"description": "Hübsche Aussicht! Aber Bukan ist auch hier nicht...Suchen wir weiter die Zitadelle ab."
+				},
+				"enterCellar": {
+					"name": "In den Keller hinabsteigen",
+					"begin": "Pst, da kommt jemand... Aah, man hat uns entdeckt! Wir dürfen ihn nicht entkommen lassen!",
+					"win": "Du hast Bukan, den Unbesiegbaren und seine Männer besiegt!"
+				},
+				"cleaverPendant": {
+					"name": "Hackbeilanhänger",
+					"description": "Bukan trug tatsächlich einen der Anhänger, die du gesucht hast. Ein Boss weniger."
+				},
+				"end": "Du hast Bukans Pläne vereitelt. Ganz offentsichtlich hatte er vor, die Zitadelle an ihrem schwachen Punkt anzugreifen."
 			},
-			"soulefMoissaEnd": {
-				"text": "Korgonen sagst du? Hmmm...Ich habs mir aufgeschrieben. Ich werde alles Nötige dazu veranlassen. Hol' dir jetzt dein Gehalt ab."
-			},
-			"end": "Du unterschreibst im Büro deinen Missionsbericht und erhältst deine Prämie:"
-		},
-		"scorp1": {
-			"name": "Scorpwinkstachel",
-			"begin": "\"Skrupeloser Apotheker sucht einen Scorpwinkstachel in gutem Zustand für zweifelhafte Experimente. Einschlägige Erfahrung mit Giften von Vorteil.\"",
-			"soulefMoissa": {
-				"text": "Einen Stachel? Schon wieder? Schau dich mal bei der Verschlingerin im Ostens um. In den Felsen dort wimmelt es nur so von Scorpwinks."
-			},
-			"searchScorpwink": {
-				"name": "Einen Scorpwink suchen",
-				"begin": "Es vergeht kaum Zeit, da begegnest du schon einem Scorpwink...",
-				"win": "Leider hat der Stachel dieses Scorpwinks den Schock des Kampfes nicht überstanden. Du musst dir einen neuen suchen, der in einem besseren Zustand ist..."
-			},
-			"searchFurther": {
-				"name": "Weiter suchen",
-				"begin": "Nicht ohne Mühe gelangst du auf die Spitze eines Steinhaufens... und stößt dort auf einen Scorpwink, der sich gerade mitten im Kampf miteinem Langstein befindet! Beide drehen sich in deine Richtung und stürzen auf dich los."
-			},
-			"collectStinger": {
-				"name": "Den Stachel einsammeln",
-				"description": "Du sammelst einen Scorpwinkstachel ein."
-			},
-			"end": "Du übergibst dem Büroleiter den eingesammelten Stachel. Er wird sich darum kümmern, ihn dem Apotheker zu geben."
-		},
-		"brig1": {
-			"name": "Die Kreuzung sichern",
-			"begin": "\"Das Konsortium der Vereinigten Gauner stellt ein! Wenn Sie jung und gesund sind und etwas erleben möchten, ist das genau das Richtige für Sie! Wenden Sie sich bitte an Ali Laber, den Aufklärer.\"",
-			"aliLabah": {
-				"text": "Du bist also hergekommen, um hier mal ein bisschen \"aufzuräumen\"? Hmm, ok.... Also gut. Dann kümmere dich mal um die Gegend an der Nomadenkreuzung. Folge der Route in den Süden. Wenn du angegriffen wirst, weißt du, dass du richtig bist."
-			},
-			"banditsToEliminate": "Räuber ausschalten",
-			"end": "Das Konsortium bedankt sich bei dir. Hier, das ist für deine Mühen!"
-		},
-		"kitchn": {
-			"name": "Der gefräßige Dieb",
-			"begin": "\"Suche schnellen Dinoz für kleine Arbeit in der Zitadelle. Kontaktieren Sie bitte Malika Ramhel.\"",
-			"guardStart": {
-				"text": "Malika befindet sich in den Küchenräumen des Palastes, ganz am Ende links."
-			},
-			"malikaRamhel": {
-				"name": "Malika Ramhel",
-				"startText": "Danke, dass Sie sich auf meine Anzeige gemeldet haben! Ein kleines Schlitzohr macht sich seit mehreren Tagen einen Spaß daraus, unsere ganzen Lebensmittelvorräte zu plündern...Das Problem muss so schnell wie möglich gelöst werden!",
-				"endText": "Herrje. Sie ist wirklich nicht mehr so wie sie einmal war, unsere gute alte Zitadelle. Jeder kommt und geht, wann es ihm gerade passt, es wird geschrien, man schlägt sich die Köpfe ein...Nun gut, danke trotzdem. Hole dir deinen Lohn am Rocky Vorposten ab."
-			},
-			"enterStoreroom": {
-				"name": "Zum Vorratsraum gehen",
-				"description": "Niemand hier. Du beschließt deinen Dinoz in der Dunkelheit zu verstecken..."
-			},
-			"waitInShadows": {
-				"name": "Im Schatten warten",
-				"begin": "Nach nur wenigen Minuten hörst du ein näher kommendes Geräusch...es ist ein Scorpwink! Er hält Lebensmittel zwischen seinen Zangen!",
-				"win": "Der Scorpwink ist in die verzweigten Gänge der Zitadelle geflüchtet!"
-			},
-			"chaseScorpwink": {
-				"name": "Den Scorpwink verfolgen",
-				"begin": "Warum kommt er mit leeren Händen zurück?... Hey...Schaut mal da hinten! Ein Eindringling!"
-			},
-			"end": "Du wirst von einem Angestellten des Arbeitsamts steif und humorlos empfangen. Wortlos überreicht er dir deine Prämie."
-		},
-		"worms": {
-			"name": "Wurmmittel",
-			"begin": "\"Das Unternehmen 'Karawanenwege des Ostens' sucht einen Wartungsmeister für den Unterhalt seiner Straßen. Wenden Sie sich bitte für mehr Informationen an den Polier La'af Schnella auf der Baustelle an der Krachenden Grenze.\"",
-			"fadoua": {
-				"name": "Polier La'af Schnella",
-				"startText": "Da bischd ja! Was machsch du ohne Helm uff meinr Bauschdell?",
-				"briefingText": "Bisch du de Wartungsmeischdr? Gud. Mir ham Probleme mit der Schdroß, die d' Magnetidpylonen im Norde durchkreuzd. A baar Langsteine führe Ogriffe durch. Würdsch du uns a G'falle dun und dord mol a bissle aufräume?",
-				"endText": "A Matriarchin... Des isch koi guds Zeiche. I hoff, dass d' Oisatz a weng für Ruhe sorge wird. Dankschee für doi Dienschtleischdung!"
-			},
-			"takeHelmet": {
-				"name": "Einen Helm aufsetzen",
-				"description": "Du setzt einen Baustellenhelm auf."
-			},
-			"worker": {
-				"name": "Arbeiter der Karawanenwege",
-				"startText": "Ah, da kommt endlich Hilfe! Wir haben heute morgen wieder eine Attacke durch die Langsteine erlitten. Das hält die Bauarbeiten ungemein auf! Was noch schlimmer ist: Sie zerstören die von uns gebauten Straßen durch Löcher, die sie hinterlassen...",
-				"holeText": "Danke für deine Hilfe! Aber...Was ist denn das für ein Geräusch?! Schau! Ein riesiges Loch hat sich am Boden aufgetan!",
-				"endText": "Ich dachte schon, dass wir für immer da bleiben würden... Danke für deine Hilfe! Karawanenwege wir dich zu entlohnen wissen! Bis bald!"
-			},
-			"longbriksToEliminate": "Zu beseitigende Langsteine",
-			"jumpIntoHole": {
-				"name": "In das Loch springen",
-				"begin": "Argh! Eine Langstein Matriarchin!"
-			},
-			"returnToFadoua": "Polier La'af Schnella wieder aufsuchen",
-			"end": "Die Firma \"Karawanenwege des Ostens\" dankt Ihnen für ihren Einsatz auf der Baustelle. Wir wünschen Ihnen noch eine gute Reise auf unseren Straßen!"
-		},
-		"brig2": {
-			"name": "Gesucht wird: Sahalami der Abschneider",
-			"begin": "\"GESUCHT WIRD: Sahalami, genannt der \"Gnadelose Abschneider\". Es handelt sich um eine SEHR gefährliche Person, die für zahlreiche Raubüberfälle verantwortlich ist. Hohe Belohnung bei erfolgreicher Auftragserfüllung! Schwache Dinoz bitte nicht melden!\"",
-			"findSahalamiTrail": "Sahalamis Spur finden",
-			"attackedCaravan": {
-				"name": "Überfallene Karawane",
-				"description": "Du stößt auf die Überreste einer Karawane, die, wie es scheint, erst vor kurzem angegriffen wurde..."
-			},
-			"findBandits": "Die Plünderer finden",
-			"stackedCrates": {
-				"name": "Gestapelte Kisten",
-				"description": "Du entdeckst am Eingang einer düsteren Höhle einen Haufen Gegenstände, bei denen es sich offensichtlich um Diebesgut handelt... Vielleicht verstecken sich die Täter ja im Inneren?"
-			},
-			"enterHideout": {
-				"name": "Das Versteck betreten",
-				"begin": "ALAAAARM! Ein Eindringling!",
-				"win": "Du hast die Wachtruppe ausgeschaltet."
-			},
-			"exploreHideout": {
-				"name": "Das Versteck erkunden",
-				"begin": "Na sieh mal einer an...Schaut her, wer uns bis hierher gefolgt ist...Greift ihn!",
-				"win": "Du hast Sahalami den Abschneider besiegt!"
-			},
-			"strangePendant": {
-				"name": "Seltsamer Anhänger",
-				"description": "Sahalami trug einen Anhänger in Form eines Küchenbeils. Komisch..."
-			},
-			"end": "Sahalami wird niemanden mehr terrorisieren. Jetzt muss nur noch das Geheimnis dieses Anhängers gelüftet werden..."
-		},
-		"penden": {
-			"name": "Ein sehr geheimnisvolles Halsband",
-			"begin": "Der Hackbeilanhänger, den du bei Sahalami gefunden hast ist doch ganz schön komisch...Du solltest ein paar Nachforschungen dazu anstellen.",
-			"soulefMoissa": {
-				"text": "Dieser Anhänger sagt mir gar nichts. Tut mir leid."
-			},
-			"aliLabah": {
-				"text": "Das ist höchst interessant...Ich habe diesen Anhänger auf meinen Expeditionen schon bei verschiedenen Chefs baumeln sehen. Man könnte fast meinen, dass sich bestimmte Diebesbanden zusammengeschlossen hätten! Hier, nimm! Das ist eine Liste aller Bandenchefs, die in Frage kommen..."
-			},
-			"takeList": {
-				"name": "Die Liste entgegennehmen",
-				"description": "Du erhälst die Namen mehrerer Räuberanführer. Sie haben bestimmt alle etwas mit dieser Diebesbande zu tun!"
-			},
-			"end": "Du hast die Informationen erhalten, die du gebraucht hast."
-		},
-		"hunt1": {
-			"name": "Gesucht wird: Gederm der Weiche",
-			"begin": "\"GESUCHT WIRD: Gederm, der weiche Plünderer der mondlosen Nächte. Den letzten Berichten zufolge, hat ein Angriff am Fuße der Verschlingerin des Nordens stattgefunden. Es handelt sich um eine sehr gefährliche Mission. Es darf mit einer stattlichen Belohnung gerechnet werden.\"",
-			"waitForAttack": {
-				"name": "Einen Angriff abwarten",
-				"description": "Du lässt dich am Fuße der Verschlingerin nieder, um auf einen eventuellen Angriff zu warten..."
-			},
-			"wait": {
-				"name": "Warten...",
-				"description": "Nach langem Warten...geschieht nichts."
-			},
-			"passingMerchant": {
-				"name": "Vorbeiziehender Händler",
-				"text": "Sie suchen Gederm? Nein, den habe ich heute noch nicht gesehen und darüber bin ich ziemlich froh!"
-			},
-			"waitAgain": {
-				"name": "Weiter warten...",
-				"description": "Du gehst im Kreis und nichts passiert..."
-			},
-			"keepWaiting": {
-				"name": "Immer weiter warten",
-				"description": "Weitere zähe Stunden vergehen. Nichts geschieht."
-			},
-			"passingAdventurer": {
-				"name": "Eine vorbeigehende Abenteuerin",
-				"text": "Gederm...Den Namen habe ich noch nie gehört, tut mir leid. Schönen Tag noch!"
-			},
-			"walkInCircles": {
-				"name": "Im Kreis gehen",
-				"description": "Müdigkeit übermannt dich. Das ist auch schon das Einzige was passiert..."
-			},
-			"waitLonger": {
-				"name": "Noch etwas warten...",
-				"begin": "Los Jungs, nehmt mir diesen Kasperl aus!",
-				"win": "Du bemerkst wie Gederm sich hinter seinen Männern zu verstecken versucht!"
-			},
-			"tripou": {
-				"name": "Gederm",
-				"taunt": "Du kommst gegen mich nicht an! Hau ab!"
-			},
-			"henchmen": {
-				"name": "Handlanger",
-				"begin": "Er darf hier nicht vorbei!"
-			},
-			"chargeTripou": {
-				"name": "Auf Tripou losstürmen!",
-				"begin": "Du bist mutig, aber das wird nicht reichen!...Bringen wir es hinter uns!",
-				"win": "Du hast Gederm, den weichen Plünderer der mondlosen Nächte besiegt!"
-			},
-			"cleaverPendant": {
-				"name": "Hackbeilanhänger",
-				"description": "Gederm trug tatsächlich einen der Anhänger, die du gesucht hast. Das ist mal ne gute Nachricht."
-			},
-			"end": "Dir ist es gelungen Gederm, den Weichen zu besiegen! Herzlichen Glückwunsch!"
-		},
-		"hunt2": {
-			"name": "Gesucht wird: Bukan der Unbesiegbare",
-			"begin": "\"GESUCHT WIRD: Bukan, der unbesiegbare Folterknecht der unergründlichen Tiefen! Er hat sich in seiner Höhle im Äußersten Westen eingegraben. Es handelt sich um eine hochgefährliche Mission!\"",
-			"findBoukane": {
-				"name": "Boukané finden",
-				"begin": "Aah! Ich bin es nicht! Ich bin es nicht! Wenn Du Bukan suchst, er is mit seiner Bande zur Zitadelle aufgebrochen...Hab Erbarmen und lass mich gehen!",
-				"win": "Hmmm... Dieser Dieb sprach von der Zitadelle... Ich sollte da mal hingehen und selbst nachsehen."
-			},
-			"guard": {
-				"startText": "Bukan? Hier? Nein, das ist unmöglich. Aber du kannst ja mal reingehen und selbst nachsehen...",
-				"cellarText": "Hast du ihn gefunden? Tja, du kannst höchstens noch im Keller nachsehen. Da geht nie einer rein.",
-				"endText": "Na sowas...Bukan...bei uns...Zum Glück warst du da!"
-			},
-			"searchHall": {
-				"name": "Die Halle durchsuchen",
-				"description": "Sieht so aus, als ob hier niemand wäre..."
-			},
-			"searchRoof": {
-				"name": "Auf das Dach steigen",
-				"description": "Hübsche Aussicht! Aber Bukan ist auch hier nicht...Suchen wir weiter die Zitadelle ab."
-			},
-			"enterCellar": {
-				"name": "In den Keller hinabsteigen",
-				"begin": "Pst, da kommt jemand... Aah, man hat uns entdeckt! Wir dürfen ihn nicht entkommen lassen!",
-				"win": "Du hast Bukan, den Unbesiegbaren und seine Männer besiegt!"
-			},
-			"cleaverPendant": {
-				"name": "Hackbeilanhänger",
-				"description": "Bukan trug tatsächlich einen der Anhänger, die du gesucht hast. Ein Boss weniger."
-			},
-			"end": "Du hast Bukans Pläne vereitelt. Ganz offentsichtlich hatte er vor, die Zitadelle an ihrem schwachen Punkt anzugreifen."
-		},
-		"hunt3": {
-			"name": "Gesucht wird: Zervelat der Giftmischer",
-			"begin": "\"GESUCHT WIRD: Zervelat, der grünliche Giftmischer. Er ist groß gewachsen, braunhaarig, trägt eine Kapuze und ist immer in Begleitung von Piksoz, seinem treuen Begleiter. Es handelt sich um eine äußerst feindselige Person. Das Konsortium der Vereinigten Gauner hat ein hohes Kopfgeld ausgelobt! Kontaktieren sie bitte Gibbs Goldherr bei den Pylonen.\"",
-			"aboulTonhor": {
-				"name": "Gibbs Goldherr",
-				"text": "Zervelat? Ja, den kenn ich! Sein schrecklicher Scorpwink hat mich gestochen, als sie versuchten, mich auszunehmen... Ich war daraufhin mehrere Wochen krank! Ich habe gehört, dass sich seine Bande im Süden versteckt hält..."
-			},
-			"findAttackers": "Die Angreifer von Gibbs Goldherr finden",
-			"noiseBehindRocks": {
-				"name": "Geräusch hinter dem Felsen...",
-				"description": "Du näherst dich vorsichtig der Geräuschquelle und entdeckst eine kleine Gruppe von Plünderern, die gerade festlich am Rande des Magnetitsandsees speist...Das lassen wir uns nicht entgehen!"
-			},
-			"attackCamp": {
-				"name": "Das Lager angreifen",
-				"begin": "Gütiger Himmel!",
-				"win": "Keine Spur von Zervelat... aber er muss sich hier irgendwo in der Gegend aufhalten..."
-			},
-			"circleSyphon": {
-				"name": "Den Siphon umrunden",
-				"begin": "Halte diesen Dinoz auf, ich lauf schnell, um Zervelat zu warnen!",
-				"win": "Du musst unbedingt diesen Räuber wiederfinden."
-			},
-			"searchFugitive": {
-				"name": "Dem Flüchtenden hinterherlaufen",
-				"description": "Niemand hier. Dennoch bemerkst du ein paar Spuren, die in Richtung der Plateaus von Ganzdortoben führen..."
-			},
-			"findFugitive": "Die Spur des Flüchtenden aufnehmen",
-			"climb": {
-				"name": "Klettern",
-				"begin": "Chef! Chef! Er ist da! Er hat uns gefunden...Bringen wir ihn um!",
-				"win": "Was für ein Kampf! Du hast Zervelat den Giftmischer und seinen treuen Piksoz getötet."
-			},
-			"cleaverPendant": {
-				"name": "Hackbeilanhänger",
-				"description": "Zervelat trug einen der Hackbeilanhänger, die du gesucht hast..."
-			},
-			"end": "Das Konsortium der Vereinigten Gauner dankt Ihnen für ihre wertvolle Hilfe. Hier, ein schönes Kopfgeld für ihre Tüchtigkeit."
-		}
-	},
-	"michel": {
-		"move": {
-			"name": "Ländliche Entdeckung",
-			"begin": "Willkommen in Dinoland! Ich werde dir beibringen, wie du die grünen Landschaften unserer Welt bereist. Mach dich bereit... Versuche, zur Universität zu gehen und sprich mich dort an!",
-			"end": "Reiseführer Michel scheint zufrieden zu sein. Er schenkt dir einen Irma-Trank, damit du dich noch einmal fortbewegen kannst!",
-			"guideMichel": {
-				"text": "Gut gemacht, du hast es bis hierher geschafft! Jetzt musst du nur noch zu mir nach Dinoville zurückkehren, um die Mission abzuschließen."
-			},
-			"madameSeyche": {
-				"name": "Frau Seyche",
-				"text": "Gut gemacht! Wir können weitermachen."
+			"hunt3": {
+				"name": "Gesucht wird: Zervelat der Giftmischer",
+				"begin": "\"GESUCHT WIRD: Zervelat, der grünliche Giftmischer. Er ist groß gewachsen, braunhaarig, trägt eine Kapuze und ist immer in Begleitung von Piksoz, seinem treuen Begleiter. Es handelt sich um eine äußerst feindselige Person. Das Konsortium der Vereinigten Gauner hat ein hohes Kopfgeld ausgelobt! Kontaktieren sie bitte Gibbs Goldherr bei den Pylonen.\"",
+				"aboulTonhor": {
+					"name": "Gibbs Goldherr",
+					"text": "Zervelat? Ja, den kenn ich! Sein schrecklicher Scorpwink hat mich gestochen, als sie versuchten, mich auszunehmen... Ich war daraufhin mehrere Wochen krank! Ich habe gehört, dass sich seine Bande im Süden versteckt hält..."
+				},
+				"findAttackers": "Die Angreifer von Gibbs Goldherr finden",
+				"noiseBehindRocks": {
+					"name": "Geräusch hinter dem Felsen...",
+					"description": "Du näherst dich vorsichtig der Geräuschquelle und entdeckst eine kleine Gruppe von Plünderern, die gerade festlich am Rande des Magnetitsandsees speist...Das lassen wir uns nicht entgehen!"
+				},
+				"attackCamp": {
+					"name": "Das Lager angreifen",
+					"begin": "Gütiger Himmel!",
+					"win": "Keine Spur von Zervelat... aber er muss sich hier irgendwo in der Gegend aufhalten..."
+				},
+				"circleSyphon": {
+					"name": "Den Siphon umrunden",
+					"begin": "Halte diesen Dinoz auf, ich lauf schnell, um Zervelat zu warnen!",
+					"win": "Du musst unbedingt diesen Räuber wiederfinden."
+				},
+				"searchFugitive": {
+					"name": "Dem Flüchtenden hinterherlaufen",
+					"description": "Niemand hier. Dennoch bemerkst du ein paar Spuren, die in Richtung der Plateaus von Ganzdortoben führen..."
+				},
+				"findFugitive": "Die Spur des Flüchtenden aufnehmen",
+				"climb": {
+					"name": "Klettern",
+					"begin": "Chef! Chef! Er ist da! Er hat uns gefunden...Bringen wir ihn um!",
+					"win": "Was für ein Kampf! Du hast Zervelat den Giftmischer und seinen treuen Piksoz getötet."
+				},
+				"cleaverPendant": {
+					"name": "Hackbeilanhänger",
+					"description": "Zervelat trug einen der Hackbeilanhänger, die du gesucht hast..."
+				},
+				"end": "Das Konsortium der Vereinigten Gauner dankt Ihnen für ihre wertvolle Hilfe. Hier, ein schönes Kopfgeld für ihre Tüchtigkeit."
 			}
 		},
-		"atk": {
-			"name": "Gefährlicher Kampf",
-			"begin": "Auf dem Weg zur Universität musstest du zuvor kämpfen. Jetzt wirst du hier selbst einen Kampf auslösen!",
-			"kill": "Wilde Monster",
-			"end": "Gut gemacht, du hast ganz allein Monster besiegt! Auf deinen Abenteuern wirst du viele Begegnungen haben. Je mehr du kämpfst, desto stärker wirst du!"
-		},
-		"boutik": {
-			"name": "Hoch hinaus",
-			"begin": "Jetzt wirst du im fliegenden Laden einen Engelstrank kaufen. Er dient dazu, deinen Dinoz wiederzubeleben, falls er den von Monstern zugefügten Verletzungen erliegt!\nKlicke dazu auf die Schaltfläche „Laden“ oben links in der Benutzeroberfläche. Anschließend kannst du mir den gekauften Gegenstand geben!",
-			"angel": "Engeltrank",
-			"end": "Glückwunsch! Du hast den Laden richtig benutzt. Er ist überall im Spiel zugänglich, also zögere nicht, ihn bei Bedarf zu nutzen!"
+		"michel": {
+			"move": {
+				"name": "Ländliche Entdeckung",
+				"begin": "Willkommen in Dinoland! Ich werde dir beibringen, wie du die grünen Landschaften unserer Welt bereist. Mach dich bereit... Versuche, zur Universität zu gehen und sprich mich dort an!",
+				"end": "Reiseführer Michel scheint zufrieden zu sein. Er schenkt dir einen Irma-Trank, damit du dich noch einmal fortbewegen kannst!",
+				"guideMichel": {
+					"text": "Gut gemacht, du hast es bis hierher geschafft! Jetzt musst du nur noch zu mir nach Dinoville zurückkehren, um die Mission abzuschließen."
+				},
+				"madameSeyche": {
+					"name": "Frau Seyche",
+					"text": "Gut gemacht! Wir können weitermachen."
+				}
+			},
+			"atk": {
+				"name": "Gefährlicher Kampf",
+				"begin": "Auf dem Weg zur Universität musstest du zuvor kämpfen. Jetzt wirst du hier selbst einen Kampf auslösen!",
+				"kill": "Wilde Monster",
+				"end": "Gut gemacht, du hast ganz allein Monster besiegt! Auf deinen Abenteuern wirst du viele Begegnungen haben. Je mehr du kämpfst, desto stärker wirst du!"
+			},
+			"boutik": {
+				"name": "Hoch hinaus",
+				"begin": "Jetzt wirst du im fliegenden Laden einen Engelstrank kaufen. Er dient dazu, deinen Dinoz wiederzubeleben, falls er den von Monstern zugefügten Verletzungen erliegt!\nKlicke dazu auf die Schaltfläche „Laden“ oben links in der Benutzeroberfläche. Anschließend kannst du mir den gekauften Gegenstand geben!",
+				"angel": "Engeltrank",
+				"end": "Glückwunsch! Du hast den Laden richtig benutzt. Er ist überall im Spiel zugänglich, also zögere nicht, ihn bei Bedarf zu nutzen!"
+			}
 		}
+	},
+	"clinic": {
+		"surgeryUnavailable": "Schönheitsoperationen sind derzeit nicht verfügbar.",
+		"surgeryDinozUnavailable": "Dieser Dinoz kann aktuell nicht operiert werden (Ort, Zustand oder Aktivität).",
+		"surgeryInProgress": "Dieser Dinoz wird bereits operiert.",
+		"surgeryCooldown": "Dieser Dinoz kann nur alle 30 Tage operiert werden."
+	},
+	"clinicTreatment": {
+		"verifying": "Dein Dinoz ist in der Klinik. Sein Behandlungsstatus wird überprüft…",
+		"waiting": "Dein Dinoz ist in der Klinik. Er ist in {time} wieder verfügbar.",
+		"ready": "Dein Dinoz kann die Klinik verlassen! Die Daten werden aktualisiert.",
+		"surgeryWaiting": "Dein Dinoz wird kosmetisch operiert. Er ist in {time} wieder verfügbar.",
+		"surgeryVerifying": "Die Wartezeit der Operation ist abgelaufen. Das neue Aussehen wird überprüft…"
+	},
+	"scenarios": {
+		"clinik": {
+			"name": "Klinik von Dinoland"
+		},
+		"clinic_surgery": {
+			"name": "Schönheitsoperation"
+		},
+		"star": {
+			"name": "Die Sternenfeder",
+			"texts": {
+				"fightMegawolf": "Als du dich näherst, erscheint ein riesiger Wolf!",
+				"fightStarFound": "Am Ende des Kampfes entdeckst du einen glänzenden Gegenstand: Es ist einer der 7 magischen Sterne!",
+				"eatStarFound": "Nachdem dein Dinoz den Kuchen verschlungen hat, sieht er ein paar Meter entfernt etwas glitzern... Glückwunsch! Du hast einen der 7 magischen Sterne gefunden!",
+				"digStarFound": "Beim ersten Spatenstich hörst du ein seltsames Geräusch. Als du ein wenig weitergräbst, findest du einen der 7 magischen Sterne! Glückwunsch!",
+				"resurrectStarFound": "Als dein Dinoz in Dinoville erwacht, bemerkt er, dass ihm jemand den letzten magischen Stern anvertraut hat! Seine Erinnerungen sind verschwommen, doch er erinnert sich an seltsame, bislang unbekannte Dinoz, die Affen mit buntem Fell ähneln... Sie haben ihm den 7. Stern anvertraut, aber wer sind sie?!?"
+			}
+		},
+		"merguez": {
+			"name": "Die Merguez-Überdosis"
+		},
+		"pac": {
+			"name": "Die Schriftrolle der Fähigkeiten"
+		},
+		"devourer": {
+			"name": "Die Verschlingerin",
+			"texts": {
+				"tower_won": "Du hast die Kontrolle über die Verschlingerin erlangt! Behalte sie bis Mitternacht, um ihre wertvollen Samen zu erhalten!",
+				"grains_credited": "Herzlichen Glückwunsch! Deine Kontrolle über die Verschlingerinnen hat dir <b>::count::</b> Samen eingebracht. Diese wurden deinen Zutaten hinzugefügt.",
+				"stop_defend_tower": "Du hast die Kontrolle über die Verschlingerin aufgegeben."
+			},
+			"journal": {
+				"tabLabel": "Protokoll",
+				"date": "Datum",
+				"defense": "Verteidigung",
+				"attack": "Angriff",
+				"action": "Aktion",
+				"watchFight": "Kampf ansehen",
+				"copyLink": "Link kopieren",
+				"linkCopied": "Der Wiederholungslink wurde in die Zwischenablage kopiert."
+			},
+			"shareFight": {
+				"title": "Verschlingerin-Kampfwiederholung"
+			}
+		},
+		"magnet": {
+			"name": "Der Magnetit",
+			"texts": {
+				"initialAmbush": "Als du dich dem pfeifenden Siphon näherst, tauchen drei Mitglieder des Teams W auf und greifen deine Gruppe an!",
+				"initialAmbushRescue": "Wartet! Dieser Dinoz ist viel zu schwach, um den Elitetruppen von König Rocky anzugehören... Wir haben uns wohl im Gegner geirrt. Entschuldigt uns!",
+				"initialAmbushRegeneration": "Elektroheilung",
+				"fightWTeamStart": "Als du dich näherst, taucht ein Dinoz des Teams W auf... Du greifst ihn an!",
+				"fightWTeamLost": "Ihr kommt hier nicht durch!",
+				"fightWTeamWon1": "Warum greift ihr uns an? Wir werden uns rächen!",
+				"fightWTeamWon2": "Ihr seid bestimmt Spione von König Rocky! Das werdet ihr noch bereuen!",
+				"fightWTeamWon3": "Wollt ihr uns vernichten?!? Schnell! Ziehen wir uns ins südliche Lager zurück!",
+				"fightWTeamEnd": "Warte! Groubourin ist nicht in seinem normalen Zustand... Da du uns bis hierher gefolgt bist, hören wir doch einen Moment auf zu kämpfen und reden wie zivilisierte Leute...",
+				"fightDarkDinoz": "Als du die Magnetischen Steppen erreichst, umgeben dich plötzlich seltsame Schatten. Anscheinend bist du in einen Hinterhalt geraten...",
+				"fightPotionStolen": "Eine Katastrophe! Diese seltsamen wütenden Goupignons haben deinen Anti-Sehd-Trank gestohlen!",
+				"fightSkingStart": "Du erkennst Grobourin, den Wanwan des Teams W... Er scheint von den dunklen Goupignons kontrolliert zu werden... Doch sind sie wirklich schlau genug, das allein zu tun???",
+				"fightCaptainHelp": "Anscheinend könnt ihr etwas Hilfe gebrauchen... Team W, zum Angriiiiff!",
+				"fightSkingEnd1": "Nach dem Kampf findest du den Anti-Sehd-Trank, den du hergestellt hast, auf dem Boden wieder. Du setzt ihn bei Grobourin ein, damit er wieder zu sich kommt...",
+				"fightSkingEnd2": "Der König der Rockys und der Hauptmann erwarten euch, um euch für euren tapferen Kampf zu danken...",
+				"syphonDeath": "Als dein Dinoz versucht, den Siphon zu überqueren, trifft ihn eine gewaltige magnetische Entladung mit voller Wucht. Ohne Schutz bricht er augenblicklich zusammen..."
+			}
+		},
+		"jeromeTrader": {
+			"name": "Das Warp-Street-Geschäft"
+		},
+		"dojo": {
+			"name": "Dojo"
+		},
+		"intro": {
+			"name": "Taurus der Prächtige"
+		},
+		"kabuki": {
+			"name": "Der geheimnisvolle Punk",
+			"texts": {
+				"totemLost": "Wie erwartet verirrt sich dein Dinoz auf dem Weg zur Toteminsel. Yakuzi und seine beiden Kabukis kommen zur Hilfe!",
+				"totemFinalStart": "Endlich erreichst du die Toteminsel ... aber was geschieht hier?",
+				"totemFinalEnd": "Du hast Igor und seine Gefolgsleute besiegt und die Kabuki-Aura zurückerhalten!",
+				"igorFinalTalk": "WIE BITTE?? WIE zum Teufel konntest du mir bis hierher ohne Kabuki-Aura folgen?!?",
+				"igorFinalAttack": "Aaaannngriiifff!!!",
+				"yakuziFinalWait": "Warte!",
+				"yakuziFinalHelp": "Wir werden dir helfen!!!"
+			},
+			"igorKabuki": {
+				"fight": "Zum Angriff, meine geliebten Dinoz!",
+				"Barbara": "Barbara!",
+				"Choupette": "Schnucki!",
+				"Poupoule": "Pupule!",
+				"leave": "Nachdem Igor gegen dich gekämpft hat, macht er sich in Begleitung seiner treuen Dinoz auf den Weg zur Totem-Insel..."
+			}
+		}
+	},
+	"reportModal": {
+		"title": "Meldung",
+		"reportingUser": "Meldung des Spielers: ",
+		"reportingDinoz": "Meldung des Dinoz: ",
+		"reportingClan": "Meldung des Clans: ",
+		"reason": "Grund:",
+		"comment": "Kommentar:",
+		"success": "Meldung gesendet.",
+		"error": "Beim Senden der Meldung ist ein Fehler aufgetreten.",
+		"reasons": {
+			"multiAccounts": "Mehrfachkonten",
+			"pseudo": "Unangemessener Benutzername",
+			"description": "Unangemessene Beschreibung",
+			"avatar": "Unangemessener Avatar",
+			"behavior": "Unangemessenes Verhalten",
+			"inappropriateName": "Unangemessener Name",
+			"clanName": "Unangemessener Clanname",
+			"banner": "Unangemessenes Banner",
+			"clanPages": "Unangemessene Beschreibung oder Seiten",
+			"other": "Sonstiges",
+			"forumSpam": "Spam oder Flood",
+			"forumAbuse": "Beleidigungen oder Belästigung",
+			"forumOffTopic": "Themenfremd",
+			"forumInappropriate": "Unangemessener Inhalt"
+		},
+		"reportUser": "Diesen Spieler melden",
+		"reportClan": "Diesen Clan melden",
+		"reportDinoz": "Diesen Dinoz melden",
+		"reportingForumMessage": "Du meldest einen Beitrag von"
+	},
+	"tutorial": {
+		"objective": "Ziel: {title}",
+		"close": "Ausblenden",
+		"finish": "Tutorial beenden",
+		"objectives": {
+			"dinoz": {
+				"title": "Kaufe einen Dinoz",
+				"begin": "Willkommen bei DinoRPG! Ich begleite dich bei deinen ersten Schritten. Zuerst musst du einen Dinoz adoptieren! Lass dir bei der Wahl Zeit, er wird dich noch lange begleiten.",
+				"end": "Glückwunsch! Das riesige Universum von DinoRPG steht dir nun offen. Ich zeige dir noch ein paar wichtige Dinge!",
+				"helpers": {
+					"shopDinoz": "Hier entlang!",
+					"compare": "Vergleiche die Eigenschaften der einzelnen Rassen!",
+					"name": "Sehr gute Wahl! Gib deinem Dinoz jetzt einen Namen!"
+				}
+			},
+			"speak": {
+				"title": "Führe ein Gespräch",
+				"begin": "Willkommen in Dinoland! Ich zeige dir, wie du mit den Figuren des Spiels sprechen kannst. <strong>Wenn du nicht weiterkommst, klicke auf die Schaltfläche Neue Aktion!</strong><br>Klicke auf <strong>Guide Michel</strong> (das bin ich!) im Bereich <strong>Aktionen</strong> unter deinem Dinoz.",
+				"end": "Du hast gerade mit einem der ersten Einwohner Dinolands gesprochen! Auf deinem Abenteuer wirst du noch viele weitere Figuren kennenlernen.",
+				"helpers": {
+					"dinoz": "Hier entlang!",
+					"answers": "Hier entlang!",
+					"michel": "Hier entlang!"
+				}
+			},
+			"move": {
+				"title": "Am Beginn eines großen Abenteuers",
+				"begin": "Jetzt ist es an der Zeit, andere Orte zu entdecken. <strong>Wenn du nicht weiterkommst, klicke auf die Schaltfläche Neue Aktion!</strong><br>Wähle im Bereich <strong>Karte</strong> dein Ziel aus, indem du auf einen <strong>der blinkenden Orte</strong> klickst, und stürze dich ins Abenteuer!<br>Ich empfehle dir, zuerst zum Jungbrunnen zu gehen.",
+				"end": "Glückwunsch, du hast einen neuen Ort in Dinoland erreicht! Es gibt viele Orte zu entdecken. Eines Tages wirst du sie alle sehen – in dir steckt ein Abenteurer!",
+				"helpers": {
+					"map": "Auf zum Jungbrunnen!",
+					"combat": "Auf deinen Reisen wirst du verschiedenen Monstern begegnen. Dein Dinoz kämpft allein; dein Ziel ist es, ihn zu trainieren, damit er stärkere Techniken erlernt."
+				}
+			},
+			"port": {
+				"title": "Zum Predigerhafen gehen",
+				"begin": "Dein Dinoz hat seine Kräfte zurückgewonnen und wird sie brauchen, um das Königreich Dinoville zu durchqueren. Begib dich zum Predigerhafen. Dort kannst du mit den Einheimischen sprechen und vielleicht mehr über die Welt erfahren, in der du gerade angekommen bist!",
+				"end": "Du bist sicher im Hafen angekommen! (Ja, im wahrsten Sinne des Wortes...)",
+				"helpers": {
+					"map": "Auf zum Predigerhafen!"
+				}
+			},
+			"pub": {
+				"title": "Führe ein Abenteuerleben",
+				"begin": "Sprich mit den Einheimischen, um vielleicht mehr über die Welt zu erfahren, in der du gerade angekommen bist!",
+				"end": "Folge Baobob in dieses neue Abenteuer. Er wird dir bestimmt viel beibringen...",
+				"helpers": {
+					"pilier": "Da ist er!"
+				}
+			},
+			"baobob": {
+				"title": "Folge Bao Bob",
+				"begin": "",
+				"end": "Folge Baobob in dieses neue Abenteuer. Er wird dir bestimmt viel beibringen...",
+				"helpers": {
+					"intro4": "Hier entlang!",
+					"intro5": "Hier entlang!",
+					"intro6": "Hier entlang!",
+					"intro7": "Nicht hier...",
+					"levelup": "Glückwunsch!",
+					"skill": "Du bist gerade eine Stufe aufgestiegen! Jetzt kannst du eine Fähigkeit auswählen, die dein Dinoz lernen soll. Wähle gut! Diese Entscheidungen prägen die Zukunft deines Begleiters.",
+					"heal": "Iss einen Wolkenburger, um wieder zu Kräften zu kommen."
+				}
+			},
+			"papy": {
+				"title": "Tu Gutes für eine bessere Welt",
+				"begin": "Es ist Zeit für deine erste Mission. Besuche Papy Joe in seinem Haus, indem du über die Universität gehst. Er hat sicher Missionen für dich.<br>Geh zu Papy Joes Haus und nimm deine erste Mission an! Über deinen Aktionen findest du die einzelnen Missionsschritte, damit du den Überblick behältst.",
+				"end": "Glückwunsch, du hast deine erste Mission angenommen! Missionen sind wichtig, um im Spiel voranzukommen.<br>Darüber hinaus nehmen dich manche Figuren mit auf ihre Abenteuer: unglaubliche <strong>Quests</strong>, bei denen du neue Orte besuchst und gegen furchterregende Monster kämpfst!",
+				"helpers": {
+					"dinoz": "Hier entlang!",
+					"map": "Richtung: Papy Joe!",
+					"papy": "Sprich mit Papy Joe!",
+					"mission": "Wähle eine der verfügbaren Missionen aus."
+				}
+			},
+			"shop": {
+				"title": "Kaufe etwas",
+				"begin": "Wenn du alle deine Gegenstände verbraucht hast, musst du im Geschäft neue kaufen. Verwende dafür das Gold, das du in Kämpfen verdient hast!<br>Klicke oben links direkt unter deinem Goldvorrat auf <strong>Geschäft</strong>. Jetzt musst du nur noch zum Beispiel <strong>einen Wolkenburger</strong> auswählen!",
+				"end": "Gut, dein Einkauf befindet sich jetzt in deinem Inventar!",
+				"helpers": {
+					"shop": "Hier entlang!",
+					"burger": "Hier entlang!"
+				}
+			},
+			"burger": {
+				"title": "Heile eine kleine Blessur",
+				"begin": "Im Kampf verliert dein Dinoz Lebenspunkte. Um ihn zu heilen, musst du Gegenstände verwenden. Gib deinem Dinoz zum Beispiel <strong>einen Wolkenburger</strong>, damit er Lebenspunkte zurückerhält.",
+				"end": "Gut, du hast deinem Dinoz Lebenspunkte zurückgegeben. Deine Reise kann weitergehen.",
+				"helpers": {
+					"burger": "Klicke hier, um den Gegenstand zu verwenden."
+				}
+			},
+			"clan": {
+				"title": "Finde einen mächtigen Klan",
+				"begin": "Du bist bald bereit für dein Abenteuer. Wenn du dich allein fühlst und nicht weißt, wohin du gehen sollst, empfehle ich dir, einem Klan beizutreten, um dich mit anderen Dinoz-Meistern auszutauschen.<br>Im Menü findest du die Schaltfläche <strong>Klans</strong>, über die du die Klans Dinolands entdecken kannst.",
+				"end": "In den Klans findest du viele Dinoz-Meister, die in den gefürchteten Klankriegen und Meisterschaften erbitterte Kämpfe austragen.",
+				"helpers": {
+					"clan": "Hier entlang!"
+				}
+			},
+			"user": {
+				"title": "Erkenne dich selbst",
+				"begin": "Wusstest du, dass du auf der Seite <strong>Mein Konto</strong> auf deine Kontoinformationen zugreifen kannst? Dort siehst du deine öffentlichen Informationen, deine Dinoz, deine Titel und deine epischen Belohnungen!",
+				"end": "Vergiss nicht, dass du deine persönlichen Daten auf dieser Seite bearbeiten kannst!",
+				"helpers": {
+					"menu": "Öffne das Menü, um auf dein Konto zuzugreifen!",
+					"account": "Hier ist es!"
+				}
+			},
+			"end": {
+				"title": "Ende",
+				"begin": "Nun lasse ich dich ins Abenteuer aufbrechen. Wenn du mich noch brauchst, kannst du mich in Dinoville besuchen. Ich werde immer da sein, um dir Rat zu geben.",
+				"end": "Wir wünschen dir ein großartiges und langes Abenteuer in den Ländern Dinolands! Viel Erfolg, Dinoz-Meister!",
+				"helpers": {}
+			}
+		}
+	},
+	"event": {
+		"christmas": {
+			"reward": {
+				"title": "Weihnachtsbelohnungen",
+				"content": "Herzlichen Glückwunsch zu deiner Teilnahme am Weihnachtsevent! Als Dank für deine Heldentaten gegen die Piglous wurden dir deine Belohnungen direkt ins Inventar gelegt.\n\n{items}\n\nDanke für deine Teilnahme, dein Weihnachtsmann Joël."
+			}
+		},
+		"monsterHunt": {
+			"name": "Monsterjagd",
+			"edition": {
+				"darkWorldInvasion": {
+					"name": "Die Invasion der dunklen Welt"
+				}
+			},
+			"loot": {
+				"darkBoarTusk": "Geschwärzter Hauer",
+				"darkSpore": "Dunkle Spore",
+				"megaWolfFang": "Megawolf-Fangzahn",
+				"pirhanosTooth": "Pirhan-hos-Zahn",
+				"werezoreClaw": "Werezore-Klaue",
+				"amenpenneFeather": "Amenpenne-Feder",
+				"cursedMimicFragment": "Verfluchter Mimic-Splitter"
+			}
+		}
+	},
+	"events": {
+		"announcePopup": {
+			"text1": "Brrr... ",
+			"text2": "Der Wind frischt auf, ",
+			"text3": "der ewige Schnee kommt von den Bergen herab und in manchen Gassen tauchen kleine weiße Fellknäuel auf... ",
+			"text4": "Es ist so weit!",
+			"title": "Die Piglous sind zurück in Dinoville!",
+			"viewEvent": "Event ansehen"
+		}
+	},
+	"dungeon": {
+		"title": "Dungeon",
+		"exploration": "Dungeon-Erkundung",
+		"disclaimer": "**{dinoz}** erkundet gerade **{dungeonName}**. Dieser Dinoz kann den Dungeon nur verlassen, wenn er den Eingang oder Ausgang findet oder stirbt.",
+		"loading": "Dungeon wird geladen…",
+		"enterFromWorld": "Betritt den Dungeon am Zugangsort mit einer einsatzbereiten Gruppe.",
+		"entryValidated": "Der Server überprüft die Zugangsbedingungen und die Positionen der Dinoz.",
+		"enterReturn": "Zurück zu den Dinoz-Aktionen, um einzutreten",
+		"completed": "Dungeon abgeschlossen",
+		"explorationInfo": "Informationen zur Erkundung",
+		"allKo": "Alle Dinoz sind kampfunfähig. Die Gruppe muss den Dungeon verlassen, bevor sie wiederbelebt werden können.",
+		"leaderKo": "Der Gruppenanführer ist kampfunfähig: Vor der weiteren Erkundung muss die Gruppe evakuiert werden.",
+		"evacuate": "Kampfunfähige Gruppe evakuieren",
+		"loadingView": "Ansicht wird geladen…",
+		"refreshView": "Ansicht aktualisieren",
+		"noDiscoveries": "Noch keine Entdeckungen.",
+		"refreshDiscoveries": "Entdeckungen aktualisieren",
+		"diagnostics": "Originaltreue-Diagnose",
+		"journalUnavailable": "Tagebuch vorübergehend nicht verfügbar.",
+		"keys": {
+			"name": "Schlüssel {prefix} {suffix}",
+			"unknown": "Schlüssel Nr. {id}",
+			"pickup": "Du hast den {key} gefunden!",
+			"lockedDoor": "Diese Tür ist verschlossen. Du benötigst den {key}.",
+			"prefixes": {
+				"p0": "der Bäume",
+				"p1": "der Tintenfische",
+				"p2": "der Drachen",
+				"p3": "der Kabukis",
+				"p4": "von Romeo",
+				"p5": "der Goblins",
+				"p6": "der Engel",
+				"p7": "der Dornfresser"
+			},
+			"suffixes": {
+				"s0": "Magisch",
+				"s1": "Verzaubert",
+				"s2": "Tot",
+				"s3": "aus Plastik",
+				"s4": "Funkelnd",
+				"s5": "Rot",
+				"s6": "Geschminkt",
+				"s7": "aus Pappe"
+			}
+		},
+		"goldPickup": "Du hast {amount} Goldmünzen eingesammelt!",
+		"goldEmpty": "In diesem Schatz sind keine Goldmünzen mehr.",
+		"healZoneNotice": "Du befindest dich auf einem Heilfeld! Solange du auf diesem Feld bleibst, kannst du deine Dinoz mit Heilgegenständen heilen. Achtung: Sobald du das Feld verlässt, kann es nicht mehr genutzt werden.",
+		"missingDoorKey": "Diese Tür ist verschlossen. Du musst den passenden Schlüssel im Dungeon finden.",
+		"moveRefused": "Der Server hat die Bewegung abgelehnt.",
+		"scenarioProcessed": "Ereignis vom Server verarbeitet.",
+		"controls": "Originale Dungeon-Steuerung",
+		"irmaRestore": "Mit einem Irma-Trank die Aktionen der Gruppe wiederherstellen",
+		"irmaRestoreShort": "Gruppenaktionen wiederherstellen",
+		"dailyRestore": "Eine tägliche Aktion verwenden, um die Aktionen der Gruppe wiederherzustellen",
+		"mixedRestore": "{daily} tägliche Aktion(en) und {irma} Irma-Trank/Tränke verwenden",
+		"irmaPotion": "Irma-Trank",
+		"dailyAction": "Tägliche Aktion",
+		"north": "Norden",
+		"south": "Süden",
+		"east": "Osten",
+		"west": "Westen",
+		"stairUp": "Treppe nach oben",
+		"stairDown": "Treppe nach unten",
+		"level": "Ebene -{level}",
+		"continue": "Weiter",
+		"discovery": "Entdeckung",
+		"encounterTitle": "Begegnung",
+		"readCollect": "Lesen / einsammeln",
+		"fight": "Kämpfen",
+		"later": "Später",
+		"serverError": "Server: {code}",
+		"requestFailed": "Anfrage fehlgeschlagen ({status}).",
+		"network": "Netzwerk",
+		"unexpectedError": "Unerwarteter Fehler.",
+		"viewOutdated": "Die Dungeon-Ansicht hat sich beim Laden geändert. Bitte aktualisieren.",
+		"sessionOutdated": "Die Sitzung hat sich während der Bewegung geändert. Bitte aktualisieren.",
+		"actionUnavailable": "Eine Aktion ist weiterhin nicht verfügbar. Überprüfe die Dinoz deiner Gruppe.",
+		"irmaUsedOne": "Du hast {count} Irma-Trank für deine Dinoz-Gruppe verwendet.",
+		"irmaUsedMany": "Du hast {count} Irma-Tränke für deine Dinoz-Gruppe verwendet.",
+		"dailyUsedOne": "Du hast {count} tägliche Aktion für deine Dinoz-Gruppe verwendet.",
+		"dailyUsedMany": "Du hast {count} tägliche Aktionen für deine Dinoz-Gruppe verwendet.",
+		"mixedUsed": "Du hast {daily} tägliche Aktion(en) und {irma} Irma-Trank/Tränke für deine Dinoz-Gruppe verwendet."
 	}
-},
-"clinic": {
-	"surgeryUnavailable": "Schönheitsoperationen sind derzeit nicht verfügbar.",
-	"surgeryDinozUnavailable": "Dieser Dinoz kann aktuell nicht operiert werden (Ort, Zustand oder Aktivität).",
-	"surgeryInProgress": "Dieser Dinoz wird bereits operiert.",
-	"surgeryCooldown": "Dieser Dinoz kann nur alle 30 Tage operiert werden."
-},
-"clinicTreatment": {
-	"verifying": "Dein Dinoz ist in der Klinik. Sein Behandlungsstatus wird überprüft…",
-	"waiting": "Dein Dinoz ist in der Klinik. Er ist in {time} wieder verfügbar.",
-	"ready": "Dein Dinoz kann die Klinik verlassen! Die Daten werden aktualisiert.",
-	"surgeryWaiting": "Dein Dinoz wird kosmetisch operiert. Er ist in {time} wieder verfügbar.",
-	"surgeryVerifying": "Die Wartezeit der Operation ist abgelaufen. Das neue Aussehen wird überprüft…"
-},
-"scenarios": {
-	"clinik": {
-		"name": "Klinik von Dinoland"
-	},
-	"clinic_surgery": {
-		"name": "Schönheitsoperation"
-	},
-	"star": {
-		"name": "Die Sternenfeder",
-		"texts": {
-			"fightMegawolf": "Als du dich näherst, erscheint ein riesiger Wolf!",
-			"fightStarFound": "Am Ende des Kampfes entdeckst du einen glänzenden Gegenstand: Es ist einer der 7 magischen Sterne!",
-			"eatStarFound": "Nachdem dein Dinoz den Kuchen verschlungen hat, sieht er ein paar Meter entfernt etwas glitzern... Glückwunsch! Du hast einen der 7 magischen Sterne gefunden!",
-			"digStarFound": "Beim ersten Spatenstich hörst du ein seltsames Geräusch. Als du ein wenig weitergräbst, findest du einen der 7 magischen Sterne! Glückwunsch!",
-			"resurrectStarFound": "Als dein Dinoz in Dinoville erwacht, bemerkt er, dass ihm jemand den letzten magischen Stern anvertraut hat! Seine Erinnerungen sind verschwommen, doch er erinnert sich an seltsame, bislang unbekannte Dinoz, die Affen mit buntem Fell ähneln... Sie haben ihm den 7. Stern anvertraut, aber wer sind sie?!?"
-		}
-	},
-	"merguez": {
-		"name": "Die Merguez-Überdosis"
-	},
-	"pac": {
-		"name": "Die Schriftrolle der Fähigkeiten"
-	},
-	"devourer": {
-		"name": "Die Verschlingerin",
-		"texts": {
-			"tower_won": "Du hast die Kontrolle über die Verschlingerin erlangt! Behalte sie bis Mitternacht, um ihre wertvollen Samen zu erhalten!",
-			"grains_credited": "Herzlichen Glückwunsch! Deine Kontrolle über die Verschlingerinnen hat dir <b>::count::</b> Samen eingebracht. Diese wurden deinen Zutaten hinzugefügt.",
-			"stop_defend_tower": "Du hast die Kontrolle über die Verschlingerin aufgegeben."
-		},
-		"journal": {
-			"tabLabel": "Protokoll",
-			"date": "Datum",
-			"defense": "Verteidigung",
-			"attack": "Angriff",
-			"action": "Aktion",
-			"watchFight": "Kampf ansehen",
-			"copyLink": "Link kopieren",
-			"linkCopied": "Der Wiederholungslink wurde in die Zwischenablage kopiert."
-		},
-		"shareFight": {
-			"title": "Verschlingerin-Kampfwiederholung"
-		}
-	},
-	"magnet": {
-		"name": "Der Magnetit",
-		"texts": {
-			"initialAmbush": "Als du dich dem pfeifenden Siphon näherst, tauchen drei Mitglieder des Teams W auf und greifen deine Gruppe an!",
-			"initialAmbushRescue": "Wartet! Dieser Dinoz ist viel zu schwach, um den Elitetruppen von König Rocky anzugehören... Wir haben uns wohl im Gegner geirrt. Entschuldigt uns!",
-			"initialAmbushRegeneration": "Elektroheilung",
-			"fightWTeamStart": "Als du dich näherst, taucht ein Dinoz des Teams W auf... Du greifst ihn an!",
-			"fightWTeamLost": "Ihr kommt hier nicht durch!",
-			"fightWTeamWon1": "Warum greift ihr uns an? Wir werden uns rächen!",
-			"fightWTeamWon2": "Ihr seid bestimmt Spione von König Rocky! Das werdet ihr noch bereuen!",
-			"fightWTeamWon3": "Wollt ihr uns vernichten?!? Schnell! Ziehen wir uns ins südliche Lager zurück!",
-			"fightWTeamEnd": "Warte! Groubourin ist nicht in seinem normalen Zustand... Da du uns bis hierher gefolgt bist, hören wir doch einen Moment auf zu kämpfen und reden wie zivilisierte Leute...",
-			"fightDarkDinoz": "Als du die Magnetischen Steppen erreichst, umgeben dich plötzlich seltsame Schatten. Anscheinend bist du in einen Hinterhalt geraten...",
-			"fightPotionStolen": "Eine Katastrophe! Diese seltsamen wütenden Goupignons haben deinen Anti-Sehd-Trank gestohlen!",
-			"fightSkingStart": "Du erkennst Grobourin, den Wanwan des Teams W... Er scheint von den dunklen Goupignons kontrolliert zu werden... Doch sind sie wirklich schlau genug, das allein zu tun???",
-			"fightCaptainHelp": "Anscheinend könnt ihr etwas Hilfe gebrauchen... Team W, zum Angriiiiff!",
-			"fightSkingEnd1": "Nach dem Kampf findest du den Anti-Sehd-Trank, den du hergestellt hast, auf dem Boden wieder. Du setzt ihn bei Grobourin ein, damit er wieder zu sich kommt...",
-			"fightSkingEnd2": "Der König der Rockys und der Hauptmann erwarten euch, um euch für euren tapferen Kampf zu danken...",
-			"syphonDeath": "Als dein Dinoz versucht, den Siphon zu überqueren, trifft ihn eine gewaltige magnetische Entladung mit voller Wucht. Ohne Schutz bricht er augenblicklich zusammen..."
-		}
-	},
-	"jeromeTrader": {
-		"name": "Das Warp-Street-Geschäft"
-	},
-	"dojo": {
-		"name": "Dojo"
-	},
-	"intro": {
-		"name": "Taurus der Prächtige"
-	},
-	"kabuki": {
-		"name": "Der geheimnisvolle Punk",
-		"texts": {
-			"totemLost": "Wie erwartet verirrt sich dein Dinoz auf dem Weg zur Toteminsel. Yakuzi und seine beiden Kabukis kommen zur Hilfe!",
-			"totemFinalStart": "Endlich erreichst du die Toteminsel ... aber was geschieht hier?",
-			"totemFinalEnd": "Du hast Igor und seine Gefolgsleute besiegt und die Kabuki-Aura zurückerhalten!",
-			"igorFinalTalk": "WIE BITTE?? WIE zum Teufel konntest du mir bis hierher ohne Kabuki-Aura folgen?!?",
-			"igorFinalAttack": "Aaaannngriiifff!!!",
-			"yakuziFinalWait": "Warte!",
-			"yakuziFinalHelp": "Wir werden dir helfen!!!"
-		},
-		"igorKabuki": {
-			"fight": "Zum Angriff, meine geliebten Dinoz!",
-			"Barbara": "Barbara!",
-			"Choupette": "Schnucki!",
-			"Poupoule": "Pupule!",
-			"leave": "Nachdem Igor gegen dich gekämpft hat, macht er sich in Begleitung seiner treuen Dinoz auf den Weg zur Totem-Insel..."
-		}
-	}
-},
-"reportModal": {
-	"title": "Meldung",
-	"reportingUser": "Meldung des Spielers: ",
-	"reportingDinoz": "Meldung des Dinoz: ",
-	"reportingClan": "Meldung des Clans: ",
-	"reason": "Grund:",
-	"comment": "Kommentar:",
-	"success": "Meldung gesendet.",
-	"error": "Beim Senden der Meldung ist ein Fehler aufgetreten.",
-	"reasons": {
-		"multiAccounts": "Mehrfachkonten",
-		"pseudo": "Unangemessener Benutzername",
-		"description": "Unangemessene Beschreibung",
-		"avatar": "Unangemessener Avatar",
-		"behavior": "Unangemessenes Verhalten",
-		"inappropriateName": "Unangemessener Name",
-		"clanName": "Unangemessener Clanname",
-		"banner": "Unangemessenes Banner",
-		"clanPages": "Unangemessene Beschreibung oder Seiten",
-		"other": "Sonstiges",
-		"forumSpam": "Spam oder Flood",
-		"forumAbuse": "Beleidigungen oder Belästigung",
-		"forumOffTopic": "Themenfremd",
-		"forumInappropriate": "Unangemessener Inhalt"
-	},
-	"reportUser": "Diesen Spieler melden",
-	"reportClan": "Diesen Clan melden",
-	"reportDinoz": "Diesen Dinoz melden",
-	"reportingForumMessage": "Du meldest einen Beitrag von"
-},
-"tutorial": {
-	"objective": "Ziel: {title}",
-	"close": "Ausblenden",
-	"finish": "Tutorial beenden",
-	"objectives": {
-		"dinoz": {
-			"title": "Kaufe einen Dinoz",
-			"begin": "Willkommen bei DinoRPG! Ich begleite dich bei deinen ersten Schritten. Zuerst musst du einen Dinoz adoptieren! Lass dir bei der Wahl Zeit, er wird dich noch lange begleiten.",
-			"end": "Glückwunsch! Das riesige Universum von DinoRPG steht dir nun offen. Ich zeige dir noch ein paar wichtige Dinge!",
-			"helpers": {
-				"shopDinoz": "Hier entlang!",
-				"compare": "Vergleiche die Eigenschaften der einzelnen Rassen!",
-				"name": "Sehr gute Wahl! Gib deinem Dinoz jetzt einen Namen!"
-			}
-		},
-		"speak": {
-			"title": "Führe ein Gespräch",
-			"begin": "Willkommen in Dinoland! Ich zeige dir, wie du mit den Figuren des Spiels sprechen kannst. <strong>Wenn du nicht weiterkommst, klicke auf die Schaltfläche Neue Aktion!</strong><br>Klicke auf <strong>Guide Michel</strong> (das bin ich!) im Bereich <strong>Aktionen</strong> unter deinem Dinoz.",
-			"end": "Du hast gerade mit einem der ersten Einwohner Dinolands gesprochen! Auf deinem Abenteuer wirst du noch viele weitere Figuren kennenlernen.",
-			"helpers": {
-				"dinoz": "Hier entlang!",
-				"answers": "Hier entlang!",
-				"michel": "Hier entlang!"
-			}
-		},
-		"move": {
-			"title": "Am Beginn eines großen Abenteuers",
-			"begin": "Jetzt ist es an der Zeit, andere Orte zu entdecken. <strong>Wenn du nicht weiterkommst, klicke auf die Schaltfläche Neue Aktion!</strong><br>Wähle im Bereich <strong>Karte</strong> dein Ziel aus, indem du auf einen <strong>der blinkenden Orte</strong> klickst, und stürze dich ins Abenteuer!<br>Ich empfehle dir, zuerst zum Jungbrunnen zu gehen.",
-			"end": "Glückwunsch, du hast einen neuen Ort in Dinoland erreicht! Es gibt viele Orte zu entdecken. Eines Tages wirst du sie alle sehen – in dir steckt ein Abenteurer!",
-			"helpers": {
-				"map": "Auf zum Jungbrunnen!",
-				"combat": "Auf deinen Reisen wirst du verschiedenen Monstern begegnen. Dein Dinoz kämpft allein; dein Ziel ist es, ihn zu trainieren, damit er stärkere Techniken erlernt."
-			}
-		},
-		"port": {
-			"title": "Zum Predigerhafen gehen",
-			"begin": "Dein Dinoz hat seine Kräfte zurückgewonnen und wird sie brauchen, um das Königreich Dinoville zu durchqueren. Begib dich zum Predigerhafen. Dort kannst du mit den Einheimischen sprechen und vielleicht mehr über die Welt erfahren, in der du gerade angekommen bist!",
-			"end": "Du bist sicher im Hafen angekommen! (Ja, im wahrsten Sinne des Wortes...)",
-			"helpers": {
-				"map": "Auf zum Predigerhafen!"
-			}
-		},
-		"pub": {
-			"title": "Führe ein Abenteuerleben",
-			"begin": "Sprich mit den Einheimischen, um vielleicht mehr über die Welt zu erfahren, in der du gerade angekommen bist!",
-			"end": "Folge Baobob in dieses neue Abenteuer. Er wird dir bestimmt viel beibringen...",
-			"helpers": {
-				"pilier": "Da ist er!"
-			}
-		},
-		"baobob": {
-			"title": "Folge Bao Bob",
-			"begin": "",
-			"end": "Folge Baobob in dieses neue Abenteuer. Er wird dir bestimmt viel beibringen...",
-			"helpers": {
-				"intro4": "Hier entlang!",
-				"intro5": "Hier entlang!",
-				"intro6": "Hier entlang!",
-				"intro7": "Nicht hier...",
-				"levelup": "Glückwunsch!",
-				"skill": "Du bist gerade eine Stufe aufgestiegen! Jetzt kannst du eine Fähigkeit auswählen, die dein Dinoz lernen soll. Wähle gut! Diese Entscheidungen prägen die Zukunft deines Begleiters.",
-				"heal": "Iss einen Wolkenburger, um wieder zu Kräften zu kommen."
-			}
-		},
-		"papy": {
-			"title": "Tu Gutes für eine bessere Welt",
-			"begin": "Es ist Zeit für deine erste Mission. Besuche Papy Joe in seinem Haus, indem du über die Universität gehst. Er hat sicher Missionen für dich.<br>Geh zu Papy Joes Haus und nimm deine erste Mission an! Über deinen Aktionen findest du die einzelnen Missionsschritte, damit du den Überblick behältst.",
-			"end": "Glückwunsch, du hast deine erste Mission angenommen! Missionen sind wichtig, um im Spiel voranzukommen.<br>Darüber hinaus nehmen dich manche Figuren mit auf ihre Abenteuer: unglaubliche <strong>Quests</strong>, bei denen du neue Orte besuchst und gegen furchterregende Monster kämpfst!",
-			"helpers": {
-				"dinoz": "Hier entlang!",
-				"map": "Richtung: Papy Joe!",
-				"papy": "Sprich mit Papy Joe!",
-				"mission": "Wähle eine der verfügbaren Missionen aus."
-			}
-		},
-		"shop": {
-			"title": "Kaufe etwas",
-			"begin": "Wenn du alle deine Gegenstände verbraucht hast, musst du im Geschäft neue kaufen. Verwende dafür das Gold, das du in Kämpfen verdient hast!<br>Klicke oben links direkt unter deinem Goldvorrat auf <strong>Geschäft</strong>. Jetzt musst du nur noch zum Beispiel <strong>einen Wolkenburger</strong> auswählen!",
-			"end": "Gut, dein Einkauf befindet sich jetzt in deinem Inventar!",
-			"helpers": {
-				"shop": "Hier entlang!",
-				"burger": "Hier entlang!"
-			}
-		},
-		"burger": {
-			"title": "Heile eine kleine Blessur",
-			"begin": "Im Kampf verliert dein Dinoz Lebenspunkte. Um ihn zu heilen, musst du Gegenstände verwenden. Gib deinem Dinoz zum Beispiel <strong>einen Wolkenburger</strong>, damit er Lebenspunkte zurückerhält.",
-			"end": "Gut, du hast deinem Dinoz Lebenspunkte zurückgegeben. Deine Reise kann weitergehen.",
-			"helpers": {
-				"burger": "Klicke hier, um den Gegenstand zu verwenden."
-			}
-		},
-		"clan": {
-			"title": "Finde einen mächtigen Klan",
-			"begin": "Du bist bald bereit für dein Abenteuer. Wenn du dich allein fühlst und nicht weißt, wohin du gehen sollst, empfehle ich dir, einem Klan beizutreten, um dich mit anderen Dinoz-Meistern auszutauschen.<br>Im Menü findest du die Schaltfläche <strong>Klans</strong>, über die du die Klans Dinolands entdecken kannst.",
-			"end": "In den Klans findest du viele Dinoz-Meister, die in den gefürchteten Klankriegen und Meisterschaften erbitterte Kämpfe austragen.",
-			"helpers": {
-				"clan": "Hier entlang!"
-			}
-		},
-		"user": {
-			"title": "Erkenne dich selbst",
-			"begin": "Wusstest du, dass du auf der Seite <strong>Mein Konto</strong> auf deine Kontoinformationen zugreifen kannst? Dort siehst du deine öffentlichen Informationen, deine Dinoz, deine Titel und deine epischen Belohnungen!",
-			"end": "Vergiss nicht, dass du deine persönlichen Daten auf dieser Seite bearbeiten kannst!",
-			"helpers": {
-				"menu": "Öffne das Menü, um auf dein Konto zuzugreifen!",
-				"account": "Hier ist es!"
-			}
-		},
-		"end": {
-			"title": "Ende",
-			"begin": "Nun lasse ich dich ins Abenteuer aufbrechen. Wenn du mich noch brauchst, kannst du mich in Dinoville besuchen. Ich werde immer da sein, um dir Rat zu geben.",
-			"end": "Wir wünschen dir ein großartiges und langes Abenteuer in den Ländern Dinolands! Viel Erfolg, Dinoz-Meister!",
-			"helpers": {}
-		}
-	}
-},
-"event": {
-	"christmas": {
-		"reward": {
-			"title": "Weihnachtsbelohnungen",
-			"content": "Herzlichen Glückwunsch zu deiner Teilnahme am Weihnachtsevent! Als Dank für deine Heldentaten gegen die Piglous wurden dir deine Belohnungen direkt ins Inventar gelegt.\n\n{items}\n\nDanke für deine Teilnahme, dein Weihnachtsmann Joël."
-		}
-	},
-	"monsterHunt": {
-		"name": "Monsterjagd",
-		"edition": {
-			"darkWorldInvasion": {
-				"name": "Die Invasion der dunklen Welt"
-			}
-		},
-		"loot": {
-			"darkBoarTusk": "Geschwärzter Hauer",
-			"darkSpore": "Dunkle Spore",
-			"megaWolfFang": "Megawolf-Fangzahn",
-			"pirhanosTooth": "Pirhan-hos-Zahn",
-			"werezoreClaw": "Werezore-Klaue",
-			"amenpenneFeather": "Amenpenne-Feder",
-			"cursedMimicFragment": "Verfluchter Mimic-Splitter"
-		}
-	}
-},
-"events": {
-	"announcePopup": {
-		"text1": "Brrr... ",
-		"text2": "Der Wind frischt auf, ",
-		"text3": "der ewige Schnee kommt von den Bergen herab und in manchen Gassen tauchen kleine weiße Fellknäuel auf... ",
-		"text4": "Es ist so weit!",
-		"title": "Die Piglous sind zurück in Dinoville!",
-		"viewEvent": "Event ansehen"
-	}
-},
-"dungeon": {
-	"title": "Dungeon",
-	"exploration": "Dungeon-Erkundung",
-	"disclaimer": "**{dinoz}** erkundet gerade **{dungeonName}**. Dieser Dinoz kann den Dungeon nur verlassen, wenn er den Eingang oder Ausgang findet oder stirbt.",
-	"loading": "Dungeon wird geladen…",
-	"enterFromWorld": "Betritt den Dungeon am Zugangsort mit einer einsatzbereiten Gruppe.",
-	"entryValidated": "Der Server überprüft die Zugangsbedingungen und die Positionen der Dinoz.",
-	"enterReturn": "Zurück zu den Dinoz-Aktionen, um einzutreten",
-	"completed": "Dungeon abgeschlossen",
-	"explorationInfo": "Informationen zur Erkundung",
-	"allKo": "Alle Dinoz sind kampfunfähig. Die Gruppe muss den Dungeon verlassen, bevor sie wiederbelebt werden können.",
-	"leaderKo": "Der Gruppenanführer ist kampfunfähig: Vor der weiteren Erkundung muss die Gruppe evakuiert werden.",
-	"evacuate": "Kampfunfähige Gruppe evakuieren",
-	"loadingView": "Ansicht wird geladen…",
-	"refreshView": "Ansicht aktualisieren",
-	"noDiscoveries": "Noch keine Entdeckungen.",
-	"refreshDiscoveries": "Entdeckungen aktualisieren",
-	"diagnostics": "Originaltreue-Diagnose",
-	"journalUnavailable": "Tagebuch vorübergehend nicht verfügbar.",
-	"keys": {
-		"name": "Schlüssel {prefix} {suffix}",
-		"unknown": "Schlüssel Nr. {id}",
-		"pickup": "Du hast den {key} gefunden!",
-		"lockedDoor": "Diese Tür ist verschlossen. Du benötigst den {key}.",
-		"prefixes": {
-			"p0": "der Bäume",
-			"p1": "der Tintenfische",
-			"p2": "der Drachen",
-			"p3": "der Kabukis",
-			"p4": "von Romeo",
-			"p5": "der Goblins",
-			"p6": "der Engel",
-			"p7": "der Dornfresser"
-		},
-		"suffixes": {
-			"s0": "Magisch",
-			"s1": "Verzaubert",
-			"s2": "Tot",
-			"s3": "aus Plastik",
-			"s4": "Funkelnd",
-			"s5": "Rot",
-			"s6": "Geschminkt",
-			"s7": "aus Pappe"
-		}
-	},
-	"goldPickup": "Du hast {amount} Goldmünzen eingesammelt!",
-	"goldEmpty": "In diesem Schatz sind keine Goldmünzen mehr.",
-	"healZoneNotice": "Du befindest dich auf einem Heilfeld! Solange du auf diesem Feld bleibst, kannst du deine Dinoz mit Heilgegenständen heilen. Achtung: Sobald du das Feld verlässt, kann es nicht mehr genutzt werden.",
-	"missingDoorKey": "Diese Tür ist verschlossen. Du musst den passenden Schlüssel im Dungeon finden.",
-	"moveRefused": "Der Server hat die Bewegung abgelehnt.",
-	"scenarioProcessed": "Ereignis vom Server verarbeitet.",
-	"controls": "Originale Dungeon-Steuerung",
-	"irmaRestore": "Mit einem Irma-Trank die Aktionen der Gruppe wiederherstellen",
-	"irmaRestoreShort": "Gruppenaktionen wiederherstellen",
-	"dailyRestore": "Eine tägliche Aktion verwenden, um die Aktionen der Gruppe wiederherzustellen",
-	"mixedRestore": "{daily} tägliche Aktion(en) und {irma} Irma-Trank/Tränke verwenden",
-	"irmaPotion": "Irma-Trank",
-	"dailyAction": "Tägliche Aktion",
-	"north": "Norden",
-	"south": "Süden",
-	"east": "Osten",
-	"west": "Westen",
-	"stairUp": "Treppe nach oben",
-	"stairDown": "Treppe nach unten",
-	"level": "Ebene -{level}",
-	"continue": "Weiter",
-	"discovery": "Entdeckung",
-	"encounterTitle": "Begegnung",
-	"readCollect": "Lesen / einsammeln",
-	"fight": "Kämpfen",
-	"later": "Später",
-	"serverError": "Server: {code}",
-	"requestFailed": "Anfrage fehlgeschlagen ({status}).",
-	"network": "Netzwerk",
-	"unexpectedError": "Unerwarteter Fehler.",
-	"viewOutdated": "Die Dungeon-Ansicht hat sich beim Laden geändert. Bitte aktualisieren.",
-	"sessionOutdated": "Die Sitzung hat sich während der Bewegung geändert. Bitte aktualisieren.",
-	"actionUnavailable": "Eine Aktion ist weiterhin nicht verfügbar. Überprüfe die Dinoz deiner Gruppe.",
-	"irmaUsedOne": "Du hast {count} Irma-Trank für deine Dinoz-Gruppe verwendet.",
-	"irmaUsedMany": "Du hast {count} Irma-Tränke für deine Dinoz-Gruppe verwendet.",
-	"dailyUsedOne": "Du hast {count} tägliche Aktion für deine Dinoz-Gruppe verwendet.",
-	"dailyUsedMany": "Du hast {count} tägliche Aktionen für deine Dinoz-Gruppe verwendet.",
-	"mixedUsed": "Du hast {daily} tägliche Aktion(en) und {irma} Irma-Trank/Tränke für deine Dinoz-Gruppe verwendet."
-}
 }
