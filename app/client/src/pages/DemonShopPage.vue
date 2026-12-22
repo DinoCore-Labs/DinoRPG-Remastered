@@ -665,19 +665,28 @@ export default defineComponent({
 .dinoz-center {
 	flex: 1;
 	min-width: 0;
+	align-self: stretch;
 	display: flex;
 	flex-direction: column;
+	justify-content: space-between;
 	gap: 6px;
 }
 
 .dinoz-name-pill {
+	display: inline-flex;
+	align-items: center;
+	align-self: flex-start;
+	width: fit-content;
+	min-height: 24px;
+	box-sizing: border-box;
 	background: #8e3a20;
 	color: #ffee92;
 	font-weight: bold;
 	font-size: 10pt;
+	line-height: 1.25;
 	padding: 3px 12px;
 	border-radius: 10px;
-	max-width: 280px;
+	max-width: 100%;
 }
 
 .dinoz-elements {
@@ -699,6 +708,7 @@ export default defineComponent({
 }
 
 .dinoz-right {
+	align-self: stretch;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-end;
@@ -707,18 +717,25 @@ export default defineComponent({
 	flex-shrink: 0;
 }
 
+.action-btn {
+	margin: 0;
+}
+
 .ticket-pill {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	gap: 5px;
 	min-width: 88px;
+	min-height: 24px;
+	box-sizing: border-box;
 	padding: 3px 12px;
 	background: #8e3a20;
 	border-radius: 10px;
 	color: #ffee92;
 	font-weight: bold;
 	font-size: 9.5pt;
+	line-height: 1.25;
 	img {
 		width: 14px;
 		height: 14px;
