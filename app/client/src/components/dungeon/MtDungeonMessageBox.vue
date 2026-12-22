@@ -1,5 +1,6 @@
 <template>
 	<div
+		ref="rootEl"
 		class="mt-msgbox-overlay"
 		:class="[
 			`mt-msgbox-overlay--${placement}`,
@@ -60,7 +61,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 
 // MT's original scene/message icons; never interpolate untrusted strings into asset URLs.
 const ITEM_ICONS: Readonly<Record<string, string>> = {
@@ -90,6 +91,8 @@ const iconUrl = computed(() => {
 	return filename ? `/dungeon/mt/${filename}` : null;
 });
 const emit = defineEmits<{ confirm: []; close: [] }>();
+const rootEl = ref<HTMLElement | null>(null);
+let attachDocumentClickTimer: number | null = null;
 const pieces = ['topleft', 'top', 'topright', 'left', 'right', 'bottomleft', 'bottom', 'bottomright'] as const;
 
 function onFrameClick(): void {
@@ -116,8 +119,28 @@ function onKeyDown(event: KeyboardEvent): void {
 	}
 }
 
-onMounted(() => window.addEventListener('keydown', onKeyDown));
-onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown));
+function onDocumentClick(event: MouseEvent): void {
+	if (!props.dismissOnBackdrop || props.busy) return;
+	const target = event.target;
+	if (target instanceof Node && rootEl.value?.contains(target)) return;
+	emit('confirm');
+}
+
+onMounted(() => {
+	window.addEventListener('keydown', onKeyDown);
+	attachDocumentClickTimer = window.setTimeout(() => {
+		attachDocumentClickTimer = null;
+		document.addEventListener('click', onDocumentClick);
+	}, 0);
+});
+onBeforeUnmount(() => {
+	window.removeEventListener('keydown', onKeyDown);
+	if (attachDocumentClickTimer !== null) {
+		window.clearTimeout(attachDocumentClickTimer);
+		attachDocumentClickTimer = null;
+	}
+	document.removeEventListener('click', onDocumentClick);
+});
 </script>
 
 <style scoped>
