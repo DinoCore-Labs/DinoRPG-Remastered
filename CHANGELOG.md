@@ -2,6 +2,17 @@
 
 ## 🔹 Core
 
+## 0.49.0
+
+### Minor Changes
+
+- 64e1307: - Added the Demon Shop, Demon Dinoz and Demon Tickets.
+  - Unlocked the Katatombs and the Demon Scroll.
+  - Added a Resources menu.
+  - Improved dungeon navigation, keyboard controls and daily action management.
+  - Enabled Dinoz level-ups during dungeon exploration.
+  - Fixed various UI issues and updated FR, EN, ES and DE translations.
+
 ## 0.48.0
 
 ### Minor Changes
@@ -818,6 +829,22 @@
 - [ab4441c](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/ab4441c): configure bot discord
 
 ## 🔹 Server
+
+## 0.52.0
+
+### Minor Changes
+
+- 64e1307: - Added the Demon Shop, Demon Dinoz and Demon Tickets.
+  - Unlocked the Katatombs and the Demon Scroll.
+  - Added a Resources menu.
+  - Improved dungeon navigation, keyboard controls and daily action management.
+  - Enabled Dinoz level-ups during dungeon exploration.
+  - Fixed various UI issues and updated FR, EN, ES and DE translations.
+
+### Patch Changes
+
+- Updated dependencies [64e1307]
+  - @dinorpg/core@0.49.0
 
 ## 0.51.0
 
@@ -1926,6 +1953,17 @@
 - [26f9f95](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/26f9f95): initialize server package with Fastify, TypeScript, tsc-watch, and dev/start scripts
 
 ## 🔹 Client
+
+## 0.50.0
+
+### Minor Changes
+
+- 64e1307: - Added the Demon Shop, Demon Dinoz and Demon Tickets.
+  - Unlocked the Katatombs and the Demon Scroll.
+  - Added a Resources menu.
+  - Improved dungeon navigation, keyboard controls and daily action management.
+  - Enabled Dinoz level-ups during dungeon exploration.
+  - Fixed various UI issues and updated FR, EN, ES and DE translations.
 
 ## 0.49.0
 
