@@ -210,12 +210,18 @@ export async function getAvailableActions(
 	// MT status="soin" : immobilisé durant l'heure de traitement.
 	// Le GET fiche/menu termine automatiquement le soin dès que l'échéance est passée.
 	if (dinoz.state === DinozState.clinic) return [];
-	// MT: all members of a run see only the map action; no ordinary actions.
+	// MT: members of an active run see the dungeon map action (plus level-up if ready).
 	const activeRun = await prisma.mtDungeonRun.findFirst({
 		where: { userId: user.id, leaderDinozId: dinoz.leaderId ?? dinoz.id },
 		select: { leaderDinozId: true }
 	});
-	if (activeRun) return [{ ...actionList[Action.DUNGEON], prop: activeRun.leaderDinozId }];
+	if (activeRun) {
+		const dungeonActions: ActionFiche[] = [{ ...actionList[Action.DUNGEON], prop: activeRun.leaderDinozId }];
+		if (canLevelUp(dinoz, gameConfig)) {
+			dungeonActions.push(actionList[Action.LEVEL_UP]);
+		}
+		return dungeonActions;
+	}
 
 	const concentration = await prisma.dinozConcentration.findUnique({
 		where: {
