@@ -125,7 +125,9 @@
 					</div>
 				</div>
 			</div>
-			<DZButton :disabled="loadingContinue" @click="returnToDinoz()">{{ $t(`button.continue`) }}</DZButton>
+			<DZButton class="fight-continue-btn" :disabled="loadingContinue" @click="returnToDinoz()">{{
+				$t(`button.continue`)
+			}}</DZButton>
 			<DZButton v-if="canShowAnimation" @click="showAnimation()">
 				{{ $t('fight.showAnimation') }}
 			</DZButton>
@@ -191,7 +193,35 @@ export default defineComponent({
 			loadingContinue: false
 		};
 	},
+	mounted(): void {
+		window.addEventListener('keydown', this.handleKeyDown);
+	},
+	beforeUnmount(): void {
+		window.removeEventListener('keydown', this.handleKeyDown);
+	},
 	methods: {
+		handleKeyDown(event: KeyboardEvent): void {
+			if (event.altKey || event.ctrlKey || event.metaKey || event.repeat || this.loadingContinue) return;
+			if (event.key !== 'Enter' && event.key !== ' ') return;
+			const target = event.target;
+			if (
+				target instanceof HTMLElement &&
+				(['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) || target.isContentEditable)
+			) {
+				return;
+			}
+			if (
+				target instanceof HTMLElement &&
+				this.$el instanceof HTMLElement &&
+				this.$el.contains(target) &&
+				(target.tagName === 'BUTTON' || target.tagName === 'A') &&
+				!target.classList.contains('fight-continue-btn')
+			) {
+				return;
+			}
+			event.preventDefault();
+			void this.returnToDinoz();
+		},
 		showAnimation(): void {
 			this.$emit('showAnimation');
 		},
