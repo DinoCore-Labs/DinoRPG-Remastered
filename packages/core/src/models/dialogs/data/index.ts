@@ -70,6 +70,7 @@ import {
 	starquestProgressHintDialog,
 	starquestSkullyDialog
 } from './starQuest.dialog.js';
+import { stPatrickDialogs } from './stPatrick.dialog.js';
 import { strangeHippoDialog, strangePterozDialog, strangeRockyDialog } from './totems.dialog.js';
 import { urmaDialog } from './urma.dialog.js';
 import { venerableDialog, venerableHurtDialog } from './venerable.dialog.js';
@@ -180,5 +181,7 @@ export const dialogDefinitions = [
 	requestOfficeDialog,
 	yakuziTotemRewardDialog,
 	yakuziTotemWaitDialog,
-	yakuziTotemEggsDialog
+	yakuziTotemEggsDialog,
+	// Saint Patrick
+	...stPatrickDialogs
 ];

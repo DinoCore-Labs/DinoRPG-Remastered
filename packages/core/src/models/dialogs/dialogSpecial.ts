@@ -11,5 +11,6 @@ export type DialogSpecial =
 	| { type: 'useGold'; amount: number }
 	| { type: 'startFight'; fightId: MonsterFiche[] }
 	| { type: 'buyUrmaEggs'; count: 1 | 10 }
+	| { type: 'stPatrickGift' }
 	| { type: 'popup' }
 	| { type: 'status'; status: string };

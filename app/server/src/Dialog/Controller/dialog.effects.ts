@@ -29,6 +29,7 @@ import {
 	getUrmaTrackingKey,
 	URMA_EGG_PURCHASE_LIMIT
 } from '../../Events/Service/easterUrma.service.js';
+import { getStPatrickVisit } from '../../Events/Service/stPatrick.service.js';
 import { unlockDoubleSkills } from '../../Level/Controller/unlockDoubleSkills.controller.js';
 import { unlockDinozMission } from '../../Mission/Controller/mission.progress.js';
 import {
@@ -453,6 +454,54 @@ async function moveDialogDinoz(tx: DialogTransaction, context: DialogContext, pl
 	});
 }
 
+async function claimStPatrickGift(tx: DialogTransaction, context: DialogContext, dialogId: string): Promise<void> {
+	const current = getStPatrickVisit(context.now);
+	if (!current || current.dialogId !== dialogId || current.visit.place !== context.dinoz.placeId) {
+		throw new ExpectedError('dialogNotAvailable');
+	}
+	const userId = context.user.id;
+	// Une seule récupération par joueur, par journée et par édition.
+	const claim = await tx.userEventTracking.createMany({
+		data: [
+			{
+				...current.tracking,
+				userId,
+				total: 1,
+				daily: 1
+			}
+		],
+		skipDuplicates: true
+	});
+	if (!claim.count) {
+		throw new ExpectedError('dialogNotAvailable', {
+			statusCode: 409
+		});
+	}
+	const { visit } = current;
+	// Récompense sous forme d'ingrédient.
+	if ('ingredient' in visit) {
+		await addUserIngredient(tx, userId, visit.ingredient, visit.count);
+
+		return;
+	}
+	// Motion Twin : nocheck="1"
+	// Le cadeau est intégralement attribué même si
+	// la quantité maximale de l'objet est atteinte.
+	await tx.userItems.upsert({
+		where: getUserItemWhere(userId, visit.item),
+		create: {
+			userId,
+			itemId: visit.item,
+			quantity: visit.count
+		},
+		update: {
+			quantity: {
+				increment: visit.count
+			}
+		}
+	});
+}
+
 async function buyUrmaEggs(tx: DialogTransaction, context: DialogContext, count: 1 | 10): Promise<void> {
 	const price = count * 1000;
 	const edition = getUrmaEdition(context.now);
@@ -689,6 +738,9 @@ async function applyDialogSpecial(
 			return;
 		case 'missions':
 			actions.missionsGroup = special.group;
+			return;
+		case 'stPatrickGift':
+			await claimStPatrickGift(tx, context, dialogId);
 			return;
 		case 'buyUrmaEggs':
 			await buyUrmaEggs(tx, context, special.count);

@@ -5172,6 +5172,56 @@
 				"soldOut": "..."
 			}
 		},
+		"stpatrick_shaun": {
+			"name": "Shaun DeLear",
+			"dialog": {
+				"begin": "Einen wunderschönen guten Morgen!\nAch, was für ein herrlicher Tag, um vor dem großen Fest noch mal frische Luft zu schnappen … Du weißt schon, vor dem St. Patrick’s Day!\nJetzt sag bloß, du weißt nicht, was der St. Patrick’s Day ist!\nHaha, du willst mich wohl auf den Arm nehmen? Fast wär ich drauf reingefallen! Hier, ich hab ein Geschenk für dich!",
+				"gift": "So, ich muss los … Ich muss mich aufs Trinken und Feiern morgen vorbereiten. Wenn du mitfeierst, schau doch vorbei! Ich bin noch ein paar Tage in der Gegend.\nMach’s gut!",
+				"cool": "Überglücklich ziehst du mit Irmas Tränken in der Hand davon!\nIch dachte immer, Kobolde wären böse … Vielleicht hab ich einfach zu viele billige Horrorfilme gesehen!"
+			},
+			"choice": {
+				"gift": "Wow, zwei Tränke von Irma! Vielen Dank!",
+				"cool": "Danke für die Tränke, Shaun!"
+			}
+		},
+		"stpatrick_al": {
+			"name": "Al O'Moaney",
+			"dialog": {
+				"begin": "Hi diddle dee dee, a… Oh! Hallo! Schönes Wetter für Enten, was, mein Freund?\nIch hab gehört, du hast gestern meinen Bruder Shaun getroffen. Ich heiße Al O’Moaney, aber wenn du mich rufst, Betty, dann nenn mich einfach Al!\nHeute bin ich voller Lebensfreude! Vielleicht bin ich aber auch nur voll mit Guinness! Ich wünsch dir einen wunderbaren St. Patrick’s Day!",
+				"gift": "Hier, ein Tack-Ticket! Schau doch mal bei Papy Joe vorbei und grüß ihn von mir!\nWenn du auf Geschenke aus bist, versuch morgen meinen Cousin Pat zu erwischen!\nViel Glück!",
+				"cool": "Überglücklich ziehst du mit dem Ticket in der Hand davon!\nIch dachte immer, Kobolde wären geizig … Vielleicht sollte ich weniger Comics lesen!"
+			},
+			"choice": {
+				"gift": "Was ist das? Noch mehr Geschenke? Klasse!",
+				"cool": "Danke für das Ticket, Al! Bis bald!"
+			}
+		},
+		"stpatrick_pat": {
+			"name": "Pat MacGroyne",
+			"dialog": {
+				"begin": "*singt* Einst arbeitete ich in Killarney, im guten alten Warenhaus. Einst arbeitete ich in Killarney, doch jetzt bin ich da raus!\nEines Tages kam ein Mann in den Laden und fragte mich nach Fisch.",
+				"affts": "Einen Fisch aus dem Laden! Fisch wollte er, faule Ausreden hat er gekriegt! Jetzt bin ich da raus!",
+				"gift": "Hier, ein paar Fische für meinen Lieblingsmeister!\nDafür bekommst du bestimmt einen guten Preis …\nUnd wenn du morgen noch in der Gegend bist, triffst du vielleicht meinen Cousin zweiten Grades, zweimal um die Ecke verwandt …",
+				"cool": "Überglücklich ziehst du mit den Fischen im Gepäck davon!\nSchade, dass Pat nicht länger bleibt. Ich hatte ihn schon richtig ins Herz geschlossen!"
+			},
+			"choice": {
+				"affts": "Einen Fisch aus dem Laden?",
+				"gift": "Haha! Hoffentlich machst du das nicht hauptberuflich!",
+				"cool": "Danke, das ist wirklich nett von dir!"
+			}
+		},
+		"stpatrick_ronan": {
+			"name": "Ronan O'Haha",
+			"dialog": {
+				"begin": "Ach, da bist du ja!\nWas für einen Brummschädel ich heute hab! Als würden Flatley und seine ganze Truppe in meinem Kopf Riverdance tanzen!\nAls ich heute Morgen da in der Hecke aufgewacht bin, hab ich die hier in meinem Mantel gefunden. Nimm sie, sie gehören dir! Was sag ich, mein Mantel … Den hab ich auch in der Hecke gefunden. Na ja …",
+				"gift": "Mit Irmas Tränken kannst du gleich weiterziehen, auch wenn du sonst auf eine neue Runde warten müsstest!\nIch brauch sie allerdings nicht … Heute Abend geh ich wieder einen heben. Erst ins Hairy Lemon, dann zu Flannery’s, ins Coppers, das volle Programm!\nViel Glück!",
+				"cool": "Überglücklich ziehst du davon. In deinen Taschen klirren Irmas Tränke!\nVielleicht stimmt es ja gar nicht, was man über Kobolde erzählt. Der hier ist jedenfalls ziemlich sympathisch!"
+			},
+			"choice": {
+				"gift": "Klasse! Danke, Irmas Tränke kann ich immer gebrauchen!",
+				"cool": "Danke für alles, besonders für die Tränke! Die sind wirklich praktisch!"
+			}
+		},
 		"dialog": {
 			"exit": "Bis bald.",
 			"leave": "Verlassen"

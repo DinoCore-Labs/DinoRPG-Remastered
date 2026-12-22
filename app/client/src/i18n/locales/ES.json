@@ -5172,6 +5172,56 @@
 				"soldOut": "..."
 			}
 		},
+		"stpatrick_shaun": {
+			"name": "Shaun DeLear",
+			"dialog": {
+				"begin": "¡Hola Maestro de Dinos!\nQué bien me siento hoy... ¡es perfecto para las fiestas de este fin de semana!\n¿No conoces la fiesta de San Patricio?\n¿En serio? Pues mira, te doy esto para que te hagas una idea. ¡Toda fiesta es para alegrarnos la vida!",
+				"gift": "Bueno, me voy... debo prepararme para el baile y atender a los invitados, ¡que disfrutes de este fin de semana!\n¡Hasta luego!",
+				"cool": "¡Te marchas intrigado por ver lo que hay en esa fiesta!\n¿Por qué siempre pensé que los duendes eran malos? ¡Debo estar viendo muchas películas de horror!"
+			},
+			"choice": {
+				"gift": "Excelente, ¡2 Pociones de la Bruja Lola, GRACIAS!",
+				"cool": "¡Gracias por las pociones Sr. Shaun!"
+			}
+		},
+		"stpatrick_al": {
+			"name": "Al O'Moaney",
+			"dialog": {
+				"begin": "Hai diddle dee dee, ah... ¡Houla! Maestrou de Dinous! ¿Todou bien?\nMe dijerohn quei has vistou a mi hermanou Shaun ayer... Me llamou Al O'Moaney, ¡comou verás soy irlandeis!\nMira el cielou amigou mío, todou grisss, nubladou, parece que va a llover, ¡igual que en mi Dublín natal!\n¡Hey! ¿podrías hacerme un favour?",
+				"gift": "Toma este Ticket Taque - y anda a saludar a Papy Jose - de mi parte, ¡tremendas fiestas que nos dimous cuando vino a visitarme!\nA propósitou, ¡mañana podrías encontrar a mi primou Pat, él es bastante generosou!\nGood luck!",
+				"cool": "Se dice que los duendes son tacaños... ¡pero parece un falso estereotipo!"
+			},
+			"choice": {
+				"gift": "Claro Al, ¿de qué se trata?",
+				"cool": "Gracias por el ticket Al, ¡me alegra haberte encontrado!"
+			}
+		},
+		"stpatrick_pat": {
+			"name": "Pat MacGroyne",
+			"dialog": {
+				"begin": "Oh Danny Boy, the pipes the pipes are calling... from glen to glen and down the mountainside...\n... ... I ask you friends, what's a fella to do, when her hair was black and her eyes were blue...",
+				"affts": "Ah no, te equivocas. ¡Estoy aquí para la fiesta de San Patricio!",
+				"gift": "¡Para nada! Soy mago, ¡mira, tienes unos peces detrás de tu oreja!\nTe servirán en tu aventura... sobre todo en el mercado ;)\nNo tardes en usarlos porque después apestan...",
+				"cool": "¡Te marchas encantado con los peces en la mochila!\n¡Así somos los duendes irlandeses cuando estamos de fiesta!"
+			},
+			"choice": {
+				"affts": "Disculpa, ¿estás perdido? El servidor inglés está hacia la derecha.",
+				"gift": "¡Debes ser cantante o algo asi!",
+				"cool": "Oh, gracias, ¡impresionante!"
+			}
+		},
+		"stpatrick_ronan": {
+			"name": "Ronan O'Haha",
+			"dialog": {
+				"begin": "¡Hola Maestro!\nLa fiesta estuvo muy buena anoche ¡y hoy es como si Michael Flatley y su grupo estubiesen danzando en mi cabeza!\n¡Pero qué suerte tienes! Alguien dejó olvidadas estas pociones, te las puedes quedar Maestro de Dinos, veo que tienes muchas ganas de seguir descubrir lugares...",
+				"gift": "¡Las pociones te ayudarán a desplazarte cuando ya no puedas andar!\n¡En todo caso, yo no pienso moverme de aquí!\n¡Que te vaya bien y mucha suerte en tu camino!",
+				"cool": "No lo esperabas pero este fin de semana te llevaste unos buenos regalillos gracias a los duendes irlandeses.\nEntonces tal vez no todo sea lo que parece. ¡Ahora a seguir andando!"
+			},
+			"choice": {
+				"gift": "Pues muchas gracias, es cierto que sueño con recorrer todo Dinoland.",
+				"cool": "¡Ya tuve suerte al encontrarte!"
+			}
+		},
 		"dialog": {
 			"exit": "Hasta pronto.",
 			"leave": "Salir"
