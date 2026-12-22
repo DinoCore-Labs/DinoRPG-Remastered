@@ -77,13 +77,31 @@
 					<button
 						v-if="partyNeedsIrma"
 						class="mt-test__original-irma"
+						:class="{ 'mt-test__original-irma--mixed': actionRestoreMode === 'mixed' }"
 						type="button"
 						:disabled="busy || !partyActionsLoaded"
-						:aria-label="$t('dungeon.irmaRestore')"
-						:title="$t('dungeon.irmaRestoreShort')"
+						:aria-label="actionRestoreLabel"
+						:title="actionRestoreLabel"
 						@click="restoreDungeonActions"
 					>
-						<img src="/dungeon/mt/interf_irma.png" :alt="$t('dungeon.irmaPotion')" />
+						<template v-if="actionRestoreMode === 'mixed'">
+							<img
+								class="mt-test__original-irma-back"
+								src="/dungeon/mt/interf_action.png"
+								:alt="$t('dungeon.dailyAction')"
+							/>
+							<img
+								class="mt-test__original-irma-front"
+								src="/dungeon/mt/interf_irma.png"
+								:alt="$t('dungeon.irmaPotion')"
+							/>
+						</template>
+						<img
+							v-else-if="actionRestoreMode === 'daily'"
+							src="/dungeon/mt/interf_action.png"
+							:alt="$t('dungeon.dailyAction')"
+						/>
+						<img v-else src="/dungeon/mt/interf_irma.png" :alt="$t('dungeon.irmaPotion')" />
 					</button>
 					<template v-else>
 						<button
@@ -177,6 +195,7 @@ import {
 	type MtDungeonJournalEntry,
 	type MtDungeonEncounter
 } from '../services/mtDungeon.service.js';
+import { dinozStore } from '../store/dinozStore';
 import { sessionStore } from '../store/sessionStore';
 import { localStore } from '../store/localStore';
 import { userStore } from '../store/userStore.js';
@@ -275,6 +294,26 @@ const partyDefeated = computed(
 const partyNeedsIrma = computed(
 	() => partyActionsLoaded.value && visualMembers.value.some(dinoz => dinoz.life > 0 && !dinoz.fight)
 );
+const exhaustedDailyCount = computed(
+	() => visualMembers.value.filter(dinoz => dinoz.life > 0 && !dinoz.fight && dinoz.remaining > 0).length
+);
+const exhaustedIrmaCount = computed(
+	() => visualMembers.value.filter(dinoz => dinoz.life > 0 && !dinoz.fight && dinoz.remaining <= 0).length
+);
+const actionRestoreMode = computed((): 'daily' | 'irma' | 'mixed' => {
+	if (exhaustedDailyCount.value > 0 && exhaustedIrmaCount.value > 0) return 'mixed';
+	if (exhaustedDailyCount.value > 0) return 'daily';
+	return 'irma';
+});
+const actionRestoreLabel = computed(() => {
+	if (actionRestoreMode.value === 'mixed') {
+		return t('dungeon.mixedRestore', { daily: exhaustedDailyCount.value, irma: exhaustedIrmaCount.value });
+	}
+	if (actionRestoreMode.value === 'daily') {
+		return t('dungeon.dailyRestore', { count: exhaustedDailyCount.value });
+	}
+	return t('dungeon.irmaRestore');
+});
 const cannotMove = computed(
 	() =>
 		partyDefeated.value ||
@@ -494,12 +533,20 @@ function restoreDungeonActions(): void {
 	void execute(async () => {
 		const paid = await MtDungeonService.useDungeonIrma(leaderId, session.value!.revision);
 		await loadVisualParty();
+		void dinozStore().refreshDinozMenu({ silent: true }, { force: true });
 		if (!partyActionsLoaded.value || partyNeedsIrma.value) {
 			throw new Error(t('dungeon.actionUnavailable'));
 		}
-		// Confirmed server action: notify with a non-blocking toast.
-		const n = paid.used;
-		toast.info(t(n === 1 ? 'dungeon.irmaUsedOne' : 'dungeon.irmaUsedMany', { count: n }));
+		// Confirmed server action: notify with a non-blocking toast matching what was consumed.
+		const irmaCount = paid.used;
+		const dailyCount = paid.dailyUsed ?? 0;
+		if (dailyCount > 0 && irmaCount > 0) {
+			toast.info(t('dungeon.mixedUsed', { daily: dailyCount, irma: irmaCount }));
+		} else if (dailyCount > 0) {
+			toast.info(t(dailyCount === 1 ? 'dungeon.dailyUsedOne' : 'dungeon.dailyUsedMany', { count: dailyCount }));
+		} else {
+			toast.info(t(irmaCount === 1 ? 'dungeon.irmaUsedOne' : 'dungeon.irmaUsedMany', { count: irmaCount }));
+		}
 	});
 }
 function move(direction: 'north' | 'south' | 'west' | 'east' | 'up' | 'down') {
@@ -695,8 +742,10 @@ function onKeyDown(event: KeyboardEvent): void {
 		return;
 	}
 	if (cannotMove.value || !!activeMessage.value) return;
-	if (el instanceof HTMLElement && el.tagName === 'BUTTON' && key === 'enter') return;
-	if (key === 'enter' && stairDirections.value.length === 1) {
+	if ((key === 'enter' || key === ' ') && stairDirections.value.length === 1) {
+		if (el instanceof HTMLElement && el.tagName === 'BUTTON' && !el.classList.contains('mt-test__original-stair')) {
+			return;
+		}
 		event.preventDefault();
 		move(stairDirections.value[0]!);
 		return;
@@ -840,6 +889,24 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown));
 	width: 24px;
 	height: 31px;
 	image-rendering: auto;
+}
+.mt-test__original-irma--mixed {
+	left: 20px;
+	width: 40px;
+	height: 34px;
+}
+.mt-test__original-irma--mixed img {
+	position: absolute;
+	width: 22px;
+	height: 28px;
+}
+.mt-test__original-irma-back {
+	top: 0;
+	left: 0;
+}
+.mt-test__original-irma-front {
+	top: 4px;
+	left: 15px;
 }
 .mt-test__irma-hint {
 	position: absolute;

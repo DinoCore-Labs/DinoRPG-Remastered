@@ -13,7 +13,7 @@
 	>
 		<section
 			class="mt-msgbox"
-			:class="`mt-msgbox--${variant}`"
+			:class="[`mt-msgbox--${variant}`, { 'mt-msgbox--with-tab': Boolean(iconUrl) }]"
 			@click="onFrameClick"
 			role="dialog"
 			:aria-modal="variant === 'dialog' || dimmed ? 'true' : 'false'"
@@ -189,6 +189,9 @@ onBeforeUnmount(() => {
 	min-height: 73px;
 	padding: 13px 20px;
 }
+.mt-msgbox--with-tab {
+	padding-top: 34px;
+}
 .mt-msgbox__piece {
 	position: absolute;
 	z-index: 0;
@@ -259,16 +262,20 @@ onBeforeUnmount(() => {
 .mt-msgbox__tab {
 	position: absolute;
 	z-index: 2501;
-	top: -17px;
+	bottom: calc(100% - 20px);
 	left: 50%;
 	width: 40px;
 	height: auto;
 	transform: translateX(-50%);
+	pointer-events: none;
 }
 .mt-msgbox__content {
 	position: relative;
 	z-index: 2;
 	max-height: calc(min(80vh, 330px) - 28px);
+}
+.mt-msgbox--with-tab .mt-msgbox__content {
+	max-height: calc(min(80vh, 330px) - 48px);
 }
 .mt-msgbox__text {
 	margin: 0;
