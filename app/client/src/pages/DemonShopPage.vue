@@ -47,14 +47,13 @@
 									/>
 								</div>
 								<div class="dinoz-sub-actions">
-									<button
-										type="button"
-										class="details-btn"
+									<DZButton
+										class="bSmall details-btn"
 										:class="{ active: isDetailsOpen(`sac-${dinoz.id}`) }"
 										@click="toggleDetails(`sac-${dinoz.id}`)"
 									>
 										{{ $t('shop.demon.details') }}
-									</button>
+									</DZButton>
 								</div>
 							</div>
 							<div class="dinoz-right">
@@ -139,14 +138,13 @@
 								</div>
 								<div class="dinoz-sub-actions">
 									<Tippy theme="normal" :interactive="false">
-										<button
-											type="button"
-											class="details-btn"
+										<DZButton
+											class="bSmall details-btn"
 											:class="{ active: isDetailsOpen(`offer-${offer.id}`) }"
 											@click="toggleDetails(`offer-${offer.id}`)"
 										>
 											{{ $t('shop.demon.details') }}
-										</button>
+										</DZButton>
 										<template #content>
 											<div class="levelup-history-tooltip">
 												<h1>{{ $t('shop.demon.levelUpHistoryTitle') }}</h1>
@@ -241,14 +239,13 @@
 									/>
 								</div>
 								<div class="dinoz-sub-actions">
-									<button
-										type="button"
-										class="details-btn"
+									<DZButton
+										class="bSmall details-btn"
 										:class="{ active: isDetailsOpen(`revive-${dinoz.id}`) }"
 										@click="toggleDetails(`revive-${dinoz.id}`)"
 									>
 										{{ $t('shop.demon.details') }}
-									</button>
+									</DZButton>
 								</div>
 							</div>
 							<div class="dinoz-right">
@@ -545,6 +542,12 @@ export default defineComponent({
 	gap: 14px;
 	padding-left: 10px;
 	padding-bottom: 16px;
+	:deep(.button) {
+		&::first-letter,
+		& > span::first-letter {
+			color: inherit;
+		}
+	}
 }
 
 .demon-shop-header {
@@ -688,18 +691,10 @@ export default defineComponent({
 }
 
 .details-btn {
-	background: linear-gradient(180deg, #d87a3e 0%, #b44b24 100%);
-	border: 1px solid #f7d99b;
-	color: #fff6d1;
-	font-size: 8.5pt;
-	font-weight: bold;
-	text-transform: uppercase;
-	padding: 3px 12px;
-	border-radius: 3px;
-	cursor: pointer;
-	&:hover,
+	margin: 0;
 	&.active {
-		filter: brightness(112%);
+		background-image: url('../assets/button/button_small_hover.webp');
+		color: white;
 	}
 }
 
