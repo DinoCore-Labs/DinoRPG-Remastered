@@ -109,4 +109,15 @@ describe('Original MT message box (native msgbox sprites)', () => {
 		expect(wrapper.emitted('confirm')).toBeUndefined();
 		wrapper.unmount();
 	});
+
+	it('dismisses viewport notices when clicking outside the viewport if dismissOnBackdrop is enabled', async () => {
+		const wrapper = mount(MtDungeonMessageBox, {
+			props: { ...props, variant: 'notice', placement: 'viewport', dismissOnBackdrop: true },
+			attachTo: document.body
+		});
+		await new Promise(resolve => setTimeout(resolve, 10));
+		document.body.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+		expect(wrapper.emitted('confirm')).toHaveLength(1);
+		wrapper.unmount();
+	});
 });
