@@ -81,7 +81,8 @@ const events = [
 		end: {
 			month: 3,
 			day: 17
-		}
+		},
+		theme: GameTheme.ST_PATRICK
 	},
 	{
 		event: GameEvent.VALENTINE,
