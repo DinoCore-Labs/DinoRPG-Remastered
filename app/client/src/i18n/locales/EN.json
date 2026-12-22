@@ -1248,7 +1248,9 @@
 		"cannotSacrificeDinozInDungeon": "Cannot sacrifice a Dinoz currently exploring a dungeon.",
 		"cannotSacrificeConcentratingDinoz": "Cannot sacrifice a Dinoz that is currently concentrating.",
 		"cannotSacrificeDefendingDinoz": "Cannot sacrifice a Dinoz defending a Devourer.",
-		"cannotSacrificeTournamentDinoz": "Cannot sacrifice a Dinoz registered in an active tournament."
+		"cannotSacrificeTournamentDinoz": "Cannot sacrifice a Dinoz registered in an active tournament.",
+		"dungeonHealingBlocked": "You cannot heal a Dinoz inside a dungeon outside an active healing zone.",
+		"useDungeonIrma": "Use the action button directly inside the dungeon to restore your party’s actions."
 	},
 	"tooltip": {
 		"gold": "You can buy **Dinoz** or **items** in the various Dinoland shops using your gold coins.",
@@ -1471,7 +1473,14 @@
 			"soufflet": "Etherwasps are truly unique dinoz. After spending some time as larvae, they only really unveil their true form in adulthood, becoming a flying dinoz capable of mixing it up with the best of them! Originally from Nimbao, they are reclusive creatures, but since the troubles on the island escalated, they have started to be seen more and more.",
 			"toufufu": "Tofufus are descended from their distant cousins, the Wistitis, and are extremely difficult to catch. They are quick and smart, and it seems as though someone has taught them kung-fu...",
 			"triceragnon": "Recently imported from the lands of Thorgnole, the Tricerithumps is extremely sought after by the discerning Dinoz masters. Due to their aggressive nature, it can be difficult to move these Dinoz from port to port without leaving a few broken planks behind !",
-			"wanwan": "Wanwan were once considered man's best friend, before they returned to the wild. Wanwan are vivacious, able to make multi-assaults, and their long, sharp teeth are deadly. Their fur conducts electricity, enabling them to store lightning and discharge when they choose."
+			"wanwan": "Wanwan were once considered man's best friend, before they returned to the wild. Wanwan are vivacious, able to make multi-assaults, and their long, sharp teeth are deadly. Their fur conducts electricity, enabling them to store lightning and discharge when they choose.",
+			"pigmou_demon": "Softpigs are fierce, stubborn creatures that only respect a strength greater than their own. Corrupted by a demonic force, Demon Softpigs push this brutality even further: harder than ever to tame, they defend their Master with relentless fury once their authority is established.",
+			"winks_demon": "Winks possess strange powers and master an ancient science of mutation passed down through generations. Altered by a demonic influence, Demon Winks have pushed these experiments into darker forms, developing extraordinary resilience.",
+			"gorilloz_demon": "Gorilloz are the Guardians of Dinoland's great forests, especially Grumhel Forest. Corrupted by a demonic force, Demon Gorilloz have traded their harmony with nature for unleashed savagery: larger and fiercer still, they mercilessly crush anyone who dares stand in their way.",
+			"wanwan_demon": "Once man's best friend, Wanwan returned to the wild, feared for their speed and electricity-conducting fur. Consumed by a demonic aura, Demon Wanwan strike in a terrifying frenzy, driving their companions into lightning-fast assaults.",
+			"moueffe_demon": "Moueffes are distant descendants of Dragons, famed for their affinity with fire and mastery of combat. Marked by demonic energy, Demon Moueffes awaken the darkest side of this ancient heritage, unleashing fearsome power even in the depths of the Dark World.",
+			"planaille_demon": "Glidwings are strange flying Dinoz capable of bending wind and electricity with their wings. Infused with a demonic force, Demon Glidwings draw greater endurance and recovery from the shadows, making their aerial assaults even more relentless.",
+			"kabuki_demon": "Native to the Caushemesh mountains, Kabuki are already rare and formidable fighters. Touched by a demonic influence, Demon Kabuki draw dark strength from their homeland: elusive and ruthless, they strike like shadows and leave their foes no chance."
 		}
 	},
 	"element": {
@@ -7586,7 +7595,10 @@
 		"controls": "Original dungeon controls",
 		"irmaRestore": "Use an Irma Potion to restore the party’s actions",
 		"irmaRestoreShort": "Restore party actions",
+		"dailyRestore": "Use a daily action to restore the party’s actions",
+		"mixedRestore": "Use {daily} daily action(s) and {irma} Irma Potion(s)",
 		"irmaPotion": "Irma Potion",
+		"dailyAction": "Daily action",
 		"north": "North",
 		"south": "South",
 		"east": "East",
@@ -7608,6 +7620,9 @@
 		"sessionOutdated": "The session changed during movement. Please refresh.",
 		"actionUnavailable": "An action is still unavailable. Check your party’s Dinoz.",
 		"irmaUsedOne": "You used {count} Irma Potion for your Dinoz party.",
-		"irmaUsedMany": "You used {count} Irma Potions for your Dinoz party."
+		"irmaUsedMany": "You used {count} Irma Potions for your Dinoz party.",
+		"dailyUsedOne": "You used {count} daily action for your Dinoz party.",
+		"dailyUsedMany": "You used {count} daily actions for your Dinoz party.",
+		"mixedUsed": "You used {daily} daily action(s) and {irma} Irma Potion(s) for your Dinoz party."
 	}
 }

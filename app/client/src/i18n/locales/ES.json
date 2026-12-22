@@ -1248,7 +1248,9 @@
 		"cannotSacrificeDinozInDungeon": "No se puede sacrificar un Dinoz que está en una mazmorra.",
 		"cannotSacrificeConcentratingDinoz": "No se puede sacrificar un Dinoz que se está concentrando.",
 		"cannotSacrificeDefendingDinoz": "No se puede sacrificar un Dinoz que defiende una Devoradora.",
-		"cannotSacrificeTournamentDinoz": "No se puede sacrificar un Dinoz inscrito en un torneo activo."
+		"cannotSacrificeTournamentDinoz": "No se puede sacrificar un Dinoz inscrito en un torneo activo.",
+		"dungeonHealingBlocked": "No puedes curar a un Dino en una mazmorra fuera de una zona de curación activa.",
+		"useDungeonIrma": "Usa el botón de acción directamente dentro de la mazmorra para recuperar las acciones del grupo."
 	},
 	"tooltip": {
 		"gold": "El oro permite comprar nuevos **Dinos** u **objetos** en la tienda.",
@@ -1471,7 +1473,14 @@
 			"soufflet": "Los Vispers son Dinos extraordinarios, después de su periodo lárvico, alcanzan su verdadera forma en la edad adulta y son capaces de volar. Oriundos de Nimbao, no fueron conocidos hasta que la isla fue descubierta. Su espíritu guerrero es temible.",
 			"toufufu": "Los Tufufus descienden del Wistiti. Son muy escurridizos y complicados de atrapar. Además, parece que alguien les ha enseñado kung-fu...",
 			"triceragnon": "Provenientes de las tierras de Thorgnole, los Tricerithumps son Dinos muy apreciados por los Maestros de Dinoland. Su naturaleza combativa los hace difíciles de controlar.",
-			"wanwan": "En el pasado fueron los mejores amigos del hombre, pero tras una lenta evolución, ahora los Wanwan han vuelto al estado salvaje. Son dinos muy vivaces, capaces de realizar ataques muy rápidos con sus afilados dientes. El pelaje de los Wanwan es conductor de electricidad, lo que les permite almacenar rayos y descargarlos a voluntad."
+			"wanwan": "En el pasado fueron los mejores amigos del hombre, pero tras una lenta evolución, ahora los Wanwan han vuelto al estado salvaje. Son dinos muy vivaces, capaces de realizar ataques muy rápidos con sus afilados dientes. El pelaje de los Wanwan es conductor de electricidad, lo que les permite almacenar rayos y descargarlos a voluntad.",
+			"pigmou_demon": "Los Pigmou son pequeñas criaturas feroces y tercas que solo entienden una fuerza superior a la suya. Corrompidos por una fuerza demoníaca, los Pigmou Demonio multiplican esta brutalidad: aún más difíciles de domar, defienden a su Maestro con una furia implacable una vez impuesta su autoridad.",
+			"winks_demon": "Los Winks poseen extraños poderes y dominan una ciencia ancestral de mutaciones transmitida de generación en generación. Alterados por una influencia demoníaca, los Winks Demonio han llevado estos experimentos hacia formas más oscuras, desarrollando una resistencia fuera de lo común.",
+			"gorilloz_demon": "Los Gorilos son los guardianes de los grandes bosques de Dinoland, especialmente del Bosque de Grumhel. Corrompidos por una fuerza demoníaca, los Gorilos Demonio han cambiado su armonía con la naturaleza por una ferocidad desatada: más grandes y aún más salvajes, aplastan sin piedad a quien ose oponerse a ellos.",
+			"wanwan_demon": "Antaño el mejor amigo del hombre, los Wanwan volvieron al estado salvaje, temidos por su rapidez y su pelaje conductor de electricidad. Consumidos por un aura demoníaca, los Wanwan Demonio atacan con un frenesí aterrador, arrastrando a sus compañeros en asaltos fulgurantes.",
+			"moueffe_demon": "Los Moueffe son lejanos descendientes de los Dragones, célebres por su afinidad con el fuego y su destreza en combate. Marcados por una energía demoníaca, los Moueffe Demonio despiertan la faceta más oscura de ese antiguo legado, desatando un poder temible hasta en las profundidades del Mundo Oscuro.",
+			"planaille_demon": "Los Planeala son extraños dinos voladores capaces de manipular el viento y la electricidad con sus alas. Impregnados de una fuerza demoníaca, los Planeala Demonio obtienen de las tinieblas mayor resistencia y recuperación, haciendo sus ataques aéreos aún más tenaces.",
+			"kabuki_demon": "Originarios de las montañas de Caushemesh, los Kabuki ya son combatientes escasos y temibles. Tocados por una influencia demoníaca, los Kabuki Demonio extraen un poder oscuro de su tierra natal: escurridizos y despiadados, golpean como sombras sin dar oportunidad a sus rivales."
 		}
 	},
 	"element": {
@@ -7586,7 +7595,10 @@
 		"controls": "Controles originales de la mazmorra",
 		"irmaRestore": "Usar una poción de Irma para recuperar las acciones del grupo",
 		"irmaRestoreShort": "Recuperar las acciones del grupo",
+		"dailyRestore": "Usar una acción diaria para recuperar las acciones del grupo",
+		"mixedRestore": "Usar {daily} acción(es) diaria(s) y {irma} poción(es) de Irma",
 		"irmaPotion": "Poción de Irma",
+		"dailyAction": "Acción diaria",
 		"north": "Norte",
 		"south": "Sur",
 		"east": "Este",
@@ -7608,6 +7620,9 @@
 		"sessionOutdated": "La sesión cambió durante el movimiento. Actualiza la página.",
 		"actionUnavailable": "Todavía hay una acción no disponible. Comprueba los Dinoz del grupo.",
 		"irmaUsedOne": "Has usado {count} poción de Irma para tu grupo de Dinoz.",
-		"irmaUsedMany": "Has usado {count} pociones de Irma para tu grupo de Dinoz."
+		"irmaUsedMany": "Has usado {count} pociones de Irma para tu grupo de Dinoz.",
+		"dailyUsedOne": "Has usado {count} acción diaria para tu grupo de Dinoz.",
+		"dailyUsedMany": "Has usado {count} acciones diarias para tu grupo de Dinoz.",
+		"mixedUsed": "Has usado {daily} acción(es) diaria(s) y {irma} poción(es) de Irma para tu grupo de Dinoz."
 	}
 }

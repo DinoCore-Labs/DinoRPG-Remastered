@@ -1248,7 +1248,9 @@
 		"cannotSacrificeDinozInDungeon": "Impossible de sacrifier un Dinoz engagé dans un donjon.",
 		"cannotSacrificeConcentratingDinoz": "Impossible de sacrifier un Dinoz en cours de concentration.",
 		"cannotSacrificeDefendingDinoz": "Impossible de sacrifier un Dinoz qui défend une Dévoreuse.",
-		"cannotSacrificeTournamentDinoz": "Impossible de sacrifier un Dinoz inscrit dans un tournoi actif."
+		"cannotSacrificeTournamentDinoz": "Impossible de sacrifier un Dinoz inscrit dans un tournoi actif.",
+		"dungeonHealingBlocked": "Impossible de soigner un Dinoz dans un donjon en dehors d’une zone de soin active.",
+		"useDungeonIrma": "Utilisez le bouton d’action directement dans le donjon pour restaurer les actions du groupe."
 	},
 	"tooltip": {
 		"gold": "L'or permet d'acheter de nouveaux **Dinoz** ou des **objets** en boutique.",
@@ -1471,7 +1473,14 @@
 			"soufflet": "Les soufflets sont des dinozs vraiment uniques, après avoir passé quelques temps sous forme de larve, c'est à l'age adulte ou ils revêtent leurs véritables formes. Un Dinoz volant capable de rivaliser avec les meilleurs Dinoz ! Originaire de Nimbao ils vivent reclus et ce n'est qu'après les troubles ayant eu lieu sur l'île qu'ils ont commencés à se montrer aux yeux de tous.",
 			"toufufu": "Les Toufufus sont des descendants de leurs lointains ancêtres les Ouistitis, il est très difficile d'en attraper, ils sont futés et rapides, il paraît que quelqu'un leur aurait appris le kung-fu...",
 			"triceragnon": "Récemment importés des terres de Thorgnole, le tricéragnon est un Dinoz extrêmement prisé par les maîtres Dinoz. Du fait de son caractère combatif, il est très difficile d'amener un Tricéragnon à bon port sans y laisser quelques planches !",
-			"wanwan": "Jadis le meilleur ami de l’Homme, les Wanwan ont muté peu à peu et sont revenus à l’état sauvage. Ce sont des Dinoz très vifs, capables de mener de nombreuses attaques rapides, et dont les longues dents pointues sont redoutées. Leur pelage est conducteur d’électricité, ce qui leur permet de stocker la foudre puis de la décharger à volonté."
+			"wanwan": "Jadis le meilleur ami de l’Homme, les Wanwan ont muté peu à peu et sont revenus à l’état sauvage. Ce sont des Dinoz très vifs, capables de mener de nombreuses attaques rapides, et dont les longues dents pointues sont redoutées. Leur pelage est conducteur d’électricité, ce qui leur permet de stocker la foudre puis de la décharger à volonté.",
+			"pigmou_demon": "Les Pigmous sont de petits animaux féroces et têtus qui ne comprennent qu’une force supérieure à la leur. Corrompus par une force démoniaque, les Pigmous Démons décuplent cette brutalité : encore plus difficiles à dompter, ils défendent leur Maître avec une fureur implacable une fois son autorité établie.",
+			"winks_demon": "Les Winks ont d'étranges pouvoirs et maîtrisent une science ancestrale des mutations transmise de génération en génération. Altérés par une influence démoniaque, les Winks Démons ont poussé ces expériences vers des formes plus sombres, développant une résistance hors du commun.",
+			"gorilloz_demon": "Les Gorilloz sont les Gardiens des grandes forêts de Dinoland, et en particulier de la Forêt de Grumhel. Corrompus par une force démoniaque, les Gorilloz Démons ont troqué leur harmonie avec la nature contre une sauvagerie déchaînée : plus massifs et encore plus féroces, ils écrasent sans pitié quiconque ose s'opposer à eux.",
+			"wanwan_demon": "Jadis le meilleur ami de l’Homme, les Wanwan sont revenus à l’état sauvage, redoutés pour leur vivacité et leur pelage conducteur d’électricité. Consumés par une aura démoniaque, les Wanwan Démons attaquent avec une frénésie terrifiante, entraînant leurs compagnons dans des assauts d'une vitesse fulgurante.",
+			"moueffe_demon": "Les Moueffes sont de lointains descendants des Dragons, réputés pour leur affinité avec le feu et leur sens du combat. Marqués par une énergie démoniaque, les Moueffes Démons réveillent la part la plus sombre de cet héritage ancien, déchaînant une puissance redoutable jusque dans les profondeurs du Monde Sombre.",
+			"planaille_demon": "Les Planailles sont d’étranges Dinoz volants capables de manipuler le vent et l’électricité grâce à leurs ailes. Imprégnés d'une force démoniaque, les Planailles Démons puisent dans les ténèbres une endurance et une récupération accrues, rendant leurs assauts aériens encore plus tenaces.",
+			"kabuki_demon": "Originaires des montagnes de Caushemesh, les Kabuki sont déjà des combattants rares et redoutables. Touchés par une influence démoniaque, les Kabuki Démons puisent une puissance sombre dans leurs terres natales : insaisissables et impitoyables, ils frappent comme des ombres sans laisser la moindre chance à leurs adversaires."
 		}
 	},
 	"element": {
@@ -7586,7 +7595,10 @@
 		"controls": "Commandes originales du donjon",
 		"irmaRestore": "Utiliser une potion d’Irma pour restaurer les actions du groupe",
 		"irmaRestoreShort": "Restaurer les actions du groupe",
+		"dailyRestore": "Utiliser une action quotidienne pour restaurer les actions du groupe",
+		"mixedRestore": "Utiliser {daily} action(s) quotidienne(s) et {irma} potion(s) d’Irma",
 		"irmaPotion": "Potion d’Irma",
+		"dailyAction": "Action quotidienne",
 		"north": "Nord",
 		"south": "Sud",
 		"east": "Est",
@@ -7608,6 +7620,9 @@
 		"sessionOutdated": "La session a changé pendant le déplacement : une actualisation est nécessaire.",
 		"actionUnavailable": "Une action reste indisponible : vérifiez les Dinoz du groupe.",
 		"irmaUsedOne": "Vous avez utilisé {count} potion d’Irma pour votre groupe de Dinoz.",
-		"irmaUsedMany": "Vous avez utilisé {count} potions d’Irma pour votre groupe de Dinoz."
+		"irmaUsedMany": "Vous avez utilisé {count} potions d’Irma pour votre groupe de Dinoz.",
+		"dailyUsedOne": "Vous avez utilisé {count} action quotidienne pour votre groupe de Dinoz.",
+		"dailyUsedMany": "Vous avez utilisé {count} actions quotidiennes pour votre groupe de Dinoz.",
+		"mixedUsed": "Vous avez utilisé {daily} action(s) quotidienne(s) et {irma} potion(s) d’Irma pour votre groupe de Dinoz."
 	}
 }
