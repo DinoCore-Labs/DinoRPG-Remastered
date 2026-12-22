@@ -17,6 +17,7 @@ export enum GameTheme {
 	CHRISTMAS = 'christmas',
 	EASTER = 'easter',
 	HALLOWEEN = 'halloween',
+	ST_PATRICK = 'st_patrick',
 	VALENTINE = 'valentine'
 }
 

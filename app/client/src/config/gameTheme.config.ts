@@ -13,6 +13,8 @@ import dinozBgNoel from '../assets/background/events/christmas/dinoz_bg_noel.web
 import christmasBgHeader from '../assets/background/events/christmas/full_bg_noel.webp';
 import easterBgHeader from '../assets/background/events/easter/full_bg_easter.webp';
 import halloweenBgHeader from '../assets/background/events/halloween/full_bg_halloween.webp';
+import bgSky5 from '../assets/background/events/st-patrick/bg_ciel_stpatrick.webp';
+import stPatrickBgHeader from '../assets/background/events/st-patrick/full_bg_stpatrick.webp';
 import bgSky3 from '../assets/background/events/valentine/bg_ciel_rose.webp';
 import valentineBgHeader from '../assets/background/events/valentine/full_bg_valentine.webp';
 import bgHeader from '../assets/background/full_bg.webp';
@@ -74,6 +76,13 @@ export const GAME_THEMES: Partial<Record<GameTheme, typeof DEFAULT_GAME_THEME>> 
 	[GameTheme.HALLOWEEN]: {
 		sky: bgSky,
 		header: halloweenBgHeader,
+		core: bgCore,
+		footer: bgFooter,
+		dinoz: dinozBg
+	},
+	[GameTheme.ST_PATRICK]: {
+		sky: bgSky5,
+		header: stPatrickBgHeader,
 		core: bgCore,
 		footer: bgFooter,
 		dinoz: dinozBg
