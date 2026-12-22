@@ -33,8 +33,8 @@ const events = [
 	{
 		event: GameEvent.BIRTHDAY,
 		start: {
-			month: 1,
-			day: 7
+			month: 7,
+			day: 1
 		},
 		end: {
 			month: 7,
@@ -73,6 +73,17 @@ const events = [
 		theme: GameTheme.HALLOWEEN
 	},
 	{
+		event: GameEvent.ST_PATRICK,
+		start: {
+			month: 3,
+			day: 14
+		},
+		end: {
+			month: 3,
+			day: 17
+		}
+	},
+	{
 		event: GameEvent.VALENTINE,
 		start: {
 			month: 2,
@@ -101,7 +112,7 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 		world: {
 			disableSwampMovementBlock: true,
 			disableSwampFightRules: false,
-			activeFeatures: ['starquest', 'dojo', 'intro', 'cavmagnet', 'kabuki', 'clinik', 'katatombs']
+			activeFeatures: ['starquest', 'dojo', 'intro', 'cavmagnet', 'kabuki', 'clinik', 'katatombs', 'leprechaun']
 		},
 		general: {
 			initialMoney: 1_000_000,
@@ -132,7 +143,7 @@ const gameConfig: Record<GameEnv, GameConfig> = {
 		world: {
 			disableSwampMovementBlock: false,
 			disableSwampFightRules: true,
-			activeFeatures: ['starquest', 'dojo', 'intro', 'cavmagnet', 'kabuki', 'clinik']
+			activeFeatures: ['starquest', 'dojo', 'intro', 'cavmagnet', 'kabuki', 'clinik', 'leprechaun']
 		},
 		general: {
 			initialMoney: 100_000,

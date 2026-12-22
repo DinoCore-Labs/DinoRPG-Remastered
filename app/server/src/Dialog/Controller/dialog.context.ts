@@ -1,5 +1,6 @@
 import { canStartClinicSurgeryAgain } from '@dinorpg/core/models/clinic/clinicSurgery.js';
 import { RuntimeDialog } from '@dinorpg/core/models/dialogs/dialogRuntime.js';
+import { GameEvent } from '@dinorpg/core/models/game/gameEvents.js';
 import { rewardKeyById } from '@dinorpg/core/models/rewards/rewardsKeyMap.js';
 import {
 	CLINIC_SURGERY_SCENARIO_KEY,
@@ -12,6 +13,7 @@ import { getCompletedClanActionKeys } from '../../Clan/Service/completedClanActi
 import { resetExpiredClinicSurgeryScenario } from '../../Clinic/Service/clinicSurgery.service.js';
 import gameConfig from '../../config/game.config.js';
 import { getUrmaEdition, getUrmaTrackingKey } from '../../Events/Service/easterUrma.service.js';
+import { getStPatrickVisit } from '../../Events/Service/stPatrick.service.js';
 import { getActiveGameEvents } from '../../GameEvent/Service/gameEvent.service.js';
 
 type DialogTransaction = Prisma.TransactionClient;
@@ -351,6 +353,21 @@ export async function buildDialogContext(
 		// Reload the scenarios after the reset.
 		userScenarios = await loadUserScenarios();
 	}
+	const activeEvents = new Set(getActiveGameEvents(now).map(event => event.event));
+	const patrick = activeEvents.has(GameEvent.ST_PATRICK) ? getStPatrickVisit(now) : null;
+	const claimed =
+		patrick &&
+		(await tx.userEventTracking.findUnique({
+			where: {
+				eventId_edition_userId: {
+					...patrick.tracking,
+					userId: params.userId
+				}
+			},
+			select: {
+				id: true
+			}
+		}));
 	const urmaEdition = getUrmaEdition(now);
 	const urmaTracking = await tx.userEventTracking.findUnique({
 		where: {
@@ -388,7 +405,12 @@ export async function buildDialogContext(
 			effects: buildEmptyStringSet(),
 			tags: buildStringSet(userTags),
 			collections: buildRewardKeySet(userRewards),
-			userVars: new Map([...buildStringNumberMap(userStats), ['paques', urmaTracking?.total ?? 0]]),
+			userVars: new Map([
+				...buildStringNumberMap(userStats),
+				['paques', urmaTracking?.total ?? 0],
+				['stpatrickday', patrick?.day ?? 0],
+				['stpatrickclaimed', claimed ? 1 : 0]
+			]),
 			dinozCount: allUserDinoz.length
 		},
 		dinoz: {
@@ -411,7 +433,7 @@ export async function buildDialogContext(
 		},
 		world: {
 			activeFeatures: new Set(gameConfig.world.activeFeatures),
-			activeEvents: new Set(getActiveGameEvents(params.now ?? new Date()).map(event => event.event)),
+			activeEvents,
 			completedClanActionKeys: new Set(completedClanActionKeys)
 		},
 		now: now
