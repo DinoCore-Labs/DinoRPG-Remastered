@@ -74,12 +74,12 @@ describe('MT dungeon — PostgreSQL party, Irma and healing integration', () => 
 		expect(await prisma.$transaction(tx => isWipedMtDungeonParty(tx, identity))).toBe(true);
 	});
 
-	it('spends one Irma per exhausted living member, and never repeats a restored action', async () => {
+	it('spends one Irma per exhausted living member with no daily actions left, and never repeats a restored action', async () => {
 		const { user, leader, follower, identity } = await party();
 		await createDungeonRun(identity);
 		await prisma.dinoz.updateMany({
 			where: { id: { in: [leader.id, follower.id] } },
-			data: { fight: false }
+			data: { fight: false, gather: false, remaining: 0 }
 		});
 		const irmaId = itemList[Item.POTION_IRMA].itemId;
 		await prisma.userItems.upsert({
@@ -88,9 +88,9 @@ describe('MT dungeon — PostgreSQL party, Irma and healing integration', () => 
 			update: { quantity: 3 }
 		});
 		const result = await useMtDungeonIrma(identity, 0);
-		expect(result).toEqual({ used: 2, stock: 1 });
+		expect(result).toEqual({ used: 2, dailyUsed: 0, stock: 1 });
 		const restored = await prisma.dinoz.findMany({ where: { id: { in: [leader.id, follower.id] } } });
-		expect(restored.every(d => d.fight)).toBe(true);
+		expect(restored.every(d => d.fight && d.gather)).toBe(true);
 		expect(
 			(
 				await prisma.userItems.findUniqueOrThrow({
@@ -101,10 +101,49 @@ describe('MT dungeon — PostgreSQL party, Irma and healing integration', () => 
 		await expect(useMtDungeonIrma(identity, 0)).rejects.toMatchObject({ code: 'actions-ready' });
 	});
 
+	it('prioritizes daily actions over Irma potions even with zero Irma in inventory', async () => {
+		const { leader, follower, identity } = await party();
+		await createDungeonRun(identity);
+		await prisma.dinoz.updateMany({
+			where: { id: { in: [leader.id, follower.id] } },
+			data: { fight: false, gather: false, remaining: 2 }
+		});
+		const result = await useMtDungeonIrma(identity, 0);
+		expect(result).toEqual({ used: 0, dailyUsed: 2, stock: 0 });
+		const restored = await prisma.dinoz.findMany({ where: { id: { in: [leader.id, follower.id] } } });
+		expect(restored.every(d => d.fight && d.gather && d.remaining === 1)).toBe(true);
+	});
+
+	it('mixes daily actions and Irma potions within the same party', async () => {
+		const { user, leader, follower, identity } = await party();
+		await createDungeonRun(identity);
+		await prisma.dinoz.update({ where: { id: leader.id }, data: { fight: false, gather: false, remaining: 1 } });
+		await prisma.dinoz.update({ where: { id: follower.id }, data: { fight: false, gather: false, remaining: 0 } });
+		const irmaId = itemList[Item.POTION_IRMA].itemId;
+		await prisma.userItems.upsert({
+			where: { itemId_userId: { itemId: irmaId, userId: user.id } },
+			create: { itemId: irmaId, userId: user.id, quantity: 2 },
+			update: { quantity: 2 }
+		});
+		const result = await useMtDungeonIrma(identity, 0);
+		expect(result).toEqual({ used: 1, dailyUsed: 1, stock: 1 });
+		const afterLeader = await prisma.dinoz.findUniqueOrThrow({ where: { id: leader.id } });
+		const afterFollower = await prisma.dinoz.findUniqueOrThrow({ where: { id: follower.id } });
+		expect(afterLeader.fight).toBe(true);
+		expect(afterLeader.gather).toBe(true);
+		expect(afterLeader.remaining).toBe(0);
+		expect(afterFollower.fight).toBe(true);
+		expect(afterFollower.gather).toBe(true);
+		expect(afterFollower.remaining).toBe(0);
+	});
+
 	it('rejects insufficient Irma stock without changing the Dinoz actions or inventory', async () => {
 		const { user, leader, follower, identity } = await party();
 		await createDungeonRun(identity);
-		await prisma.dinoz.updateMany({ where: { id: { in: [leader.id, follower.id] } }, data: { fight: false } });
+		await prisma.dinoz.updateMany({
+			where: { id: { in: [leader.id, follower.id] } },
+			data: { fight: false, remaining: 0 }
+		});
 		const irmaId = itemList[Item.POTION_IRMA].itemId;
 		await prisma.userItems.upsert({
 			where: { itemId_userId: { itemId: irmaId, userId: user.id } },
