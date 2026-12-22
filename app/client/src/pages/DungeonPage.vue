@@ -8,11 +8,7 @@
 			placement="screen"
 			:dimmed="activeMessage.kind === 'entry'"
 			:dismiss-on-backdrop="activeMessage.kind === 'entry'"
-			:variant="
-				activeMessage.kind === 'entry' || activeMessage.kind === 'irma' || activeMessage.kind === 'pickup'
-					? 'notice'
-					: 'story'
-			"
+			:variant="activeMessage.kind === 'entry' || activeMessage.kind === 'pickup' ? 'notice' : 'story'"
 			:title="activeMessage.title"
 			:text="activeMessage.text"
 			:confirm-label="activeMessage.confirmLabel"
@@ -22,7 +18,9 @@
 			@confirm="confirmMessage"
 			@close="closeMessage"
 		/>
-		<p v-if="errorMessage" class="mt-test__error" role="alert">{{ errorMessage }}</p>
+		<p v-if="errorMessage && (!isWallError || (isAdmin && debugMode))" class="mt-test__error" role="alert">
+			{{ errorMessage }}
+		</p>
 
 		<p v-if="loading && !session">{{ $t('dungeon.loading') }}</p>
 		<section v-if="!session && !loading" class="mt-test__panel">
@@ -48,17 +46,24 @@
 					:actors="visualParty"
 					:facing-right="facingRight"
 					:show-unverified-same-name-overlays="true"
+					:show-debug="isAdmin && debugMode"
 				/>
 				<div v-else class="mt-test__placeholder">{{ $t('dungeon.loadingView') }}</div>
+				<button
+					v-if="isAdmin"
+					type="button"
+					class="mt-test__debug-toggle"
+					:class="{ 'mt-test__debug-toggle--active': debugMode }"
+					@click="debugMode = !debugMode"
+				>
+					Debug
+				</button>
 				<!-- dialogue visible directement sur le donjon. -->
 				<MtDungeonMessageBox
 					v-if="activeMessage && activeMessage.kind !== 'entry'"
 					placement="viewport"
-					:variant="
-						activeMessage.kind === 'entry' || activeMessage.kind === 'irma' || activeMessage.kind === 'pickup'
-							? 'notice'
-							: 'story'
-					"
+					:dismiss-on-backdrop="activeMessage.kind === 'pickup'"
+					:variant="activeMessage.kind === 'pickup' ? 'notice' : 'story'"
 					:title="activeMessage.title"
 					:text="activeMessage.text"
 					:confirm-label="activeMessage.confirmLabel"
@@ -149,8 +154,9 @@
 
 <script setup lang="ts">
 import axios from 'axios';
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, getCurrentInstance, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useToast } from 'vue-toast-notification';
 import TitleHeader from '../components/utils/TitleHeader.vue';
 import DZDisclaimer from '../components/utils/DZDisclaimer.vue';
 import { useRoute, useRouter } from 'vue-router';
@@ -184,9 +190,12 @@ import {
 } from '../components/dungeon/mtDungeonEntrySeen.js';
 
 const { t } = useI18n();
+const toast = getCurrentInstance()?.appContext.config.globalProperties.$toast ?? useToast();
 const route = useRoute();
 const router = useRouter();
 const leaderId = Number(route.params.id);
+const isAdmin = computed(() => userStore().isAdmin);
+const debugMode = ref(false);
 // Always use the authoritative active session; route parameters never select map content.
 const session = ref<MtDungeonSession | null>(null);
 const view = ref<MtDungeonCurrentView | null>(null);
@@ -194,8 +203,8 @@ const encounter = ref<MtDungeonEncounter | null>(null);
 const journalEntries = ref<MtDungeonJournalEntry[]>([]);
 const journalError = ref('');
 const errorMessage = ref('');
+const isWallError = ref(false);
 
-const irmaMessage = ref<string | null>(null);
 const pickupMessage = ref<string | null>(null);
 const pickupIcon = ref<string | null>(null);
 const originalEntryText = ref<string | null>(null);
@@ -294,7 +303,7 @@ const stairDirections = computed((): ('up' | 'down')[] => {
 		.flatMap(f => (f.kind === 'stair' ? [isTowerDungeon.value ? (f.up ? 'up' : 'down') : f.up ? 'down' : 'up'] : []));
 });
 
-type MtNarrativeKind = 'entry' | 'scenario' | 'scenario-combat' | 'irma' | 'pickup';
+type MtNarrativeKind = 'entry' | 'scenario' | 'scenario-combat' | 'pickup';
 type MtNarrative = {
 	kind: MtNarrativeKind;
 	title: string;
@@ -320,8 +329,6 @@ const activeMessage = computed((): MtNarrative | null => {
 			confirmLabel: t('dungeon.continue'),
 			icon: pickupIcon.value
 		};
-	if (session.value && irmaMessage.value)
-		return { kind: 'irma', title: '', text: irmaMessage.value, confirmLabel: t('dungeon.continue') };
 	const run = session.value;
 	const current = encounter.value;
 	if (run?.pending?.kind === 'scenario' && current?.text) {
@@ -352,7 +359,6 @@ function closeMessage(): void {
 		pickupMessage.value = null;
 		pickupIcon.value = null;
 	}
-	if (kind === 'irma') irmaMessage.value = null;
 	if (kind === 'entry') {
 		entryDismissed.value = true;
 		markMtDungeonEntrySeen(dungeonId.value, userStore().id);
@@ -364,7 +370,6 @@ function confirmMessage(): void {
 		pickupMessage.value = null;
 		pickupIcon.value = null;
 	}
-	if (kind === 'irma') irmaMessage.value = null;
 	if (kind === 'entry') {
 		entryDismissed.value = true;
 		markMtDungeonEntrySeen(dungeonId.value, userStore().id);
@@ -411,6 +416,7 @@ async function refresh(): Promise<void> {
 	if (busy.value) return;
 	loading.value = true;
 	errorMessage.value = '';
+	isWallError.value = false;
 	try {
 		const current = await MtDungeonService.getSession(leaderId);
 		// Do not render actors from the new session on a view from the old revision.
@@ -468,6 +474,7 @@ async function execute(action: () => Promise<void>): Promise<void> {
 	if (busy.value) return;
 	busy.value = true;
 	errorMessage.value = '';
+	isWallError.value = false;
 
 	try {
 		await action();
@@ -490,30 +497,45 @@ function restoreDungeonActions(): void {
 		if (!partyActionsLoaded.value || partyNeedsIrma.value) {
 			throw new Error(t('dungeon.actionUnavailable'));
 		}
-		// Confirmed server action: the MT notice only acknowledges its result.
+		// Confirmed server action: notify with a non-blocking toast.
 		const n = paid.used;
-		irmaMessage.value = t(n === 1 ? 'dungeon.irmaUsedOne' : 'dungeon.irmaUsedMany', { count: n });
+		toast.info(t(n === 1 ? 'dungeon.irmaUsedOne' : 'dungeon.irmaUsedMany', { count: n }));
 	});
 }
 function move(direction: 'north' | 'south' | 'west' | 'east' | 'up' | 'down') {
 	if (cannotMove.value || !session.value) return;
 	if ((direction === 'up' || direction === 'down') && !stairDirections.value.includes(direction)) return;
+	const offsets = {
+		north: [0, -1, 0],
+		south: [0, 1, 0],
+		west: [-1, 0, 0],
+		east: [1, 0, 0],
+		up: [0, 0, -1],
+		down: [0, 0, 1]
+	} as const;
+	const [dx, dy, baseDl] = offsets[direction];
+	if (dx !== 0 || dy !== 0) {
+		const targetX = session.value.position.x + dx;
+		const targetY = session.value.position.y + dy;
+		const walkable = view.value?.scene.floor.some(tile => tile.x === targetX && tile.y === targetY) ?? true;
+		if (!walkable) {
+			if (isAdmin.value && debugMode.value) {
+				isWallError.value = true;
+				errorMessage.value = t('dungeon.moveRefused');
+			}
+			return;
+		}
+	}
 	void execute(async () => {
 		const previous = session.value!;
-		const offsets = {
-			north: [0, -1, 0],
-			south: [0, 1, 0],
-			west: [-1, 0, 0],
-			east: [1, 0, 0],
-			up: [0, 0, -1],
-			down: [0, 0, 1]
-		} as const;
-		const [dx, dy, baseDl] = offsets[direction];
 		const dl = isTowerDungeon.value ? -baseDl : baseDl;
 		const command: DungeonCommand = { ...previous.position, dx, dy, dl };
 		const result = await MtDungeonService.move(leaderId, previous.revision, command);
 		if (!result.ok) {
-			errorMessage.value = t('dungeon.moveRefused');
+			if (isAdmin.value && debugMode.value) {
+				isWallError.value = true;
+				errorMessage.value = t('dungeon.moveRefused');
+			}
 			return;
 		}
 		if (result.blockedDoor === 'missing-key') {
@@ -648,10 +670,32 @@ function evacuateDefeated(): void {
 	});
 }
 function onKeyDown(event: KeyboardEvent): void {
-	if (event.altKey || event.ctrlKey || event.metaKey || cannotMove.value || !!activeMessage.value) return;
+	if (event.altKey || event.ctrlKey || event.metaKey) return;
 	const el = event.target;
-	if (el instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(el.tagName)) return;
+	if (el instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName)) return;
 	const key = event.key.toLowerCase();
+	if (key === 'arrowup' || key === 'arrowdown' || key === 'arrowleft' || key === 'arrowright') {
+		event.preventDefault();
+	}
+	if (
+		(key === 'enter' || key === ' ') &&
+		!activeMessage.value &&
+		session.value &&
+		view.value &&
+		partyNeedsIrma.value &&
+		!partyDefeated.value &&
+		!busy.value &&
+		partyActionsLoaded.value
+	) {
+		if (el instanceof HTMLElement && el.tagName === 'BUTTON' && !el.classList.contains('mt-test__original-irma')) {
+			return;
+		}
+		event.preventDefault();
+		restoreDungeonActions();
+		return;
+	}
+	if (cannotMove.value || !!activeMessage.value) return;
+	if (el instanceof HTMLElement && el.tagName === 'BUTTON' && key === 'enter') return;
 	if (key === 'enter' && stairDirections.value.length === 1) {
 		event.preventDefault();
 		move(stairDirections.value[0]!);
@@ -701,6 +745,23 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown));
 	width: 100%;
 	margin: 0 auto 1rem;
 	color: #37291b;
+}
+.mt-test__debug-toggle {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	z-index: 30;
+	padding: 2px 6px !important;
+	border: 1px solid #8a6d43;
+	border-radius: 3px;
+	background: #211c19d9;
+	color: #f9e3be;
+	font-size: 0.65rem;
+	line-height: 1.2;
+}
+.mt-test__debug-toggle--active {
+	border-color: #f4c668;
+	background: #4e2a14ee;
 }
 .mt-test__original-controls {
 	position: absolute;
