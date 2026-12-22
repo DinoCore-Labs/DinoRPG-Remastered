@@ -71,7 +71,7 @@ describe('atomic signup', () => {
 		expect(res.headers['set-cookie']).toContain(ACCESS_TOKEN_COOKIE + '=');
 		expect(user.profile).toMatchObject({ language: null });
 		expect(user.ranking).not.toBeNull();
-		expect(user.wallets).toHaveLength(2);
+		expect(user.wallets).toHaveLength(3);
 		for (const item of gameConfig.general.starterPack) {
 			expect(user.items).toContainEqual(expect.objectContaining({ itemId: item.itemId, quantity: item.quantity }));
 		}
