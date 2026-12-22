@@ -1,5 +1,16 @@
 # @dinorpg/core
 
+## 0.49.0
+
+### Minor Changes
+
+- 64e1307: - Added the Demon Shop, Demon Dinoz and Demon Tickets.
+  - Unlocked the Katatombs and the Demon Scroll.
+  - Added a Resources menu.
+  - Improved dungeon navigation, keyboard controls and daily action management.
+  - Enabled Dinoz level-ups during dungeon exploration.
+  - Fixed various UI issues and updated FR, EN, ES and DE translations.
+
 ## 0.48.0
 
 ### Minor Changes
