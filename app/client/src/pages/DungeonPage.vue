@@ -825,13 +825,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown));
 	transform: rotate(90deg);
 }
 .mt-test__original-stair {
-	top: 29px;
-}
-.mt-test__original-stair-up {
-	left: 33px;
-}
-.mt-test__original-stair-down {
-	left: 56px;
+	top: 28px;
+	left: 31px;
 }
 .mt-test__original-stair img {
 	width: 24px;
