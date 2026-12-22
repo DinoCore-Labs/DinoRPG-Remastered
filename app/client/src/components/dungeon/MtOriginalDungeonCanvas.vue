@@ -6,10 +6,10 @@
 			role="img"
 			aria-label="Vue du donjon : sols MT, murs en profondeur et groupe de Dinoz"
 		/>
-		<div class="mt-dungeon-renderer__tools">
-			<label v-if="isDevelopment"> <input v-model="debugWalls" type="checkbox" /> Diagnostic des murs </label>
+		<div v-if="showDebug" class="mt-dungeon-renderer__tools">
+			<label> <input v-model="debugWalls" type="checkbox" /> Diagnostic des murs </label>
 		</div>
-		<div v-if="isDevelopment && debugWalls" class="mt-dungeon-renderer__calibration">
+		<div v-if="showDebug && debugWalls" class="mt-dungeon-renderer__calibration">
 			<label for="mt-wall-part">Ajustement temporaire des murs</label>
 			<select id="mt-wall-part" v-model="selectedWallPart">
 				<option v-for="part in wallParts" :key="part" :value="part">{{ part }}</option>
@@ -26,7 +26,7 @@
 				}}{{ currentWallOffset.y }} px</span
 			>
 		</div>
-		<details v-if="diagnostics.length" class="mt-dungeon-renderer__diagnostics">
+		<details v-if="showDebug && diagnostics.length" class="mt-dungeon-renderer__diagnostics">
 			<summary>{{ diagnostics.length }} limite(s) graphiques à vérifier</summary>
 			<ul>
 				<li v-for="message in diagnostics" :key="message">{{ message }}</li>
@@ -81,6 +81,8 @@ const props = defineProps<{
 	showUnverifiedSameNameOverlays?: boolean;
 	/** Original MT skin.mask percentage for the stage-fixed vignette. */
 	maskStrength?: number;
+	/** Admin debug tools visibility (wall diagnostic, calibration, graphic warnings). */
+	showDebug?: boolean;
 }>();
 
 const mount = ref<HTMLDivElement | null>(null);
@@ -124,8 +126,6 @@ function resetWall(): void {
 	wallOffsets.value = { ...wallOffsets.value, [selectedWallPart.value]: { x: 0, y: 0 } };
 	calibrationVersion.value++;
 }
-
-const isDevelopment = import.meta.env.DEV;
 
 const diagnostics = ref<string[]>([]);
 
@@ -355,7 +355,7 @@ function paintSprite(sprite: ReturnType<typeof createMtSpritePlan>['sprites'][nu
 			actorsLayer.addChild(visual);
 			sortedWallNodes.add(visual);
 		}
-		if (debugWalls.value) {
+		if (props.showDebug && debugWalls.value) {
 			const bounds = mtWallBounds(position, texture.width, texture.height);
 			const color = position.plane === 'behind-actors' ? 0x65bafe : 0xffac57;
 			const marker = new Graphics()
@@ -639,6 +639,7 @@ watch(
 		props.assetBase,
 		props.showUnverifiedSameNameOverlays,
 		props.maskStrength,
+		props.showDebug,
 		debugWalls.value,
 		calibrationVersion.value
 	],
@@ -696,8 +697,9 @@ onBeforeUnmount(() => {
 }
 .mt-dungeon-renderer__tools {
 	position: absolute;
-	top: 3px;
+	top: 26px;
 	right: 4px;
+	z-index: 30;
 	font-size: 0.65rem;
 	color: #f9e3be;
 	background: #211c19d9;
@@ -712,6 +714,7 @@ onBeforeUnmount(() => {
 	left: 3px;
 	bottom: 3px;
 	right: 3px;
+	z-index: 30;
 	color: #f9e3be;
 	background: #211c19df;
 	font-size: 0.66rem;
@@ -724,9 +727,9 @@ onBeforeUnmount(() => {
 }
 .mt-dungeon-renderer__calibration {
 	position: absolute;
-	top: 26px;
+	top: 48px;
 	right: 4px;
-	z-index: 3;
+	z-index: 30;
 	background: #211c19ef;
 	color: #f9e3be;
 	padding: 5px;
