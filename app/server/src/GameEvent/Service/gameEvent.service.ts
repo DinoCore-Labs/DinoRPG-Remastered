@@ -19,7 +19,7 @@ interface EventDateRange {
 	end: CalendarDate;
 }
 
-function getCalendarDate(date: Date, timeZone: string): CalendarDate {
+export function getCalendarDate(date: Date, timeZone: string): CalendarDate {
 	const parts = new Intl.DateTimeFormat('en-US', {
 		timeZone,
 		year: 'numeric',

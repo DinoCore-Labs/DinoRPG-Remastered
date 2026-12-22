@@ -5172,6 +5172,56 @@
 				"soldOut": "..."
 			}
 		},
+		"stpatrick_shaun": {
+			"name": "Shaun DeLear",
+			"dialog": {
+				"begin": "Top o' the mornin' to ye!\nAh sure it's a grand day t' be out and about, getting some fresh air before the big day... y'know, St. Patricks's day!\nAh come on now, don't be tellin' me ye didn't know what St. Patrick's day was?\nHaha yer windin' me up 'der sure? Ah ye nearly got me 'der! Here ye go, here's a gift for ye!",
+				"gift": "Well then, I'll be off... Gots to get ready for de drinkin' an' de partyin' tomorrow sure, come and see me if you're celebrating, I'll be knocking around for a few days so!\nBe well!",
+				"cool": "You head off, over the moon, with the Irma's Potions in your hand!\nI thought leprechauns were evil... maybe I've just been watching too many low-budget horror movies!"
+			},
+			"choice": {
+				"gift": "Wow, 2 Irma's potions! Thanks very much!!",
+				"cool": "Thanks for the potions Shaun!"
+			}
+		},
+		"stpatrick_al": {
+			"name": "Al O'Moaney",
+			"dialog": {
+				"begin": "Hi diddle dee dee, a... Oh! Hello there - nice weather for ducks, eh fella?\nI hear ye met me brother Shaun yesterday, me name's Al O'Moaney, but Betty when you call me you can call me Al!\nI'm full o' the joys today to be sure, although I might just be full of the Guinness! Have a grand St. Patrick's day when it comes!",
+				"gift": "There you go! A Tac Ticket - get yourself up to Papy Joes - tell 'im I was askin' for 'im sure!\nIf it's gifts yer after, try to catch me cousin Pat tomorrow!\nGood luck!",
+				"cool": "You head off, over the moon, with the Ticket in your hand!\nI thought leprechauns were miserly... maybe I should stop reading graphic novels!"
+			},
+			"choice": {
+				"gift": "What's this? More gifts? Sweet!!",
+				"cool": "Thanks for the ticket Al, I'll be seeing you!"
+			}
+		},
+		"stpatrick_pat": {
+			"name": "Pat MacGroyne",
+			"dialog": {
+				"begin": "*singing* Oh I used to work in Killarney, in de ol' department store, I used to work in Killarney, I don't work der any more!\nA man came into de store one day an' he asked me for some fish he did.",
+				"affts": "A fish from the store. A fish he wanted, codswallop he got! I don't work there any more.",
+				"gift": "There ye are! Some fishes fer me favourite master!\nYe'll be gettin' a good price fer those there...\nSure you might bump into my second cousin twice removed if you're around tomorrow...",
+				"cool": "You head off, over the moon, with the fish in your bag!\nIt's a shame Pat wasn't staying longer - i was really getting to like him!"
+			},
+			"choice": {
+				"affts": "A fish from the store?",
+				"gift": "Haha! I hope this isn't your day job!",
+				"cool": "Thanks, that's really kind of you!"
+			}
+		},
+		"stpatrick_ronan": {
+			"name": "Ronan O'Haha",
+			"dialog": {
+				"begin": "Ah there ye are sure!\nOh whit a head I've got on me today, it feels like Flatley and his troupe are riverdancing in me head!\nI found these in my coat this morning when I woke up in the hedge there - take 'em, they're yours! I say my coat, I found it in the hedge. Anyways...",
+				"gift": "Irma's get you moving when you would usually have to wait for a new turn!\nI, however won't be needin' them... I'll be back on the Pat Cash tonight sure, startin' in the Hairy Lemon, on to Flannery's, Coppers, the lot!\nGood luck te ye!",
+				"cool": "You head off, over the moon, with Irma's Potions rattling in your pockets!\nMaybe it's not true what they say about leprechauns - this one seems pretty likeable!"
+			},
+			"choice": {
+				"gift": "Great!! Thanks, I can always use Irma's Potions",
+				"cool": "Thanks for everything, especially the potions - they're really useful!"
+			}
+		},
 		"dialog": {
 			"exit": "See you soon.",
 			"leave": "Quit"

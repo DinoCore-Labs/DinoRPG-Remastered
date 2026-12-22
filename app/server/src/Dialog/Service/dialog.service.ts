@@ -160,22 +160,36 @@ export async function assertDialogAvailability(
 	dialog: RuntimeDialog,
 	userId: string,
 	dinozId: number,
-	now?: Date
+	now?: Date,
+	opening = false
 ) {
-	const dinoz = await tx.dinoz.findUnique({ where: { id: dinozId }, select: { state: true } });
+	const dinoz = await tx.dinoz.findUnique({
+		where: {
+			id: dinozId
+		},
+		select: {
+			state: true
+		}
+	});
+
 	if (dinoz?.state === DinozState.clinic) {
-		throw new ExpectedError('clinic.treatmentInProgress', { statusCode: 409 });
+		throw new ExpectedError('clinic.treatmentInProgress', {
+			statusCode: 409
+		});
 	}
+
 	if (dialog.inject.length > 0) {
 		throw new ExpectedError('dialogNotAvailable');
 	}
+
 	const context = await buildDialogContext(tx, {
 		userId,
 		dinozId,
 		dialog,
 		now
 	});
-	if (dialog.cond && !checkDialogCondition(dialog.cond, context)) {
+
+	if ((opening && hasClaimedGift(dialog, context)) || (dialog.cond && !checkDialogCondition(dialog.cond, context))) {
 		throw new ExpectedError('dialogNotAvailable');
 	}
 }
@@ -191,6 +205,13 @@ function withDialogContext(
 			place: dialog.place
 		}
 	};
+}
+
+function hasClaimedGift(dialog: RuntimeDialog, context: Awaited<ReturnType<typeof buildDialogContext>>) {
+	return (
+		dialog.phases.gift?.special.some(special => special.type === 'stPatrickGift') &&
+		context.user.userVars.get('stpatrickclaimed') === 1
+	);
 }
 
 export async function listAvailableDialogs(params: {
@@ -219,6 +240,9 @@ export async function listAvailableDialogs(params: {
 				continue;
 			}
 			const context = withDialogContext(baseContext, dialog);
+			if (hasClaimedGift(dialog, context)) {
+				continue;
+			}
 			const isNormallyAvailable = !dialog.cond || checkDialogCondition(dialog.cond, context);
 			if (isNormallyAvailable) {
 				availableDialogs.push({
@@ -259,7 +283,7 @@ export async function startDialog(params: OpenDialogParams): Promise<DialogPhase
 	return prisma.$transaction(async tx => {
 		const dialog = getDialogById(params.dialogId);
 		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog);
-		await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, params.now);
+		await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, params.now, true);
 		const phase = getDialogPhase(dialog, dialog.first);
 		return enterDialogPhase(tx, dialog, phase, params.userId, params.dinozId, { now: params.now });
 	});
