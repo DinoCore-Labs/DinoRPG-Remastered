@@ -4,6 +4,7 @@ import { Skill } from '@dinorpg/core/models/skills/skillList.js';
 import { describe, expect, it, vi } from 'vitest';
 
 import { getAvailableActions } from '../../src/Dinoz/Service/getDinozActions.service.js';
+import { prisma } from '../../src/prisma.js';
 
 vi.mock('../../src/Dialog/Service/dialog.service.js', () => ({
 	listAvailableDialogs: vi.fn().mockResolvedValue([])
@@ -228,5 +229,61 @@ describe('getAvailableActions - follower actions ordering', () => {
 		const leaderFightIndex = actions.findIndex(a => a.name === actionList[Action.FIGHT].name && !a.forDinoz);
 		const followerMissionIndex = actions.findIndex(a => a.name === actionList[Action.MISSION].name && a.forDinoz === 2);
 		expect(followerMissionIndex).toBeGreaterThan(leaderFightIndex);
+	});
+
+	it('keeps LEVEL_UP action available while inside an active MT dungeon run', async () => {
+		vi.mocked(prisma.mtDungeonRun.findFirst).mockResolvedValueOnce({ leaderDinozId: 10 } as never);
+		const dinozInDungeon: any = {
+			id: 10,
+			name: 'Explorer',
+			placeId: PlaceEnum.CIMETIERE,
+			leaderId: null,
+			state: null,
+			life: 100,
+			maxLife: 100,
+			experience: 9999,
+			level: 5,
+			remaining: 1,
+			fight: true,
+			gather: true,
+			raceId: 1,
+			skills: [],
+			status: [],
+			items: [],
+			missions: [],
+			followers: []
+		};
+		const user: any = { id: 'user-1', dinoz: [dinozInDungeon] };
+
+		const actions = await getAvailableActions(dinozInDungeon, user);
+		expect(actions.map(a => a.name)).toEqual([actionList[Action.DUNGEON].name, actionList[Action.LEVEL_UP].name]);
+	});
+
+	it('shows only DUNGEON action while inside an active MT dungeon run when XP is not enough to level up', async () => {
+		vi.mocked(prisma.mtDungeonRun.findFirst).mockResolvedValueOnce({ leaderDinozId: 10 } as never);
+		const dinozInDungeon: any = {
+			id: 10,
+			name: 'Explorer',
+			placeId: PlaceEnum.CIMETIERE,
+			leaderId: null,
+			state: null,
+			life: 100,
+			maxLife: 100,
+			experience: 0,
+			level: 5,
+			remaining: 1,
+			fight: true,
+			gather: true,
+			raceId: 1,
+			skills: [],
+			status: [],
+			items: [],
+			missions: [],
+			followers: []
+		};
+		const user: any = { id: 'user-1', dinoz: [dinozInDungeon] };
+
+		const actions = await getAvailableActions(dinozInDungeon, user);
+		expect(actions.map(a => a.name)).toEqual([actionList[Action.DUNGEON].name]);
 	});
 });
