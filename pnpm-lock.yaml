@@ -242,9 +242,25 @@ importers:
 
   packages/bot:
     dependencies:
+      '@prisma/adapter-pg':
+        specifier: ^7.10.1
+        version: 7.10.1
+      '@prisma/client':
+        specifier: ^7.10.1
+        version: 7.10.1(prisma@7.10.1(@types/node@25.9.5)(@types/react@19.2.17)(magicast@0.5.5)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@6.0.3))(typescript@6.0.3)
       discord.js:
         specifier: ^14.28.1
         version: 14.28.1
+      dotenv:
+        specifier: ^17.4.2
+        version: 17.4.2
+      pg:
+        specifier: ^8.23.1
+        version: 8.23.1
+    devDependencies:
+      prisma:
+        specifier: ^7.10.1
+        version: 7.10.1(@types/node@25.9.5)(@types/react@19.2.17)(magicast@0.5.5)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(typescript@6.0.3)
 
   packages/core: {}
 
