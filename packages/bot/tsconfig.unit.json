@@ -1,0 +1,11 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "NodeNext",
+		"strict": true,
+		"types": ["node"],
+		"skipLibCheck": true,
+		"noEmit": true
+	},
+	"include": ["test/unit/**/*.ts", "vitest.unit.config.ts"]
+}
