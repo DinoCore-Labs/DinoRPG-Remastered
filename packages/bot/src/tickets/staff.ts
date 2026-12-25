@@ -11,6 +11,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { Ticket, TicketAction, TicketPriority, TicketStatus } from '../generated/prisma/client.js';
+import { archiveChannel, confirmClose, history } from './archive.js';
 
 export const staffPrefix = 'dinorpg:staff:';
 const statuses: Record<TicketStatus, string> = {
@@ -60,6 +61,16 @@ export function controls(ticket: Pick<Ticket, 'id' | 'status' | 'assignedToId' |
 		.setDisabled(finished);
 	for (const [value, label] of Object.entries(priorities))
 		menu.addOptions({ label, value, default: value === priority });
+	const lifecycle = new ActionRowBuilder<ButtonBuilder>().addComponents(
+		new ButtonBuilder()
+			.setCustomId(prefix + (status === 'CLOSED' ? 'reopen' : 'close'))
+			.setStyle(status === 'CLOSED' ? ButtonStyle.Primary : ButtonStyle.Danger)
+			.setLabel(status === 'CLOSED' ? 'Réouvrir' : 'Fermer'),
+		new ButtonBuilder()
+			.setCustomId(prefix + 'history')
+			.setStyle(ButtonStyle.Secondary)
+			.setLabel('Historique')
+	);
 	return {
 		content:
 			'**' +
@@ -68,7 +79,7 @@ export function controls(ticket: Pick<Ticket, 'id' | 'status' | 'assignedToId' |
 			priorities[priority] +
 			' · ' +
 			(assignedToId ? '<@' + assignedToId + '>' : 'Non attribué'),
-		components: [buttons, new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu)],
+		components: [buttons, new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu), lifecycle],
 		allowedMentions: { parse: [] as never[] }
 	};
 }
@@ -90,14 +101,38 @@ export async function handleStaff(i: StaffInteraction) {
 	const staff =
 		role && role !== i.guildId && roles && (Array.isArray(roles) ? roles.includes(role) : roles.cache.has(role));
 	if (!admin && !staff) return i.editReply('Action réservée à l’équipe de cette catégorie.');
-	if (ticket.status === 'CLOSED' || ticket.status === 'RESOLVED')
-		return i.editReply('Ce ticket est déjà résolu ou fermé.');
+	if (key === 'history') return history(i, id);
 	const actorId = i.user.id;
 	let { assignedToId, priority } = ticket;
 	let status: TicketStatus = ticket.status;
 	let action: TicketAction = 'STATUS_CHANGED';
 	if (assignedToId && assignedToId !== actorId && !admin)
 		return i.editReply('Ce ticket est attribué à un autre membre de l’équipe.');
+	if (!i.isStringSelectMenu() && (key === 'close' || key === 'reopen')) {
+		if ((key === 'reopen') !== (ticket.status === 'CLOSED'))
+			return i.editReply('Cette action ne correspond plus au statut.');
+		if (key === 'close') {
+			const answer = await confirmClose(i, id);
+			if (!answer) return;
+			const current = answer.member?.roles;
+			if (
+				!answer.memberPermissions?.has(PermissionFlagsBits.Administrator) &&
+				!(
+					role &&
+					role !== i.guildId &&
+					current &&
+					(Array.isArray(current) ? current.includes(role) : current.cache.has(role)) &&
+					(!assignedToId || assignedToId === actorId)
+				)
+			)
+				return i.editReply('Autorisation expirée.');
+		}
+		const changed = await archiveChannel(i, ticket, role).catch(() => null);
+		if (!changed) return i.editReply('Transition non confirmée. Vérifie le statut et les permissions du salon.');
+		return refresh(i, changed);
+	}
+	if (ticket.status === 'CLOSED' || ticket.status === 'RESOLVED')
+		return i.editReply('Ce ticket est déjà résolu ou fermé.');
 	if (i.isStringSelectMenu()) {
 		const value = i.values[0];
 		if (key !== 'priority' || !Object.hasOwn(priorities, value)) return i.editReply('Priorité invalide.');
@@ -162,6 +197,11 @@ export async function handleStaff(i: StaffInteraction) {
 			throw error;
 		});
 	if (!updated) return i.editReply('Le ticket vient de changer. Vérifie son état avant de réessayer.');
+	return refresh(i, updated);
+}
+
+async function refresh(i: StaffInteraction, updated: Ticket) {
+	const id = updated.id;
 	try {
 		await i.message.edit(controls(updated));
 	} catch {

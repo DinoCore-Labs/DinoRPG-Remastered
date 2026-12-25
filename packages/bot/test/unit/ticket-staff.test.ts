@@ -85,7 +85,7 @@ it.each(['CLOSED', 'RESOLVED'] as const)('verrouille les actions pour %s', async
 	db.findFirst.mockResolvedValue({ ...ticket, status });
 	await click('work');
 	expect(db.update).not.toHaveBeenCalled();
-	for (const row of controls({ ...ticket, status }).components)
+	for (const row of controls({ ...ticket, status }).components.slice(0, 2))
 		for (const component of row.toJSON().components) expect(component.disabled).toBe(true);
 });
 const config = (id: string) =>

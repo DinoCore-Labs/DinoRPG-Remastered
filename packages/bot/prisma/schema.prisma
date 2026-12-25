@@ -72,6 +72,7 @@ model TicketCategory {
 }
 
 model Ticket {
+  archivedWrites   String?
   publicAtCreation Boolean            @default(false)
   submissionId     String?            @unique
   id               Int                @id @default(autoincrement())
