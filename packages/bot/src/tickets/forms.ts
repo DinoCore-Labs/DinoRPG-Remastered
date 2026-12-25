@@ -11,9 +11,9 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
 import { ensureChannel } from './channel.js';
-import { categories, enabledTypes } from './panel.js';
+import { categories, enabledTypes, isPublicType } from './panel.js';
 
-export const formPrefix = 'dinorpg:ticket:form:';
+export const formPrefix = 'dinorpg:ticket:form:v2:';
 type Field = [key: string, label: string, max: number, optional?: boolean];
 const fields: Record<TicketType, Field[]> = {
 	BUG: [
@@ -73,7 +73,10 @@ export async function openForm(i: StringSelectMenuInteraction) {
 			.setMaxLength(max)
 			.setRequired(!optional);
 		if (key === 'title') input.setPlaceholder('Résumé sans mot de passe ni donnée personnelle');
-		modal.addLabelComponents(new LabelBuilder().setLabel(label).setTextInputComponent(input));
+		const component = new LabelBuilder().setLabel(label).setTextInputComponent(input);
+		if (key === 'title' && isPublicType(type))
+			component.setDescription('Tout le serveur pourra lire ce formulaire, les échanges et les pièces jointes.');
+		modal.addLabelComponents(component);
 	}
 	return i.showModal(modal);
 }
@@ -96,6 +99,7 @@ export async function submitForm(i: ModalSubmitInteraction) {
 	const guildId = i.guildId;
 	const data = {
 		submissionId,
+		publicAtCreation: isPublicType(type),
 		guildId,
 		authorId,
 		type,
