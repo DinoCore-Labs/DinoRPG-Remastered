@@ -6,6 +6,7 @@ import {
 	Collection,
 	Events,
 	GatewayIntentBits,
+	MessageFlags,
 	REST,
 	Routes,
 	type SlashCommandBuilder
@@ -13,13 +14,15 @@ import {
 
 import { fixRolesCommand } from './commands/fixroles.js';
 import { pingCommand } from './commands/ping.js';
+import { ticketCommand } from './commands/ticket.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
+import { panelId, previewCategory } from './tickets/panel.js';
 
 // --- Types ---
 type Command = {
-	data: SlashCommandBuilder;
+	data: Pick<SlashCommandBuilder, 'name' | 'toJSON'>;
 	execute: (interaction: ChatInputCommandInteraction) => Promise<any>;
 };
 
@@ -34,7 +37,7 @@ const client = new Client({
 });
 
 // --- Commandes ---
-const commands: Command[] = [pingCommand, fixRolesCommand];
+const commands: Command[] = [pingCommand, fixRolesCommand, ticketCommand];
 const commandsMap = new Collection<string, Command>();
 
 for (const cmd of commands) {
@@ -58,12 +61,24 @@ client.once(Events.ClientReady, () => {
 });
 
 client.on(Events.InteractionCreate, async interaction => {
-	if (!interaction.isChatInputCommand()) return;
-
-	const cmd = commandsMap.get(interaction.commandName);
-	if (!cmd) return;
-
-	await cmd.execute(interaction);
+	if (interaction.guildId !== process.env.GUILD_ID) return;
+	if (!interaction.isChatInputCommand() && !interaction.isStringSelectMenu()) return;
+	try {
+		if (interaction.isChatInputCommand()) {
+			await commandsMap.get(interaction.commandName)?.execute(interaction);
+		} else if (interaction.customId === panelId) {
+			await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+			await interaction.editReply(await previewCategory(interaction));
+		}
+	} catch (error) {
+		console.error('[bot] Interaction failed', interaction.id, error instanceof Error ? error.message : 'unknown');
+		const content = 'Impossible de terminer cette action. Réessaie dans un instant.';
+		if (interaction.deferred || interaction.replied) {
+			await interaction.editReply(content).catch(() => undefined);
+		} else {
+			await interaction.reply({ content, flags: MessageFlags.Ephemeral }).catch(() => undefined);
+		}
+	}
 });
 
 registerGuildMemberAddEvent(client);
