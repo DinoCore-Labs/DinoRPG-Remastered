@@ -1,0 +1,173 @@
+import {
+	ActionRowBuilder,
+	ButtonBuilder,
+	type ButtonInteraction,
+	ButtonStyle,
+	MessageFlags,
+	PermissionFlagsBits,
+	StringSelectMenuBuilder,
+	type StringSelectMenuInteraction
+} from 'discord.js';
+
+import { prisma } from '../database/prisma.js';
+import type { Ticket, TicketAction, TicketPriority, TicketStatus } from '../generated/prisma/client.js';
+
+export const staffPrefix = 'dinorpg:staff:';
+const statuses: Record<TicketStatus, string> = {
+	OPEN: 'Ouvert',
+	CLAIMED: 'Pris en charge',
+	WAITING_USER: 'En attente du joueur',
+	IN_PROGRESS: 'En traitement',
+	RESOLVED: 'Résolu',
+	CLOSED: 'Fermé'
+};
+const priorities: Record<TicketPriority, string> = {
+	LOW: 'Basse',
+	NORMAL: 'Normale',
+	HIGH: 'Haute',
+	URGENT: 'Urgente'
+};
+const actions = [
+	['claim', 'Prendre en charge', ButtonStyle.Primary],
+	['release', 'Libérer', ButtonStyle.Secondary],
+	['wait', 'En attente', ButtonStyle.Secondary],
+	['work', 'En traitement', ButtonStyle.Primary],
+	['resolve', 'Résoudre', ButtonStyle.Success]
+] as const;
+
+export function controls(ticket: Pick<Ticket, 'id' | 'status' | 'assignedToId' | 'priority'>) {
+	const { id, status, assignedToId, priority } = ticket;
+	const prefix = staffPrefix + id + ':';
+	const finished = status === 'RESOLVED' || status === 'CLOSED';
+	const buttons = new ActionRowBuilder<ButtonBuilder>();
+	for (const [key, label, style] of actions) {
+		const disabled =
+			finished ||
+			(key === 'claim' ? !!assignedToId : !assignedToId) ||
+			(key === 'work' && status === 'IN_PROGRESS') ||
+			(key === 'wait' && status === 'WAITING_USER');
+		buttons.addComponents(
+			new ButtonBuilder()
+				.setCustomId(prefix + key)
+				.setLabel(label)
+				.setStyle(style)
+				.setDisabled(disabled)
+		);
+	}
+	const menu = new StringSelectMenuBuilder()
+		.setCustomId(prefix + 'priority')
+		.setPlaceholder('Modifier la priorité')
+		.setDisabled(finished);
+	for (const [value, label] of Object.entries(priorities))
+		menu.addOptions({ label, value, default: value === priority });
+	return {
+		content:
+			'**' +
+			statuses[status] +
+			'** · Priorité ' +
+			priorities[priority] +
+			' · ' +
+			(assignedToId ? '<@' + assignedToId + '>' : 'Non attribué'),
+		components: [buttons, new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu)],
+		allowedMentions: { parse: [] as never[] }
+	};
+}
+
+type StaffInteraction = ButtonInteraction | StringSelectMenuInteraction;
+
+export async function handleStaff(i: StaffInteraction) {
+	await i.deferReply({ flags: MessageFlags.Ephemeral });
+	const [raw, key, ...extra] = i.customId.slice(staffPrefix.length).split(':');
+	const id = Number(raw);
+	if (!i.guildId || !i.channelId || !Number.isSafeInteger(id) || id < 1 || id > 2147483647 || extra.length)
+		return i.editReply('Action invalide.');
+	const where = { id, guildId: i.guildId, channelId: i.channelId };
+	const ticket = await prisma.ticket.findFirst({ where, include: { category: true } });
+	if (!ticket) return i.editReply('Ce ticket ne correspond pas au salon.');
+	const admin = i.memberPermissions?.has(PermissionFlagsBits.Administrator);
+	const role = ticket.category.staffRoleId;
+	const roles = i.member?.roles;
+	const staff =
+		role && role !== i.guildId && roles && (Array.isArray(roles) ? roles.includes(role) : roles.cache.has(role));
+	if (!admin && !staff) return i.editReply('Action réservée à l’équipe de cette catégorie.');
+	if (ticket.status === 'CLOSED' || ticket.status === 'RESOLVED')
+		return i.editReply('Ce ticket est déjà résolu ou fermé.');
+	const actorId = i.user.id;
+	let { assignedToId, priority } = ticket;
+	let status: TicketStatus = ticket.status;
+	let action: TicketAction = 'STATUS_CHANGED';
+	if (assignedToId && assignedToId !== actorId && !admin)
+		return i.editReply('Ce ticket est attribué à un autre membre de l’équipe.');
+	if (i.isStringSelectMenu()) {
+		const value = i.values[0];
+		if (key !== 'priority' || !Object.hasOwn(priorities, value)) return i.editReply('Priorité invalide.');
+		priority = value as TicketPriority;
+		action = 'PRIORITY_CHANGED';
+	} else if (key === 'claim') {
+		if (assignedToId) return i.editReply('Ce ticket est déjà attribué.');
+		assignedToId = actorId;
+		status = 'CLAIMED';
+		action = 'CLAIMED';
+	} else {
+		if (!assignedToId) return i.editReply('Prends d’abord le ticket en charge.');
+		switch (key) {
+			case 'release':
+				assignedToId = null;
+				status = 'OPEN';
+				action = 'UNASSIGNED';
+				break;
+			case 'work':
+				status = 'IN_PROGRESS';
+				break;
+			case 'wait':
+				status = 'WAITING_USER';
+				break;
+			case 'resolve':
+				status = 'RESOLVED';
+				break;
+			default:
+				return i.editReply('Action inconnue.');
+		}
+	}
+	if (status === ticket.status && priority === ticket.priority) return i.editReply('Aucun changement.');
+	// A competing update must not overwrite the assignee or append a second history event.
+	const updated = await prisma.ticket
+		.update({
+			where: {
+				...where,
+				status: ticket.status,
+				priority: ticket.priority,
+				assignedToId: ticket.assignedToId,
+				updatedAt: ticket.updatedAt,
+				category: { staffRoleId: role }
+			},
+			data: {
+				assignedToId,
+				status,
+				priority,
+				history: {
+					create: {
+						actorId,
+						action,
+						fromStatus: ticket.status,
+						toStatus: status,
+						fromPriority: ticket.priority,
+						toPriority: priority
+					}
+				}
+			}
+		})
+		.catch((error: unknown) => {
+			if ((error as { code?: string })?.code === 'P2025') return null;
+			throw error;
+		});
+	if (!updated) return i.editReply('Le ticket vient de changer. Vérifie son état avant de réessayer.');
+	try {
+		await i.message.edit(controls(updated));
+	} catch {
+		return i.editReply(
+			'Modification enregistrée. Affichage indisponible, demande à un administrateur de lancer /ticket controles.'
+		);
+	}
+	return i.editReply('Ticket #' + id + ' mis à jour.');
+}
