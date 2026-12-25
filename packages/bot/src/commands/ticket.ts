@@ -6,6 +6,7 @@ import {
 	SlashCommandBuilder
 } from 'discord.js';
 
+import { ensureChannel } from '../tickets/channel.js';
 import { installPanel } from '../tickets/panel.js';
 
 export const ticketCommand = {
@@ -13,7 +14,20 @@ export const ticketCommand = {
 		.setName('ticket')
 		.setDescription('Gérer les tickets')
 		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
-		.addSubcommand(sub => sub.setName('setup').setDescription('Installer ou actualiser le panneau dans ce salon')),
+		.addSubcommand(sub => sub.setName('setup').setDescription('Installer ou actualiser le panneau dans ce salon'))
+		.addSubcommand(sub =>
+			sub
+				.setName('retry')
+				.setDescription('Créer le salon manquant d’un ticket')
+				.addIntegerOption(o =>
+					o
+						.setName('numero')
+						.setDescription('Numéro du ticket')
+						.setRequired(true)
+						.setMinValue(1)
+						.setMaxValue(2147483647)
+				)
+		),
 	async execute(interaction: ChatInputCommandInteraction) {
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 		if (
@@ -21,6 +35,12 @@ export const ticketCommand = {
 			interaction.guildId !== process.env.GUILD_ID
 		) {
 			return interaction.editReply('Commande réservée aux administrateurs de ce serveur.');
+		}
+		if (interaction.options.getSubcommand() === 'retry') {
+			if (!interaction.guild) return interaction.editReply('Serveur indisponible.');
+			return interaction.editReply(
+				await ensureChannel(interaction.guild, interaction.options.getInteger('numero', true))
+			);
 		}
 		const channel = interaction.channel;
 		if (channel?.type !== ChannelType.GuildText) return interaction.editReply('Utilise un salon textuel du serveur.');

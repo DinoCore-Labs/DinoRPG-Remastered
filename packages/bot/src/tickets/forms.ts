@@ -10,6 +10,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
+import { ensureChannel } from './channel.js';
 import { categories, enabledTypes } from './panel.js';
 
 export const formPrefix = 'dinorpg:ticket:form:';
@@ -102,7 +103,7 @@ export async function submitForm(i: ModalSubmitInteraction) {
 		description: parts.join('\n\n'),
 		history: { create: { action: 'CREATED' as const, actorId: authorId, toStatus: 'OPEN' as const } }
 	};
-	const select = { id: true };
+	const select = { id: true, channelId: true };
 	const ticket = await prisma.ticket.create({ data, select }).catch(async (error: unknown) => {
 		if ((error as { code?: string })?.code === 'P2002') {
 			const existing = await prisma.ticket.findFirst({ where: { submissionId, guildId, authorId, type }, select });
@@ -110,5 +111,7 @@ export async function submitForm(i: ModalSubmitInteraction) {
 		}
 		throw error;
 	});
-	return '🎫 Ticket #' + ticket.id + ' enregistré. Conserve ce numéro. Aucun salon de suivi n’est encore ouvert.';
+	if (ticket.channelId) return '🎫 Ticket #' + ticket.id + ' · <#' + ticket.channelId + '>';
+	if (!i.guild) return 'Ticket #' + ticket.id + ' enregistré. Contacte un administrateur avec ce numéro.';
+	return ensureChannel(i.guild, ticket.id);
 }
