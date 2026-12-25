@@ -24,3 +24,103 @@ model DiscordMember {
 
   @@index([xp(sort: Desc), id])
 }
+
+enum TicketType {
+  BUG
+  SUGGESTION
+  TRANSLATION
+  ACCOUNT
+  REPORT
+  SECURITY
+  OTHER
+}
+
+enum TicketStatus {
+  OPEN
+  CLAIMED
+  WAITING_USER
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum TicketAction {
+  CREATED
+  CLAIMED
+  UNASSIGNED
+  STATUS_CHANGED
+  PRIORITY_CHANGED
+  GITHUB_LINKED
+  GITHUB_UNLINKED
+  CLOSED
+  REOPENED
+}
+
+model TicketCategory {
+  type              TicketType @id
+  enabled           Boolean    @default(true)
+  discordCategoryId String?
+  staffRoleId       String?
+  tickets           Ticket[]
+}
+
+model Ticket {
+  id           Int                @id @default(autoincrement())
+  guildId      String
+  channelId    String?            @unique
+  /// Discord IDs are independent of XP registration.
+  authorId     String
+  assignedToId String?
+  type         TicketType
+  category     TicketCategory     @relation(fields: [type], references: [type], onDelete: Restrict, onUpdate: Restrict)
+  title        String             @db.VarChar(150)
+  description  String             @db.Text
+  status       TicketStatus       @default(OPEN)
+  priority     TicketPriority     @default(NORMAL)
+  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime           @default(now()) @updatedAt @db.Timestamptz(3)
+  closedAt     DateTime?          @db.Timestamptz(3)
+  history      TicketHistory[]
+  githubIssue  TicketGithubIssue?
+
+  @@unique([id, type])
+  @@index([guildId, status, createdAt])
+  @@index([guildId, authorId, status])
+  @@index([guildId, assignedToId, status])
+}
+
+model TicketHistory {
+  id           Int             @id @default(autoincrement())
+  ticketId     Int
+  ticket       Ticket          @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  actorId      String?
+  action       TicketAction
+  fromStatus   TicketStatus?
+  toStatus     TicketStatus?
+  fromPriority TicketPriority?
+  toPriority   TicketPriority?
+  createdAt    DateTime        @default(now()) @db.Timestamptz(3)
+
+  @@index([ticketId, createdAt, id])
+}
+
+/// One link per ticket. Duplicate reports can share an issue.
+model TicketGithubIssue {
+  ticketId    Int        @id
+  type        TicketType
+  ticket      Ticket     @relation(fields: [ticketId, type], references: [id, type], onDelete: Cascade, onUpdate: Restrict)
+  repository  String
+  issueNumber Int
+  linkedById  String?
+  linkedAt    DateTime   @default(now()) @db.Timestamptz(3)
+
+  @@unique([ticketId, type])
+  @@index([repository, issueNumber])
+}
