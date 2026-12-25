@@ -10,6 +10,7 @@
 		"db:migrate": "prisma migrate dev",
 		"db:deploy": "prisma migrate deploy",
 		"db:check": "pnpm run build && node scripts/check-db.mjs",
+		"xp:import": "node scripts/import-xp.mjs",
 		"dev:bot": "pnpm run prisma:generate && tsc-watch --build ./tsconfig.json --onSuccess \"node dist/index.js\"",
 		"build": "pnpm run prisma:generate && tsc --build ./tsconfig.json",
 		"start": "node dist/index.js"
