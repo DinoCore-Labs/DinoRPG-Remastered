@@ -5,15 +5,35 @@ import { LEVEL_UP_MESSAGES } from './levelup-messages.js';
 import { XP_LEVELS } from './xp-config.js';
 import { addXp, setLevel } from './xp-data.js';
 
+// Keep role changes ordered for each member without blocking other members.
+const pending = new Map<string, Promise<void>>();
+
 export async function handleXp(message: Message) {
+	if (!message.guild || message.guild.id !== process.env.GUILD_ID || message.author.bot) return;
+	if (message.content.length < 5 || message.content.startsWith('http')) return;
+
+	const id = message.author.id;
+	const previous = pending.get(id) ?? Promise.resolve();
+	const task = previous.then(() => processXp(message));
+	const settled = task.catch(() => undefined);
+	pending.set(id, settled);
+	try {
+		await task;
+	} finally {
+		if (pending.get(id) === settled) pending.delete(id);
+	}
+}
+
+export async function drainXp() {
+	await Promise.all(pending.values());
+}
+
+async function processXp(message: Message) {
 	const userId = message.author.id;
-	if (message.author.bot) return;
-	if (message.content.length < 5) return;
-	if (message.content.startsWith('http')) return;
 	const guild = message.guild;
 	if (!guild) return;
 	const xpGain = Math.floor(Math.random() * 3) + 1;
-	const user = addXp(userId, xpGain);
+	const user = await addXp(message, xpGain);
 	let newLevel = user.level;
 	for (let i = XP_LEVELS.length - 1; i >= 0; i--) {
 		if (user.xp >= XP_LEVELS[i].xp) {
@@ -22,7 +42,7 @@ export async function handleXp(message: Message) {
 		}
 	}
 	if (newLevel === user.level) return;
-	const member = await guild.members.fetch(userId);
+	const member = await guild.members.fetch({ user: userId, force: true });
 	const levelInfo = XP_LEVELS[newLevel];
 	if (!levelInfo.role) {
 		console.error(`[bot] Missing role id for level ${newLevel}. Check ROLE_LVL${newLevel} in .env`);
@@ -33,13 +53,13 @@ export async function handleXp(message: Message) {
 		console.error(`[bot] Role not found for level ${newLevel}: ${levelInfo.role}`);
 		return;
 	}
+	if (!member.roles.cache.has(role.id)) await member.roles.add(role);
 	for (const lvl of XP_LEVELS) {
-		if (lvl.role && member.roles.cache.has(lvl.role)) {
+		if (lvl.role && lvl.role !== role.id && member.roles.cache.has(lvl.role)) {
 			await member.roles.remove(lvl.role);
 		}
 	}
-	await member.roles.add(role);
-	setLevel(userId, newLevel);
+	if (!(await setLevel(userId, user.level, newLevel))) return;
 	if (message.channel instanceof TextChannel) {
 		const text = LEVEL_UP_MESSAGES[newLevel]?.replace('<@USER>', `<@${userId}>`);
 		if (text) {
