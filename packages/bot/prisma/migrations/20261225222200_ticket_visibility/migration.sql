@@ -1,0 +1,1 @@
+ALTER TABLE "Ticket" ADD COLUMN "publicAtCreation" BOOLEAN NOT NULL DEFAULT false;

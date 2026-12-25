@@ -10,6 +10,10 @@ import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
 
 export const panelId = 'dinorpg:ticket:category';
+export function isPublicType(type: TicketType) {
+	return type === 'BUG' || type === 'SUGGESTION' || type === 'TRANSLATION';
+}
+
 export const categories = {
 	BUG: ['🐛', 'Signaler un bug'],
 	SUGGESTION: ['💡', 'Proposer une amélioration'],
@@ -32,7 +36,7 @@ function render(types: TicketType[]) {
 		.setTitle('🎫 Assistance DinoRPG Remastered')
 		.setDescription(
 			types.length
-				? 'Choisis une catégorie et remplis le formulaire. Ta demande sera enregistrée et tu recevras un numéro en privé.\n\nUn salon privé permettra de suivre ta demande avec l’équipe. Ne communique jamais de mot de passe ni de code de connexion.'
+				? 'Choisis une catégorie et remplis le formulaire. Ta demande sera enregistrée et tu recevras un numéro en privé.\n\nLes bugs, suggestions et traductions sont visibles par tout le serveur. Les autres demandes restent privées. Ne communique jamais de mot de passe ni de code de connexion.'
 				: 'Les demandes d’assistance sont temporairement suspendues.'
 		);
 	const components = [];
@@ -40,7 +44,12 @@ function render(types: TicketType[]) {
 		const menu = new StringSelectMenuBuilder().setCustomId(panelId).setPlaceholder('Choisir une catégorie…');
 		for (const type of types) {
 			const [emoji, label] = categories[type];
-			menu.addOptions({ label, value: type, emoji: { name: emoji } });
+			menu.addOptions({
+				label,
+				value: type,
+				description: isPublicType(type) ? 'Visible par tout le serveur' : 'Salon privé',
+				emoji: { name: emoji }
+			});
 		}
 		components.push(new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu));
 	}

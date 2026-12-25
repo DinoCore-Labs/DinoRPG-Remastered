@@ -17,6 +17,7 @@ const ticket = {
 	guildId: 'g',
 	authorId: 'user',
 	type: 'BUG',
+	publicAtCreation: true,
 	status: 'OPEN',
 	channelId: null,
 	category: { staffRoleId: 'staff', discordCategoryId: 'parent' },
@@ -54,13 +55,18 @@ beforeEach(() => {
 		return { id: 'new', send, delete: remove, permissionOverwrites: { cache } };
 	});
 });
-it('crée le salon privé et publie le résumé sans notification', async () => {
+it('crée le salon public et publie le résumé sans notification', async () => {
 	expect(await run()).toContain('<#new>');
 	const options = create.mock.calls[0][0];
 	expect(options.name).toBe('bug-0042');
 	expect(options.parent).toBe('parent');
 	expect(options.permissionOverwrites).toEqual([
-		{ id: 'g', type: OverwriteType.Role, deny: [P.ViewChannel] },
+		{
+			id: 'g',
+			type: OverwriteType.Role,
+			allow: [P.ViewChannel, P.ReadMessageHistory],
+			deny: expect.arrayContaining([P.SendMessages, P.AttachFiles])
+		},
 		...['bot', 'user', 'staff'].map(id => ({
 			id,
 			type: id === 'staff' ? OverwriteType.Role : OverwriteType.Member,
@@ -124,3 +130,33 @@ it('conserve le lien si le résumé échoue', async () => {
 	expect(await run()).toContain('<#new>');
 	expect(remove).not.toHaveBeenCalled();
 });
+
+it.each(['BUG', 'SUGGESTION', 'TRANSLATION'])('autorise uniquement la lecture pour %s', async type => {
+	db.findFirst.mockResolvedValue({ ...ticket, type });
+	await run();
+	const rule = create.mock.calls[0][0].permissionOverwrites[0];
+	expect(rule.allow).toEqual([P.ViewChannel, P.ReadMessageHistory]);
+	expect(rule.deny).toEqual(
+		expect.arrayContaining([
+			P.SendMessages,
+			P.AttachFiles,
+			P.CreatePublicThreads,
+			P.CreatePrivateThreads,
+			P.SendMessagesInThreads
+		])
+	);
+	expect(send).toHaveBeenCalledOnce();
+});
+it.each(['ACCOUNT', 'REPORT', 'SECURITY', 'OTHER', 'BUG'])(
+	'protège les catégories privées et les anciens tickets %s',
+	async type => {
+		db.findFirst.mockResolvedValue({ ...ticket, type, publicAtCreation: type !== 'BUG' });
+		await run();
+		expect(create.mock.calls[0][0].permissionOverwrites[0]).toEqual({
+			id: 'g',
+			type: OverwriteType.Role,
+			deny: [P.ViewChannel]
+		});
+		expect(send).toHaveBeenCalledOnce();
+	}
+);
