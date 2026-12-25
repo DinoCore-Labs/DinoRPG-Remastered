@@ -32,7 +32,7 @@ function render(types: TicketType[]) {
 		.setTitle('🎫 Assistance DinoRPG Remastered')
 		.setDescription(
 			types.length
-				? 'Choisis une catégorie et remplis le formulaire. Ta demande sera enregistrée et tu recevras un numéro en privé.\n\nLes salons de suivi ne sont pas encore disponibles. Ne communique jamais de mot de passe ni de code de connexion.'
+				? 'Choisis une catégorie et remplis le formulaire. Ta demande sera enregistrée et tu recevras un numéro en privé.\n\nUn salon privé permettra de suivre ta demande avec l’équipe. Ne communique jamais de mot de passe ni de code de connexion.'
 				: 'Les demandes d’assistance sont temporairement suspendues.'
 		);
 	const components = [];
