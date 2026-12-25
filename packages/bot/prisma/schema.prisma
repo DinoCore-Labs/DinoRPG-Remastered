@@ -8,3 +8,19 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model DiscordMember {
+  /// Discord user ID, kept as a string like the keys in xp.json.
+  id            String    @id
+  username      String?
+  xp            Int       @default(0)
+  level         Int       @default(0)
+  messageCount  Int       @default(0)
+  lastXpAt      DateTime? @db.Timestamptz(3)
+  lastMessageAt DateTime? @db.Timestamptz(3)
+  joinedAt      DateTime? @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime  @default(now()) @updatedAt @db.Timestamptz(3)
+
+  @@index([xp(sort: Desc), id])
+}
