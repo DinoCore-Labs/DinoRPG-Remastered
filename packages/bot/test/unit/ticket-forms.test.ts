@@ -27,11 +27,14 @@ it.each(types)('ouvre et enregistre %s', async type => {
 	await open(type);
 	const json = showModal.mock.calls[0][0].toJSON();
 	expect(json.custom_id).toBe(formPrefix + type + ':' + context.id);
+	const visible = ['BUG', 'SUGGESTION', 'TRANSLATION'].includes(type);
+	expect(Boolean(json.components[0].description)).toBe(visible);
 	expect(json.components.length).toBeLessThanOrEqual(5);
 	expect(json.components.length).toBeGreaterThan(1);
 	expect(await submit(type)).toContain('#42');
 	expect(db.create.mock.calls[0][0].data).toMatchObject({
 		title: 'Sujet',
+		publicAtCreation: visible,
 		type,
 		description: expect.stringContaining('réponse'),
 		authorId: 'u',

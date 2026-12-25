@@ -9,7 +9,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
-import { categories } from './panel.js';
+import { categories, isPublicType } from './panel.js';
 
 const prefixes: Record<TicketType, string> = {
 	BUG: 'bug',
@@ -21,10 +21,16 @@ const prefixes: Record<TicketType, string> = {
 	OTHER: 'autre'
 };
 
-function permissions(guild: Guild, authorId: string, staff: string | null) {
+function permissions(guild: Guild, authorId: string, staff: string | null, visible: boolean) {
 	const access = [P.ViewChannel, P.SendMessages, P.ReadMessageHistory, P.AttachFiles];
+	const everyone = visible
+		? {
+				allow: [P.ViewChannel, P.ReadMessageHistory],
+				deny: [P.SendMessages, P.AttachFiles, P.CreatePublicThreads, P.CreatePrivateThreads, P.SendMessagesInThreads]
+			}
+		: { deny: [P.ViewChannel] };
 	return [
-		{ id: guild.id, type: OverwriteType.Role, deny: [P.ViewChannel] },
+		{ id: guild.id, type: OverwriteType.Role, ...everyone },
 		{ id: guild.client.user.id, type: OverwriteType.Member, allow: [...access, P.EmbedLinks, P.ManageChannels] },
 		{ id: authorId, type: OverwriteType.Member, allow: access },
 		...(staff ? [{ id: staff, type: OverwriteType.Role, allow: access }] : [])
@@ -60,7 +66,8 @@ async function provision(guild: Guild, id: number) {
 		throw new Error('Invalid staff role');
 	if (parent !== null && (!parent || (await guild.channels.fetch(parent))?.type !== ChannelType.GuildCategory))
 		throw new Error('Invalid category');
-	const rules = permissions(guild, ticket.authorId, staff);
+	const visible = ticket.publicAtCreation && isPublicType(ticket.type);
+	const rules = permissions(guild, ticket.authorId, staff, visible);
 	const channel = await guild.channels.create({
 		type: ChannelType.GuildText,
 		name: prefixes[ticket.type] + '-' + String(id).padStart(4, '0'),
@@ -73,11 +80,14 @@ async function provision(guild: Guild, id: number) {
 		actual.size !== rules.length ||
 		!rules.every(rule => {
 			const entry = actual.get(rule.id);
+			if (!entry || entry.type !== rule.type) return false;
+			const allow = rule.allow ?? [];
+			const deny = 'deny' in rule ? rule.deny : [];
 			return (
-				entry?.type === rule.type &&
-				(rule.id === guild.id
-					? entry.deny.has(P.ViewChannel) && !entry.allow.has(P.ViewChannel)
-					: entry.allow.has(P.ViewChannel))
+				entry.allow.has(allow, false) &&
+				entry.deny.has(deny, false) &&
+				!entry.allow.any(deny, false) &&
+				!entry.deny.any(allow, false)
 			);
 		})
 	) {
@@ -108,7 +118,11 @@ async function provision(guild: Guild, id: number) {
 		.setAuthor({ name: 'Ticket #' + id + ' · ' + categories[ticket.type][1] })
 		.setDescription(ticket.description)
 		.setTimestamp(ticket.createdAt)
-		.setFooter({ text: 'Ne communique jamais ton mot de passe ni tes codes de connexion.' });
+		.setFooter({
+			text: visible
+				? 'Visible par tout le serveur · Ne partage aucune donnée personnelle.'
+				: 'Salon privé · Ne communique jamais ton mot de passe ni tes codes de connexion.'
+		});
 	try {
 		await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
 	} catch {

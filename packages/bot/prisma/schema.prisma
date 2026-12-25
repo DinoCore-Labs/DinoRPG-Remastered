@@ -72,24 +72,25 @@ model TicketCategory {
 }
 
 model Ticket {
-  submissionId String?            @unique
-  id           Int                @id @default(autoincrement())
-  guildId      String
-  channelId    String?            @unique
+  publicAtCreation Boolean            @default(false)
+  submissionId     String?            @unique
+  id               Int                @id @default(autoincrement())
+  guildId          String
+  channelId        String?            @unique
   /// Discord IDs are independent of XP registration.
-  authorId     String
-  assignedToId String?
-  type         TicketType
-  category     TicketCategory     @relation(fields: [type], references: [type], onDelete: Restrict, onUpdate: Restrict)
-  title        String             @db.VarChar(150)
-  description  String             @db.Text
-  status       TicketStatus       @default(OPEN)
-  priority     TicketPriority     @default(NORMAL)
-  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
-  updatedAt    DateTime           @default(now()) @updatedAt @db.Timestamptz(3)
-  closedAt     DateTime?          @db.Timestamptz(3)
-  history      TicketHistory[]
-  githubIssue  TicketGithubIssue?
+  authorId         String
+  assignedToId     String?
+  type             TicketType
+  category         TicketCategory     @relation(fields: [type], references: [type], onDelete: Restrict, onUpdate: Restrict)
+  title            String             @db.VarChar(150)
+  description      String             @db.Text
+  status           TicketStatus       @default(OPEN)
+  priority         TicketPriority     @default(NORMAL)
+  createdAt        DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime           @default(now()) @updatedAt @db.Timestamptz(3)
+  closedAt         DateTime?          @db.Timestamptz(3)
+  history          TicketHistory[]
+  githubIssue      TicketGithubIssue?
 
   @@unique([id, type])
   @@index([guildId, status, createdAt])
