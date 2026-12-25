@@ -10,6 +10,7 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
 import { categories, isPublicType } from './panel.js';
+import { controls } from './staff.js';
 
 const prefixes: Record<TicketType, string> = {
 	BUG: 'bug',
@@ -124,7 +125,7 @@ async function provision(guild: Guild, id: number) {
 				: 'Salon privé · Ne communique jamais ton mot de passe ni tes codes de connexion.'
 		});
 	try {
-		await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
+		await channel.send({ embeds: [embed], ...controls(ticket) });
 	} catch {
 		console.error('[tickets] Summary failed', id, channel.id);
 		return link(channel.id) + ' · Résumé indisponible. Ta demande est enregistrée.';

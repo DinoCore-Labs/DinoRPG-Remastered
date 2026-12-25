@@ -1,0 +1,103 @@
+import type { ButtonInteraction, ChatInputCommandInteraction } from 'discord.js';
+import { beforeEach, expect, it, vi } from 'vitest';
+
+import { configure } from '../../src/tickets/config.js';
+import { controls, handleStaff, staffPrefix } from '../../src/tickets/staff.js';
+
+const db = vi.hoisted(() => ({ findFirst: vi.fn(), update: vi.fn() }));
+vi.mock('../../src/database/prisma.js', () => ({ prisma: { ticket: db, ticketCategory: db } }));
+const ticket = {
+	id: 4,
+	status: 'CLAIMED' as const,
+	priority: 'NORMAL' as const,
+	assignedToId: 'staff',
+	category: { staffRoleId: 'support' }
+};
+const edit = vi.fn();
+const click = (key: string, roles = ['support'], admin = false) =>
+	handleStaff({
+		customId: staffPrefix + '4:' + key,
+		channelId: 'c',
+		guildId: 'g',
+		user: { id: 'staff' },
+		member: { roles },
+		memberPermissions: { has: () => admin },
+		deferReply: vi.fn(),
+		editReply: (s: string) => s,
+		message: { edit },
+		isStringSelectMenu: () => key === 'priority',
+		values: ['HIGH']
+	} as unknown as ButtonInteraction);
+beforeEach(() => {
+	vi.resetAllMocks();
+	db.findFirst.mockResolvedValue(ticket);
+	db.update.mockResolvedValue(ticket);
+});
+it('refuse les autres joueurs et les anciens rôles', async () => {
+	await click('resolve', ['old']);
+	expect(db.update).not.toHaveBeenCalled();
+});
+it('vérifie le salon et le serveur', async () => {
+	db.findFirst.mockResolvedValue(null);
+	await click('work');
+	expect(db.findFirst).toHaveBeenCalledWith(
+		expect.objectContaining({ where: { id: 4, channelId: 'c', guildId: 'g' } })
+	);
+	expect(db.update).not.toHaveBeenCalled();
+});
+it('attribue un ticket libre', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, status: 'OPEN', assignedToId: null });
+	await click('claim');
+	expect(db.update.mock.calls[0][0].data).toMatchObject({ assignedToId: 'staff', status: 'CLAIMED' });
+});
+it.each([
+	['release', 'OPEN'],
+	['work', 'IN_PROGRESS'],
+	['wait', 'WAITING_USER'],
+	['resolve', 'RESOLVED']
+])('historise %s', async (key, status) => {
+	await click(key);
+	expect(db.update.mock.calls[0][0].data).toMatchObject({
+		status,
+		history: { create: { actorId: 'staff', fromStatus: 'CLAIMED', toStatus: status } }
+	});
+});
+it('permet une intervention administrateur sur un ticket attribué', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, assignedToId: 'other' });
+	await click('release');
+	expect(db.update).not.toHaveBeenCalled();
+	await click('release', [], true);
+	expect(db.update.mock.calls[0][0].data.assignedToId).toBeNull();
+});
+it('modifie la priorité', async () => {
+	await click('priority');
+	expect(db.update.mock.calls[0][0].data).toMatchObject({
+		priority: 'HIGH',
+		history: { create: { action: 'PRIORITY_CHANGED' } }
+	});
+});
+it('ne publie pas de faux succès après conflit', async () => {
+	db.update.mockRejectedValue({ code: 'P2025' });
+	expect(await click('work')).toContain('changer');
+	expect(edit).not.toHaveBeenCalled();
+});
+it.each(['CLOSED', 'RESOLVED'] as const)('verrouille les actions pour %s', async status => {
+	db.findFirst.mockResolvedValue({ ...ticket, status });
+	await click('work');
+	expect(db.update).not.toHaveBeenCalled();
+	for (const row of controls({ ...ticket, status }).components)
+		for (const component of row.toJSON().components) expect(component.disabled).toBe(true);
+});
+const config = (id: string) =>
+	configure({
+		guildId: 'g',
+		options: { getString: () => 'BUG', getRole: () => ({ id }), getChannel: () => null, getBoolean: () => null }
+	} as unknown as ChatInputCommandInteraction);
+it('refuse le rôle everyone', async () => {
+	await config('g');
+	expect(db.update).not.toHaveBeenCalled();
+});
+it('enregistre le rôle par catégorie', async () => {
+	await config('support');
+	expect(db.update.mock.calls[0][0]).toMatchObject({ where: { type: 'BUG' }, data: { staffRoleId: 'support' } });
+});

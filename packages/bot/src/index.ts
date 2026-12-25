@@ -20,6 +20,7 @@ import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { panelId } from './tickets/panel.js';
+import { handleStaff, staffPrefix } from './tickets/staff.js';
 
 // --- Types ---
 type Command = {
@@ -63,10 +64,21 @@ client.once(Events.ClientReady, () => {
 
 client.on(Events.InteractionCreate, async interaction => {
 	if (interaction.guildId !== process.env.GUILD_ID) return;
-	if (!interaction.isChatInputCommand() && !interaction.isStringSelectMenu() && !interaction.isModalSubmit()) return;
+	if (
+		!interaction.isChatInputCommand() &&
+		!interaction.isStringSelectMenu() &&
+		!interaction.isButton() &&
+		!interaction.isModalSubmit()
+	)
+		return;
 	try {
 		if (interaction.isChatInputCommand()) {
 			await commandsMap.get(interaction.commandName)?.execute(interaction);
+		} else if (
+			(interaction.isButton() || interaction.isStringSelectMenu()) &&
+			interaction.customId.startsWith(staffPrefix)
+		) {
+			await handleStaff(interaction);
 		} else if (interaction.isStringSelectMenu() && interaction.customId === panelId) {
 			await openForm(interaction);
 		} else if (interaction.isModalSubmit() && interaction.customId.startsWith(formPrefix)) {
