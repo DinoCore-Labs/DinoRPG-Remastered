@@ -21,7 +21,8 @@ export default defineConfig([
 			'**/node_modules/**',
 			'node_modules/**',
 			'app/client/public/ruffle/**',
-			'app/prisma/**'
+			'app/prisma/**',
+			'packages/bot/src/generated/prisma/**'
 		]
 	},
 	/* -------------------------------------------------------------------------- */
