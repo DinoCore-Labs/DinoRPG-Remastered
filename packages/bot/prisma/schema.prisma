@@ -72,6 +72,7 @@ model TicketCategory {
 }
 
 model Ticket {
+  submissionId String?            @unique
   id           Int                @id @default(autoincrement())
   guildId      String
   channelId    String?            @unique

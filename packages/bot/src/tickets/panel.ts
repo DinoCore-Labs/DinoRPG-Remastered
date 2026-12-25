@@ -3,15 +3,14 @@ import {
 	EmbedBuilder,
 	type GuildTextBasedChannel,
 	RESTJSONErrorCodes,
-	StringSelectMenuBuilder,
-	type StringSelectMenuInteraction
+	StringSelectMenuBuilder
 } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
 
 export const panelId = 'dinorpg:ticket:category';
-const categories = {
+export const categories = {
 	BUG: ['🐛', 'Signaler un bug'],
 	SUGGESTION: ['💡', 'Proposer une amélioration'],
 	TRANSLATION: ['🌍', 'Signaler une erreur de traduction'],
@@ -21,7 +20,7 @@ const categories = {
 	OTHER: ['❓', 'Autre demande']
 } satisfies Record<TicketType, string[]>;
 
-async function enabledTypes() {
+export async function enabledTypes() {
 	const rows = await prisma.ticketCategory.findMany({ where: { enabled: true }, select: { type: true } });
 	const enabled = new Set(rows.map(row => row.type));
 	return (Object.keys(categories) as TicketType[]).filter(type => enabled.has(type));
@@ -33,7 +32,7 @@ function render(types: TicketType[]) {
 		.setTitle('🎫 Assistance DinoRPG Remastered')
 		.setDescription(
 			types.length
-				? 'Choisis une catégorie pour découvrir les options d’assistance.\n\n**Aperçu** · La création de tickets sera disponible prochainement.\nNe publie aucune information personnelle dans ce salon.'
+				? 'Choisis une catégorie et remplis le formulaire. Ta demande sera enregistrée et tu recevras un numéro en privé.\n\nLes salons de suivi ne sont pas encore disponibles. Ne communique jamais de mot de passe ni de code de connexion.'
 				: 'Les demandes d’assistance sont temporairement suspendues.'
 		);
 	const components = [];
@@ -80,13 +79,4 @@ export async function installPanel(channel: GuildTextBasedChannel) {
 	} finally {
 		installing.delete(channelId);
 	}
-}
-
-export async function previewCategory(interaction: StringSelectMenuInteraction) {
-	const panel = await prisma.ticketPanel.findUnique({ where: { channelId: interaction.channelId } });
-	if (!panel || panel.guildId !== interaction.guildId || panel.messageId !== interaction.message.id)
-		return 'Ce panneau n’est plus actif.';
-	const type = (await enabledTypes()).find(key => key === interaction.values[0]);
-	if (!type) return 'Cette catégorie est indisponible.';
-	return `**${categories[type][1]}** · Aperçu uniquement. Aucun ticket n’a été créé.`;
 }

@@ -18,7 +18,8 @@ import { ticketCommand } from './commands/ticket.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
-import { panelId, previewCategory } from './tickets/panel.js';
+import { formPrefix, openForm, submitForm } from './tickets/forms.js';
+import { panelId } from './tickets/panel.js';
 
 // --- Types ---
 type Command = {
@@ -62,16 +63,18 @@ client.once(Events.ClientReady, () => {
 
 client.on(Events.InteractionCreate, async interaction => {
 	if (interaction.guildId !== process.env.GUILD_ID) return;
-	if (!interaction.isChatInputCommand() && !interaction.isStringSelectMenu()) return;
+	if (!interaction.isChatInputCommand() && !interaction.isStringSelectMenu() && !interaction.isModalSubmit()) return;
 	try {
 		if (interaction.isChatInputCommand()) {
 			await commandsMap.get(interaction.commandName)?.execute(interaction);
-		} else if (interaction.customId === panelId) {
+		} else if (interaction.isStringSelectMenu() && interaction.customId === panelId) {
+			await openForm(interaction);
+		} else if (interaction.isModalSubmit() && interaction.customId.startsWith(formPrefix)) {
 			await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-			await interaction.editReply(await previewCategory(interaction));
+			await interaction.editReply(await submitForm(interaction));
 		}
 	} catch (error) {
-		console.error('[bot] Interaction failed', interaction.id, error instanceof Error ? error.message : 'unknown');
+		console.error('[bot] Interaction failed', interaction.id, error instanceof Error ? error.name : 'unknown');
 		const content = 'Impossible de terminer cette action. Réessaie dans un instant.';
 		if (interaction.deferred || interaction.replied) {
 			await interaction.editReply(content).catch(() => undefined);
