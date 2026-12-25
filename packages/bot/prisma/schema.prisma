@@ -124,3 +124,10 @@ model TicketGithubIssue {
   @@unique([ticketId, type])
   @@index([repository, issueNumber])
 }
+
+model TicketPanel {
+  channelId String   @id
+  guildId   String
+  messageId String   @unique
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+}
