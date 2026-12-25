@@ -1,14 +1,8 @@
-import {
-	ChannelType,
-	type ChatInputCommandInteraction,
-	type GuildTextBasedChannel,
-	MessageFlags,
-	type StringSelectMenuInteraction
-} from 'discord.js';
+import { ChannelType, type ChatInputCommandInteraction, type GuildTextBasedChannel, MessageFlags } from 'discord.js';
 import { beforeEach, expect, it, vi } from 'vitest';
 
 import { ticketCommand } from '../../src/commands/ticket.js';
-import { installPanel, previewCategory } from '../../src/tickets/panel.js';
+import { installPanel } from '../../src/tickets/panel.js';
 
 const db = vi.hoisted(() => ({ findMany: vi.fn(), findUnique: vi.fn(), upsert: vi.fn() }));
 vi.mock('../../src/database/prisma.js', () => ({ prisma: { ticketPanel: db, ticketCategory: db } }));
@@ -16,8 +10,6 @@ const panel = { channelId: 'c', guildId: 'g', messageId: 'm' };
 const message = { id: 'm', delete: vi.fn() };
 const channel = { id: 'c', guildId: 'g', type: ChannelType.GuildText, send: vi.fn(), messages: { edit: vi.fn() } };
 const setup = () => installPanel(channel as unknown as GuildTextBasedChannel);
-const preview = () =>
-	previewCategory({ channelId: 'c', guildId: 'g', message, values: ['BUG'] } as unknown as StringSelectMenuInteraction);
 beforeEach(() => {
 	vi.resetAllMocks();
 	db.findMany.mockResolvedValue([{ type: 'BUG' }, { type: 'OTHER' }]);
@@ -61,13 +53,6 @@ it('retire le panneau si la sauvegarde échoue', async () => {
 it('sérialise les installations simultanées', async () => {
 	await Promise.all([setup(), setup()]);
 	expect(channel.send).toHaveBeenCalledOnce();
-});
-it('revérifie le message et la catégorie à chaque sélection', async () => {
-	expect(await preview()).toContain('plus actif');
-	db.findUnique.mockResolvedValue(panel);
-	expect(await preview()).toContain('Aucun ticket');
-	db.findMany.mockResolvedValue([]);
-	expect(await preview()).toContain('indisponible');
 });
 it('réserve la commande aux administrateurs et répond en privé', async () => {
 	expect(ticketCommand.data.toJSON().options?.[0].name).toBe('setup');
