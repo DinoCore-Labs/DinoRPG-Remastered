@@ -13,8 +13,9 @@ import {
 
 import { fixRolesCommand } from './commands/fixroles.js';
 import { pingCommand } from './commands/ping.js';
+import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
-import { handleXp } from './leveling/leveling.js';
+import { drainXp, handleXp } from './leveling/leveling.js';
 
 // --- Types ---
 type Command = {
@@ -67,10 +68,42 @@ client.on(Events.InteractionCreate, async interaction => {
 
 registerGuildMemberAddEvent(client);
 
+let stopping = false;
 client.on(Events.MessageCreate, async message => {
-	handleXp(message);
+	if (stopping) return;
+	try {
+		await handleXp(message);
+	} catch (error) {
+		console.error('[bot] XP processing failed', message.id, error);
+	}
 });
 
-// --- Start ---
-await deployCommands();
-client.login(process.env.DISCORD_TOKEN);
+async function shutdown() {
+	if (stopping) return;
+	stopping = true;
+	try {
+		await drainXp();
+		await client.destroy();
+	} finally {
+		await prisma.$disconnect();
+	}
+}
+
+// Check the migration before accepting Discord messages.
+try {
+	await prisma.discordMember.findFirst({ select: { id: true } });
+	await deployCommands();
+	await client.login(process.env.DISCORD_TOKEN);
+} catch (error) {
+	await shutdown();
+	throw error;
+}
+
+for (const signal of ['SIGINT', 'SIGTERM']) {
+	process.once(signal, () => {
+		void shutdown().catch(error => {
+			console.error('[bot] Shutdown failed', error);
+			process.exitCode = 1;
+		});
+	});
+}
