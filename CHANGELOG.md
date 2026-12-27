@@ -2,6 +2,20 @@
 
 ## 🔹 Core
 
+## 0.50.0
+
+### Minor Changes
+
+- 2ff6fe5: Release the DinoRPG Discord bot 1.0.0 with persistent support tickets and XP tracking.
+
+  - Store tickets, member progression and ticket history in a dedicated PostgreSQL database managed by Prisma.
+  - Let players submit bugs, suggestions and translation reports in public channels while keeping account requests, player reports, security reports and other requests private.
+  - Allow staff to assign, prioritize, close and reopen tickets, publish approved public reports to GitHub or link them to existing issues.
+  - Synchronize issue status and priority, notify players of changes and announce deployments after administrator confirmation.
+  - Add XP rankings, role synchronization, French, English, Spanish and German translations, and structured logging.
+
+  Migration required before starting the new bot. Configure the dedicated bot database, apply its migrations and import the latest xp.json after stopping the previous instance. Configure the GitHub App and signed webhook to enable issue synchronization.
+
 ## 0.49.0
 
 ### Minor Changes
@@ -774,6 +788,20 @@
 
 ## 🔹 Bot
 
+## 1.0.0
+
+### Major Changes
+
+- 2ff6fe5: Release the DinoRPG Discord bot 1.0.0 with persistent support tickets and XP tracking.
+
+  - Store tickets, member progression and ticket history in a dedicated PostgreSQL database managed by Prisma.
+  - Let players submit bugs, suggestions and translation reports in public channels while keeping account requests, player reports, security reports and other requests private.
+  - Allow staff to assign, prioritize, close and reopen tickets, publish approved public reports to GitHub or link them to existing issues.
+  - Synchronize issue status and priority, notify players of changes and announce deployments after administrator confirmation.
+  - Add XP rankings, role synchronization, French, English, Spanish and German translations, and structured logging.
+
+  Migration required before starting the new bot. Configure the dedicated bot database, apply its migrations and import the latest xp.json after stopping the previous instance. Configure the GitHub App and signed webhook to enable issue synchronization.
+
 ## 0.3.0
 
 ### Minor Changes
@@ -829,6 +857,25 @@
 - [ab4441c](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/ab4441c): configure bot discord
 
 ## 🔹 Server
+
+## 0.53.0
+
+### Minor Changes
+
+- 2ff6fe5: Release the DinoRPG Discord bot 1.0.0 with persistent support tickets and XP tracking.
+
+  - Store tickets, member progression and ticket history in a dedicated PostgreSQL database managed by Prisma.
+  - Let players submit bugs, suggestions and translation reports in public channels while keeping account requests, player reports, security reports and other requests private.
+  - Allow staff to assign, prioritize, close and reopen tickets, publish approved public reports to GitHub or link them to existing issues.
+  - Synchronize issue status and priority, notify players of changes and announce deployments after administrator confirmation.
+  - Add XP rankings, role synchronization, French, English, Spanish and German translations, and structured logging.
+
+  Migration required before starting the new bot. Configure the dedicated bot database, apply its migrations and import the latest xp.json after stopping the previous instance. Configure the GitHub App and signed webhook to enable issue synchronization.
+
+### Patch Changes
+
+- Updated dependencies [2ff6fe5]
+  - @dinorpg/core@0.50.0
 
 ## 0.52.0
 
@@ -1953,6 +2000,20 @@
 - [26f9f95](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/26f9f95): initialize server package with Fastify, TypeScript, tsc-watch, and dev/start scripts
 
 ## 🔹 Client
+
+## 0.51.0
+
+### Minor Changes
+
+- 2ff6fe5: Release the DinoRPG Discord bot 1.0.0 with persistent support tickets and XP tracking.
+
+  - Store tickets, member progression and ticket history in a dedicated PostgreSQL database managed by Prisma.
+  - Let players submit bugs, suggestions and translation reports in public channels while keeping account requests, player reports, security reports and other requests private.
+  - Allow staff to assign, prioritize, close and reopen tickets, publish approved public reports to GitHub or link them to existing issues.
+  - Synchronize issue status and priority, notify players of changes and announce deployments after administrator confirmation.
+  - Add XP rankings, role synchronization, French, English, Spanish and German translations, and structured logging.
+
+  Migration required before starting the new bot. Configure the dedicated bot database, apply its migrations and import the latest xp.json after stopping the previous instance. Configure the GitHub App and signed webhook to enable issue synchronization.
 
 ## 0.50.0
 
