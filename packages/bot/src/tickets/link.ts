@@ -129,6 +129,7 @@ export async function linkIssue(i: Interaction) {
 			where: guard,
 			data: {
 				githubPendingAt: null,
+				...(process.env.GITHUB_SYNC_ENABLED === 'true' ? { syncJobs: { create: { issueNumber: number } } } : {}),
 				githubIssue: { create: { repository, issueNumber: number, linkedById: actorId } },
 				history: { create: { actorId, action: 'GITHUB_LINKED' } }
 			}
