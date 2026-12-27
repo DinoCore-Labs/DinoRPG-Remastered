@@ -72,6 +72,7 @@ model TicketCategory {
 }
 
 model Ticket {
+  locale           String             @default("fr")
   controlsId       String?
   syncJobs         GithubSyncJob[]
   githubPendingAt  DateTime?          @db.Timestamptz(3)

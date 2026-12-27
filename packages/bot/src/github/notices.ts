@@ -8,26 +8,35 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { NoticeKind } from '../generated/prisma/client.js';
+import { messages, translations } from '../i18n/index.js';
 import { issueToken, repository, request } from './app.js';
 
 export const deploymentCommand = new SlashCommandSubcommandBuilder()
 	.setName('deploye')
-	.setDescription('Confirmer la mise en production sur dinorpg.fr')
+	.setDescription(messages().deploy)
+	.setDescriptionLocalizations(translations('deploy'))
 	.addIntegerOption(o =>
 		o
 			.setName('issue')
-			.setDescription('Numéro de l’issue GitHub')
+			.setDescription(messages().issue)
+			.setDescriptionLocalizations(translations('issue'))
 			.setRequired(true)
 			.setMinValue(1)
 			.setMaxValue(2147483647)
 	)
 	.addStringOption(o =>
-		o.setName('version').setDescription('Version déployée, par exemple 0.21.0').setRequired(true).setMaxLength(32)
+		o
+			.setName('version')
+			.setDescription(messages().version)
+			.setDescriptionLocalizations(translations('version'))
+			.setRequired(true)
+			.setMaxLength(32)
 	)
 	.addBooleanOption(o =>
 		o
 			.setName('confirmer')
-			.setDescription('Je confirme avoir vérifié cette modification sur dinorpg.fr')
+			.setDescription(messages().confirm)
+			.setDescriptionLocalizations(translations('confirm'))
 			.setRequired(true)
 	);
 
@@ -37,24 +46,24 @@ export function noticeKind(old: string | null, state: string): NoticeKind | null
 	return old === 'closed' && state === 'open' ? 'REOPENED' : null;
 }
 
-export function noticeText(kind: NoticeKind, reason: string | null, version: string | null) {
-	if (kind === 'DEPLOYED')
-		return '🚀 La modification est disponible sur https://dinorpg.fr en version ' + version + '.';
-	if (kind === 'REOPENED') return '🔄 L’issue GitHub a été rouverte. Le suivi reprend dans ce salon.';
-	if (reason === 'completed')
-		return '✅ L’équipe a marqué cette issue comme terminée sur GitHub. La mise en production reste à confirmer.';
-	if (reason === 'not_planned') return 'L’issue a été fermée sur GitHub sans intervention prévue.';
-	if (reason === 'duplicate') return 'L’issue a été fermée sur GitHub comme doublon.';
-	return 'L’issue a été fermée sur GitHub. Consulte le lien pour connaître les détails.';
+export function noticeText(kind: NoticeKind, reason: string | null, version: string | null, locale?: string) {
+	const ui = messages(locale);
+	if (kind === 'DEPLOYED') return ui.deployed + version + '.';
+	if (kind === 'REOPENED') return ui.reopened;
+	if (reason === 'completed') return ui.completed;
+	if (reason === 'not_planned') return ui.notPlanned;
+	if (reason === 'duplicate') return ui.duplicate;
+	return ui.closed;
 }
 
 export async function confirmDeployment(i: ChatInputCommandInteraction) {
+	const ui = messages(i.locale);
 	if (!i.guildId || i.guildId !== process.env.GUILD_ID || !i.memberPermissions?.has(PermissionFlagsBits.Administrator))
-		return 'Accès refusé.';
-	if (process.env.GITHUB_SYNC_ENABLED !== 'true') return 'Synchronisation GitHub désactivée.';
-	if (!i.options.getBoolean('confirmer', true)) return 'Annonce annulée.';
+		return ui.denied;
+	if (process.env.GITHUB_SYNC_ENABLED !== 'true') return ui.disabled;
+	if (!i.options.getBoolean('confirmer', true)) return ui.cancelNotice;
 	const version = i.options.getString('version', true).trim();
-	if (!/^v?\d+\.\d+\.\d+([+-][A-Za-z0-9.-]+)?$/.test(version)) return 'Version invalide. Exemple : 0.21.0';
+	if (!/^v?\d+\.\d+\.\d+([+-][A-Za-z0-9.-]+)?$/.test(version)) return ui.invalidVersion;
 	const issueNumber = i.options.getInteger('issue', true);
 	const issue = await request('/repos/' + repository + '/issues/' + issueNumber, await issueToken());
 	if (
@@ -63,7 +72,7 @@ export async function confirmDeployment(i: ChatInputCommandInteraction) {
 		issue.state !== 'closed' ||
 		issue.state_reason !== 'completed'
 	)
-		return 'Cette issue doit être terminée sur GitHub.';
+		return ui.mustComplete;
 	const guildId = i.guildId;
 	const result = await prisma.$transaction(async tx => {
 		const links = await tx.ticketGithubIssue.findMany({
@@ -86,10 +95,8 @@ export async function confirmDeployment(i: ChatInputCommandInteraction) {
 			skipDuplicates: true
 		});
 	});
-	if (!result) return 'Aucun ticket public résolu et synchronisé pour cette issue.';
-	return result.count
-		? 'Annonces de déploiement en attente : ' + result.count
-		: 'Déploiement déjà enregistré pour cette résolution.';
+	if (!result) return ui.noMatch;
+	return result.count ? ui.pending + result.count : ui.recorded;
 }
 
 export async function deliverNotice(client: Client, guildId: string) {
@@ -129,7 +136,7 @@ export async function deliverNotice(client: Client, guildId: string) {
 			return await skip();
 		const channel = await client.channels.fetch(t.channelId);
 		if (!channel || channel.type !== ChannelType.GuildText || channel.guildId !== guildId) return await skip();
-		const text = noticeText(item.kind, link.closeReason, item.version);
+		const text = noticeText(item.kind, link.closeReason, item.version, t.locale);
 		await channel.send({
 			content:
 				'<@' +

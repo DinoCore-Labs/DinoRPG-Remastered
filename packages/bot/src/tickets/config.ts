@@ -2,39 +2,55 @@ import { ChannelType, type ChatInputCommandInteraction, SlashCommandSubcommandBu
 
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
+import { messages, translations } from '../i18n/index.js';
 import { categories } from './panel.js';
 
 export const configuration = new SlashCommandSubcommandBuilder()
 	.setName('config')
-	.setDescription('Consulter ou modifier une catégorie de tickets')
+	.setDescription(messages().config)
+	.setDescriptionLocalizations(translations('config'))
 	.addStringOption(o =>
 		o
 			.setName('type')
-			.setDescription('Type de demande')
+			.setDescription(messages().type)
+			.setDescriptionLocalizations(translations('type'))
 			.setRequired(true)
-			.addChoices(...Object.entries(categories).map(([value, [, name]]) => ({ name, value })))
+			.addChoices(
+				...Object.entries(categories).map(([value, [, key]]) => ({
+					name: messages()[key],
+					name_localizations: translations(key),
+					value
+				}))
+			)
 	)
-	.addRoleOption(o => o.setName('staff').setDescription('Rôle autorisé à gérer les tickets'))
+	.addRoleOption(o =>
+		o.setName('staff').setDescription(messages().role).setDescriptionLocalizations(translations('role'))
+	)
 	.addChannelOption(o =>
 		o
 			.setName('categorie')
-			.setDescription('Catégorie Discord des nouveaux salons')
+			.setDescription(messages().parent)
+			.setDescriptionLocalizations(translations('parent'))
 			.addChannelTypes(ChannelType.GuildCategory)
 	)
-	.addBooleanOption(o => o.setName('active').setDescription('Accepter de nouvelles demandes'))
-	.addBooleanOption(o => o.setName('reset').setDescription('Retirer le rôle et la catégorie parente'));
+	.addBooleanOption(o =>
+		o.setName('active').setDescription(messages().accept).setDescriptionLocalizations(translations('accept'))
+	)
+	.addBooleanOption(o =>
+		o.setName('reset').setDescription(messages().reset).setDescriptionLocalizations(translations('reset'))
+	);
 
 export async function configure(i: ChatInputCommandInteraction) {
+	const ui = messages(i.locale);
 	const type = i.options.getString('type', true) as TicketType;
 	const role = i.options.getRole('staff');
 	const parent = i.options.getChannel('categorie');
 	const enabled = i.options.getBoolean('active');
 	const reset = i.options.getBoolean('reset');
-	if (!Object.hasOwn(categories, type) || !i.guildId) return 'Catégorie inconnue.';
-	if (reset && (role || parent)) return 'Utilise reset sans rôle ni catégorie.';
-	if (role && (role.id === i.guildId || role.managed))
-		return 'Choisis un rôle dédié, hors rôles automatiques et @everyone.';
-	if (parent && parent.type !== ChannelType.GuildCategory) return 'Choisis une catégorie Discord.';
+	if (!Object.hasOwn(categories, type) || !i.guildId) return ui.unknown;
+	if (reset && (role || parent)) return ui.resetOnly;
+	if (role && (role.id === i.guildId || role.managed)) return ui.dedicated;
+	if (parent && parent.type !== ChannelType.GuildCategory) return ui.selectParent;
 	const where = { type };
 	const config =
 		reset || role || parent || enabled !== null
@@ -48,10 +64,10 @@ export async function configure(i: ChatInputCommandInteraction) {
 				})
 			: await prisma.ticketCategory.findUniqueOrThrow({ where });
 	return [
-		categories[type][1] + ' · ' + (config.enabled ? 'Active' : 'Désactivée'),
-		'Équipe : ' + (config.staffRoleId ? '<@&' + config.staffRoleId + '>' : 'administrateurs uniquement'),
-		'Catégorie Discord : ' + (config.discordCategoryId ? '<#' + config.discordCategoryId + '>' : 'aucune'),
-		'Les droits des boutons changent immédiatement. Les permissions des salons existants restent inchangées.',
-		'Après activation ou désactivation, actualise le panneau avec /ticket setup.'
+		ui[categories[type][1]] + ' · ' + (config.enabled ? ui.active : ui.inactive),
+		ui.team + (config.staffRoleId ? '<@&' + config.staffRoleId + '>' : ui.adminsOnly),
+		ui.discordCategory + (config.discordCategoryId ? '<#' + config.discordCategoryId + '>' : ui.none),
+		ui.rights,
+		ui.refresh
 	].join('\n');
 }

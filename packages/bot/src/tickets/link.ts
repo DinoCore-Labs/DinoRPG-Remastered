@@ -15,6 +15,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import { issueToken, repository, request } from '../github/app.js';
+import { messages, shared } from '../i18n/index.js';
 import { canPublish } from './publish.js';
 
 export const linkPrefix = 'dinorpg:link:';
@@ -33,6 +34,7 @@ function permitted(i: Interaction, role: string | null, assigned: string | null)
 	);
 }
 export async function linkIssue(i: Interaction) {
+	const ui = messages(i.locale);
 	const id = Number(i.customId.slice(linkPrefix.length));
 	const fail = (content: string) =>
 		i.deferred ? i.editReply(content) : i.reply({ content, flags: MessageFlags.Ephemeral });
@@ -41,46 +43,41 @@ export async function linkIssue(i: Interaction) {
 	const where = { id, guildId: i.guildId, channelId: i.channelId };
 	const ticket = await prisma.ticket.findFirst({ where, include: { category: true, githubIssue: true } });
 	if (!ticket || !canPublish(ticket) || !permitted(i, ticket.category.staffRoleId, ticket.assignedToId))
-		return fail('Association non autorisée.');
+		return fail(ui.forbidden);
 	const base = 'https://github.com/' + repository + '/issues/';
-	if (ticket.githubIssue) return fail('Issue déjà associée · ' + base + ticket.githubIssue.issueNumber);
+	if (ticket.githubIssue) return fail(ui.already + base + ticket.githubIssue.issueNumber);
 	const pending = ticket.githubPendingAt;
-	if (pending && Date.now() - pending.getTime() < 300000)
-		return fail('Publication en cours. Attends cinq minutes avant de vérifier la liaison.');
+	if (pending && Date.now() - pending.getTime() < 300000) return fail(ui.waitFive);
 	if (i.isButton()) {
 		const input = new TextInputBuilder()
 			.setCustomId('number')
 			.setStyle(TextInputStyle.Short)
 			.setPlaceholder('Exemple : 287')
 			.setMaxLength(11);
-		const label = new LabelBuilder().setLabel('Numéro de l’issue GitHub').setTextInputComponent(input);
-		if (pending && i.memberPermissions?.has(P.Administrator))
-			label.setDescription('Si aucune issue n’existe après vérification sur GitHub, saisis RESET pour débloquer.');
+		const label = new LabelBuilder().setLabel(ui.issue).setTextInputComponent(input);
+		if (pending && i.memberPermissions?.has(P.Administrator)) label.setDescription(ui.unlockHelp);
 		return i.showModal(
 			new ModalBuilder()
 				.setCustomId(i.customId)
-				.setTitle('Associer le ticket #' + id)
+				.setTitle(ui.linkTicket + id)
 				.addLabelComponents(label)
 		);
 	}
 	const raw = i.fields.getTextInputValue('number').trim();
 	const reset = raw === 'RESET' && pending !== null && i.memberPermissions?.has(P.Administrator);
 	const number = Number(raw.replace(/^#/, ''));
-	let preview =
-		'Débloquer le ticket #' +
-		id +
-		' ? Confirme avoir vérifié sur GitHub qu’aucune issue n’a été créée. Aucun nouvel envoi automatique.';
+	let preview = ui.unlockTicket + id + ui.checkReset;
 	if (!reset) {
-		if (!/^#?[1-9]\d{0,9}$/.test(raw) || number > 2147483647) return fail('Numéro invalide.');
+		if (!/^#?[1-9]\d{0,9}$/.test(raw) || number > 2147483647) return fail(ui.invalidNumber);
 		const issue = await issueToken()
 			.then(token => request('/repos/' + repository + '/issues/' + number, token))
 			.catch(() => null);
 		if (!issue || issue.number !== number || issue.pull_request || issue.html_url !== base + number)
-			return fail('Issue introuvable, inaccessible ou pull request.');
+			return fail(ui.noIssue);
 		preview =
-			'Associer le ticket #' +
+			ui.linkTicket +
 			id +
-			' à cette issue (' +
+			ui.toIssue +
 			issue.state +
 			') ?\n' +
 			base +
@@ -91,9 +88,9 @@ export async function linkIssue(i: Interaction) {
 	const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
 		new ButtonBuilder()
 			.setCustomId('link:yes')
-			.setLabel(reset ? 'Débloquer' : 'Associer')
+			.setLabel(reset ? ui.unlock : ui.link)
 			.setStyle(reset ? ButtonStyle.Danger : ButtonStyle.Primary),
-		new ButtonBuilder().setCustomId('link:no').setLabel('Annuler').setStyle(ButtonStyle.Secondary)
+		new ButtonBuilder().setCustomId('link:no').setLabel(ui.cancel).setStyle(ButtonStyle.Secondary)
 	);
 	const prompt = await i.editReply({ content: preview, components: [row], allowedMentions: { parse: [] } });
 	const answer = await prompt
@@ -107,7 +104,7 @@ export async function linkIssue(i: Interaction) {
 		!permitted(answer, role, ticket.assignedToId) ||
 		(reset && !answer.memberPermissions?.has(P.Administrator))
 	)
-		return done('Opération annulée.');
+		return done(ui.cancelled);
 	const guard = {
 		...where,
 		updatedAt: ticket.updatedAt,
@@ -122,7 +119,7 @@ export async function linkIssue(i: Interaction) {
 	const actorId = i.user.id;
 	if (reset) {
 		const result = await prisma.ticket.updateMany({ where: guard, data: { githubPendingAt: null } });
-		return done(result.count ? 'Ticket débloqué. Aucune issue créée.' : 'Ticket modifié. Vérifie son état.');
+		return done(result.count ? ui.unlocked : ui.verify);
 	}
 	const linked = await prisma.ticket
 		.update({
@@ -138,13 +135,16 @@ export async function linkIssue(i: Interaction) {
 			if (['P2002', 'P2025'].includes((error as { code: string }).code)) return null;
 			throw error;
 		});
-	if (!linked) return done('Ticket modifié ou déjà associé. Vérifie son état.');
-	const content = 'Ticket #' + id + ' associé à ' + base + number;
+	if (!linked) return done(ui.verifyLink);
+	const content = 'Ticket #' + id + ui.linkedTo + base + number;
 	try {
 		if (!i.channel?.isSendable()) throw new Error();
-		await i.channel.send({ content, allowedMentions: { parse: [] } });
+		await i.channel.send({
+			content: 'Ticket #' + id + shared.linkedTo + base + number,
+			allowedMentions: { parse: [] }
+		});
 	} catch {
-		return done(content + ' · Annonce Discord impossible.');
+		return done(content + ui.failed);
 	}
 	return done(content);
 }

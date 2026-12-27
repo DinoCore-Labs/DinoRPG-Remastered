@@ -11,31 +11,32 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { Ticket, TicketAction, TicketPriority, TicketStatus } from '../generated/prisma/client.js';
+import { messages, shared } from '../i18n/index.js';
 import { archiveChannel, confirmClose, history } from './archive.js';
 import { linkPrefix } from './link.js';
 import { canPublish, publish } from './publish.js';
 
 export const staffPrefix = 'dinorpg:staff:';
 const statuses: Record<TicketStatus, string> = {
-	OPEN: 'Ouvert',
-	CLAIMED: 'Pris en charge',
-	WAITING_USER: 'En attente du joueur',
-	IN_PROGRESS: 'En traitement',
-	RESOLVED: 'Résolu',
-	CLOSED: 'Fermé'
+	OPEN: shared.open,
+	CLAIMED: shared.claimed,
+	WAITING_USER: shared.waiting,
+	IN_PROGRESS: shared.workingOn,
+	RESOLVED: shared.resolved,
+	CLOSED: shared.closedStatus
 };
 const priorities: Record<TicketPriority, string> = {
-	LOW: 'Basse',
-	NORMAL: 'Normale',
-	HIGH: 'Haute',
-	URGENT: 'Urgente'
+	LOW: shared.low,
+	NORMAL: shared.normal,
+	HIGH: shared.high,
+	URGENT: shared.urgent
 };
 const actions = [
-	['claim', 'Prendre en charge', ButtonStyle.Primary],
-	['release', 'Libérer', ButtonStyle.Secondary],
-	['wait', 'En attente', ButtonStyle.Secondary],
-	['work', 'En traitement', ButtonStyle.Primary],
-	['resolve', 'Résoudre', ButtonStyle.Success]
+	['claim', shared.claim, ButtonStyle.Primary],
+	['release', shared.release, ButtonStyle.Secondary],
+	['wait', shared.wait, ButtonStyle.Secondary],
+	['work', shared.workingOn, ButtonStyle.Primary],
+	['resolve', shared.resolve, ButtonStyle.Success]
 ] as const;
 
 export function controls(
@@ -62,7 +63,7 @@ export function controls(
 	}
 	const menu = new StringSelectMenuBuilder()
 		.setCustomId(prefix + 'priority')
-		.setPlaceholder('Modifier la priorité')
+		.setPlaceholder(shared.modify)
 		.setDisabled(finished);
 	for (const [value, label] of Object.entries(priorities))
 		menu.addOptions({ label, value, default: value === priority });
@@ -70,31 +71,31 @@ export function controls(
 		new ButtonBuilder()
 			.setCustomId(prefix + (status === 'CLOSED' ? 'reopen' : 'close'))
 			.setStyle(status === 'CLOSED' ? ButtonStyle.Primary : ButtonStyle.Danger)
-			.setLabel(status === 'CLOSED' ? 'Réouvrir' : 'Fermer'),
+			.setLabel(status === 'CLOSED' ? shared.reopen : shared.close),
 		new ButtonBuilder()
 			.setCustomId(prefix + 'history')
 			.setStyle(ButtonStyle.Secondary)
-			.setLabel('Historique')
+			.setLabel(shared.history)
 	);
 	if (canPublish(ticket))
 		lifecycle.addComponents(
 			new ButtonBuilder()
 				.setCustomId(prefix + 'github')
-				.setLabel('Créer une issue GitHub')
+				.setLabel(shared.createIssue)
 				.setStyle(ButtonStyle.Primary),
 			new ButtonBuilder()
 				.setCustomId(linkPrefix + id)
-				.setLabel('Associer une issue')
+				.setLabel(shared.linkIssue)
 				.setStyle(ButtonStyle.Secondary)
 		);
 	return {
 		content:
 			'**' +
 			statuses[status] +
-			'** · Priorité ' +
+			shared.priority +
 			priorities[priority] +
 			' · ' +
-			(assignedToId ? '<@' + assignedToId + '>' : 'Non attribué'),
+			(assignedToId ? '<@' + assignedToId + '>' : shared.unassigned),
 		components: [buttons, new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu), lifecycle],
 		allowedMentions: { parse: [] as never[] }
 	};
@@ -103,31 +104,30 @@ export function controls(
 type StaffInteraction = ButtonInteraction | StringSelectMenuInteraction;
 
 export async function handleStaff(i: StaffInteraction) {
+	const ui = messages(i.locale);
 	await i.deferReply({ flags: MessageFlags.Ephemeral });
 	const [raw, key, ...extra] = i.customId.slice(staffPrefix.length).split(':');
 	const id = Number(raw);
 	if (!i.guildId || !i.channelId || !Number.isSafeInteger(id) || id < 1 || id > 2147483647 || extra.length)
-		return i.editReply('Action invalide.');
+		return i.editReply(ui.invalid);
 	const where = { id, guildId: i.guildId, channelId: i.channelId };
 	const ticket = await prisma.ticket.findFirst({ where, include: { category: true, githubIssue: true } });
-	if (!ticket) return i.editReply('Ce ticket ne correspond pas au salon.');
+	if (!ticket) return i.editReply(ui.wrong);
 	const admin = i.memberPermissions?.has(PermissionFlagsBits.Administrator);
 	const role = ticket.category.staffRoleId;
 	const roles = i.member?.roles;
 	const staff =
 		role && role !== i.guildId && roles && (Array.isArray(roles) ? roles.includes(role) : roles.cache.has(role));
-	if (!admin && !staff) return i.editReply('Action réservée à l’équipe de cette catégorie.');
+	if (!admin && !staff) return i.editReply(ui.restricted);
 	if (key === 'history') return history(i, id);
 	const actorId = i.user.id;
 	let { assignedToId, priority } = ticket;
 	let status: TicketStatus = ticket.status;
 	let action: TicketAction = 'STATUS_CHANGED';
-	if (assignedToId && assignedToId !== actorId && !admin)
-		return i.editReply('Ce ticket est attribué à un autre membre de l’équipe.');
+	if (assignedToId && assignedToId !== actorId && !admin) return i.editReply(ui.taken);
 	if (!i.isStringSelectMenu() && key === 'github') return publish(i, ticket, role);
 	if (!i.isStringSelectMenu() && (key === 'close' || key === 'reopen')) {
-		if ((key === 'reopen') !== (ticket.status === 'CLOSED'))
-			return i.editReply('Cette action ne correspond plus au statut.');
+		if ((key === 'reopen') !== (ticket.status === 'CLOSED')) return i.editReply(ui.stale);
 		if (key === 'close') {
 			const answer = await confirmClose(i, id);
 			if (!answer) return;
@@ -142,26 +142,25 @@ export async function handleStaff(i: StaffInteraction) {
 					(!assignedToId || assignedToId === actorId)
 				)
 			)
-				return i.editReply('Autorisation expirée.');
+				return i.editReply(ui.expired);
 		}
 		const changed = await archiveChannel(i, ticket, role).catch(() => null);
-		if (!changed) return i.editReply('Transition non confirmée. Vérifie le statut et les permissions du salon.');
+		if (!changed) return i.editReply(ui.transition);
 		return refresh(i, changed);
 	}
-	if (ticket.status === 'CLOSED' || ticket.status === 'RESOLVED')
-		return i.editReply('Ce ticket est déjà résolu ou fermé.');
+	if (ticket.status === 'CLOSED' || ticket.status === 'RESOLVED') return i.editReply(ui.finished);
 	if (i.isStringSelectMenu()) {
 		const value = i.values[0];
-		if (key !== 'priority' || !Object.hasOwn(priorities, value)) return i.editReply('Priorité invalide.');
+		if (key !== 'priority' || !Object.hasOwn(priorities, value)) return i.editReply(ui.invalidPriority);
 		priority = value as TicketPriority;
 		action = 'PRIORITY_CHANGED';
 	} else if (key === 'claim') {
-		if (assignedToId) return i.editReply('Ce ticket est déjà attribué.');
+		if (assignedToId) return i.editReply(ui.assigned);
 		assignedToId = actorId;
 		status = 'CLAIMED';
 		action = 'CLAIMED';
 	} else {
-		if (!assignedToId) return i.editReply('Prends d’abord le ticket en charge.');
+		if (!assignedToId) return i.editReply(ui.claimFirst);
 		switch (key) {
 			case 'release':
 				assignedToId = null;
@@ -178,10 +177,10 @@ export async function handleStaff(i: StaffInteraction) {
 				status = 'RESOLVED';
 				break;
 			default:
-				return i.editReply('Action inconnue.');
+				return i.editReply(ui.unknownAction);
 		}
 	}
-	if (status === ticket.status && priority === ticket.priority) return i.editReply('Aucun changement.');
+	if (status === ticket.status && priority === ticket.priority) return i.editReply(ui.same);
 	// A competing update must not overwrite the assignee or append a second history event.
 	const updated = await prisma.ticket
 		.update({
@@ -219,18 +218,17 @@ export async function handleStaff(i: StaffInteraction) {
 			if ((error as { code?: string })?.code === 'P2025') return null;
 			throw error;
 		});
-	if (!updated) return i.editReply('Le ticket vient de changer. Vérifie son état avant de réessayer.');
+	if (!updated) return i.editReply(ui.changed);
 	return refresh(i, updated);
 }
 
 async function refresh(i: StaffInteraction, updated: Ticket) {
+	const ui = messages(i.locale);
 	const id = updated.id;
 	try {
 		await i.message.edit(controls(updated));
 	} catch {
-		return i.editReply(
-			'Modification enregistrée. Affichage indisponible, demande à un administrateur de lancer /ticket controles.'
-		);
+		return i.editReply(ui.display);
 	}
-	return i.editReply('Ticket #' + id + ' mis à jour.');
+	return i.editReply('Ticket #' + id + ui.updated);
 }

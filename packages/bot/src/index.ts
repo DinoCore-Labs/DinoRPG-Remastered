@@ -19,6 +19,7 @@ import { ticketCommand } from './commands/ticket.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
 import { startSync } from './github/sync.js';
+import { messages } from './i18n/index.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
@@ -92,7 +93,7 @@ client.on(Events.InteractionCreate, async interaction => {
 		}
 	} catch (error) {
 		console.error('[bot] Interaction failed', interaction.id, error instanceof Error ? error.name : 'unknown');
-		const content = 'Impossible de terminer cette action. Réessaie dans un instant.';
+		const content = messages(interaction.locale).error;
 		if (interaction.deferred || interaction.replied) {
 			await interaction.editReply(content).catch(() => undefined);
 		} else {

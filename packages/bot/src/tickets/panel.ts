@@ -8,6 +8,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
+import { messages, shared } from '../i18n/index.js';
 
 export const panelId = 'dinorpg:ticket:category';
 export function isPublicType(type: TicketType) {
@@ -15,14 +16,14 @@ export function isPublicType(type: TicketType) {
 }
 
 export const categories = {
-	BUG: ['🐛', 'Signaler un bug'],
-	SUGGESTION: ['💡', 'Proposer une amélioration'],
-	TRANSLATION: ['🌍', 'Signaler une erreur de traduction'],
-	ACCOUNT: ['🔐', 'Problème de compte'],
-	REPORT: ['🚩', 'Signaler un joueur'],
-	SECURITY: ['🛡️', 'Signaler un problème de sécurité'],
-	OTHER: ['❓', 'Autre demande']
-} satisfies Record<TicketType, string[]>;
+	BUG: ['🐛', 'reportBug'],
+	SUGGESTION: ['💡', 'suggest'],
+	TRANSLATION: ['🌍', 'translation'],
+	ACCOUNT: ['🔐', 'account'],
+	REPORT: ['🚩', 'report'],
+	SECURITY: ['🛡️', 'security'],
+	OTHER: ['❓', 'other']
+} as const satisfies Record<TicketType, readonly [string, keyof typeof shared]>;
 
 export async function enabledTypes() {
 	const rows = await prisma.ticketCategory.findMany({ where: { enabled: true }, select: { type: true } });
@@ -33,21 +34,17 @@ export async function enabledTypes() {
 function render(types: TicketType[]) {
 	const embed = new EmbedBuilder()
 		.setColor(0x99501f)
-		.setTitle('🎫 Assistance DinoRPG Remastered')
-		.setDescription(
-			types.length
-				? 'Choisis une catégorie et remplis le formulaire. Ta demande sera enregistrée et tu recevras un numéro en privé.\n\nLes bugs, suggestions et traductions sont visibles par tout le serveur. Les autres demandes restent privées. Ne communique jamais de mot de passe ni de code de connexion.'
-				: 'Les demandes d’assistance sont temporairement suspendues.'
-		);
+		.setTitle(shared.assistance)
+		.setDescription(types.length ? shared.instructions : shared.paused);
 	const components = [];
 	if (types.length) {
-		const menu = new StringSelectMenuBuilder().setCustomId(panelId).setPlaceholder('Choisir une catégorie…');
+		const menu = new StringSelectMenuBuilder().setCustomId(panelId).setPlaceholder(shared.choose);
 		for (const type of types) {
 			const [emoji, label] = categories[type];
 			menu.addOptions({
-				label,
+				label: shared[label],
 				value: type,
-				description: isPublicType(type) ? 'Visible par tout le serveur' : 'Salon privé',
+				description: isPublicType(type) ? shared.publicChannel : shared.privateChannel,
 				emoji: { name: emoji }
 			});
 		}
@@ -58,9 +55,10 @@ function render(types: TicketType[]) {
 
 const installing = new Set<string>();
 
-export async function installPanel(channel: GuildTextBasedChannel) {
+export async function installPanel(channel: GuildTextBasedChannel, locale?: string) {
+	const ui = messages(locale);
 	const channelId = channel.id;
-	if (installing.has(channelId)) return 'Installation déjà en cours dans ce salon.';
+	if (installing.has(channelId)) return ui.installing;
 	installing.add(channelId);
 	try {
 		const payload = render(await enabledTypes());
@@ -68,7 +66,7 @@ export async function installPanel(channel: GuildTextBasedChannel) {
 		if (current) {
 			try {
 				await channel.messages.edit(current.messageId, payload);
-				return 'Panneau mis à jour.';
+				return ui.refreshed;
 			} catch (error) {
 				if ((error as { code?: number })?.code !== RESTJSONErrorCodes.UnknownMessage) throw error;
 			}
@@ -84,7 +82,7 @@ export async function installPanel(channel: GuildTextBasedChannel) {
 			await message.delete().catch(() => console.error('[bot] Orphan ticket panel', message.id));
 			throw error;
 		}
-		return 'Panneau installé.';
+		return ui.installed;
 	} finally {
 		installing.delete(channelId);
 	}
