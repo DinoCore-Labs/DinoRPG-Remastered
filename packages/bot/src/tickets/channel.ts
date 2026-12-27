@@ -10,6 +10,7 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
 import { messages, shared } from '../i18n/index.js';
+import { log } from '../log.js';
 import { categories, isPublicType } from './panel.js';
 import { controls } from './staff.js';
 
@@ -40,7 +41,7 @@ function permissions(guild: Guild, authorId: string, staff: string | null, visib
 }
 
 async function discard(channel: TextChannel) {
-	await channel.delete('Salon de ticket non lié').catch(() => console.error('[tickets] Cleanup failed', channel.id));
+	await channel.delete('Salon de ticket non lié').catch(error => log('ticket.cleanup_failed', {}, error));
 }
 
 const pending = new Map<number, Promise<string>>();
@@ -51,7 +52,7 @@ export function ensureChannel(guild: Guild, id: number, locale?: string) {
 	if (current) return current;
 	const job = provision(guild, id, locale)
 		.catch((error: unknown) => {
-			console.error('[tickets] Channel creation failed', id, (error as { code?: number })?.code ?? 'configuration');
+			log('ticket.channel_failed', { ticketId: id }, error);
 			return 'Ticket #' + id + ui.noChannel;
 		})
 		.finally(() => pending.delete(id));
@@ -116,6 +117,7 @@ async function provision(guild: Guild, id: number, locale?: string) {
 		const saved = await prisma.ticket.findUnique({ where: { id }, select: { channelId: true } });
 		return saved?.channelId ? link(saved.channelId) : 'Ticket #' + id + ui.missing;
 	}
+	log('ticket.channel_ready', { ticketId: id });
 	const embed = new EmbedBuilder()
 		.setColor(0x99501f)
 		.setTitle(ticket.title)
@@ -128,8 +130,8 @@ async function provision(guild: Guild, id: number, locale?: string) {
 	try {
 		const sent = await channel.send({ embeds: [embed], ...controls(ticket) });
 		if (sent?.id) await prisma.ticket.update({ where: { id: ticket.id }, data: { controlsId: sent.id } });
-	} catch {
-		console.error('[tickets] Summary failed', id, channel.id);
+	} catch (error) {
+		log('ticket.summary_failed', { ticketId: id }, error);
 		return link(channel.id) + ui.noSummary;
 	}
 	return link(channel.id);

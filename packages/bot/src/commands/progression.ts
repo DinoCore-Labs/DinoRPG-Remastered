@@ -12,6 +12,7 @@ import { language, messages, translations } from '../i18n/index.js';
 import { levelFor, queueMember, syncLevelRole } from '../leveling/leveling.js';
 import { XP_LEVELS } from '../leveling/xp-config.js';
 import { setLevel } from '../leveling/xp-data.js';
+import { log } from '../log.js';
 
 const admin = PermissionFlagsBits.Administrator;
 const format = (locale?: string) => (n: number) => n.toLocaleString(language(locale));
@@ -204,7 +205,10 @@ const xpCommand = {
 			const saved = before
 				? await players.update({ where: { id, xp: before.xp }, data })
 				: await players.create({ data: { id, ...data } });
-			const synced = await applyRole(member, xp, saved.level).catch(() => false);
+			const synced = await applyRole(member, xp, saved.level).catch(error => {
+				log('xp.role_failed', {}, error);
+				return false;
+			});
 			return (
 				'<@' +
 				id +
@@ -251,7 +255,10 @@ const sync = {
 				const success = await queueMember(member.id, async () => {
 					const row = await players.findUnique({ where: { id: member.id } });
 					return applyRole(member, row?.xp ?? 0, row?.level ?? 0);
-				}).catch(() => false);
+				}).catch(error => {
+					log('xp.role_failed', {}, error);
+					return false;
+				});
 				if (success) ok++;
 				else failed++;
 			}

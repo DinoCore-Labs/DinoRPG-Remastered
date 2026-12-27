@@ -16,6 +16,7 @@ import {
 import { prisma } from '../database/prisma.js';
 import { issueToken, repository, request } from '../github/app.js';
 import { messages, shared } from '../i18n/index.js';
+import { log } from '../log.js';
 import { canPublish } from './publish.js';
 
 export const linkPrefix = 'dinorpg:link:';
@@ -71,7 +72,10 @@ export async function linkIssue(i: Interaction) {
 		if (!/^#?[1-9]\d{0,9}$/.test(raw) || number > 2147483647) return fail(ui.invalidNumber);
 		const issue = await issueToken()
 			.then(token => request('/repos/' + repository + '/issues/' + number, token))
-			.catch(() => null);
+			.catch(error => {
+				log('github.lookup_failed', { ticketId: id, issueNumber: number }, error);
+				return null;
+			});
 		if (!issue || issue.number !== number || issue.pull_request || issue.html_url !== base + number)
 			return fail(ui.noIssue);
 		preview =
@@ -136,6 +140,7 @@ export async function linkIssue(i: Interaction) {
 			throw error;
 		});
 	if (!linked) return done(ui.verifyLink);
+	log('github.linked', { ticketId: id, issueNumber: number });
 	const content = 'Ticket #' + id + ui.linkedTo + base + number;
 	try {
 		if (!i.channel?.isSendable()) throw new Error();
@@ -143,7 +148,8 @@ export async function linkIssue(i: Interaction) {
 			content: 'Ticket #' + id + shared.linkedTo + base + number,
 			allowedMentions: { parse: [] }
 		});
-	} catch {
+	} catch (error) {
+		log('github.announcement_failed', { ticketId: id, issueNumber: number }, error);
 		return done(content + ui.failed);
 	}
 	return done(content);

@@ -9,6 +9,7 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { NoticeKind } from '../generated/prisma/client.js';
 import { messages, translations } from '../i18n/index.js';
+import { log } from '../log.js';
 import { issueToken, repository, request } from './app.js';
 
 export const deploymentCommand = new SlashCommandSubcommandBuilder()
@@ -155,9 +156,10 @@ export async function deliverNotice(client: Client, guildId: string) {
 			enforceNonce: true
 		});
 		await prisma.ticketNotice.update({ where, data: { sentAt: new Date() } });
+		log('github.notice_sent', { noticeId: item.id, ticketId: t.id, issueNumber: link.issueNumber });
 	} catch (error) {
 		if ((error as { code?: number })?.code === 10003) return await skip();
-		console.error('[github] Notice failed', item.id);
+		log('github.notice_retry', { noticeId: item.id, ticketId: item.ticketId, attempt: item.attempts + 1 }, error);
 		await prisma.ticketNotice.update({
 			where,
 			data: { availableAt: new Date(Date.now() + Math.min(3600000, 5000 * 2 ** item.attempts)) }
