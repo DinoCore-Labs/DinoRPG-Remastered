@@ -1,7 +1,6 @@
 import {
 	type ChatInputCommandInteraction as Interaction,
 	EmbedBuilder,
-	type GuildMember,
 	MessageFlags,
 	PermissionFlagsBits,
 	SlashCommandBuilder
@@ -9,9 +8,9 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import { language, messages, translations } from '../i18n/index.js';
-import { levelFor, queueMember, syncLevelRole } from '../leveling/leveling.js';
+import { levelFor, queueMember } from '../leveling/leveling.js';
+import { applyRole, restoreRole } from '../leveling/roles.js';
 import { XP_LEVELS } from '../leveling/xp-config.js';
-import { setLevel } from '../leveling/xp-data.js';
 import { log } from '../log.js';
 
 const admin = PermissionFlagsBits.Administrator;
@@ -148,12 +147,6 @@ export function adjustedXp(previous: number, operation: string, amount: number) 
 	}
 }
 
-async function applyRole(member: GuildMember, xp: number, previous: number) {
-	const level = levelFor(xp);
-	if (!(await syncLevelRole(member.guild, member, level))) return false;
-	return previous === level || setLevel(member.id, previous, level);
-}
-
 const xpData = new SlashCommandBuilder()
 	.setName('xp')
 	.setDescription(messages().manageXp)
@@ -226,7 +219,7 @@ const xpCommand = {
 };
 
 let syncing = false;
-const sync = {
+export const syncRolesCommand = {
 	data: new SlashCommandBuilder()
 		.setName('syncroles')
 		.setDescription(messages().sync)
@@ -252,13 +245,12 @@ const sync = {
 				failed = 0;
 			for (const member of members) {
 				if (member.user.bot) continue;
-				const success = await queueMember(member.id, async () => {
-					const row = await players.findUnique({ where: { id: member.id } });
-					return applyRole(member, row?.xp ?? 0, row?.level ?? 0);
-				}).catch(error => {
-					log('xp.role_failed', {}, error);
-					return false;
-				});
+				const success = await restoreRole(member)
+					.then(result => result.synced)
+					.catch(error => {
+						log('xp.role_failed', {}, error);
+						return false;
+					});
 				if (success) ok++;
 				else failed++;
 			}
@@ -268,4 +260,4 @@ const sync = {
 		}
 	}
 };
-export const progressionCommands = [rank, leaderboard, xpCommand, sync];
+export const progressionCommands = [rank, leaderboard, xpCommand, syncRolesCommand];

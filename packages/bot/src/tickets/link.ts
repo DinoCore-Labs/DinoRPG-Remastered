@@ -39,7 +39,7 @@ export async function linkIssue(i: Interaction) {
 	const id = Number(i.customId.slice(linkPrefix.length));
 	const fail = (content: string) =>
 		i.deferred ? i.editReply(content) : i.reply({ content, flags: MessageFlags.Ephemeral });
-	if (!i.guildId || !i.channelId || !Number.isInteger(id) || id < 1 || id > 2147483647) return fail('Ticket invalide.');
+	if (!i.guildId || !i.channelId || !Number.isInteger(id) || id < 1 || id > 2147483647) return fail(ui.invalidTicket);
 	if (i.isModalSubmit()) await i.deferReply({ flags: MessageFlags.Ephemeral });
 	const where = { id, guildId: i.guildId, channelId: i.channelId };
 	const ticket = await prisma.ticket.findFirst({ where, include: { category: true, githubIssue: true } });
@@ -53,7 +53,7 @@ export async function linkIssue(i: Interaction) {
 		const input = new TextInputBuilder()
 			.setCustomId('number')
 			.setStyle(TextInputStyle.Short)
-			.setPlaceholder('Exemple : 287')
+			.setPlaceholder(ui.issueExample)
 			.setMaxLength(11);
 		const label = new LabelBuilder().setLabel(ui.issue).setTextInputComponent(input);
 		if (pending && i.memberPermissions?.has(P.Administrator)) label.setDescription(ui.unlockHelp);

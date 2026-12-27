@@ -68,7 +68,7 @@ export const ticketCommand = {
 		if (interaction.options.getSubcommand() === 'retry') {
 			if (!interaction.guild) return interaction.editReply(ui.guildOffline);
 			return interaction.editReply(
-				await ensureChannel(interaction.guild, interaction.options.getInteger('numero', true), interaction.locale)
+				await ensureChannel(interaction.guild, interaction.options.getInteger('numero', true), interaction.locale, true)
 			);
 		}
 		const channel = interaction.channel;
