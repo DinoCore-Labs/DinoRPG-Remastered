@@ -12,6 +12,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { Ticket, TicketAction } from '../generated/prisma/client.js';
+import { messages } from '../i18n/index.js';
 
 const write = P.SendMessages | P.AttachFiles | P.CreatePublicThreads | P.CreatePrivateThreads | P.SendMessagesInThreads;
 type Saved = { id: string; allow: string; deny: string };
@@ -81,18 +82,19 @@ export async function transition(channel: TextChannel, ticket: Ticket, actorId: 
 	}
 }
 
-const actions: Record<TicketAction, string> = {
-	CREATED: 'Création',
-	CLAIMED: 'Prise en charge',
-	UNASSIGNED: 'Libération',
-	STATUS_CHANGED: 'Changement de statut',
-	PRIORITY_CHANGED: 'Priorité',
-	GITHUB_LINKED: 'Issue associée',
-	GITHUB_UNLINKED: 'Issue dissociée',
-	CLOSED: 'Fermeture',
-	REOPENED: 'Réouverture'
-};
+const actions = (ui: ReturnType<typeof messages>): Record<TicketAction, string> => ({
+	CREATED: ui.creation,
+	CLAIMED: ui.assignment,
+	UNASSIGNED: ui.released,
+	STATUS_CHANGED: ui.statusChange,
+	PRIORITY_CHANGED: ui.priorityChange,
+	GITHUB_LINKED: ui.linked,
+	GITHUB_UNLINKED: ui.unlinked,
+	CLOSED: ui.closure,
+	REOPENED: ui.reopening
+});
 export async function history(i: MessageComponentInteraction, id: number) {
+	const ui = messages(i.locale);
 	const rows = await prisma.ticketHistory.findMany({
 		where: { ticketId: id },
 		orderBy: [{ createdAt: 'asc' }, { id: 'asc' }]
@@ -103,23 +105,24 @@ export async function history(i: MessageComponentInteraction, id: number) {
 		return [
 			row.createdAt.toISOString(),
 			row.actorId ?? 'Bot',
-			actions[row.action],
+			actions(ui)[row.action],
 			change.filter(Boolean).join(' → ')
 		].join(' | ');
 	});
 	return i.editReply({
-		content: 'Historique du ticket #' + id,
-		files: [{ attachment: Buffer.from(lines.join('\n') || 'Aucune action.'), name: 'ticket-' + id + '.txt' }]
+		content: ui.historyOf + id,
+		files: [{ attachment: Buffer.from(lines.join('\n') || ui.empty), name: 'ticket-' + id + '.txt' }]
 	});
 }
 
 export async function confirmClose(i: ButtonInteraction, id: number) {
+	const ui = messages(i.locale);
 	const buttons = new ActionRowBuilder<ButtonBuilder>().addComponents(
-		new ButtonBuilder().setCustomId('archive:yes').setLabel('Confirmer la fermeture').setStyle(ButtonStyle.Danger),
-		new ButtonBuilder().setCustomId('archive:no').setLabel('Annuler').setStyle(ButtonStyle.Secondary)
+		new ButtonBuilder().setCustomId('archive:yes').setLabel(ui.confirmClose).setStyle(ButtonStyle.Danger),
+		new ButtonBuilder().setCustomId('archive:no').setLabel(ui.cancel).setStyle(ButtonStyle.Secondary)
 	);
 	const message = await i.editReply({
-		content: 'Fermer le ticket #' + id + ' ? Le salon restera consultable en lecture seule.',
+		content: ui.closeTicket + id + ui.readonly,
 		components: [buttons]
 	});
 	const answer = await message
@@ -127,7 +130,7 @@ export async function confirmClose(i: ButtonInteraction, id: number) {
 		.catch(() => null);
 	if (answer) await answer.deferUpdate();
 	const confirmed = answer?.customId === 'archive:yes';
-	await i.editReply({ content: confirmed ? 'Fermeture en cours…' : 'Fermeture annulée.', components: [] });
+	await i.editReply({ content: confirmed ? ui.closing : ui.cancelClose, components: [] });
 	return confirmed ? answer : null;
 }
 

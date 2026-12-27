@@ -1,5 +1,7 @@
 import { type Client, EmbedBuilder, Events, NewsChannel } from 'discord.js';
 
+import { shared } from '../i18n/index.js';
+
 export default function registerGuildMemberAddEvent(client: Client) {
 	client.on(Events.GuildMemberAdd, async member => {
 		console.log('➡ Nouveau membre :', member.user.tag);
@@ -41,14 +43,10 @@ export default function registerGuildMemberAddEvent(client: Client) {
 		//
 		const embed = new EmbedBuilder()
 			.setColor('#ff9933')
-			.setTitle('🥚 Un nouvel aventurier arrive !')
+			.setTitle(shared.welcomeTitle)
 			.setThumbnail(member.user.displayAvatarURL({ size: 1024 }))
-			.setDescription(
-				`Bienvenue à **<@${member.id}>** sur le serveur **DinoRPG** !\n\n` +
-					`Tu commences ton aventure au rang : **Joueur Débutant 🥚**.\n` +
-					`Explore, discute, gagne de l'XP et deviens un véritable **Maître Dinoz** ! 🐉`
-			)
-			.setFooter({ text: 'DinoRPG Remastered — Aventure et Exploration' })
+			.setDescription(shared.welcome.replace('{user}', member.id))
+			.setFooter({ text: shared.footer })
 			.setTimestamp();
 
 		await channel.send({ embeds: [embed] });

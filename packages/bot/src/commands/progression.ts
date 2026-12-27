@@ -8,16 +8,20 @@ import {
 } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
+import { language, messages, translations } from '../i18n/index.js';
 import { levelFor, queueMember, syncLevelRole } from '../leveling/leveling.js';
 import { XP_LEVELS } from '../leveling/xp-config.js';
 import { setLevel } from '../leveling/xp-data.js';
 
 const admin = PermissionFlagsBits.Administrator;
-const fmt = (n: number) => n.toLocaleString('fr-FR');
+const format = (locale?: string) => (n: number) => n.toLocaleString(language(locale));
+const ranks = ['rank0', 'rank1', 'rank2', 'rank3', 'rank4', 'rank5', 'rank6', 'rank7', 'rank8', 'rank9'] as const;
 const players = prisma.discordMember;
 const maxAdjustment = 1000000;
 
-export function progress(xp: number) {
+export function progress(xp: number, locale?: string) {
+	const ui = messages(locale),
+		fmt = format(locale);
 	const level = levelFor(xp);
 	const current = XP_LEVELS[level],
 		next = XP_LEVELS[level + 1];
@@ -25,38 +29,43 @@ export function progress(xp: number) {
 	const filled = Math.floor(percent / 10);
 	return {
 		level,
-		name: current.name,
+		name: ui[ranks[level]],
 		bar: '🟧'.repeat(filled) + '⬛'.repeat(10 - filled) + ' ' + percent + ' %',
-		target: next ? fmt(next.xp - xp) + ' XP avant **' + next.name + '**' : '🏆 Niveau maximum atteint'
+		target: next ? fmt(next.xp - xp) + ui.next + ui[ranks[level + 1]] + '**' : ui.max
 	};
 }
 
 const rank = {
 	data: new SlashCommandBuilder()
 		.setName('rank')
-		.setDescription('Afficher la progression Discord')
-		.addUserOption(o => o.setName('joueur').setDescription('Membre à consulter')),
+		.setDescription(messages().rank)
+		.setDescriptionLocalizations(translations('rank'))
+		.addUserOption(o =>
+			o.setName('joueur').setDescription(messages().who).setDescriptionLocalizations(translations('who'))
+		),
 	async execute(i: Interaction) {
+		const ui = messages(i.locale),
+			fmt = format(i.locale);
 		await i.deferReply({ flags: MessageFlags.Ephemeral });
 		const user = i.options.getUser('joueur') ?? i.user;
 		if (user.bot || !i.guild || !(await i.guild.members.fetch(user.id).catch(() => null)))
-			return i.editReply('Sélectionne un membre du serveur.');
+			return i.editReply(ui.select);
 		const row = await players.findUnique({ where: { id: user.id } });
 		const xp = row?.xp ?? 0;
 		const position = row
 			? 1 + (await players.count({ where: { OR: [{ xp: { gt: xp } }, { xp, id: { lt: user.id } }] } }))
 			: null;
-		const info = progress(xp);
+		const info = progress(xp, i.locale);
 		const embed = new EmbedBuilder()
 			.setColor(0x99501f)
-			.setTitle('Progression Discord')
+			.setTitle(ui.progress)
 			.setThumbnail(user.displayAvatarURL())
 			.setDescription(
 				'<@' +
 					user.id +
 					'> · **' +
-					(position ? '#' + fmt(position) : 'Non classé') +
-					'**\nNiveau ' +
+					(position ? '#' + fmt(position) : ui.unranked) +
+					ui.level +
 					info.level +
 					' · ' +
 					info.name +
@@ -66,8 +75,8 @@ const rank = {
 					info.target
 			)
 			.addFields(
-				{ name: 'Expérience', value: fmt(xp) + ' XP', inline: true },
-				{ name: 'Messages éligibles', value: fmt(row?.messageCount ?? 0), inline: true }
+				{ name: ui.experience, value: fmt(xp) + ' XP', inline: true },
+				{ name: ui.messages, value: fmt(row?.messageCount ?? 0), inline: true }
 			);
 		return i.editReply({ embeds: [embed], allowedMentions: { parse: [] } });
 	}
@@ -76,9 +85,19 @@ const rank = {
 const leaderboard = {
 	data: new SlashCommandBuilder()
 		.setName('leaderboard')
-		.setDescription('Classement des profils XP Discord')
-		.addIntegerOption(o => o.setName('page').setDescription('Page du classement').setMinValue(1).setMaxValue(1000000)),
+		.setDescription(messages().leaderboard)
+		.setDescriptionLocalizations(translations('leaderboard'))
+		.addIntegerOption(o =>
+			o
+				.setName('page')
+				.setDescription(messages().pageOption)
+				.setDescriptionLocalizations(translations('pageOption'))
+				.setMinValue(1)
+				.setMaxValue(1000000)
+		),
 	async execute(i: Interaction) {
+		const ui = messages(i.locale),
+			fmt = format(i.locale);
 		await i.deferReply();
 		const page = i.options.getInteger('page') ?? 1;
 		const skip = (page - 1) * 10;
@@ -88,7 +107,7 @@ const leaderboard = {
 			take: 10,
 			select: { id: true, xp: true }
 		});
-		if (!rows.length) return i.editReply('Aucun profil sur cette page.');
+		if (!rows.length) return i.editReply(ui.noRows);
 		const lines = rows.map(({ id, xp }, index) => {
 			const place = skip + index + 1;
 			return (
@@ -97,7 +116,7 @@ const leaderboard = {
 				id +
 				'> · ' +
 				fmt(xp) +
-				' XP · Niv. ' +
+				ui.short +
 				levelFor(xp)
 			);
 		});
@@ -105,9 +124,9 @@ const leaderboard = {
 			embeds: [
 				new EmbedBuilder()
 					.setColor(0x99501f)
-					.setTitle('🏆 Classement Discord')
+					.setTitle(ui.board)
 					.setDescription(lines.join('\n'))
-					.setFooter({ text: 'Page ' + page })
+					.setFooter({ text: ui.page + page })
 			],
 			allowedMentions: { parse: [] }
 		});
@@ -136,18 +155,27 @@ async function applyRole(member: GuildMember, xp: number, previous: number) {
 
 const xpData = new SlashCommandBuilder()
 	.setName('xp')
-	.setDescription('Administrer les XP Discord')
+	.setDescription(messages().manageXp)
+	.setDescriptionLocalizations(translations('manageXp'))
 	.setDefaultMemberPermissions(admin);
-for (const [key, label] of Object.entries({ add: 'Ajouter des XP', remove: 'Retirer des XP', set: 'Définir les XP' })) {
+for (const [key, label] of Object.entries({ add: 'add', remove: 'remove', set: 'set' } as const)) {
 	xpData.addSubcommand(s =>
 		s
 			.setName(key)
-			.setDescription(label)
-			.addUserOption(o => o.setName('joueur').setDescription('Membre du serveur').setRequired(true))
+			.setDescription(messages()[label])
+			.setDescriptionLocalizations(translations(label))
+			.addUserOption(o =>
+				o
+					.setName('joueur')
+					.setDescription(messages().member)
+					.setDescriptionLocalizations(translations('member'))
+					.setRequired(true)
+			)
 			.addIntegerOption(o =>
 				o
 					.setName('montant')
-					.setDescription('Quantité d’XP')
+					.setDescription(messages().amount)
+					.setDescriptionLocalizations(translations('amount'))
 					.setRequired(true)
 					.setMinValue(key === 'set' ? 0 : 1)
 					.setMaxValue(maxAdjustment)
@@ -157,12 +185,13 @@ for (const [key, label] of Object.entries({ add: 'Ajouter des XP', remove: 'Reti
 const xpCommand = {
 	data: xpData,
 	async execute(i: Interaction) {
+		const ui = messages(i.locale),
+			fmt = format(i.locale);
 		await i.deferReply({ flags: MessageFlags.Ephemeral });
 		const guild = i.guild;
-		if (!guild || guild.id !== process.env.GUILD_ID || !i.memberPermissions?.has(admin))
-			return i.editReply('Accès refusé.');
+		if (!guild || guild.id !== process.env.GUILD_ID || !i.memberPermissions?.has(admin)) return i.editReply(ui.denied);
 		const user = i.options.getUser('joueur', true);
-		if (user.bot) return i.editReply('Les bots sont exclus.');
+		if (user.bot) return i.editReply(ui.bots);
 		const op = i.options.getSubcommand();
 		const amount = i.options.getInteger('montant', true);
 		const result = await queueMember(user.id, async () => {
@@ -170,7 +199,7 @@ const xpCommand = {
 			const id = member.id;
 			const before = await players.findUnique({ where: { id } });
 			const xp = adjustedXp(before?.xp ?? 0, op, amount);
-			if (xp > 2147483644) return 'Limite de stockage atteinte.';
+			if (xp > 2147483644) return ui.limit;
 			const data = { xp, username: user.username, joinedAt: member.joinedAt ?? undefined };
 			const saved = before
 				? await players.update({ where: { id, xp: before.xp }, data })
@@ -183,9 +212,9 @@ const xpCommand = {
 				fmt(before?.xp ?? 0) +
 				' → ' +
 				fmt(xp) +
-				' XP · Niveau ' +
+				ui.xpLevel +
 				levelFor(xp) +
-				(synced ? '' : ' · XP enregistrées. Relance /syncroles pour le rôle.')
+				(synced ? '' : ui.retryRole)
 			);
 		});
 		return i.editReply({ content: result, allowedMentions: { parse: [] } });
@@ -196,17 +225,20 @@ let syncing = false;
 const sync = {
 	data: new SlashCommandBuilder()
 		.setName('syncroles')
-		.setDescription('Synchroniser les rôles XP du serveur ou d’un membre')
+		.setDescription(messages().sync)
+		.setDescriptionLocalizations(translations('sync'))
 		.setDefaultMemberPermissions(admin)
-		.addUserOption(o => o.setName('joueur').setDescription('Limiter à ce membre')),
+		.addUserOption(o =>
+			o.setName('joueur').setDescription(messages().only).setDescriptionLocalizations(translations('only'))
+		),
 	async execute(i: Interaction) {
+		const ui = messages(i.locale);
 		await i.deferReply({ flags: MessageFlags.Ephemeral });
 		const guild = i.guild;
-		if (!guild || guild.id !== process.env.GUILD_ID || !i.memberPermissions?.has(admin))
-			return i.editReply('Accès refusé.');
-		if (syncing) return i.editReply('Synchronisation déjà en cours.');
+		if (!guild || guild.id !== process.env.GUILD_ID || !i.memberPermissions?.has(admin)) return i.editReply(ui.denied);
+		if (syncing) return i.editReply(ui.syncing);
 		const user = i.options.getUser('joueur');
-		if (user?.bot) return i.editReply('Les bots sont exclus.');
+		if (user?.bot) return i.editReply(ui.bots);
 		syncing = true;
 		try {
 			const members = user
@@ -223,7 +255,7 @@ const sync = {
 				if (success) ok++;
 				else failed++;
 			}
-			return i.editReply('Membres synchronisés : ' + ok + ' · Échecs : ' + failed);
+			return i.editReply(ui.synced + ok + ui.failures + failed);
 		} finally {
 			syncing = false;
 		}
