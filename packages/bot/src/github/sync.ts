@@ -5,6 +5,7 @@ import type { GithubSyncJob, Prisma, TicketPriority, TicketStatus } from '../gen
 import { controls } from '../tickets/staff.js';
 import { issueToken, repository, request } from './app.js';
 import { prepareLabels } from './labels.js';
+import { deliverNotice, noticeKind } from './notices.js';
 import { webhookServer } from './webhook.js';
 
 export function priorityOf(label: string) {
@@ -66,9 +67,17 @@ export async function reconcile(job: GithubSyncJob, client: Client, guildId: str
 		if (next !== t.priority)
 			events.push({ action: 'PRIORITY_CHANGED' as const, fromPriority: t.priority, toPriority: next });
 		const current = await prisma.$transaction(async tx => {
+			const kind = noticeKind(link.issueState, issue.state);
+			const revision = link.revision + (kind ? 1 : 0);
 			await tx.ticketGithubIssue.update({
-				where: { ticketId: t.id, repository, issueNumber },
-				data: { labels, issueState: issue.state }
+				where: { ticketId: t.id, repository, issueNumber, revision: link.revision },
+				data: {
+					labels,
+					issueState: issue.state,
+					revision,
+					closeReason: issue.state === 'closed' ? (issue.state_reason ?? null) : null,
+					...(kind && t.status !== 'CLOSED' && t.channelId ? { notices: { create: { revision, kind } } } : {})
+				}
 			});
 			if (!events.length) return t;
 			return tx.ticket.update({
@@ -99,6 +108,7 @@ export async function startSync(client: Client) {
 	await app.listen({ host: '127.0.0.1', port: 8091 });
 	async function poll() {
 		if (!client.isReady()) return;
+		await deliverNotice(client, guild!);
 		const now = new Date();
 		const job = await prisma.githubSyncJob.findFirst({
 			where: { completedAt: null, availableAt: { lte: now } },

@@ -7,6 +7,7 @@ import {
 } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
+import { confirmDeployment, deploymentCommand } from '../github/notices.js';
 import { ensureChannel } from '../tickets/channel.js';
 import { configuration, configure } from '../tickets/config.js';
 import { installPanel } from '../tickets/panel.js';
@@ -19,6 +20,7 @@ export const ticketCommand = {
 		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
 		.addSubcommand(sub => sub.setName('setup').setDescription('Installer ou actualiser le panneau dans ce salon'))
 		.addSubcommand(configuration)
+		.addSubcommand(deploymentCommand)
 		.addSubcommand(sub => sub.setName('controles').setDescription('Republier les contrôles du ticket dans son salon'))
 		.addSubcommand(sub =>
 			sub
@@ -41,6 +43,8 @@ export const ticketCommand = {
 		) {
 			return interaction.editReply('Commande réservée aux administrateurs de ce serveur.');
 		}
+		if (interaction.options.getSubcommand() === 'deploye')
+			return interaction.editReply(await confirmDeployment(interaction));
 		if (interaction.options.getSubcommand() === 'config') return interaction.editReply(await configure(interaction));
 		if (interaction.options.getSubcommand() === 'controles') {
 			const channel = interaction.channel;
