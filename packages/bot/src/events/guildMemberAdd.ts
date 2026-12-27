@@ -1,29 +1,17 @@
 import { type Client, EmbedBuilder, Events, NewsChannel } from 'discord.js';
 
 import { shared } from '../i18n/index.js';
+import { restoreRole } from '../leveling/roles.js';
 import { log } from '../log.js';
 
 export default function registerGuildMemberAddEvent(client: Client) {
 	client.on(Events.GuildMemberAdd, async member => {
-		//
-		// 1) Ajouter le rôle niveau 0
-		//
-		const roleId = process.env.ROLE_LVL0!;
-		const role = member.guild.roles.cache.get(roleId);
-
-		if (role) {
-			try {
-				await member.roles.add(role);
-			} catch (err) {
-				log('xp.role_failed', { xpLevel: 0 }, err);
-			}
-		} else {
-			log('xp.role_missing', { xpLevel: 0 });
-		}
-
-		//
-		// 2) Salon de bienvenue
-		//
+		if (member.guild.id !== process.env.GUILD_ID || member.user.bot) return;
+		const result = await restoreRole(member).catch(error => {
+			log('xp.role_failed', {}, error);
+			return null;
+		});
+		const welcome = result?.level === 0 ? shared.welcome : shared.welcomeBack;
 		const welcomeChannelId = process.env.WELCOME_CHANNEL_ID!;
 
 		const channel = member.guild.channels.cache.get(welcomeChannelId);
@@ -40,7 +28,7 @@ export default function registerGuildMemberAddEvent(client: Client) {
 			.setColor('#ff9933')
 			.setTitle(shared.welcomeTitle)
 			.setThumbnail(member.user.displayAvatarURL({ size: 1024 }))
-			.setDescription(shared.welcome.replace('{user}', member.id))
+			.setDescription(welcome.replace('{user}', member.id))
 			.setFooter({ text: shared.footer })
 			.setTimestamp();
 

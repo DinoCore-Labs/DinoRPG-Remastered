@@ -4,11 +4,12 @@ import {
 	type Guild,
 	OverwriteType,
 	PermissionFlagsBits as P,
+	PermissionsBitField,
 	type TextChannel
 } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
-import type { TicketType } from '../generated/prisma/client.js';
+import type { Ticket, TicketType } from '../generated/prisma/client.js';
 import { messages, shared } from '../i18n/index.js';
 import { log } from '../log.js';
 import { categories, isPublicType } from './panel.js';
@@ -40,17 +41,32 @@ function permissions(guild: Guild, authorId: string, staff: string | null, visib
 	];
 }
 
+function matches(channel: TextChannel, rules: ReturnType<typeof permissions>) {
+	const actual = channel.permissionOverwrites.cache;
+	return (
+		actual.size === rules.length &&
+		rules.every(rule => {
+			const entry = actual.get(rule.id);
+			return (
+				entry?.type === rule.type &&
+				entry.allow.bitfield === new PermissionsBitField(rule.allow ?? []).bitfield &&
+				entry.deny.bitfield === new PermissionsBitField('deny' in rule ? rule.deny : []).bitfield
+			);
+		})
+	);
+}
+
 async function discard(channel: TextChannel) {
 	await channel.delete('Salon de ticket non lié').catch(error => log('ticket.cleanup_failed', {}, error));
 }
 
 const pending = new Map<number, Promise<string>>();
 
-export function ensureChannel(guild: Guild, id: number, locale?: string) {
+export function ensureChannel(guild: Guild, id: number, locale?: string, recover = false) {
 	const ui = messages(locale);
 	const current = pending.get(id);
 	if (current) return current;
-	const job = provision(guild, id, locale)
+	const job = provision(guild, id, locale, recover)
 		.catch((error: unknown) => {
 			log('ticket.channel_failed', { ticketId: id }, error);
 			return 'Ticket #' + id + ui.noChannel;
@@ -60,12 +76,12 @@ export function ensureChannel(guild: Guild, id: number, locale?: string) {
 	return job;
 }
 
-async function provision(guild: Guild, id: number, locale?: string) {
+async function provision(guild: Guild, id: number, locale?: string, recover = false) {
 	const ui = messages(locale);
 	const ticket = await prisma.ticket.findFirst({ where: { id, guildId: guild.id }, include: { category: true } });
 	if (!ticket || ticket.status === 'CLOSED') return ui.notFound;
 	const link = (channelId: string) => '🎫 Ticket #' + id + ' · <#' + channelId + '>';
-	if (ticket.channelId) return link(ticket.channelId);
+	if (ticket.channelId && (!recover || ticket.controlsId)) return link(ticket.channelId);
 	const { staffRoleId: staff, discordCategoryId: parent } = ticket.category;
 	if (staff !== null && (!staff || staff === guild.id || !(await guild.roles.fetch(staff))))
 		throw new Error('Invalid staff role');
@@ -73,6 +89,43 @@ async function provision(guild: Guild, id: number, locale?: string) {
 		throw new Error('Invalid category');
 	const visible = ticket.publicAtCreation && isPublicType(ticket.type);
 	const rules = permissions(guild, ticket.authorId, staff, visible);
+	if (ticket.channelId) {
+		const result = link(ticket.channelId);
+		try {
+			const existing = await guild.channels.fetch(ticket.channelId, { force: true });
+			if (existing?.type !== ChannelType.GuildText || existing.guildId !== guild.id || !matches(existing, rules))
+				return result + ui.noSummary;
+			// A crash can happen after Discord accepts the post and before controlsId is saved.
+			const recent = await existing.messages.fetch({ limit: 100 });
+			const sent = recent.find(
+				m => m.author.id === guild.client.user.id && m.embeds[0]?.author?.name.startsWith('Ticket #' + id + ' · ')
+			);
+			if (sent) {
+				await recordSummary(ticket, existing.id, sent.id);
+				return result;
+			}
+			// Never assume an older post is absent when the history is incomplete.
+			if (recent.size === 100 || !existing.permissionsFor(guild.client.user)?.has(P.ReadMessageHistory))
+				return result + ui.noSummary;
+			const current = await prisma.ticket.findFirst({
+				where: {
+					id,
+					guildId: guild.id,
+					channelId: existing.id,
+					controlsId: null,
+					updatedAt: ticket.updatedAt,
+					status: { not: 'CLOSED' },
+					category: { staffRoleId: staff }
+				}
+			});
+			if (!current) return result + ui.noSummary;
+			await postSummary(existing, current, visible);
+			return result;
+		} catch (error) {
+			log('ticket.summary_failed', { ticketId: id }, error);
+			return result + ui.noSummary;
+		}
+	}
 	const channel = await guild.channels.create({
 		type: ChannelType.GuildText,
 		name: prefixes[ticket.type] + '-' + String(id).padStart(4, '0'),
@@ -80,22 +133,7 @@ async function provision(guild: Guild, id: number, locale?: string) {
 		permissionOverwrites: rules,
 		reason: 'Ticket #' + id
 	});
-	const actual = channel.permissionOverwrites.cache;
-	if (
-		actual.size !== rules.length ||
-		!rules.every(rule => {
-			const entry = actual.get(rule.id);
-			if (!entry || entry.type !== rule.type) return false;
-			const allow = rule.allow ?? [];
-			const deny = 'deny' in rule ? rule.deny : [];
-			return (
-				entry.allow.has(allow, false) &&
-				entry.deny.has(deny, false) &&
-				!entry.allow.any(deny, false) &&
-				!entry.deny.any(allow, false)
-			);
-		})
-	) {
+	if (!matches(channel, rules)) {
 		await discard(channel);
 		throw new Error('Unexpected permissions');
 	}
@@ -118,6 +156,23 @@ async function provision(guild: Guild, id: number, locale?: string) {
 		return saved?.channelId ? link(saved.channelId) : 'Ticket #' + id + ui.missing;
 	}
 	log('ticket.channel_ready', { ticketId: id });
+	try {
+		await postSummary(channel, ticket, visible);
+	} catch (error) {
+		log('ticket.summary_failed', { ticketId: id }, error);
+		return link(channel.id) + ui.noSummary;
+	}
+	return link(channel.id);
+}
+
+async function recordSummary(ticket: Ticket, channelId: string, controlsId: string) {
+	await prisma.ticket.updateMany({
+		where: { id: ticket.id, guildId: ticket.guildId, channelId, controlsId: null },
+		data: { controlsId }
+	});
+}
+async function postSummary(channel: TextChannel, ticket: Ticket, visible: boolean) {
+	const id = ticket.id;
 	const embed = new EmbedBuilder()
 		.setColor(0x99501f)
 		.setTitle(ticket.title)
@@ -127,12 +182,12 @@ async function provision(guild: Guild, id: number, locale?: string) {
 		.setFooter({
 			text: visible ? shared.visible : shared.private
 		});
-	try {
-		const sent = await channel.send({ embeds: [embed], ...controls(ticket) });
-		if (sent?.id) await prisma.ticket.update({ where: { id: ticket.id }, data: { controlsId: sent.id } });
-	} catch (error) {
-		log('ticket.summary_failed', { ticketId: id }, error);
-		return link(channel.id) + ui.noSummary;
-	}
-	return link(channel.id);
+
+	const sent = await channel.send({
+		embeds: [embed],
+		...controls(ticket),
+		nonce: 'ticket-summary-' + id,
+		enforceNonce: true
+	});
+	if (sent?.id) await recordSummary(ticket, channel.id, sent.id);
 }

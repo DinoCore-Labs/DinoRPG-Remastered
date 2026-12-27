@@ -72,7 +72,7 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 		!(authorized && (!t.assignedToId || t.assignedToId === actorId))
 	)
 		return done(ui.expired);
-	await done('Publication en cours…');
+	await done(ui.publishing);
 	const token = await issueToken().catch(error => {
 		log('github.auth_failed', { ticketId }, error);
 		return null;

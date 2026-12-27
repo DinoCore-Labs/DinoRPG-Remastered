@@ -86,7 +86,7 @@
 	"syncing": "Sync already in progress.",
 	"synced": "Members synced: ",
 	"failures": " · Failed: ",
-	"fix": "Assign the beginner role to all current members.",
+	"fix": "Sync XP roles for all members",
 	"noGuild": "Error: no server.",
 	"noRole": "❌ Beginner role not found.",
 	"working": "⏳ Syncing members…",
@@ -96,7 +96,7 @@
 	"tickets": "Manage tickets",
 	"setup": "Install or refresh the panel in this channel",
 	"controls": "Repost ticket controls in its channel",
-	"retry": "Create a missing ticket channel",
+	"retry": "Create a missing channel or recover the ticket summary",
 	"number": "Ticket number",
 	"admins": "Only server administrators can use this command.",
 	"invalidChannel": "Invalid channel.",
@@ -241,5 +241,9 @@
 	"up6": "🐉 <@USER> reached level 6! New rank: **Dinoz Master**",
 	"up7": "🌟 <@USER> reached level 7! New rank: **Dinoz Legend**",
 	"up8": "🛡️ <@USER> reached level 8! New rank: **Grand Dinoz Protector**",
-	"up9": "🌈 <@USER> reached level 9! New rank: **Dinoz Deity**"
+	"up9": "🌈 <@USER> reached level 9! New rank: **Dinoz Deity**",
+	"welcomeBack": "Welcome to **DinoRPG**, **<@{user}>**! 🐉",
+	"publishing": "Publishing…",
+	"invalidTicket": "Invalid ticket.",
+	"issueExample": "Example: 287"
 }
