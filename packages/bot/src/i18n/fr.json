@@ -86,7 +86,7 @@
 	"syncing": "Synchronisation déjà en cours.",
 	"synced": "Membres synchronisés : ",
 	"failures": " · Échecs : ",
-	"fix": "Assigne le rôle Joueur Débutant à tous les membres présents.",
+	"fix": "Synchroniser les rôles XP de tous les membres",
 	"noGuild": "Erreur : pas de serveur.",
 	"noRole": "❌ Rôle Joueur Débutant introuvable.",
 	"working": "⏳ Synchronisation des membres…",
@@ -96,7 +96,7 @@
 	"tickets": "Gérer les tickets",
 	"setup": "Installer ou actualiser le panneau dans ce salon",
 	"controls": "Republier les contrôles du ticket dans son salon",
-	"retry": "Créer le salon manquant d’un ticket",
+	"retry": "Créer le salon manquant ou récupérer le résumé du ticket",
 	"number": "Numéro du ticket",
 	"admins": "Commande réservée aux administrateurs de ce serveur.",
 	"invalidChannel": "Salon invalide.",
@@ -241,5 +241,9 @@
 	"up6": "🐉 **Un Maître Dinoz apparaît !**\n<@USER> atteint un niveau de maîtrise légendaire. Respect éternel !",
 	"up7": "🌟 **Une Légende prend forme !**\n<@USER> entre dans le panthéon des grands héros DinoRPG.",
 	"up8": "🛡️ **Le Grand Protecteur veille !**\n<@USER> devient un symbole de force, de courage et de protection.",
-	"up9": "🌈 **Une Divinité se réveille !**\n<@USER> transcende la réalité et devient une **Divinité Dinoz**.\nLe monde tremble devant sa puissance !"
+	"up9": "🌈 **Une Divinité se réveille !**\n<@USER> transcende la réalité et devient une **Divinité Dinoz**.\nLe monde tremble devant sa puissance !",
+	"welcomeBack": "Bienvenue sur **DinoRPG**, **<@{user}>** ! 🐉",
+	"publishing": "Publication en cours…",
+	"invalidTicket": "Ticket invalide.",
+	"issueExample": "Exemple : 287"
 }

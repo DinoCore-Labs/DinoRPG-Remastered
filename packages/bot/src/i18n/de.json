@@ -86,7 +86,7 @@
 	"syncing": "Synchronisierung läuft bereits.",
 	"synced": "Synchronisierte Mitglieder: ",
 	"failures": " · Fehler: ",
-	"fix": "Allen aktuellen Mitgliedern die Anfängerrolle geben.",
+	"fix": "XP-Rollen aller Mitglieder synchronisieren",
 	"noGuild": "Fehler: kein Server.",
 	"noRole": "❌ Anfängerrolle nicht gefunden.",
 	"working": "⏳ Mitglieder werden synchronisiert…",
@@ -96,7 +96,7 @@
 	"tickets": "Tickets verwalten",
 	"setup": "Menü in diesem Kanal einrichten oder aktualisieren",
 	"controls": "Ticket-Steuerung erneut im zugehörigen Kanal anzeigen",
-	"retry": "Fehlenden Ticketkanal erstellen",
+	"retry": "Fehlenden Kanal erstellen oder Ticketübersicht wiederherstellen",
 	"number": "Ticketnummer",
 	"admins": "Nur Serveradmins dürfen diesen Befehl verwenden.",
 	"invalidChannel": "Ungültiger Kanal.",
@@ -241,5 +241,9 @@
 	"up6": "🐉 <@USER> hat Stufe 6 erreicht! Neuer Rang: **Dinoz-Meister**",
 	"up7": "🌟 <@USER> hat Stufe 7 erreicht! Neuer Rang: **Dinoz-Legende**",
 	"up8": "🛡️ <@USER> hat Stufe 8 erreicht! Neuer Rang: **Großer Dinoz-Beschützer**",
-	"up9": "🌈 <@USER> hat Stufe 9 erreicht! Neuer Rang: **Dinoz-Gottheit**"
+	"up9": "🌈 <@USER> hat Stufe 9 erreicht! Neuer Rang: **Dinoz-Gottheit**",
+	"welcomeBack": "Willkommen bei **DinoRPG**, **<@{user}>**! 🐉",
+	"publishing": "Wird veröffentlicht…",
+	"invalidTicket": "Ungültiges Ticket.",
+	"issueExample": "Beispiel: 287"
 }

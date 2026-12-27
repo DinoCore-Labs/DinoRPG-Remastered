@@ -25,9 +25,21 @@ export async function enqueue(delivery: string, issueNumber: number) {
 
 export async function reconcile(job: GithubSyncJob, client: Client, guildId: string) {
 	const { issueNumber } = job;
-	const where = { repository, issueNumber, ticket: { guildId, publicAtCreation: true } };
+	const where = {
+		repository,
+		issueNumber,
+		ticket: { guildId, publicAtCreation: true, type: { in: ['BUG', 'SUGGESTION', 'TRANSLATION'] } }
+	} satisfies Prisma.TicketGithubIssueWhereInput;
 	const links = await prisma.ticketGithubIssue.findMany({ where, include: { ticket: true } });
 	if (!links.length) return;
+	// An old retry must never supersede a newer priority, even after it completed.
+	const latest = await prisma.githubSyncJob.findFirst({
+		where: { issueNumber, priority: { not: null } },
+		orderBy: { id: 'desc' },
+		select: { id: true, completedAt: true }
+	});
+	if (job.priority && latest && latest.id > job.id) return;
+	if (!job.priority && latest && !latest.completedAt) throw new Error('Priority update pending');
 	const path = '/repos/' + repository + '/issues/' + issueNumber;
 	const token = await issueToken();
 	const issue = await request(path, token);
@@ -35,14 +47,6 @@ export async function reconcile(job: GithubSyncJob, client: Client, guildId: str
 		throw new Error('Invalid issue');
 	let labels: string[] = issue.labels.map((l: { name: string }) => l.name);
 	const origin = links.find(l => l.ticketId === job.ticketId)?.ticket;
-	const latest = await prisma.githubSyncJob.findFirst({
-		where: { issueNumber, priority: { not: null }, completedAt: null },
-		orderBy: { id: 'desc' }
-	});
-	if (latest && latest.id !== job.id) {
-		if (job.priority) return;
-		throw new Error('Priority update pending');
-	}
 	if (job.priority && origin && origin.status !== 'CLOSED' && origin.priority === job.priority) {
 		const name = 'priority: ' + job.priority.toLowerCase();
 		if (!labels.some(l => priorityOf(l) === job.priority)) {

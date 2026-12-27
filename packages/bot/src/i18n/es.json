@@ -86,7 +86,7 @@
 	"syncing": "Sincronización en curso.",
 	"synced": "Miembros sincronizados: ",
 	"failures": " · Fallos: ",
-	"fix": "Asignar el rol de principiante a todos los miembros actuales.",
+	"fix": "Sincronizar los roles de XP de todos los miembros",
 	"noGuild": "Error: falta el servidor.",
 	"noRole": "❌ No se encontró el rol de principiante.",
 	"working": "⏳ Sincronizando miembros…",
@@ -96,7 +96,7 @@
 	"tickets": "Gestionar tickets",
 	"setup": "Instalar o actualizar el panel en este canal",
 	"controls": "Volver a publicar los controles en el canal del ticket",
-	"retry": "Crear el canal que falta para un ticket",
+	"retry": "Crear el canal que falta o recuperar el resumen del ticket",
 	"number": "Número del ticket",
 	"admins": "Solo los administradores del servidor pueden usar este comando.",
 	"invalidChannel": "Canal no válido.",
@@ -241,5 +241,9 @@
 	"up6": "🐉 ¡<@USER> ha alcanzado el nivel 6! Nuevo rango: **Maestro Dinoz**",
 	"up7": "🌟 ¡<@USER> ha alcanzado el nivel 7! Nuevo rango: **Leyenda Dinoz**",
 	"up8": "🛡️ ¡<@USER> ha alcanzado el nivel 8! Nuevo rango: **Gran protector Dinoz**",
-	"up9": "🌈 ¡<@USER> ha alcanzado el nivel 9! Nuevo rango: **Deidad Dinoz**"
+	"up9": "🌈 ¡<@USER> ha alcanzado el nivel 9! Nuevo rango: **Deidad Dinoz**",
+	"welcomeBack": "¡Te damos la bienvenida a **DinoRPG**, **<@{user}>**! 🐉",
+	"publishing": "Publicando…",
+	"invalidTicket": "Ticket no válido.",
+	"issueExample": "Ejemplo: 287"
 }

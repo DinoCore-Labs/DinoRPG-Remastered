@@ -160,3 +160,80 @@ it.each(['ACCOUNT', 'REPORT', 'SECURITY', 'OTHER', 'BUG'])(
 		expect(send).toHaveBeenCalledOnce();
 	}
 );
+
+async function interrupted(type = 'ACCOUNT') {
+	db.findFirst.mockResolvedValue({ ...ticket, type, publicAtCreation: type === 'BUG', controlsId: null });
+	send.mockRejectedValueOnce(new Error('interrupted'));
+	await run();
+	const channel = await create.mock.results[0].value;
+	Object.assign(channel, {
+		guildId: 'g',
+		type: ChannelType.GuildText,
+		permissionsFor: () => ({ has: () => true }),
+		messages: { fetch: vi.fn(async () => ({ size: 0, find: () => undefined })) }
+	});
+	fetchParent.mockImplementation(async id => (id === 'parent' ? { type: ChannelType.GuildCategory } : channel));
+	db.findFirst.mockResolvedValue({
+		...ticket,
+		type,
+		publicAtCreation: type === 'BUG',
+		channelId: 'new',
+		controlsId: null
+	});
+	db.updateMany.mockClear();
+	send.mockClear().mockResolvedValue({ id: 'recovered' });
+	return channel;
+}
+const retry = () => ensureChannel(guild, 42, 'fr', true);
+it.each(['BUG', 'ACCOUNT'])('répare un résumé interrompu dans le salon %s', async type => {
+	await interrupted(type);
+	await Promise.all([retry(), retry()]);
+	expect(create).toHaveBeenCalledOnce();
+	expect(send).toHaveBeenCalledOnce();
+	expect(send.mock.calls[0][0]).toMatchObject({
+		nonce: 'ticket-summary-42',
+		enforceNonce: true,
+		allowedMentions: { parse: [] }
+	});
+	expect(db.updateMany).toHaveBeenCalledWith(expect.objectContaining({ data: { controlsId: 'recovered' } }));
+});
+it('récupère le message si Discord a déjà accepté le résumé', async () => {
+	const channel = await interrupted();
+	const message = { id: 'sent', author: { id: 'bot' }, embeds: [{ author: { name: 'Ticket #42 · Test' } }] };
+	channel.messages.fetch.mockResolvedValue([message]);
+	await retry();
+	expect(send).not.toHaveBeenCalled();
+	expect(db.updateMany.mock.calls[0][0].data.controlsId).toBe('sent');
+});
+it('ne republie pas lorsque la recherche est incomplète', async () => {
+	const channel = await interrupted();
+	channel.messages.fetch.mockResolvedValue({ size: 100, find: () => undefined });
+	expect(await retry()).toContain('Résumé indisponible');
+	expect(send).not.toHaveBeenCalled();
+});
+it('ne divulgue rien en cas de changement des permissions', async () => {
+	const channel = await interrupted();
+	channel.permissionOverwrites.cache.get('g').deny = new PermissionsBitField();
+	await retry();
+	expect(send).not.toHaveBeenCalled();
+	expect(remove).not.toHaveBeenCalled();
+});
+it('refuse une permission supplémentaire inattendue', async () => {
+	const channel = await interrupted('BUG');
+	channel.permissionOverwrites.cache.get('g').allow.add(P.ManageChannels);
+	await retry();
+	expect(send).not.toHaveBeenCalled();
+});
+it('ne rejoue pas le résumé pendant une soumission en double', async () => {
+	await interrupted();
+	await run();
+	expect(send).not.toHaveBeenCalled();
+});
+it('abandonne la reprise si le ticket change pendant la vérification', async () => {
+	await interrupted();
+	db.findFirst
+		.mockResolvedValueOnce({ ...ticket, channelId: 'new', type: 'ACCOUNT', publicAtCreation: false })
+		.mockResolvedValueOnce(null);
+	await retry();
+	expect(send).not.toHaveBeenCalled();
+});
