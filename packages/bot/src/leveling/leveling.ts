@@ -1,4 +1,4 @@
-import type { Message } from 'discord.js';
+import type { Guild, GuildMember, Message } from 'discord.js';
 import { TextChannel } from 'discord.js';
 
 import { LEVEL_UP_MESSAGES } from './levelup-messages.js';
@@ -12,13 +12,19 @@ export async function handleXp(message: Message) {
 	if (!message.guild || message.guild.id !== process.env.GUILD_ID || message.author.bot) return;
 	if (message.content.length < 5 || message.content.startsWith('http')) return;
 
-	const id = message.author.id;
+	return queueMember(message.author.id, () => processXp(message));
+}
+
+export async function queueMember<T>(id: string, run: () => Promise<T>) {
 	const previous = pending.get(id) ?? Promise.resolve();
-	const task = previous.then(() => processXp(message));
-	const settled = task.catch(() => undefined);
+	const task = previous.then(run);
+	const settled = task.then(
+		() => undefined,
+		() => undefined
+	);
 	pending.set(id, settled);
 	try {
-		await task;
+		return await task;
 	} finally {
 		if (pending.get(id) === settled) pending.delete(id);
 	}
@@ -34,31 +40,10 @@ async function processXp(message: Message) {
 	if (!guild) return;
 	const xpGain = Math.floor(Math.random() * 3) + 1;
 	const user = await addXp(message, xpGain);
-	let newLevel = user.level;
-	for (let i = XP_LEVELS.length - 1; i >= 0; i--) {
-		if (user.xp >= XP_LEVELS[i].xp) {
-			newLevel = i;
-			break;
-		}
-	}
+	const newLevel = levelFor(user.xp);
 	if (newLevel === user.level) return;
 	const member = await guild.members.fetch({ user: userId, force: true });
-	const levelInfo = XP_LEVELS[newLevel];
-	if (!levelInfo.role) {
-		console.error(`[bot] Missing role id for level ${newLevel}. Check ROLE_LVL${newLevel} in .env`);
-		return;
-	}
-	const role = guild.roles.cache.get(levelInfo.role) ?? (await guild.roles.fetch(levelInfo.role).catch(() => null));
-	if (!role) {
-		console.error(`[bot] Role not found for level ${newLevel}: ${levelInfo.role}`);
-		return;
-	}
-	if (!member.roles.cache.has(role.id)) await member.roles.add(role);
-	for (const lvl of XP_LEVELS) {
-		if (lvl.role && lvl.role !== role.id && member.roles.cache.has(lvl.role)) {
-			await member.roles.remove(lvl.role);
-		}
-	}
+	if (!(await syncLevelRole(guild, member, newLevel))) return;
 	if (!(await setLevel(userId, user.level, newLevel))) return;
 	if (message.channel instanceof TextChannel) {
 		const text = LEVEL_UP_MESSAGES[newLevel]?.replace('<@USER>', `<@${userId}>`);
@@ -66,4 +51,31 @@ async function processXp(message: Message) {
 			await message.channel.send(text);
 		}
 	}
+}
+
+export function levelFor(xp: number) {
+	return Math.max(
+		0,
+		XP_LEVELS.findLastIndex(level => xp >= level.xp)
+	);
+}
+
+export async function syncLevelRole(guild: Guild, member: GuildMember, newLevel: number) {
+	const levelInfo = XP_LEVELS[newLevel];
+	if (!levelInfo.role) {
+		console.error(`[bot] Missing role id for level ${newLevel}. Check ROLE_LVL${newLevel} in .env`);
+		return false;
+	}
+	const role = guild.roles.cache.get(levelInfo.role) ?? (await guild.roles.fetch(levelInfo.role).catch(() => null));
+	if (!role) {
+		console.error(`[bot] Role not found for level ${newLevel}: ${levelInfo.role}`);
+		return false;
+	}
+	if (!member.roles.cache.has(role.id)) await member.roles.add(role);
+	for (const lvl of XP_LEVELS) {
+		if (lvl.role && lvl.role !== role.id && member.roles.cache.has(lvl.role)) {
+			await member.roles.remove(lvl.role);
+		}
+	}
+	return true;
 }
