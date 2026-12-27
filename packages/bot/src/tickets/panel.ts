@@ -9,6 +9,7 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
 import { messages, shared } from '../i18n/index.js';
+import { log } from '../log.js';
 
 export const panelId = 'dinorpg:ticket:category';
 export function isPublicType(type: TicketType) {
@@ -79,7 +80,7 @@ export async function installPanel(channel: GuildTextBasedChannel, locale?: stri
 				update: { messageId: message.id }
 			});
 		} catch (error) {
-			await message.delete().catch(() => console.error('[bot] Orphan ticket panel', message.id));
+			await message.delete().catch(err => log('ticket.panel_cleanup_failed', {}, err));
 			throw error;
 		}
 		return ui.installed;

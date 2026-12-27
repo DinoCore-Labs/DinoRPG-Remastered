@@ -12,6 +12,7 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { Ticket, TicketAction, TicketPriority, TicketStatus } from '../generated/prisma/client.js';
 import { messages, shared } from '../i18n/index.js';
+import { log } from '../log.js';
 import { archiveChannel, confirmClose, history } from './archive.js';
 import { linkPrefix } from './link.js';
 import { canPublish, publish } from './publish.js';
@@ -144,7 +145,10 @@ export async function handleStaff(i: StaffInteraction) {
 			)
 				return i.editReply(ui.expired);
 		}
-		const changed = await archiveChannel(i, ticket, role).catch(() => null);
+		const changed = await archiveChannel(i, ticket, role).catch(error => {
+			log('ticket.transition_failed', { ticketId: id }, error);
+			return null;
+		});
 		if (!changed) return i.editReply(ui.transition);
 		return refresh(i, changed);
 	}
@@ -225,9 +229,11 @@ export async function handleStaff(i: StaffInteraction) {
 async function refresh(i: StaffInteraction, updated: Ticket) {
 	const ui = messages(i.locale);
 	const id = updated.id;
+	log('ticket.updated', { ticketId: id });
 	try {
 		await i.message.edit(controls(updated));
-	} catch {
+	} catch (error) {
+		log('ticket.controls_failed', { ticketId: id }, error);
 		return i.editReply(ui.display);
 	}
 	return i.editReply('Ticket #' + id + ui.updated);

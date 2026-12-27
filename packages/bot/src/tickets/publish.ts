@@ -13,6 +13,7 @@ import type { Ticket } from '../generated/prisma/client.js';
 import { createIssue, GitHubError, issueToken, repository } from '../github/app.js';
 import { labelsFor, prepareLabels } from '../github/labels.js';
 import { messages } from '../i18n/index.js';
+import { log } from '../log.js';
 import { isPublicType } from './panel.js';
 
 type Candidate = Pick<Ticket, 'status'> & Partial<Pick<Ticket, 'type' | 'publicAtCreation'>>;
@@ -72,7 +73,10 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 	)
 		return done(ui.expired);
 	await done('Publication en cours…');
-	const token = await issueToken().catch(() => null);
+	const token = await issueToken().catch(error => {
+		log('github.auth_failed', { ticketId }, error);
+		return null;
+	});
 	if (!token) return done(ui.auth);
 	const githubPendingAt = new Date();
 	const claim = await prisma.ticket.updateMany({
@@ -95,7 +99,8 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 	let prepared: string[];
 	try {
 		prepared = await prepareLabels(token, labels);
-	} catch {
+	} catch (error) {
+		log('github.labels_failed', { ticketId }, error);
 		await prisma.ticket.updateMany({ where: { id: ticketId, githubPendingAt }, data: { githubPendingAt: null } });
 		return done(ui.labels);
 	}
@@ -103,6 +108,7 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 	try {
 		issueNumber = await createIssue(token, { ...details, labels: prepared });
 	} catch (error) {
+		log('github.publish_failed', { ticketId }, error);
 		if (error instanceof GitHubError && [400, 401, 403, 404, 422, 429].includes(error.status)) {
 			await prisma.ticket.updateMany({ where: { id: ticketId, githubPendingAt }, data: { githubPendingAt: null } });
 			return done(ui.refused + error.status + ').');
@@ -120,16 +126,19 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 				history: { create: { action: 'GITHUB_LINKED', actorId } }
 			}
 		});
-	} catch {
+	} catch (error) {
+		log('github.link_failed', { ticketId, issueNumber }, error);
 		return done(ui.checkLink + link);
 	}
 	try {
+		log('github.published', { ticketId, issueNumber });
 		if (!i.message.channel.isSendable()) throw new Error('Canal indisponible');
 		await i.message.channel.send({
 			content: 'Ticket #' + ticketId + ' · Issue GitHub #' + issueNumber + '\n' + link,
 			allowedMentions: { parse: [] }
 		});
-	} catch {
+	} catch (error) {
+		log('github.announcement_failed', { ticketId, issueNumber }, error);
 		return done(ui.noAnnouncement + link);
 	}
 	return done(ui.createdIssue + link);

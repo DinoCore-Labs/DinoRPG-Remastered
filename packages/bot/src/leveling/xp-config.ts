@@ -1,7 +1,9 @@
+import { log } from '../log.js';
+
 function getRoleId(envKey: string): string | undefined {
 	const roleId = process.env[envKey];
 	if (!roleId) {
-		console.warn(`[bot] Missing environment variable: ${envKey}`);
+		log('xp.role_unconfigured', { xpLevel: Number(envKey.slice(-1)) });
 		return undefined;
 	}
 	return roleId;

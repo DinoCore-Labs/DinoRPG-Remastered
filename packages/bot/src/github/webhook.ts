@@ -2,6 +2,7 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 import Fastify from 'fastify';
 
+import { log } from '../log.js';
 import { repository } from './app.js';
 
 export function webhookServer(
@@ -11,6 +12,10 @@ export function webhookServer(
 ) {
 	if (secret.length < 32 || !/^\d+$/.test(installation)) throw new Error('Invalid GitHub webhook configuration');
 	const app = Fastify({ bodyLimit: 2 * 1024 * 1024, logger: false });
+	app.addHook('onResponse', async (req, reply) => {
+		if (req.routeOptions.url === '/webhooks/github' && reply.statusCode >= 400 && reply.statusCode < 500)
+			log('github.webhook_rejected', { status: reply.statusCode });
+	});
 	app.removeAllContentTypeParsers();
 	app.addContentTypeParser('application/json', { parseAs: 'buffer' }, (_request, body, done) => done(null, body));
 	app.post<{ Body: Buffer }>('/webhooks/github', async (req, reply) => {
@@ -40,7 +45,9 @@ export function webhookServer(
 		if (!Number.isInteger(n) || n < 1 || n > 2147483647) return reply.code(400).send();
 		try {
 			await enqueue(delivery, n);
-		} catch {
+			log('github.webhook_accepted', { issueNumber: n });
+		} catch (error) {
+			log('github.enqueue_failed', { issueNumber: n }, error);
 			return reply.code(503).send();
 		}
 		return reply.code(202).send();
