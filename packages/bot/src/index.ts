@@ -19,6 +19,7 @@ import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
+import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
 import { handleStaff, staffPrefix } from './tickets/staff.js';
 
@@ -74,6 +75,8 @@ client.on(Events.InteractionCreate, async interaction => {
 	try {
 		if (interaction.isChatInputCommand()) {
 			await commandsMap.get(interaction.commandName)?.execute(interaction);
+		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {
+			await linkIssue(interaction);
 		} else if (
 			(interaction.isButton() || interaction.isStringSelectMenu()) &&
 			interaction.customId.startsWith(staffPrefix)
