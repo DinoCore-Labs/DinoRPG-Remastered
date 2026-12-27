@@ -14,6 +14,7 @@ import {
 
 import { fixRolesCommand } from './commands/fixroles.js';
 import { pingCommand } from './commands/ping.js';
+import { progressionCommands } from './commands/progression.js';
 import { ticketCommand } from './commands/ticket.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
@@ -41,7 +42,7 @@ const client = new Client({
 });
 
 // --- Commandes ---
-const commands: Command[] = [pingCommand, fixRolesCommand, ticketCommand];
+const commands: Command[] = [pingCommand, fixRolesCommand, ticketCommand, ...progressionCommands];
 const commandsMap = new Collection<string, Command>();
 
 for (const cmd of commands) {
