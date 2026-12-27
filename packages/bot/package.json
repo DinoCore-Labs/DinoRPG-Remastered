@@ -11,6 +11,7 @@
 		"db:deploy": "prisma migrate deploy",
 		"db:check": "pnpm run build && node scripts/check-db.mjs",
 		"xp:import": "node scripts/import-xp.mjs",
+		"github:check": "pnpm run build && node scripts/check-github.mjs",
 		"test:unit": "vitest run --config vitest.unit.config.ts",
 		"test:unit:watch": "vitest --config vitest.unit.config.ts",
 		"dev:bot": "pnpm run prisma:generate && tsc-watch --build ./tsconfig.json --onSuccess \"node dist/index.js\"",
