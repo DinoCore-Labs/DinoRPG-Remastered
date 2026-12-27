@@ -119,15 +119,18 @@ model TicketHistory {
 
 /// One link per ticket. Duplicate reports can share an issue.
 model TicketGithubIssue {
-  labels      String[]   @default([])
+  revision    Int            @default(0)
+  closeReason String?
+  notices     TicketNotice[]
+  labels      String[]       @default([])
   issueState  String?
-  ticketId    Int        @id
+  ticketId    Int            @id
   type        TicketType
-  ticket      Ticket     @relation(fields: [ticketId, type], references: [id, type], onDelete: Cascade, onUpdate: Restrict)
+  ticket      Ticket         @relation(fields: [ticketId, type], references: [id, type], onDelete: Cascade, onUpdate: Restrict)
   repository  String
   issueNumber Int
   linkedById  String?
-  linkedAt    DateTime   @default(now()) @db.Timestamptz(3)
+  linkedAt    DateTime       @default(now()) @db.Timestamptz(3)
 
   @@unique([ticketId, type])
   @@index([repository, issueNumber])
@@ -152,4 +155,27 @@ model GithubSyncJob {
   completedAt DateTime?       @db.Timestamptz(3)
 
   @@index([completedAt, availableAt])
+}
+
+enum NoticeKind {
+  CLOSED
+  REOPENED
+  DEPLOYED
+}
+
+model TicketNotice {
+  id          Int               @id @default(autoincrement())
+  ticketId    Int
+  link        TicketGithubIssue @relation(fields: [ticketId], references: [ticketId], onDelete: Cascade)
+  revision    Int
+  kind        NoticeKind
+  version     String?
+  confirmedBy String?
+  availableAt DateTime          @default(now()) @db.Timestamptz(3)
+  attempts    Int               @default(0)
+  sentAt      DateTime?         @db.Timestamptz(3)
+  skippedAt   DateTime?         @db.Timestamptz(3)
+
+  @@unique([ticketId, revision, kind])
+  @@index([sentAt, skippedAt, availableAt])
 }
