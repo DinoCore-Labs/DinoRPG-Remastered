@@ -1,3 +1,4 @@
 /src/generated/prisma/
 /data/xp*.json
 /data/xp*.bak
+*.pem
