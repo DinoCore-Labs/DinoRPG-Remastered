@@ -1,0 +1,1 @@
+ALTER TABLE "Ticket" ADD COLUMN "githubPendingAt" TIMESTAMPTZ(3);
