@@ -109,7 +109,7 @@ export async function handleStaff(i: StaffInteraction) {
 	if (!i.guildId || !i.channelId || !Number.isSafeInteger(id) || id < 1 || id > 2147483647 || extra.length)
 		return i.editReply('Action invalide.');
 	const where = { id, guildId: i.guildId, channelId: i.channelId };
-	const ticket = await prisma.ticket.findFirst({ where, include: { category: true } });
+	const ticket = await prisma.ticket.findFirst({ where, include: { category: true, githubIssue: true } });
 	if (!ticket) return i.editReply('Ce ticket ne correspond pas au salon.');
 	const admin = i.memberPermissions?.has(PermissionFlagsBits.Administrator);
 	const role = ticket.category.staffRoleId;
@@ -194,6 +194,12 @@ export async function handleStaff(i: StaffInteraction) {
 				category: { staffRoleId: role }
 			},
 			data: {
+				...(process.env.GITHUB_SYNC_ENABLED === 'true' &&
+				ticket.githubIssue &&
+				ticket.publicAtCreation &&
+				priority !== ticket.priority
+					? { syncJobs: { create: { priority, issueNumber: ticket.githubIssue.issueNumber } } }
+					: {}),
 				assignedToId,
 				status,
 				priority,

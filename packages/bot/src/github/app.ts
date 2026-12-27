@@ -23,9 +23,9 @@ export class GitHubError extends Error {
 	}
 }
 
-export async function request(path: string, token: string, body?: object) {
+export async function request(path: string, token: string, body?: object, method?: 'DELETE') {
 	const response = await fetch('https://api.github.com' + path, {
-		method: body ? 'POST' : 'GET',
+		method: method ?? (body ? 'POST' : 'GET'),
 		redirect: 'error',
 		signal: AbortSignal.timeout(15000),
 		headers: {
@@ -38,7 +38,7 @@ export async function request(path: string, token: string, body?: object) {
 		body: body ? JSON.stringify(body) : undefined
 	});
 	if (!response.ok) throw new GitHubError(response.status, path);
-	return response.json();
+	return response.status === 204 ? null : response.json();
 }
 
 export async function connectGitHub() {

@@ -125,7 +125,8 @@ async function provision(guild: Guild, id: number) {
 				: 'Salon privé · Ne communique jamais ton mot de passe ni tes codes de connexion.'
 		});
 	try {
-		await channel.send({ embeds: [embed], ...controls(ticket) });
+		const sent = await channel.send({ embeds: [embed], ...controls(ticket) });
+		if (sent?.id) await prisma.ticket.update({ where: { id: ticket.id }, data: { controlsId: sent.id } });
 	} catch {
 		console.error('[tickets] Summary failed', id, channel.id);
 		return link(channel.id) + ' · Résumé indisponible. Ta demande est enregistrée.';

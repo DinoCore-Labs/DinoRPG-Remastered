@@ -48,7 +48,8 @@ export const ticketCommand = {
 				return interaction.editReply('Salon invalide.');
 			const ticket = await prisma.ticket.findFirst({ where: { guildId: interaction.guildId, channelId: channel.id } });
 			if (!ticket) return interaction.editReply('Aucun ticket associé à ce salon.');
-			await channel.send(controls(ticket));
+			const sent = await channel.send(controls(ticket));
+			if (sent?.id) await prisma.ticket.update({ where: { id: ticket.id }, data: { controlsId: sent.id } });
 			return interaction.editReply('Contrôles publiés.');
 		}
 		if (interaction.options.getSubcommand() === 'retry') {

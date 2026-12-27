@@ -17,6 +17,7 @@ import { pingCommand } from './commands/ping.js';
 import { ticketCommand } from './commands/ticket.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
+import { startSync } from './github/sync.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
@@ -101,6 +102,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
 registerGuildMemberAddEvent(client);
 
+let stopSync: Awaited<ReturnType<typeof startSync>>;
 let stopping = false;
 client.on(Events.MessageCreate, async message => {
 	if (stopping) return;
@@ -115,6 +117,7 @@ async function shutdown() {
 	if (stopping) return;
 	stopping = true;
 	try {
+		await stopSync?.();
 		await drainXp();
 		await client.destroy();
 	} finally {
@@ -125,6 +128,7 @@ async function shutdown() {
 // Check the migration before accepting Discord messages.
 try {
 	await prisma.discordMember.findFirst({ select: { id: true } });
+	stopSync = await startSync(client);
 	await deployCommands();
 	await client.login(process.env.DISCORD_TOKEN);
 } catch (error) {
