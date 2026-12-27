@@ -1,6 +1,7 @@
 import type { Guild, GuildMember, Message } from 'discord.js';
 import { TextChannel } from 'discord.js';
 
+import { log } from '../log.js';
 import { LEVEL_UP_MESSAGES } from './levelup-messages.js';
 import { XP_LEVELS } from './xp-config.js';
 import { addXp, setLevel } from './xp-data.js';
@@ -63,12 +64,12 @@ export function levelFor(xp: number) {
 export async function syncLevelRole(guild: Guild, member: GuildMember, newLevel: number) {
 	const levelInfo = XP_LEVELS[newLevel];
 	if (!levelInfo.role) {
-		console.error(`[bot] Missing role id for level ${newLevel}. Check ROLE_LVL${newLevel} in .env`);
+		log('xp.role_missing', { xpLevel: newLevel });
 		return false;
 	}
 	const role = guild.roles.cache.get(levelInfo.role) ?? (await guild.roles.fetch(levelInfo.role).catch(() => null));
 	if (!role) {
-		console.error(`[bot] Role not found for level ${newLevel}: ${levelInfo.role}`);
+		log('xp.role_missing', { xpLevel: newLevel });
 		return false;
 	}
 	if (!member.roles.cache.has(role.id)) await member.roles.add(role);

@@ -2,6 +2,7 @@ import type { Client } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
 import type { GithubSyncJob, Prisma, TicketPriority, TicketStatus } from '../generated/prisma/client.js';
+import { log } from '../log.js';
 import { controls } from '../tickets/staff.js';
 import { issueToken, repository, request } from './app.js';
 import { prepareLabels } from './labels.js';
@@ -93,7 +94,7 @@ export async function reconcile(job: GithubSyncJob, client: Client, guildId: str
 			} catch (error) {
 				const code = (error as { code?: number })?.code;
 				if (code !== 10003 && code !== 10008) failed = true;
-				console.error('[github] Discord refresh failed', t.id, code);
+				log('github.refresh_failed', { ticketId: t.id, issueNumber }, error);
 			}
 		}
 	}
@@ -106,6 +107,7 @@ export async function startSync(client: Client) {
 	if (!guild) throw new Error('GUILD_ID missing');
 	const app = webhookServer(process.env.GITHUB_WEBHOOK_SECRET ?? '', process.env.GITHUB_INSTALLATION_ID ?? '', enqueue);
 	await app.listen({ host: '127.0.0.1', port: 8091 });
+	log('github.webhook_ready');
 	async function poll() {
 		if (!client.isReady()) return;
 		await deliverNotice(client, guild!);
@@ -123,8 +125,9 @@ export async function startSync(client: Client) {
 		try {
 			await reconcile(job, client, guild!);
 			await prisma.githubSyncJob.update({ where: { id: job.id }, data: { completedAt: new Date() } });
-		} catch {
-			console.error('[github] Sync failed', job.id, job.issueNumber);
+			log('github.sync_done', { jobId: job.id, issueNumber: job.issueNumber });
+		} catch (error) {
+			log('github.sync_retry', { jobId: job.id, issueNumber: job.issueNumber, attempt: job.attempts + 1 }, error);
 			await prisma.githubSyncJob.update({
 				where: { id: job.id },
 				data: { availableAt: new Date(Date.now() + Math.min(3600000, 5000 * 2 ** job.attempts)) }
@@ -135,7 +138,7 @@ export async function startSync(client: Client) {
 	const timer = setInterval(() => {
 		if (!running)
 			running = poll()
-				.catch(() => console.error('[github] Queue unavailable'))
+				.catch(error => log('github.queue_failed', {}, error))
 				.finally(() => {
 					running = undefined;
 				});
