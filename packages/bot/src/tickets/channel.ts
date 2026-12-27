@@ -9,6 +9,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
+import { messages, shared } from '../i18n/index.js';
 import { categories, isPublicType } from './panel.js';
 import { controls } from './staff.js';
 
@@ -44,22 +45,24 @@ async function discard(channel: TextChannel) {
 
 const pending = new Map<number, Promise<string>>();
 
-export function ensureChannel(guild: Guild, id: number) {
+export function ensureChannel(guild: Guild, id: number, locale?: string) {
+	const ui = messages(locale);
 	const current = pending.get(id);
 	if (current) return current;
-	const job = provision(guild, id)
+	const job = provision(guild, id, locale)
 		.catch((error: unknown) => {
 			console.error('[tickets] Channel creation failed', id, (error as { code?: number })?.code ?? 'configuration');
-			return 'Ticket #' + id + ' enregistré. Salon indisponible. Communique uniquement ce numéro à un administrateur.';
+			return 'Ticket #' + id + ui.noChannel;
 		})
 		.finally(() => pending.delete(id));
 	pending.set(id, job);
 	return job;
 }
 
-async function provision(guild: Guild, id: number) {
+async function provision(guild: Guild, id: number, locale?: string) {
+	const ui = messages(locale);
 	const ticket = await prisma.ticket.findFirst({ where: { id, guildId: guild.id }, include: { category: true } });
-	if (!ticket || ticket.status === 'CLOSED') return 'Ticket introuvable ou fermé.';
+	if (!ticket || ticket.status === 'CLOSED') return ui.notFound;
 	const link = (channelId: string) => '🎫 Ticket #' + id + ' · <#' + channelId + '>';
 	if (ticket.channelId) return link(ticket.channelId);
 	const { staffRoleId: staff, discordCategoryId: parent } = ticket.category;
@@ -111,25 +114,23 @@ async function provision(guild: Guild, id: number) {
 	if (linked?.count === 0) {
 		await discard(channel);
 		const saved = await prisma.ticket.findUnique({ where: { id }, select: { channelId: true } });
-		return saved?.channelId ? link(saved.channelId) : 'Ticket #' + id + ' indisponible.';
+		return saved?.channelId ? link(saved.channelId) : 'Ticket #' + id + ui.missing;
 	}
 	const embed = new EmbedBuilder()
 		.setColor(0x99501f)
 		.setTitle(ticket.title)
-		.setAuthor({ name: 'Ticket #' + id + ' · ' + categories[ticket.type][1] })
+		.setAuthor({ name: 'Ticket #' + id + ' · ' + shared[categories[ticket.type][1]] })
 		.setDescription(ticket.description)
 		.setTimestamp(ticket.createdAt)
 		.setFooter({
-			text: visible
-				? 'Visible par tout le serveur · Ne partage aucune donnée personnelle.'
-				: 'Salon privé · Ne communique jamais ton mot de passe ni tes codes de connexion.'
+			text: visible ? shared.visible : shared.private
 		});
 	try {
 		const sent = await channel.send({ embeds: [embed], ...controls(ticket) });
 		if (sent?.id) await prisma.ticket.update({ where: { id: ticket.id }, data: { controlsId: sent.id } });
 	} catch {
 		console.error('[tickets] Summary failed', id, channel.id);
-		return link(channel.id) + ' · Résumé indisponible. Ta demande est enregistrée.';
+		return link(channel.id) + ui.noSummary;
 	}
 	return link(channel.id);
 }

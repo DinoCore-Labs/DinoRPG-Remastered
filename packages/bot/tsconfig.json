@@ -7,6 +7,6 @@
 		"outDir": "dist",
 		"ignoreDeprecations": "6.0"
 	},
-	"include": ["./src/**/*.ts"],
+	"include": ["./src/**/*.ts", "./src/i18n/*.json"],
 	"exclude": []
 }

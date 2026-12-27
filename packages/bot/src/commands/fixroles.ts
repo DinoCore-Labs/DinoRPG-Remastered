@@ -1,25 +1,28 @@
 import { type ChatInputCommandInteraction, PermissionFlagsBits, Role, SlashCommandBuilder } from 'discord.js';
 
+import { messages, translations } from '../i18n/index.js';
 import { fetchAllMembers } from '../utils/fetchAllMembers.js';
 
 export const fixRolesCommand = {
 	data: new SlashCommandBuilder()
 		.setName('fixroles')
-		.setDescription('Assigne le rôle Joueur Débutant à tous les membres présents.')
+		.setDescription(messages().fix)
+		.setDescriptionLocalizations(translations('fix'))
 		.setDefaultMemberPermissions(PermissionFlagsBits.Administrator),
 
 	async execute(interaction: ChatInputCommandInteraction) {
+		const ui = messages(interaction.locale);
 		const guild = interaction.guild;
-		if (!guild) return interaction.reply('Erreur : pas de serveur.');
+		if (!guild) return interaction.reply(ui.noGuild);
 
 		const ROLE_ID = process.env.ROLE_LVL0!;
 		const role = guild.roles.cache.get(ROLE_ID);
 
 		if (!role) {
-			return interaction.reply('❌ Rôle Joueur Débutant introuvable.');
+			return interaction.reply(ui.noRole);
 		}
 
-		await interaction.reply('⏳ Synchronisation des membres…');
+		await interaction.reply(ui.working);
 
 		const members = await fetchAllMembers(guild.id, process.env.DISCORD_TOKEN!);
 
@@ -42,6 +45,6 @@ export const fixRolesCommand = {
 			}
 		}
 
-		await interaction.editReply(`✅ Terminé ! Rôle ajouté à **${count}** membres.`);
+		await interaction.editReply(ui.done.replace('{count}', String(count)));
 	}
 };
