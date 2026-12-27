@@ -12,6 +12,8 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { Ticket, TicketAction, TicketPriority, TicketStatus } from '../generated/prisma/client.js';
 import { archiveChannel, confirmClose, history } from './archive.js';
+import { linkPrefix } from './link.js';
+import { canPublish, publish } from './publish.js';
 
 export const staffPrefix = 'dinorpg:staff:';
 const statuses: Record<TicketStatus, string> = {
@@ -36,7 +38,10 @@ const actions = [
 	['resolve', 'Résoudre', ButtonStyle.Success]
 ] as const;
 
-export function controls(ticket: Pick<Ticket, 'id' | 'status' | 'assignedToId' | 'priority'>) {
+export function controls(
+	ticket: Pick<Ticket, 'id' | 'status' | 'assignedToId' | 'priority'> &
+		Partial<Pick<Ticket, 'type' | 'publicAtCreation'>>
+) {
 	const { id, status, assignedToId, priority } = ticket;
 	const prefix = staffPrefix + id + ':';
 	const finished = status === 'RESOLVED' || status === 'CLOSED';
@@ -71,6 +76,17 @@ export function controls(ticket: Pick<Ticket, 'id' | 'status' | 'assignedToId' |
 			.setStyle(ButtonStyle.Secondary)
 			.setLabel('Historique')
 	);
+	if (canPublish(ticket))
+		lifecycle.addComponents(
+			new ButtonBuilder()
+				.setCustomId(prefix + 'github')
+				.setLabel('Créer une issue GitHub')
+				.setStyle(ButtonStyle.Primary),
+			new ButtonBuilder()
+				.setCustomId(linkPrefix + id)
+				.setLabel('Associer une issue')
+				.setStyle(ButtonStyle.Secondary)
+		);
 	return {
 		content:
 			'**' +
@@ -108,6 +124,7 @@ export async function handleStaff(i: StaffInteraction) {
 	let action: TicketAction = 'STATUS_CHANGED';
 	if (assignedToId && assignedToId !== actorId && !admin)
 		return i.editReply('Ce ticket est attribué à un autre membre de l’équipe.');
+	if (!i.isStringSelectMenu() && key === 'github') return publish(i, ticket, role);
 	if (!i.isStringSelectMenu() && (key === 'close' || key === 'reopen')) {
 		if ((key === 'reopen') !== (ticket.status === 'CLOSED'))
 			return i.editReply('Cette action ne correspond plus au statut.');

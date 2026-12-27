@@ -72,6 +72,7 @@ model TicketCategory {
 }
 
 model Ticket {
+  githubPendingAt  DateTime?          @db.Timestamptz(3)
   archivedWrites   String?
   publicAtCreation Boolean            @default(false)
   submissionId     String?            @unique

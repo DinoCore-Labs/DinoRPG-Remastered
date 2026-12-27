@@ -14,7 +14,16 @@ export function appJwt(clientId: string, pem: string) {
 	return data + '.' + sign('RSA-SHA256', Buffer.from(data), key).toString('base64url');
 }
 
-async function request(path: string, token: string, body?: object) {
+export class GitHubError extends Error {
+	constructor(
+		readonly status: number,
+		path: string
+	) {
+		super('GitHub HTTP ' + status + ' sur ' + path);
+	}
+}
+
+export async function request(path: string, token: string, body?: object) {
 	const response = await fetch('https://api.github.com' + path, {
 		method: body ? 'POST' : 'GET',
 		redirect: 'error',
@@ -28,7 +37,7 @@ async function request(path: string, token: string, body?: object) {
 		},
 		body: body ? JSON.stringify(body) : undefined
 	});
-	if (!response.ok) throw new Error('GitHub HTTP ' + response.status + ' sur ' + path);
+	if (!response.ok) throw new GitHubError(response.status, path);
 	return response.json();
 }
 
@@ -83,4 +92,23 @@ export async function connectGitHub() {
 		},
 		getToken
 	};
+}
+
+let connection: ReturnType<typeof connectGitHub> | undefined;
+export async function issueToken() {
+	connection ??= connectGitHub().catch(error => {
+		connection = undefined;
+		throw error;
+	});
+	return (await connection).getToken();
+}
+
+export async function createIssue(token: string, payload: { title: string; body: string; labels: string[] }) {
+	const result = await request('/repos/' + repository + '/issues', token, {
+		title: payload.title,
+		body: payload.body,
+		labels: payload.labels
+	});
+	if (!Number.isSafeInteger(result.number) || result.number < 1) throw new Error('Réponse GitHub inattendue');
+	return result.number as number;
 }
