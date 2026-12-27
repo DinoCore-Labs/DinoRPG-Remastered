@@ -62,7 +62,7 @@
 		"eslint-plugin-vue": "^10.13.0",
 		"globals": "^17.13.0",
 		"husky": "^9.1.7",
-		"lint-staged": "^17.6.0",
+		"lint-staged": "^17.7.1",
 		"prettier": "^3.10.1",
 		"tsc-watch": "^7.2.1",
 		"typescript": "~6.0.3",
