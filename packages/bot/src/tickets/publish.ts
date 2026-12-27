@@ -118,6 +118,7 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 			where: { id: ticketId, githubPendingAt },
 			data: {
 				githubPendingAt: null,
+				...(process.env.GITHUB_SYNC_ENABLED === 'true' ? { syncJobs: { create: { issueNumber: issueNumber } } } : {}),
 				githubIssue: { create: { repository, issueNumber, linkedById: actorId } },
 				history: { create: { action: 'GITHUB_LINKED', actorId } }
 			}

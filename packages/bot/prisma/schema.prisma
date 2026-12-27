@@ -72,6 +72,8 @@ model TicketCategory {
 }
 
 model Ticket {
+  controlsId       String?
+  syncJobs         GithubSyncJob[]
   githubPendingAt  DateTime?          @db.Timestamptz(3)
   archivedWrites   String?
   publicAtCreation Boolean            @default(false)
@@ -117,6 +119,8 @@ model TicketHistory {
 
 /// One link per ticket. Duplicate reports can share an issue.
 model TicketGithubIssue {
+  labels      String[]   @default([])
+  issueState  String?
   ticketId    Int        @id
   type        TicketType
   ticket      Ticket     @relation(fields: [ticketId, type], references: [id, type], onDelete: Cascade, onUpdate: Restrict)
@@ -134,4 +138,18 @@ model TicketPanel {
   guildId   String
   messageId String   @unique
   updatedAt DateTime @default(now()) @updatedAt @db.Timestamptz(3)
+}
+
+model GithubSyncJob {
+  id          Int             @id @default(autoincrement())
+  delivery    String?         @unique
+  issueNumber Int
+  ticketId    Int?
+  ticket      Ticket?         @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  priority    TicketPriority?
+  attempts    Int             @default(0)
+  availableAt DateTime        @default(now()) @db.Timestamptz(3)
+  completedAt DateTime?       @db.Timestamptz(3)
+
+  @@index([completedAt, availableAt])
 }
