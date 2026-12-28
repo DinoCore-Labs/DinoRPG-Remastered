@@ -1,11 +1,12 @@
 import {
+	type ButtonInteraction,
 	ChannelType,
+	type ChatInputCommandInteraction,
 	MessageFlags,
 	PermissionFlagsBits as P,
-	SlashCommandBuilder,
-	type ButtonInteraction,
-	type ChatInputCommandInteraction
+	SlashCommandBuilder
 } from 'discord.js';
+
 import { eligible, rebuild, refresh } from '../bugs/board.js';
 import { prisma } from '../database/prisma.js';
 import { language, messages, translations } from '../i18n/index.js';

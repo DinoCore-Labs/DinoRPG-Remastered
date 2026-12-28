@@ -11,7 +11,7 @@ import {
 } from 'discord.js';
 
 import { startBoard } from './bugs/board.js';
-import { bugsCommand, bugButton } from './commands/bugs.js';
+import { bugButton, bugsCommand } from './commands/bugs.js';
 import { fixRolesCommand } from './commands/fixroles.js';
 import { pingCommand } from './commands/ping.js';
 import { progressionCommands } from './commands/progression.js';
@@ -84,10 +84,7 @@ client.on(Events.InteractionCreate, async interaction => {
 			await commandsMap.get(interaction.commandName)?.execute(interaction);
 		} else if (interaction.isButton() && interaction.customId.startsWith('bugs:')) {
 			await bugButton(interaction);
-		} else if (
-			(interaction.isButton() || interaction.isModalSubmit()) &&
-			interaction.customId.startsWith(linkPrefix)
-		) {
+		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {
 			await linkIssue(interaction);
 		} else if (
 			(interaction.isButton() || interaction.isStringSelectMenu()) &&

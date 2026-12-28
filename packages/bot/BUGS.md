@@ -20,15 +20,15 @@ Le lancement reprend les bugs publics déjà reliés à GitHub par le staff. Vé
 
 Le nombre retourné par la configuration ou la synchronisation correspond aux issues éligibles, y compris les cartes masquées ou archivées. La file GitHub traite les issues progressivement. Le tableau est actualisé toutes les 15 secondes, vérifié toutes les 30 minutes et resynchronisé quotidiennement.
 
-| Commande administrateur | Effet |
-| --- | --- |
-| /bugs setup | Active les cartes dans le salon courant |
-| /bugs sync | Relance la récupération des issues éligibles |
-| /bugs rebuild | Vérifie les messages et restaure les cartes manquantes au prochain passage |
-| /bugs hide issue:42 | Masque durablement une carte |
-| /bugs publish issue:42 | Réaffiche un bug lié encore admissible |
-| /bugs config jours:7 | Retire les cartes déployées après 1 à 365 jours, 7 par défaut |
-| /bugs stats | Compte les cartes visibles, abonnements et signalements |
+| Commande administrateur | Effet                                                                      |
+| ----------------------- | -------------------------------------------------------------------------- |
+| /bugs setup             | Active les cartes dans le salon courant                                    |
+| /bugs sync              | Relance la récupération des issues éligibles                               |
+| /bugs rebuild           | Vérifie les messages et restaure les cartes manquantes au prochain passage |
+| /bugs hide issue:42     | Masque durablement une carte                                               |
+| /bugs publish issue:42  | Réaffiche un bug lié encore admissible                                     |
+| /bugs config jours:7    | Retire les cartes déployées après 1 à 365 jours, 7 par défaut              |
+| /bugs stats             | Compte les cartes visibles, abonnements et signalements                    |
 
 La fermeture GitHub avec le motif completed laisse la carte en attente de déploiement. Utiliser la commande existante `/ticket deploye` avec le numéro de l’issue, la version et la confirmation. Elle nécessite un ticket résolu encore lié avec un salon. Le retrait supprime uniquement le message Discord et conserve les données pour une réouverture.
 

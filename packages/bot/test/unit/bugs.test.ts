@@ -1,9 +1,11 @@
-import { ChannelType, type Client, type ButtonInteraction } from 'discord.js';
+import { type ButtonInteraction, ChannelType, type Client } from 'discord.js';
 import { afterEach, expect, it, vi } from 'vitest';
+
 import { eligible, rebuild, tick } from '../../src/bugs/board.js';
-import { archiveDue, render, summarize, type Link } from '../../src/bugs/card.js';
+import { archiveDue, type Link, render, summarize } from '../../src/bugs/card.js';
 import { bugButton, bugsCommand } from '../../src/commands/bugs.js';
 import { shared } from '../../src/i18n/index.js';
+
 const db = vi.hoisted(() => ({
 	bugBoard: { findUnique: vi.fn() },
 	bugMember: {
