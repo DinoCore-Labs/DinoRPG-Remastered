@@ -2,6 +2,12 @@
 
 ## 🔹 Core
 
+## 0.51.0
+
+### Minor Changes
+
+- 806c69a: Add Santa's elves to Dinoland from December 1 to 25. Each day, players can find a hidden elf and claim one gift per account. Dialogues are available in French, English, Spanish, and German.
+
 ## 0.50.0
 
 ### Minor Changes
@@ -788,6 +794,12 @@
 
 ## 🔹 Bot
 
+## 1.1.0
+
+### Minor Changes
+
+- 47f0e71: Allow players to attach up to five optional screenshots to public Discord bug reports. Link the original Discord message in the GitHub issue preview when screenshots are present.
+
 ## 1.0.0
 
 ### Major Changes
@@ -857,6 +869,17 @@
 - [ab4441c](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/ab4441c): configure bot discord
 
 ## 🔹 Server
+
+## 0.54.0
+
+### Minor Changes
+
+- 806c69a: Add Santa's elves to Dinoland from December 1 to 25. Each day, players can find a hidden elf and claim one gift per account. Dialogues are available in French, English, Spanish, and German.
+
+### Patch Changes
+
+- Updated dependencies [806c69a]
+  - @dinorpg/core@0.51.0
 
 ## 0.53.0
 
@@ -2000,6 +2023,12 @@
 - [26f9f95](https://github.com/DinoCore-Labs/DinoRPG-Remastered/commit/26f9f95): initialize server package with Fastify, TypeScript, tsc-watch, and dev/start scripts
 
 ## 🔹 Client
+
+## 0.52.0
+
+### Minor Changes
+
+- 806c69a: Add Santa's elves to Dinoland from December 1 to 25. Each day, players can find a hidden elf and claim one gift per account. Dialogues are available in French, English, Spanish, and German.
 
 ## 0.51.0
 
