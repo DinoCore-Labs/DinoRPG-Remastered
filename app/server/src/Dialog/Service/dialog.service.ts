@@ -4,6 +4,12 @@ import { dinozStatusIdByKey } from '@dinorpg/core/models/dinoz/statusKeyMap.js';
 import { ExpectedError } from '@dinorpg/core/models/utils/expectedError.js';
 
 import { DinozState, Prisma } from '../../../../prisma/index.js';
+import {
+	assertChristmasGoblinAvailable,
+	canMeetChristmasGoblin,
+	claimChristmasGoblinGift,
+	isGoblinDialog
+} from '../../Events/Service/christmasGoblin.service.js';
 import { advanceDinozMissionOnTalk } from '../../Mission/Controller/mission.progress.js';
 import { prisma } from '../../prisma.js';
 import { checkDialogCondition } from '../../utils/conditions/checkDialogCondition.js';
@@ -161,7 +167,8 @@ export async function assertDialogAvailability(
 	userId: string,
 	dinozId: number,
 	now?: Date,
-	opening = false
+	opening = false,
+	goblinGiftClaimed = false
 ) {
 	const dinoz = await tx.dinoz.findUnique({
 		where: {
@@ -171,26 +178,26 @@ export async function assertDialogAvailability(
 			state: true
 		}
 	});
-
 	if (dinoz?.state === DinozState.clinic) {
 		throw new ExpectedError('clinic.treatmentInProgress', {
 			statusCode: 409
 		});
 	}
-
 	if (dialog.inject.length > 0) {
 		throw new ExpectedError('dialogNotAvailable');
 	}
-
 	const context = await buildDialogContext(tx, {
 		userId,
 		dinozId,
 		dialog,
 		now
 	});
-
 	if ((opening && hasClaimedGift(dialog, context)) || (dialog.cond && !checkDialogCondition(dialog.cond, context))) {
 		throw new ExpectedError('dialogNotAvailable');
+	}
+	// Lutins du Père Noël
+	if (isGoblinDialog(dialog.id)) {
+		await assertChristmasGoblinAvailable(tx, userId, dialog.id, context.dinoz.placeId, context.now, goblinGiftClaimed);
 	}
 }
 
@@ -243,6 +250,19 @@ export async function listAvailableDialogs(params: {
 			if (hasClaimedGift(dialog, context)) {
 				continue;
 			}
+			// Lutins du Père Noël
+			if (isGoblinDialog(dialog.id)) {
+				const available = await canMeetChristmasGoblin(
+					tx,
+					params.userId,
+					dialog.id,
+					context.dinoz.placeId,
+					context.now
+				);
+				if (!available) {
+					continue;
+				}
+			}
 			const isNormallyAvailable = !dialog.cond || checkDialogCondition(dialog.cond, context);
 			if (isNormallyAvailable) {
 				availableDialogs.push({
@@ -294,12 +314,22 @@ export async function selectDialogLink(params: SelectDialogLinkParams): Promise<
 		const dialog = getDialogById(params.dialogId);
 		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog);
 		const currentPhase = getDialogPhase(dialog, params.phaseId);
+		const now = params.now ?? new Date();
 		const currentContext = await buildDialogContext(tx, {
 			userId: params.userId,
 			dinozId: params.dinozId,
 			dialog,
-			now: params.now
+			now
 		});
+		// Lutins du Père Noël
+		const isGoblin = isGoblinDialog(dialog.id);
+		const isGoblinGift = isGoblin && currentPhase.id === 'begin' && params.linkId === 'gift';
+		const isGoblinThanks = isGoblin && currentPhase.id === 'gift' && params.linkId === 'cool';
+		if (isGoblin && !isGoblinGift && !isGoblinThanks) {
+			throw new ExpectedError('dialogNotAvailable', {
+				statusCode: 403
+			});
+		}
 		const postFightState = getPostFightContinuationState(dialog, currentPhase, currentContext);
 		if (postFightState === false) {
 			throw new ExpectedError(`Dialog fight continuation "${dialog.id}:${currentPhase.id}" has not been completed`);
@@ -313,8 +343,8 @@ export async function selectDialogLink(params: SelectDialogLinkParams): Promise<
 		 * Le cond global du dialogue peut avoir été invalidé
 		 * volontairement par fight_win.
 		 */
-		if (postFightState !== true) {
-			await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, params.now);
+		if (postFightState !== true || isGoblin) {
+			await assertDialogAvailability(tx, dialog, params.userId, params.dinozId, now, false, isGoblinThanks);
 		}
 		const selectedLink = getDialogLink(dialog, params.linkId);
 		ensurePhaseContainsLink(currentPhase, selectedLink.id, dialog.id);
@@ -327,7 +357,14 @@ export async function selectDialogLink(params: SelectDialogLinkParams): Promise<
 			throw new Error(`Link "${selectedLink.id}" is not currently available in dialog "${dialog.id}"`);
 		}
 		const targetPhase = getDialogPhase(dialog, selectedLink.target);
-		return enterDialogPhase(tx, dialog, targetPhase, params.userId, params.dinozId, { now: params.now });
+		// Attribution du cadeau quotidien du lutin
+		if (isGoblinGift) {
+			await claimChristmasGoblinGift(tx, params.userId, dialog.id, currentContext.dinoz.placeId, now);
+		}
+		return enterDialogPhase(tx, dialog, targetPhase, params.userId, params.dinozId, {
+			now,
+			advanceTalkMission: !isGoblin
+		});
 	});
 }
 
@@ -544,6 +581,11 @@ export async function resumeDialogPhase(params: {
 }): Promise<DialogPhaseResponse> {
 	return prisma.$transaction(async tx => {
 		const dialog = getDialogById(params.dialogId);
+		if (isGoblinDialog(dialog.id)) {
+			throw new ExpectedError('dialogNotAvailable', {
+				statusCode: 403
+			});
+		}
 		await lockDialogInteraction(tx, params.userId, params.dinozId, dialog);
 		const phase = getDialogPhase(dialog, params.phaseId);
 		const context = await buildDialogContext(tx, {

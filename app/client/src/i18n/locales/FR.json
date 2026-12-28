@@ -5272,6 +5272,33 @@
 				"cool": "Merci pour tout Ronan, surtout les potions - elles sont trop utiles!"
 			}
 		},
+		"goblin": {
+			"names": {
+				"atchoz": "Atchoz",
+				"simploz": "Simploz",
+				"neigeoz": "Neigeoz",
+				"joyoz": "Joyoz",
+				"proz": "Proz",
+				"grinchoz": "Grinchoz",
+				"magiciendoz": "Magiciendoz",
+				"dormoz": "Dormoz",
+				"timidoz": "Timidoz",
+				"blanchoz": "Blanchoz"
+			},
+			"dialog": {
+				"begin": "Bonjour Maître Dinoz !\n\nJe te félicite de m'avoir trouvé, je me suis bien amusé à te tourner autour.\nPour te remercier, je vais t'offrir une belle récompense !",
+				"xmtix": "Tiens, voilà un <strong>Ticket de Noël</strong> !\n\nDemain, tu pourras chercher un de mes amis pour gagner une nouvelle surprise !\nÀ demain !",
+				"paques": "Tiens, voilà un <strong>Œuf de Madame Urma</strong> !\n\nDemain, tu pourras chercher un de mes amis pour gagner une nouvelle surprise !\nÀ demain !",
+				"remed2": "Tiens, voilà un <strong>Élixir</strong> !\n\nDemain, tu pourras chercher un de mes amis pour gagner une nouvelle surprise !\nÀ demain !",
+				"tix": "Tiens, voilà un <strong>Bon du Trésor</strong> !\n\nDemain, tu pourras chercher un de mes amis pour gagner une nouvelle surprise !\nÀ demain !",
+				"tictac": "Tiens, voilà un <strong>Ticket Taque</strong> !\n\nDemain, tu pourras chercher un de mes amis pour gagner une nouvelle surprise !\nÀ demain !",
+				"cool": "Vous vous éloignez, ravi.\nOù les lutins vont-ils bien pouvoir se cacher ?"
+			},
+			"choice": {
+				"gift": "Quelle chance !",
+				"cool": "Merci, c'est gentil !"
+			}
+		},
 		"dialog": {
 			"exit": "À bientôt.",
 			"leave": "Quitter"

@@ -5272,6 +5272,33 @@
 				"cool": "Danke für alles, besonders für die Tränke! Die sind wirklich praktisch!"
 			}
 		},
+		"goblin": {
+			"names": {
+				"atchoz": "Itchin",
+				"simploz": "Simplin",
+				"neigeoz": "Snoblin",
+				"joyoz": "Joblin",
+				"proz": "Problin",
+				"grinchoz": "Grinchin",
+				"magiciendoz": "Magicklin",
+				"dormoz": "Kiplin",
+				"timidoz": "Timidlin",
+				"blanchoz": "Porcelin"
+			},
+			"dialog": {
+				"begin": "Sei gegrüßt, Dinoz-Meister!\n\nDu hast mich also gefunden, bravo! Es hat mir Spaß gemacht, dich dabei zu beobachten, wie du hinter jedem Busch nachgeschaut hast.\nDu hast dir deine Belohnung redlich verdient!",
+				"xmtix": "Hier hast du ein <strong>Weihnachtsticket</strong>!\n\nMorgen kannst du versuchen, einen meiner Freunde zu finden und so ein weiteres Geschenk zu ergattern.\nBis morgen!",
+				"paques": "Hier hast du ein <strong>Ei von Madame Urma</strong>!\n\nMorgen kannst du versuchen, einen meiner Freunde zu finden und so ein weiteres Geschenk zu ergattern.\nBis morgen!",
+				"remed2": "Hier hast du ein <strong>Elixier</strong>!\n\nMorgen kannst du versuchen, einen meiner Freunde zu finden und so ein weiteres Geschenk zu ergattern.\nBis morgen!",
+				"tix": "Hier hast du einen <strong>Schatzbrief</strong>!\n\nMorgen kannst du versuchen, einen meiner Freunde zu finden und so ein weiteres Geschenk zu ergattern.\nBis morgen!",
+				"tictac": "Hier hast du ein <strong>Tack-Ticket</strong>!\n\nMorgen kannst du versuchen, einen meiner Freunde zu finden und so ein weiteres Geschenk zu ergattern.\nBis morgen!",
+				"cool": "Glücklich ziehst du wieder deiner Wege.\nWo treiben sich nur die anderen Goblins herum?"
+			},
+			"choice": {
+				"gift": "Oh, vielen Dank!",
+				"cool": "Danke! Ich werde deine Freunde schon finden!"
+			}
+		},
 		"dialog": {
 			"exit": "Bis bald.",
 			"leave": "Verlassen"

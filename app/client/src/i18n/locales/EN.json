@@ -5272,6 +5272,33 @@
 				"cool": "Thanks for everything, especially the potions - they're really useful!"
 			}
 		},
+		"goblin": {
+			"names": {
+				"atchoz": "Atchoz",
+				"simploz": "Simploz",
+				"neigeoz": "Neigeoz",
+				"joyoz": "Joyoz",
+				"proz": "Proz",
+				"grinchoz": "Grinchoz",
+				"magiciendoz": "Magiciendoz",
+				"dormoz": "Dormoz",
+				"timidoz": "Timidoz",
+				"blanchoz": "Blanchoz"
+			},
+			"dialog": {
+				"begin": "Hello Dino Master!\n\nCongratulations on finding me! I really did have a chuckle giving you the runaround like that...\nFor your efforts, I'm going to give you a nice little present...",
+				"xmtix": "Here you go, have an <strong>Xmas Ticket</strong>!\n\nTomorrow one of my friends will be hiding somewhere around Dinoland. Have fun looking for them!\nSee you tomorrow!",
+				"paques": "Here you go, have <strong>Madame Urma's Egg</strong>!\n\nTomorrow one of my friends will be hiding somewhere around Dinoland. Have fun looking for them!\nSee you tomorrow!",
+				"remed2": "Here you go, have an <strong>Elixir</strong>!\n\nTomorrow one of my friends will be hiding somewhere around Dinoland. Have fun looking for them!\nSee you tomorrow!",
+				"tix": "Here you go, have a <strong>Treasury Note</strong>!\n\nTomorrow one of my friends will be hiding somewhere around Dinoland. Have fun looking for them!\nSee you tomorrow!",
+				"tictac": "Here you go, have a <strong>Tac Ticket</strong>!\n\nTomorrow one of my friends will be hiding somewhere around Dinoland. Have fun looking for them!\nSee you tomorrow!",
+				"cool": "You walk away pretty happy with yourself.\nWhere could the other elves be hiding?"
+			},
+			"choice": {
+				"gift": "What luck!",
+				"cool": "Thank you!"
+			}
+		},
 		"dialog": {
 			"exit": "See you soon.",
 			"leave": "Quit"
