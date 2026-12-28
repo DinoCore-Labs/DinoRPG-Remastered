@@ -10,6 +10,8 @@ import {
 	type SlashCommandBuilder
 } from 'discord.js';
 
+import { startBoard } from './bugs/board.js';
+import { bugsCommand, bugButton } from './commands/bugs.js';
 import { fixRolesCommand } from './commands/fixroles.js';
 import { pingCommand } from './commands/ping.js';
 import { progressionCommands } from './commands/progression.js';
@@ -42,7 +44,7 @@ const client = new Client({
 });
 
 // --- Commandes ---
-const commands: Command[] = [pingCommand, fixRolesCommand, ticketCommand, ...progressionCommands];
+const commands: Command[] = [pingCommand, fixRolesCommand, ticketCommand, bugsCommand, ...progressionCommands];
 const commandsMap = new Collection<string, Command>();
 
 for (const cmd of commands) {
@@ -80,7 +82,12 @@ client.on(Events.InteractionCreate, async interaction => {
 	try {
 		if (interaction.isChatInputCommand()) {
 			await commandsMap.get(interaction.commandName)?.execute(interaction);
-		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {
+		} else if (interaction.isButton() && interaction.customId.startsWith('bugs:')) {
+			await bugButton(interaction);
+		} else if (
+			(interaction.isButton() || interaction.isModalSubmit()) &&
+			interaction.customId.startsWith(linkPrefix)
+		) {
 			await linkIssue(interaction);
 		} else if (
 			(interaction.isButton() || interaction.isStringSelectMenu()) &&
@@ -108,6 +115,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
 registerGuildMemberAddEvent(client);
 
+let stopBoard: ReturnType<typeof startBoard> | undefined;
 let stopSync: Awaited<ReturnType<typeof startSync>>;
 let stopping = false;
 client.on(Events.MessageCreate, async message => {
@@ -123,7 +131,13 @@ async function shutdown() {
 	if (stopping) return;
 	stopping = true;
 	log('bot.stopping');
-	for (const close of [() => stopSync?.(), drainXp, () => client.destroy(), () => prisma.$disconnect()]) {
+	for (const close of [
+		() => stopBoard?.(),
+		() => stopSync?.(),
+		drainXp,
+		() => client.destroy(),
+		() => prisma.$disconnect()
+	]) {
 		try {
 			await close();
 		} catch (error) {
@@ -139,6 +153,7 @@ try {
 	await prisma.discordMember.findFirst({ select: { id: true } });
 	log('db.ready');
 	stopSync = await startSync(client);
+	if (stopSync) stopBoard = startBoard(client);
 	await deployCommands();
 	await client.login(process.env.DISCORD_TOKEN);
 } catch (error) {

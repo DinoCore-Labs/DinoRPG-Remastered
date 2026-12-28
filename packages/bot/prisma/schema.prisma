@@ -120,18 +120,21 @@ model TicketHistory {
 
 /// One link per ticket. Duplicate reports can share an issue.
 model TicketGithubIssue {
-  revision    Int            @default(0)
-  closeReason String?
-  notices     TicketNotice[]
-  labels      String[]       @default([])
-  issueState  String?
-  ticketId    Int            @id
-  type        TicketType
-  ticket      Ticket         @relation(fields: [ticketId, type], references: [id, type], onDelete: Cascade, onUpdate: Restrict)
-  repository  String
-  issueNumber Int
-  linkedById  String?
-  linkedAt    DateTime       @default(now()) @db.Timestamptz(3)
+  issueTitle     String?
+  issueCreatedAt DateTime?      @db.Timestamptz(3)
+  issueUpdatedAt DateTime?      @db.Timestamptz(3)
+  revision       Int            @default(0)
+  closeReason    String?
+  notices        TicketNotice[]
+  labels         String[]       @default([])
+  issueState     String?
+  ticketId       Int            @id
+  type           TicketType
+  ticket         Ticket         @relation(fields: [ticketId, type], references: [id, type], onDelete: Cascade, onUpdate: Restrict)
+  repository     String
+  issueNumber    Int
+  linkedById     String?
+  linkedAt       DateTime       @default(now()) @db.Timestamptz(3)
 
   @@unique([ticketId, type])
   @@index([repository, issueNumber])
@@ -179,4 +182,41 @@ model TicketNotice {
 
   @@unique([ticketId, revision, kind])
   @@index([sentAt, skippedAt, availableAt])
+}
+
+model BugBoard {
+  guildId     String    @id
+  channelId   String    @unique
+  archiveDays Int       @default(7)
+  cards       BugCard[]
+}
+
+model BugCard {
+  id          Int         @id @default(autoincrement())
+  guildId     String
+  board       BugBoard    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  issueNumber Int
+  hidden      Boolean     @default(false)
+  messageId   String?     @unique
+  fingerprint String?
+  state       String?
+  deployedAt  DateTime?   @db.Timestamptz(3)
+  members     BugMember[]
+
+  @@unique([guildId, issueNumber])
+}
+
+model BugMember {
+  cardId    Int
+  card      BugCard  @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  userId    String
+  locale    String
+  following Boolean  @default(false)
+  affected  Boolean  @default(false)
+  pending   String?
+  attempts  Int      @default(0)
+  due       DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([cardId, userId])
+  @@index([pending, due])
 }
