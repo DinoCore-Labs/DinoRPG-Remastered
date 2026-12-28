@@ -35,12 +35,12 @@ const ticket = {
 	publicAtCreation: true
 } as Ticket;
 const send = vi.fn();
-const run = (button = 'issue:yes', roles = ['staff']) =>
+const run = (button = 'issue:yes', roles = ['staff'], images = 0) =>
 	publish(
 		{
 			guildId: 'g',
 			user: { id: 's' },
-			message: { channel: { isSendable: () => true, send } },
+			message: { id: 'msg', attachments: { size: images }, channel: { isSendable: () => true, send } },
 			editReply: async (payload: unknown) =>
 				typeof payload === 'string'
 					? payload
@@ -49,7 +49,7 @@ const run = (button = 'issue:yes', roles = ['staff']) =>
 							awaitMessageComponent: async () => ({ customId: button, member: { roles }, deferUpdate: vi.fn() })
 						}
 		} as unknown as ButtonInteraction,
-		ticket,
+		{ ...ticket, controlsId: 'msg' },
 		'staff'
 	);
 beforeEach(() => {
@@ -106,4 +106,10 @@ it('libère la réservation en cas de refus explicite', async () => {
 	db.post.mockRejectedValue(new GitHubError(403, '/issues'));
 	await run();
 	expect(db.updateMany).toHaveBeenCalledTimes(2);
+});
+it('lie le message Discord uniquement en présence de captures', async () => {
+	await run('issue:yes', ['staff'], 2);
+	expect(db.post.mock.calls[0][1].body).toContain('https://discord.com/channels/g/c/msg');
+	await run();
+	expect(db.post.mock.calls[1][1].body).not.toContain('discord.com/channels');
 });

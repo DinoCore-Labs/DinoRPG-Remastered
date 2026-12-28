@@ -68,3 +68,53 @@ it('retrouve le ticket lors du rejeu du formulaire', async () => {
 		submissionId: context.id
 	});
 });
+it.each(types)('réserve le champ de captures au formulaire BUG (%s)', async type => {
+	await open(type);
+	const modal = showModal.mock.calls[0][0].toJSON();
+	const uploads = modal.components.filter((row: { component: { type: number } }) => row.component.type === 19);
+	expect(uploads).toHaveLength(type === 'BUG' ? 1 : 0);
+	if (type === 'BUG') {
+		expect(modal.components).toHaveLength(5);
+		expect(uploads[0].component).toMatchObject({
+			custom_id: 'screenshots',
+			required: false,
+			min_values: 0,
+			max_values: 5
+		});
+	}
+});
+it('conserve le champ appareil d’un formulaire déjà ouvert', async () => {
+	await submitForm({
+		...context,
+		customId: formPrefix + 'BUG:' + context.id,
+		fields: {
+			fields: new Map([['device', {}]]),
+			getTextInputValue: (key: string) => (key === 'device' ? 'Firefox Linux' : 'Test')
+		}
+	} as unknown as ModalSubmitInteraction);
+	expect(db.create.mock.calls[0][0].data.description).toContain('Firefox Linux');
+});
+it.each([0, 1, 2])('transmet %i image(s) sans stocker les URL Discord en base', async n => {
+	const items = Array.from({ length: n }, (_, k) => ({
+		url: 'https://cdn.discordapp.com/attachments/1/2/' + k + '.png?secret',
+		size: 99,
+		contentType: 'image/png'
+	}));
+	const uploads = new Map(items.map((item, k) => [String(k), item]));
+	const guild = { id: 'g' };
+	const channel = vi.spyOn(await import('../../src/tickets/channel.js'), 'ensureChannel').mockResolvedValue('ok');
+	const result = await submitForm({
+		...context,
+		guild,
+		locale: 'fr',
+		customId: formPrefix + 'BUG:' + context.id,
+		fields: {
+			fields: new Map([['screenshots', {}]]),
+			getTextInputValue: () => 'Test',
+			getUploadedFiles: () => (n ? uploads : null)
+		}
+	} as unknown as ModalSubmitInteraction);
+	expect(result).toBe('ok');
+	expect(channel).toHaveBeenCalledWith(guild, 42, 'fr', false, items);
+	expect(JSON.stringify(db.create.mock.calls)).not.toContain('secret');
+});
