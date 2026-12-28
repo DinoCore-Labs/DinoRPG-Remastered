@@ -1,5 +1,11 @@
 # @dinorpg/bot
 
+## 1.1.0
+
+### Minor Changes
+
+- 47f0e71: Allow players to attach up to five optional screenshots to public Discord bug reports. Link the original Discord message in the GitHub issue preview when screenshots are present.
+
 ## 1.0.0
 
 ### Major Changes

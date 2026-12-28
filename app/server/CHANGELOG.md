@@ -1,5 +1,16 @@
 # @dinorpg/server
 
+## 0.54.0
+
+### Minor Changes
+
+- 806c69a: Add Santa's elves to Dinoland from December 1 to 25. Each day, players can find a hidden elf and claim one gift per account. Dialogues are available in French, English, Spanish, and German.
+
+### Patch Changes
+
+- Updated dependencies [806c69a]
+  - @dinorpg/core@0.51.0
+
 ## 0.53.0
 
 ### Minor Changes
