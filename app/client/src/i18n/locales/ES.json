@@ -5272,6 +5272,33 @@
 				"cool": "¡Ya tuve suerte al encontrarte!"
 			}
 		},
+		"goblin": {
+			"names": {
+				"atchoz": "Atchoz",
+				"simploz": "Simploz",
+				"neigeoz": "Neigeoz",
+				"joyoz": "Joyoz",
+				"proz": "Proz",
+				"grinchoz": "Grinchoz",
+				"magiciendoz": "Magiciendoz",
+				"dormoz": "Dormoz",
+				"timidoz": "Timidoz",
+				"blanchoz": "Blanchoz"
+			},
+			"dialog": {
+				"begin": "¡Saludos, Maestro Dinoz!\n\n¡Felicidades por encontrarme! Me he divertido mucho dando vueltas a tu alrededor.\nPara agradecerte tu esfuerzo, voy a darte una bonita recompensa.",
+				"xmtix": "¡Toma, aquí tienes un <strong>Ticket de Navidad</strong>!\n\nMañana uno de mis amigos se esconderá en algún lugar de Dinoland. ¡Podrás buscarlo para conseguir una nueva sorpresa!\n¡Hasta mañana!",
+				"paques": "¡Toma, aquí tienes un <strong>Huevo de la Bruja Lula</strong>!\n\nMañana uno de mis amigos se esconderá en algún lugar de Dinoland. ¡Podrás buscarlo para conseguir una nueva sorpresa!\n¡Hasta mañana!",
+				"remed2": "¡Toma, aquí tienes un <strong>Elixir</strong>!\n\nMañana uno de mis amigos se esconderá en algún lugar de Dinoland. ¡Podrás buscarlo para conseguir una nueva sorpresa!\n¡Hasta mañana!",
+				"tix": "¡Toma, aquí tienes un <strong>Bono del Tesoro</strong>!\n\nMañana uno de mis amigos se esconderá en algún lugar de Dinoland. ¡Podrás buscarlo para conseguir una nueva sorpresa!\n¡Hasta mañana!",
+				"tictac": "¡Toma, aquí tienes un <strong>Tique Tac</strong>!\n\nMañana uno de mis amigos se esconderá en algún lugar de Dinoland. ¡Podrás buscarlo para conseguir una nueva sorpresa!\n¡Hasta mañana!",
+				"cool": "Te alejas muy contento.\n¿Dónde podrán estar escondidos los demás elfos?"
+			},
+			"choice": {
+				"gift": "¡Qué suerte!",
+				"cool": "¡Muchas gracias!"
+			}
+		},
 		"dialog": {
 			"exit": "Hasta pronto.",
 			"leave": "Salir"

@@ -19,6 +19,7 @@ import { dianKorgseyDialog } from './dianKorgsey.dialog.js';
 import { elementalMasterDialog } from './elementalMaster.dialog.js';
 import { forcebrutOrganizerDialog } from './forcebrutOrganizer.dialog.js';
 import { forestGuardianDialog } from './forestGuardian.dialog.js';
+import { goblinDialogs } from './goblin.dialog.js';
 import { guideMichelDialog } from './guideMichel.dialog.js';
 import { nicolasHulotDialog } from './hulot.dialog.js';
 import { hydargolDialog } from './hydargol.dialog.js';
@@ -183,5 +184,7 @@ export const dialogDefinitions = [
 	yakuziTotemWaitDialog,
 	yakuziTotemEggsDialog,
 	// Saint Patrick
-	...stPatrickDialogs
+	...stPatrickDialogs,
+	// Christmas
+	...goblinDialogs
 ];
