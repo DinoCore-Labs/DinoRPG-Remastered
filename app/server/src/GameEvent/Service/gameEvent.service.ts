@@ -36,8 +36,12 @@ export function getCalendarDate(date: Date, timeZone: string): CalendarDate {
 	};
 }
 
+export function getGameCalendarDate(date = new Date()): CalendarDate {
+	return getCalendarDate(date, gameConfig.general.gameTimeZone);
+}
+
 export function getGameCalendarYear(date = new Date()): number {
-	return getCalendarDate(date, gameConfig.general.gameTimeZone).year;
+	return getGameCalendarDate(date).year;
 }
 
 function toCalendarComparable(date: CalendarDate): number {
