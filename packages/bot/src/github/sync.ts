@@ -68,8 +68,7 @@ export async function reconcile(job: GithubSyncJob, client: Client, guildId: str
 		const removed = !priorities.length && link.labels.some(l => priorityOf(l));
 		const next = t.status === 'CLOSED' ? t.priority : (priority ?? (removed ? 'NORMAL' : t.priority));
 		const events: Prisma.TicketHistoryCreateWithoutTicketInput[] = [];
-		if (status !== t.status)
-			events.push({ action: 'STATUS_CHANGED' as const, fromStatus: t.status, toStatus: status });
+		if (status !== t.status) events.push({ action: 'STATUS_CHANGED' as const, fromStatus: t.status, toStatus: status });
 		if (next !== t.priority)
 			events.push({ action: 'PRIORITY_CHANGED' as const, fromPriority: t.priority, toPriority: next });
 		const current = await prisma.$transaction(async tx => {
@@ -117,11 +116,7 @@ export async function startSync(client: Client) {
 	if (process.env.GITHUB_SYNC_ENABLED !== 'true') return;
 	const guild = process.env.GUILD_ID;
 	if (!guild) throw new Error('GUILD_ID missing');
-	const app = webhookServer(
-		process.env.GITHUB_WEBHOOK_SECRET ?? '',
-		process.env.GITHUB_INSTALLATION_ID ?? '',
-		enqueue
-	);
+	const app = webhookServer(process.env.GITHUB_WEBHOOK_SECRET ?? '', process.env.GITHUB_INSTALLATION_ID ?? '', enqueue);
 	await app.listen({ host: '127.0.0.1', port: 8091 });
 	log('github.webhook_ready');
 	async function poll() {

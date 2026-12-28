@@ -1,11 +1,13 @@
 import { createHash } from 'node:crypto';
+
 import { ChannelType, type Client, type TextChannel } from 'discord.js';
+
 import { prisma } from '../database/prisma.js';
 import type { BugCard, Prisma } from '../generated/prisma/client.js';
 import { issueToken, repository, request } from '../github/app.js';
 import { messages } from '../i18n/index.js';
 import { log } from '../log.js';
-import { archiveDue, colors, render, summarize, url, type Link, type Stage } from './card.js';
+import { archiveDue, colors, type Link, render, type Stage, summarize, url } from './card.js';
 
 export function eligible(guildId: string): Prisma.TicketGithubIssueWhereInput {
 	return {
@@ -82,9 +84,8 @@ async function update(
 		await tx.bugCard.update({ where: { id }, data: { messageId, fingerprint, state, deployedAt } });
 		if (card.state && state !== card.state) {
 			const reopened =
-				['bugFixed', 'bugClosed', 'bugDuplicate', 'bugDeclined', 'bugLive'].includes(
-					card.state.split(' ')[0]
-				) && ['bugOpen', 'bugWorking', 'bugWaiting', 'bugReopened'].includes(info.stage);
+				['bugFixed', 'bugClosed', 'bugDuplicate', 'bugDeclined', 'bugLive'].includes(card.state.split(' ')[0]) &&
+				['bugOpen', 'bugWorking', 'bugWaiting', 'bugReopened'].includes(info.stage);
 			const pending = reopened
 				? 'bugReopened'
 				: ['bugLive', 'bugFixed', 'bugClosed', 'bugDuplicate', 'bugDeclined'].includes(info.stage)

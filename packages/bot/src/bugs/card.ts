@@ -1,4 +1,5 @@
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, escapeMarkdown } from 'discord.js';
+
 import type { TicketPriority, TicketStatus } from '../generated/prisma/client.js';
 import { repository } from '../github/app.js';
 import { shared } from '../i18n/index.js';
@@ -33,9 +34,7 @@ export function summarize(links: Link[]) {
 	const deployment =
 		closed && first.closeReason === 'completed'
 			? links
-					.flatMap(l =>
-						l.notices.filter(n => n.revision === l.revision && n.version && l.issueState === 'closed')
-					)
+					.flatMap(l => l.notices.filter(n => n.revision === l.revision && n.version && l.issueState === 'closed'))
 					.sort((a, b) => a.availableAt.getTime() - b.availableAt.getTime())[0]
 			: undefined;
 	const has = (status: TicketStatus) => links.some(l => l.ticket.status === status);
@@ -50,9 +49,8 @@ export function summarize(links: Link[]) {
 	else if (has('WAITING_USER')) stage = 'bugWaiting';
 	else if (links.some(l => l.revision > 0)) stage = 'bugReopened';
 	const priority =
-		(['urgent', 'high', 'normal', 'low'] as const).find(p =>
-			links.some(l => l.ticket.priority.toLowerCase() === p)
-		) ?? 'normal';
+		(['urgent', 'high', 'normal', 'low'] as const).find(p => links.some(l => l.ticket.priority.toLowerCase() === p)) ??
+		'normal';
 	return {
 		stage,
 		priority,
