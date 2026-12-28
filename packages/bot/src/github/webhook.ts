@@ -40,7 +40,7 @@ export function webhookServer(
 			data.issue?.pull_request
 		)
 			return reply.code(403).send();
-		if (!['closed', 'reopened', 'labeled', 'unlabeled'].includes(data.action)) return reply.code(204).send();
+		if (!['closed', 'reopened', 'labeled', 'unlabeled', 'edited'].includes(data.action)) return reply.code(204).send();
 		const n = data.issue?.number;
 		if (!Number.isInteger(n) || n < 1 || n > 2147483647) return reply.code(400).send();
 		try {

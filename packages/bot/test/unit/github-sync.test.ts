@@ -35,7 +35,7 @@ beforeEach(() => {
 afterAll(async () => {
 	await server.close();
 });
-it.each(['closed', 'reopened', 'labeled', 'unlabeled'])('enfile %s', async action => {
+it.each(['closed', 'reopened', 'labeled', 'unlabeled', 'edited'])('enfile %s', async action => {
 	expect((await send(JSON.stringify({ ...event, action }))).statusCode).toBe(202);
 	expect(enqueue).toHaveBeenCalledWith('abc-123', 42);
 });
