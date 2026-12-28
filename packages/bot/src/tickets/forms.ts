@@ -1,4 +1,5 @@
 import {
+	FileUploadBuilder,
 	LabelBuilder,
 	MessageFlags,
 	ModalBuilder,
@@ -13,15 +14,15 @@ import type { TicketType } from '../generated/prisma/client.js';
 import { language, messages } from '../i18n/index.js';
 import { ensureChannel } from './channel.js';
 import { categories, enabledTypes, isPublicType } from './panel.js';
+import { imageLimit } from './screenshots.js';
 
 export const formPrefix = 'dinorpg:ticket:form:v2:';
 type Field = [key: string, label: keyof ReturnType<typeof messages>, max: number, optional?: boolean];
 const fields: Record<TicketType, Field[]> = {
 	BUG: [
-		['steps', 'steps', 900],
+		['steps', 'steps', 1000],
 		['expected', 'expected', 500],
-		['actual', 'actual', 700],
-		['device', 'device', 100, true]
+		['actual', 'actual', 700]
 	],
 	SUGGESTION: [
 		['idea', 'idea', 1200],
@@ -76,7 +77,18 @@ export async function openForm(i: StringSelectMenuInteraction) {
 		if (key === 'title') input.setPlaceholder(ui.summary);
 		const component = new LabelBuilder().setLabel(ui[label]).setTextInputComponent(input);
 		if (key === 'title' && isPublicType(type)) component.setDescription(ui.publicWarning);
+		if (type === 'BUG' && key === 'steps') component.setDescription(ui.deviceHint);
 		modal.addLabelComponents(component);
+	}
+	if (type === 'BUG') {
+		const upload = new FileUploadBuilder()
+			.setCustomId('screenshots')
+			.setMinValues(0)
+			.setMaxValues(imageLimit)
+			.setRequired(false);
+		modal.addLabelComponents(
+			new LabelBuilder().setLabel(ui.screenshots).setDescription(ui.screenshotHint).setFileUploadComponent(upload)
+		);
 	}
 	return i.showModal(modal);
 }
@@ -95,6 +107,12 @@ export async function submitForm(i: ModalSubmitInteraction) {
 		const answer = i.fields.getTextInputValue(key).trim();
 		if ((!optional && !answer) || answer.length > max) return ui.invalidField + ui[label] + ui.reopenForm;
 		if (answer) parts.push(ui[label] + '\n' + answer);
+	}
+	// A modal opened before deployment may still contain the old device field.
+	if (type === 'BUG' && i.fields.fields?.has('device')) {
+		const device = i.fields.getTextInputValue('device').trim();
+		if (device.length > 100) return ui.invalidField + ui.device + ui.reopenForm;
+		if (device) parts.push(ui.device + '\n' + device);
 	}
 	const authorId = i.user.id;
 	const guildId = i.guildId;
@@ -119,5 +137,7 @@ export async function submitForm(i: ModalSubmitInteraction) {
 	});
 	if (ticket.channelId) return '🎫 Ticket #' + ticket.id + ' · <#' + ticket.channelId + '>';
 	if (!i.guild) return 'Ticket #' + ticket.id + ui.saved;
-	return ensureChannel(i.guild, ticket.id, i.locale);
+	const uploads =
+		type === 'BUG' && i.fields.fields?.has('screenshots') ? i.fields.getUploadedFiles('screenshots') : null;
+	return ensureChannel(i.guild, ticket.id, i.locale, false, uploads ? [...uploads.values()] : []);
 }

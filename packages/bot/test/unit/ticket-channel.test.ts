@@ -237,3 +237,35 @@ it('abandonne la reprise si le ticket change pendant la vérification', async ()
 	await retry();
 	expect(send).not.toHaveBeenCalled();
 });
+const png = Buffer.from(
+	'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',
+	'base64'
+);
+const image = {
+	url: 'https://cdn.discordapp.com/attachments/123/456/photo.png?ex=secret',
+	contentType: 'image/png',
+	size: png.length
+};
+it('joint plusieurs captures au résumé après vérification des droits', async () => {
+	const download = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(new Uint8Array(png)));
+	send.mockResolvedValue({ id: 'msg' });
+	await ensureChannel(guild, 42, 'fr', false, [image, image]);
+	expect(download).toHaveBeenCalledTimes(2);
+	expect(send.mock.calls[0][0].files).toEqual([
+		{ name: 'capture-1.png', attachment: png },
+		{ name: 'capture-2.png', attachment: png }
+	]);
+	expect(JSON.stringify(send.mock.calls[0][0])).not.toContain('secret');
+});
+it('préserve le texte si les images sont illisibles', async () => {
+	vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('oops'));
+	expect(await ensureChannel(guild, 42, 'fr', false, [image])).toContain('Captures non jointes');
+	expect(send.mock.calls[0][0].files).toBeUndefined();
+});
+it('ne télécharge rien pour un ticket privé', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, type: 'ACCOUNT', publicAtCreation: false });
+	const download = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error());
+	await ensureChannel(guild, 42, 'fr', false, [image]);
+	expect(download).not.toHaveBeenCalled();
+	expect(send.mock.calls[0][0].files).toBeUndefined();
+});

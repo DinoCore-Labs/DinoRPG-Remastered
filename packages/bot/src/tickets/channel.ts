@@ -13,6 +13,7 @@ import type { Ticket, TicketType } from '../generated/prisma/client.js';
 import { messages, shared } from '../i18n/index.js';
 import { log } from '../log.js';
 import { categories, isPublicType } from './panel.js';
+import { type Screenshot, screenshots } from './screenshots.js';
 import { controls } from './staff.js';
 
 const prefixes: Record<TicketType, string> = {
@@ -62,21 +63,33 @@ async function discard(channel: TextChannel) {
 
 const pending = new Map<number, Promise<string>>();
 
-export function ensureChannel(guild: Guild, id: number, locale?: string, recover = false) {
+export function ensureChannel(
+	guild: Guild,
+	id: number,
+	locale?: string,
+	recover = false,
+	uploads: readonly Screenshot[] = []
+) {
 	const ui = messages(locale);
 	const current = pending.get(id);
 	if (current) return current;
-	const job = provision(guild, id, locale, recover)
+	const job = provision(guild, id, locale, recover, uploads)
 		.catch((error: unknown) => {
 			log('ticket.channel_failed', { ticketId: id }, error);
-			return 'Ticket #' + id + ui.noChannel;
+			return 'Ticket #' + id + ui.noChannel + (uploads.length ? '\n' + ui.screenshotsMissing : '');
 		})
 		.finally(() => pending.delete(id));
 	pending.set(id, job);
 	return job;
 }
 
-async function provision(guild: Guild, id: number, locale?: string, recover = false) {
+async function provision(
+	guild: Guild,
+	id: number,
+	locale?: string,
+	recover = false,
+	uploads: readonly Screenshot[] = []
+) {
 	const ui = messages(locale);
 	const ticket = await prisma.ticket.findFirst({ where: { id, guildId: guild.id }, include: { category: true } });
 	if (!ticket || ticket.status === 'CLOSED') return ui.notFound;
@@ -157,10 +170,12 @@ async function provision(guild: Guild, id: number, locale?: string, recover = fa
 	}
 	log('ticket.channel_ready', { ticketId: id });
 	try {
-		await postSummary(channel, ticket, visible);
+		const files = visible && ticket.type === 'BUG' && uploads.length ? await screenshots(uploads).catch(() => []) : [];
+		await postSummary(channel, ticket, visible, files);
+		if (uploads.length && !files.length) return link(channel.id) + '\n' + ui.screenshotsMissing;
 	} catch (error) {
 		log('ticket.summary_failed', { ticketId: id }, error);
-		return link(channel.id) + ui.noSummary;
+		return link(channel.id) + ui.noSummary + (uploads.length ? '\n' + ui.screenshotsMissing : '');
 	}
 	return link(channel.id);
 }
@@ -171,7 +186,12 @@ async function recordSummary(ticket: Ticket, channelId: string, controlsId: stri
 		data: { controlsId }
 	});
 }
-async function postSummary(channel: TextChannel, ticket: Ticket, visible: boolean) {
+async function postSummary(
+	channel: TextChannel,
+	ticket: Ticket,
+	visible: boolean,
+	files: Awaited<ReturnType<typeof screenshots>> = []
+) {
 	const id = ticket.id;
 	const embed = new EmbedBuilder()
 		.setColor(0x99501f)
@@ -185,6 +205,7 @@ async function postSummary(channel: TextChannel, ticket: Ticket, visible: boolea
 
 	const sent = await channel.send({
 		embeds: [embed],
+		...(files.length ? { files } : {}),
 		...controls(ticket),
 		nonce: 'ticket-summary-' + id,
 		enforceNonce: true
