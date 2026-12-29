@@ -24,6 +24,7 @@ import { messages } from './i18n/index.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
 import { log } from './log.js';
 import { loadRules } from './rules/access.js';
+import { startTransition } from './rules/transition.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
@@ -72,7 +73,10 @@ async function deployCommands() {
 }
 
 // --- Événements ---
+let stopTransition: ReturnType<typeof startTransition> | undefined;
 client.once(Events.ClientReady, () => {
+	const guild = client.guilds.cache.get(process.env.GUILD_ID!);
+	if (guild) stopTransition = startTransition(guild);
 	log('bot.ready');
 });
 
@@ -140,6 +144,7 @@ async function shutdown() {
 	stopping = true;
 	log('bot.stopping');
 	for (const close of [
+		() => stopTransition?.(),
 		() => stopBoard?.(),
 		() => stopSync?.(),
 		drainXp,

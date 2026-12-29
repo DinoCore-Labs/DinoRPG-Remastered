@@ -223,6 +223,8 @@ model BugMember {
 }
 
 model ServerRules {
+  transitionStartedAt DateTime @default(now()) @db.Timestamptz(3)
+  transitionFinishedAt DateTime? @db.Timestamptz(3)
   guildId String
   version Int
   channelId String
@@ -246,4 +248,13 @@ model ServerRulesAcceptance {
 
   @@id([guildId, version, memberId, joinedAt])
   @@index([guildId, memberId, joinedAt])
+}
+
+model RulesReminder {
+  guildId String
+  memberId String
+  claimedAt DateTime @default(now()) @db.Timestamptz(3)
+  delivered Boolean @default(false)
+
+  @@id([guildId, memberId])
 }

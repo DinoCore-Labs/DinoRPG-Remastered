@@ -13,7 +13,7 @@ import { messages } from '../i18n/index.js';
 import { queueMember } from '../leveling/leveling.js';
 import { restoreRole } from '../leveling/roles.js';
 import { log } from '../log.js';
-import { currentRules, onPublication, registerMember } from '../rules/access.js';
+import { currentRules, deadline, onPublication, registerMember } from '../rules/access.js';
 import { copy, languages, type Locale, panel, reading, snapshot } from '../rules/content.js';
 
 const data = new SlashCommandBuilder()
@@ -24,7 +24,7 @@ const data = new SlashCommandBuilder()
 	.addSubcommand(s =>
 		s
 			.setName('publish')
-			.setDescription('Publier le règlement dans ce salon et activer le contrôle des nouveaux arrivants')
+			.setDescription('Publier le règlement dans ce salon et activer le délai de 7 jours pour les membres actuels')
 	)
 	.addSubcommand(s => s.setName('refresh').setDescription('Restaurer le panneau actuel dans son salon'))
 	.addSubcommand(s => s.setName('status').setDescription('Afficher la version et le nombre de signataires'))
@@ -64,8 +64,20 @@ async function manage(i: ChatInputCommandInteraction) {
 			by: ['memberId'],
 			where: { guildId, version: current.version }
 		});
+		const failed = await prisma.rulesReminder.count({ where: { guildId, delivered: false } });
 		return i.editReply(
-			'v' + current.version + ' • <#' + current.channelId + '> • ' + rows.length + ' signataire(s) distinct(s).'
+			'Fin du délai <t:' +
+				Math.floor(deadline() / 1000) +
+				':F> • ' +
+				failed +
+				' MP non confirmés.\n' +
+				'v' +
+				current.version +
+				' • <#' +
+				current.channelId +
+				'> • ' +
+				rows.length +
+				' signataire(s) distinct(s).'
 		);
 	}
 	const channel = i.channel;
@@ -77,7 +89,8 @@ async function manage(i: ChatInputCommandInteraction) {
 	const version = (current?.version ?? 0) + (changed ? 1 : 0);
 	if (op === 'setup')
 		return i.editReply({
-			content: 'Aperçu privé. Lance /rules publish ici pour publier et activer le contrôle.',
+			content:
+				'Aperçu privé. La première publication (/rules publish) lance les 7 jours de transition et les rappels par MP.',
 			...panel(version, guild.iconURL(), false)
 		});
 	if (op === 'refresh' && (!current || changed))

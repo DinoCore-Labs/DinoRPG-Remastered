@@ -32,4 +32,10 @@ Pour une seule acceptation, passer sur invitation uniquement et désactiver les 
 
 ## Historique et retours
 
-Les membres déjà présents au premier lancement conservent leurs accès sans fausse acceptation. Une nouvelle version ne révoque pas les accès acquis. Le bot conserve le texte publié, la langue, la date d’adhésion et celle du clic. Un départ suivi d’un retour exige un nouvel accord et restaure le rang selon l’XP enregistrée. En cas d’échec Discord après enregistrement, recliquer ou utiliser `/syncroles` après correction des permissions.
+Les membres présents avant la première publication ont sept jours (168 heures) pour accepter. Si la version 1 existait avant la migration de transition, le délai commence à la migration. Les nouveaux arrivants doivent accepter immédiatement.
+
+Le bot tente un seul MP multilingue par membre humain concerné, avec la date limite et le lien du panneau. Un MP fermé ou une interruption pendant l’envoi peut empêcher la réception. Vérifier les MP non confirmés avec `/rules status` et annoncer aussi la date dans le serveur. Cette commande compte les signatures de la version actuelle et ne mesure pas le nombre de membres encore bloqués.
+
+Le bot contrôle l’échéance au démarrage puis toutes les minutes. À l’échéance les membres sans accord ne gagnent plus d’XP. Le bot vérifie le panneau et retire uniquement les rôles `ROLE_LVL0` à `ROLE_LVL9` des anciens non-signataires. Les autres rôles et les données de progression restent intacts. En cas de panne, le traitement reprend au redémarrage. Si le panneau manque, restaurer le message avec `/rules refresh` pour permettre la reprise. Vérifier les erreurs `rules.transition_failed` et la hiérarchie des rôles si un retrait échoue.
+
+Une nouvelle version ne révoque pas les accès acquis. Le bot conserve le texte publié, la langue, la date d’adhésion et celle du clic. Un départ suivi d’un retour exige un nouvel accord et restaure le rang selon l’XP enregistrée. En cas d’échec Discord après enregistrement, recliquer ou utiliser `/syncroles` après correction des permissions.

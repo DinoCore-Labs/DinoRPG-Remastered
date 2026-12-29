@@ -4,13 +4,15 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { rulesButton, rulesCommand } from '../../src/commands/rules.js';
 import { handleXp } from '../../src/leveling/leveling.js';
 import { restoreRole } from '../../src/leveling/roles.js';
-import { canProgress, loadRules } from '../../src/rules/access.js';
+import { canProgress, deadline, gracePeriod, loadRules, onPublication } from '../../src/rules/access.js';
 import { languages, panel, reading, snapshot } from '../../src/rules/content.js';
+import { transitionMember } from '../../src/rules/transition.js';
 
 const db = vi.hoisted(() => {
 	vi.stubEnv('GUILD_ID', 'g');
 	for (let n = 0; n < 10; n++) vi.stubEnv('ROLE_LVL' + n, 'r' + n);
 	return {
+		rulesReminder: { createMany: vi.fn(), update: vi.fn() },
 		serverRules: { findFirst: vi.fn(), findUnique: vi.fn() },
 		serverRulesAcceptance: { upsert: vi.fn(), findFirst: vi.fn() },
 		discordMember: { upsert: vi.fn(), findUnique: vi.fn() }
@@ -26,7 +28,14 @@ const member = {
 	joinedAt: new Date(200),
 	roles: { cache: new Map(), add }
 } as unknown as GuildMember;
-const active = { version: 1, channelId: 'c', messageId: 'p', content: snapshot, publishedAt: new Date(100) };
+const active = {
+	version: 1,
+	channelId: 'c',
+	messageId: 'p',
+	content: snapshot,
+	publishedAt: new Date(100),
+	transitionStartedAt: new Date()
+};
 const editReply = vi.fn();
 const click = (customId: string) =>
 	rulesButton({
@@ -106,4 +115,61 @@ it('restricts publication to administrators', async () => {
 		memberPermissions: { has: () => false }
 	} as unknown as ChatInputCommandInteraction);
 	expect(db.serverRules.findFirst).not.toHaveBeenCalled();
+});
+
+function existing() {
+	return {
+		...member,
+		joinedAt: new Date(1),
+		user: { bot: false },
+		send: vi.fn(),
+		roles: { cache: new Set(['r2', 'fr', 'helper']), remove: vi.fn() }
+	} as unknown as GuildMember;
+}
+
+it('keeps the original deadline after a restart or republication and stops XP at expiry', async () => {
+	const old = existing();
+	const end = active.transitionStartedAt.getTime() + gracePeriod;
+	vi.spyOn(Date, 'now').mockReturnValue(end - 1);
+	expect(await canProgress(old)).toBe(true);
+	onPublication({ ...active, version: 2, transitionStartedAt: new Date(end) });
+	expect(deadline()).toBe(end);
+	await loadRules('g');
+	vi.spyOn(Date, 'now').mockReturnValue(end);
+	expect(await canProgress(old)).toBe(false);
+	expect((await restoreRole(old)).synced).toBe(false);
+	db.serverRulesAcceptance.findFirst.mockResolvedValue({ version: 1 });
+	expect(await canProgress(old)).toBe(true);
+});
+it('sends a single reminder despite restarts', async () => {
+	const old = existing();
+	db.rulesReminder.createMany.mockResolvedValueOnce({ count: 1 }).mockResolvedValueOnce({ count: 0 });
+	await transitionMember(old, active.publishedAt, 'link', false);
+	await transitionMember(old, active.publishedAt, 'link', false);
+	expect(old.send).toHaveBeenCalledTimes(1);
+	expect(old.send).toHaveBeenCalledWith(expect.stringContaining('link'));
+	expect(old.roles.remove).not.toHaveBeenCalled();
+});
+it('records no delivery for closed DMs', async () => {
+	const old = existing();
+	vi.mocked(old.send).mockRejectedValueOnce(new Error('closed'));
+	db.rulesReminder.createMany.mockResolvedValue({ count: 1 });
+	await transitionMember(old, active.publishedAt, 'link', false);
+	expect(db.rulesReminder.update).not.toHaveBeenCalled();
+});
+it('only removes XP roles for unsigned existing members', async () => {
+	const old = existing();
+	await transitionMember(old, active.publishedAt, 'link', true);
+	expect(old.roles.remove).toHaveBeenCalledTimes(1);
+	expect(old.roles.remove).toHaveBeenCalledWith('r2');
+	expect(db.discordMember.upsert).not.toHaveBeenCalled();
+});
+it('skips signers, bots and new joins', async () => {
+	const old = existing();
+	db.serverRulesAcceptance.findFirst.mockResolvedValue({ version: 1 });
+	await transitionMember(old, active.publishedAt, 'link', true);
+	await transitionMember({ ...old, user: { bot: true } } as GuildMember, active.publishedAt, 'link', true);
+	await transitionMember(member, active.publishedAt, 'link', true);
+	expect(old.roles.remove).not.toHaveBeenCalled();
+	expect(db.serverRulesAcceptance.findFirst).toHaveBeenCalledTimes(1);
 });
