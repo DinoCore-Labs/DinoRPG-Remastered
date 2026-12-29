@@ -3,6 +3,8 @@ import { writeSync } from 'node:fs';
 const levels = { debug: 10, info: 20, warn: 30, error: 40 };
 type Level = keyof typeof levels;
 const events = {
+	'rules.transition_failed': 'error',
+	'rules.reminder_failed': 'warn',
 	'bot.ready': 'info',
 	'bot.commands': 'info',
 	'bot.stopping': 'info',
