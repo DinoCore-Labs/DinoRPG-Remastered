@@ -27,6 +27,7 @@ export const colors = {
 export type Stage = keyof typeof colors;
 export const url = (issue: number) => 'https://github.com/' + repository + '/issues/' + issue;
 export const details = {
+	ticketId: true,
 	issueNumber: true,
 	issueTitle: true,
 	issueUpdatedAt: true,
@@ -36,6 +37,7 @@ export const details = {
 	notices: { where: { kind: 'DEPLOYED' }, select: { revision: true, version: true } }
 } as const;
 export type Link = {
+	ticketId: number;
 	issueNumber: number;
 	issueTitle: string | null;
 	issueUpdatedAt: Date | null;
@@ -46,7 +48,7 @@ export type Link = {
 };
 export function status(links: Link[], phase: SuggestionPhase): { stage: Stage; version?: string } {
 	const first = links[0];
-	if (first.issueState === 'open') return { stage: phases[phase] };
+	if (!first || !first.issueState || first.issueState === 'open') return { stage: phases[phase] };
 	if (first.closeReason === 'duplicate') return { stage: 'bugDuplicate' };
 	if (first.closeReason === 'not_planned') return { stage: 'ideasDeclined' };
 	if (first.closeReason !== 'completed') return { stage: 'bugClosed' };
@@ -68,13 +70,16 @@ export function render(
 	card: Pick<SuggestionCard, 'id' | 'issueNumber' | 'reply'>,
 	title: string,
 	info: ReturnType<typeof status>,
-	votes: ReturnType<typeof tally>
+	votes: ReturnType<typeof tally>,
+	local?: { id: number; channelId: string | null; guildId: string }
 ) {
 	const n = card.issueNumber;
 	const label = escapeMarkdown(title.replace(/^\[suggestion\]\s*/i, '').replace(/[<>@\r\n]/g, ' ')).slice(0, 210);
 	const embed = new EmbedBuilder()
-		.setTitle('💡 #' + n + ' · ' + label)
-		.setURL(url(n))
+		.setTitle('💡 ' + (n ? '#' + n : 'Ticket #' + local?.id) + ' · ' + label)
+		.setURL(
+			n ? url(n) : local?.channelId ? 'https://discord.com/channels/' + local.guildId + '/' + local.channelId : null
+		)
 		.setColor(colors[info.stage])
 		.setDescription('**' + shared[info.stage] + '**' + (info.version ? ' · ' + info.version : ''))
 		.addFields(

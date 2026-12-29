@@ -281,11 +281,11 @@
 	"bugRemoved": "Signalement retiré.",
 	"bugDate": "Signalé le",
 	"ideasBoard": "Suggestions communautaires",
-	"ideasSetup": "Publier ici les suggestions liées par le staff",
+	"ideasSetup": "Publier ici les tickets de suggestion publics",
 	"ideasMissing": "Utilise /suggestions setup dans le salon cible.",
 	"ideasPhase": "Modifier le statut et ajouter une réponse publique facultative",
 	"ideasReply": "Réponse officielle",
-	"ideasPublish": "Réafficher une suggestion liée",
+	"ideasPublish": "Réafficher une suggestion masquée",
 	"ideasTop": "Classement par votes favorables",
 	"ideasEmpty": "Aucune suggestion visible.",
 	"ideasYes": "Pour",
@@ -305,5 +305,9 @@
 	"ideasApproval": "Approbation",
 	"ideasReset": "Supprimer la réponse officielle",
 	"ideasLocked": "Les votes sont fermés.",
-	"ideasConflict": "Un autre salon est déjà configuré."
+	"ideasConflict": "Un autre salon est déjà configuré.",
+	"ideasTarget": "Indique soit le numéro du ticket, soit celui de l’issue.",
+	"ideasAccept": "Accepter la suggestion",
+	"ideasFirst": "Le staff doit d’abord accepter la suggestion avant de la relier à GitHub.",
+	"ideasAcceptedHelp": "Suggestion acceptée. Tu peux créer ou associer une issue GitHub."
 }

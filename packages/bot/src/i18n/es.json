@@ -281,11 +281,11 @@
 	"bugRemoved": "Informe retirado.",
 	"bugDate": "Fecha del informe",
 	"ideasBoard": "Sugerencias de la comunidad",
-	"ideasSetup": "Publicar aquí sugerencias vinculadas por el equipo",
+	"ideasSetup": "Publicar aquí los tickets públicos de sugerencias",
 	"ideasMissing": "Usa /suggestions setup en el canal de destino.",
 	"ideasPhase": "Cambiar el estado y añadir una respuesta pública opcional",
 	"ideasReply": "Respuesta oficial",
-	"ideasPublish": "Volver a mostrar una sugerencia vinculada",
+	"ideasPublish": "Mostrar una sugerencia oculta",
 	"ideasTop": "Clasificación por votos a favor",
 	"ideasEmpty": "No hay sugerencias visibles.",
 	"ideasYes": "A favor",
@@ -305,5 +305,9 @@
 	"ideasApproval": "Aprobación",
 	"ideasReset": "Eliminar la respuesta oficial",
 	"ideasLocked": "La votación está cerrada.",
-	"ideasConflict": "Ya hay otro canal configurado."
+	"ideasConflict": "Ya hay otro canal configurado.",
+	"ideasTarget": "Indica el número del ticket o el de la issue.",
+	"ideasAccept": "Aceptar la sugerencia",
+	"ideasFirst": "El equipo debe aceptar la sugerencia antes de vincularla a GitHub.",
+	"ideasAcceptedHelp": "Sugerencia aceptada. Ya puedes crear o vincular una issue de GitHub."
 }

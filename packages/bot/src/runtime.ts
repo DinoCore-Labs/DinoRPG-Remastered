@@ -26,7 +26,7 @@ import { drainXp, handleXp } from './leveling/leveling.js';
 import { log } from './log.js';
 import { loadRules } from './rules/access.js';
 import { startTransition } from './rules/transition.js';
-import { startSuggestions } from './suggestions/board.js';
+import { startSuggestions, suggestionOpened } from './suggestions/board.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
@@ -115,7 +115,9 @@ client.on(Events.InteractionCreate, async interaction => {
 			await openForm(interaction);
 		} else if (interaction.isModalSubmit() && interaction.customId.startsWith(formPrefix)) {
 			await interaction.deferReply({ flags: MessageFlags.Ephemeral });
-			await interaction.editReply(await submitForm(interaction));
+			const result = await submitForm(interaction);
+			if (interaction.customId.startsWith(formPrefix + 'SUGGESTION:')) suggestionOpened();
+			await interaction.editReply(result);
 		}
 	} catch (error) {
 		log('discord.interaction_failed', {}, error);
@@ -174,10 +176,8 @@ try {
 	await loadRules(process.env.GUILD_ID!);
 	log('db.ready');
 	stopSync = await startSync(client);
-	if (stopSync) {
-		stopBoard = startBoard(client);
-		stopSuggestions = startSuggestions(client);
-	}
+	if (stopSync) stopBoard = startBoard(client);
+	stopSuggestions = startSuggestions(client);
 	await deployCommands();
 	await client.login(process.env.DISCORD_TOKEN);
 } catch (error) {

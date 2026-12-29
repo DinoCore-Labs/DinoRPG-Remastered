@@ -97,6 +97,7 @@ model Ticket {
   closedAt         DateTime?          @db.Timestamptz(3)
   history          TicketHistory[]
   githubIssue      TicketGithubIssue?
+  suggestionCard   SuggestionCard?
 
   @@unique([id, type])
   @@index([guildId, status, createdAt])
@@ -278,7 +279,9 @@ model SuggestionCard {
   id          Int                @id @default(autoincrement())
   guildId     String
   board       SuggestionBoard    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
-  issueNumber Int
+  ticketId    Int?               @unique
+  ticket      Ticket?            @relation(fields: [ticketId], references: [id], onDelete: SetNull)
+  issueNumber Int?
   messageId   String?            @unique
   threadId    String?            @unique
   hidden      Boolean            @default(false)

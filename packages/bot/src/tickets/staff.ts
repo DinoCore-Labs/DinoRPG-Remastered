@@ -89,6 +89,13 @@ export function controls(
 				.setLabel(shared.linkIssue)
 				.setStyle(ButtonStyle.Secondary)
 		);
+	if (ticket.type === 'SUGGESTION' && canPublish(ticket))
+		lifecycle.addComponents(
+			new ButtonBuilder()
+				.setCustomId(prefix + 'accept')
+				.setLabel(shared.ideasAccept)
+				.setStyle(ButtonStyle.Success)
+		);
 	return {
 		content:
 			'**' +
@@ -126,6 +133,24 @@ export async function handleStaff(i: StaffInteraction) {
 	let status: TicketStatus = ticket.status;
 	let action: TicketAction = 'STATUS_CHANGED';
 	if (assignedToId && assignedToId !== actorId && !admin) return i.editReply(ui.taken);
+	if (!i.isStringSelectMenu() && key === 'accept') {
+		if (
+			ticket.type !== 'SUGGESTION' ||
+			!canPublish(ticket) ||
+			ticket.githubIssue ||
+			ticket.githubPendingAt ||
+			ticket.controlsId !== i.message.id
+		)
+			return i.editReply(ui.stale);
+		if (!(await prisma.suggestionBoard.findUnique({ where: { guildId: i.guildId } })))
+			return i.editReply(ui.ideasMissing);
+		await prisma.suggestionCard.upsert({
+			where: { ticketId: id },
+			create: { ticketId: id, guildId: i.guildId, phase: 'ACCEPTED' },
+			update: { phase: 'ACCEPTED' }
+		});
+		return i.editReply(ui.ideasAcceptedHelp);
+	}
 	if (!i.isStringSelectMenu() && key === 'github') return publish(i, ticket, role);
 	if (!i.isStringSelectMenu() && (key === 'close' || key === 'reopen')) {
 		if ((key === 'reopen') !== (ticket.status === 'CLOSED')) return i.editReply(ui.stale);

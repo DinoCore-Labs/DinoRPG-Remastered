@@ -2,4 +2,4 @@
 '@dinorpg/bot': minor
 ---
 
-Add a multilingual Discord suggestion board with changeable votes, discussion threads, rankings, staff replies and GitHub deployment notifications.
+Open voting automatically for public Discord suggestion tickets. Let staff accept proposals before creating or linking GitHub issues while preserving votes, discussions and subscriptions.

@@ -17,6 +17,7 @@ import { prisma } from '../database/prisma.js';
 import { issueToken, repository, request } from '../github/app.js';
 import { messages, shared } from '../i18n/index.js';
 import { log } from '../log.js';
+import { accepted, approved } from '../suggestions/tickets.js';
 import { canPublish } from './publish.js';
 
 export const linkPrefix = 'dinorpg:link:';
@@ -49,6 +50,7 @@ export async function linkIssue(i: Interaction) {
 	if (ticket.githubIssue) return fail(ui.already + base + ticket.githubIssue.issueNumber);
 	const pending = ticket.githubPendingAt;
 	if (pending && Date.now() - pending.getTime() < 300000) return fail(ui.waitFive);
+	if (ticket.type === 'SUGGESTION' && !pending && !(await approved(id, i.guildId))) return fail(ui.ideasFirst);
 	if (i.isButton()) {
 		const input = new TextInputBuilder()
 			.setCustomId('number')
@@ -69,6 +71,7 @@ export async function linkIssue(i: Interaction) {
 	const number = Number(raw.replace(/^#/, ''));
 	let preview = ui.unlockTicket + id + ui.checkReset;
 	if (!reset) {
+		if (ticket.type === 'SUGGESTION' && pending && !(await approved(id, i.guildId))) return fail(ui.ideasFirst);
 		if (!/^#?[1-9]\d{0,9}$/.test(raw) || number > 2147483647) return fail(ui.invalidNumber);
 		const issue = await issueToken()
 			.then(token => request('/repos/' + repository + '/issues/' + number, token))
@@ -127,7 +130,7 @@ export async function linkIssue(i: Interaction) {
 	}
 	const linked = await prisma.ticket
 		.update({
-			where: guard,
+			where: { ...guard, ...(ticket.type === 'SUGGESTION' ? { suggestionCard: { is: accepted } } : {}) },
 			data: {
 				githubPendingAt: null,
 				...(process.env.GITHUB_SYNC_ENABLED === 'true' ? { syncJobs: { create: { issueNumber: number } } } : {}),

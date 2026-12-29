@@ -4,8 +4,10 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { configure } from '../../src/tickets/config.js';
 import { controls, handleStaff, staffPrefix } from '../../src/tickets/staff.js';
 
-const db = vi.hoisted(() => ({ findFirst: vi.fn(), update: vi.fn() }));
-vi.mock('../../src/database/prisma.js', () => ({ prisma: { ticket: db, ticketCategory: db } }));
+const db = vi.hoisted(() => ({ upsert: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn(), update: vi.fn() }));
+vi.mock('../../src/database/prisma.js', () => ({
+	prisma: { suggestionBoard: db, suggestionCard: db, ticket: db, ticketCategory: db }
+}));
 const ticket = {
 	id: 4,
 	status: 'CLAIMED' as const,
@@ -24,7 +26,7 @@ const click = (key: string, roles = ['support'], admin = false) =>
 		memberPermissions: { has: () => admin },
 		deferReply: vi.fn(),
 		editReply: (s: string) => s,
-		message: { edit },
+		message: { edit, id: 'm' },
 		isStringSelectMenu: () => key === 'priority',
 		values: ['HIGH']
 	} as unknown as ButtonInteraction);
@@ -100,4 +102,19 @@ it('refuse le rôle everyone', async () => {
 it('enregistre le rôle par catégorie', async () => {
 	await config('support');
 	expect(db.update.mock.calls[0][0]).toMatchObject({ where: { type: 'BUG' }, data: { staffRoleId: 'support' } });
+});
+
+it('restricts acceptance to staff in the original suggestion ticket', async () => {
+	const suggestion = { ...ticket, controlsId: 'm', type: 'SUGGESTION' as const, publicAtCreation: true };
+	db.findFirst.mockResolvedValue(suggestion);
+	db.findUnique.mockResolvedValue({ guildId: 'g' });
+	expect(controls(suggestion).components[2].toJSON().components).toHaveLength(5);
+	await click('accept', []);
+	expect(db.upsert).not.toHaveBeenCalled();
+	await click('accept');
+	expect(db.upsert).toHaveBeenCalledWith({
+		where: { ticketId: 4 },
+		create: { ticketId: 4, guildId: 'g', phase: 'ACCEPTED' },
+		update: { phase: 'ACCEPTED' }
+	});
 });

@@ -281,11 +281,11 @@
 	"bugRemoved": "Report removed.",
 	"bugDate": "Reported on",
 	"ideasBoard": "Community suggestions",
-	"ideasSetup": "Publish staff-linked suggestions here",
+	"ideasSetup": "Publish public suggestion tickets here",
 	"ideasMissing": "Run /suggestions setup in the target channel.",
 	"ideasPhase": "Set status and optionally add a public reply",
 	"ideasReply": "Official reply",
-	"ideasPublish": "Show a linked suggestion again",
+	"ideasPublish": "Show a hidden suggestion",
 	"ideasTop": "Top suggestions by upvotes",
 	"ideasEmpty": "No visible suggestions.",
 	"ideasYes": "For",
@@ -305,5 +305,9 @@
 	"ideasApproval": "Approval",
 	"ideasReset": "Remove the official reply",
 	"ideasLocked": "Voting is closed.",
-	"ideasConflict": "Another channel is already configured."
+	"ideasConflict": "Another channel is already configured.",
+	"ideasTarget": "Specify either the ticket number or the issue number.",
+	"ideasAccept": "Accept suggestion",
+	"ideasFirst": "Staff must accept the suggestion before linking it to GitHub.",
+	"ideasAcceptedHelp": "Suggestion accepted. You can now create or link a GitHub issue."
 }
