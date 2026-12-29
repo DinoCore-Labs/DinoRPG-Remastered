@@ -1,5 +1,12 @@
 # @dinorpg/bot
 
+## 1.2.0
+
+### Minor Changes
+
+- 27ee090: Add a localized Discord board for staff-linked GitHub bugs with persistent cards, affected-player counts, optional direct notifications and configurable cleanup after deployment.
+- 7016287: Allow up to five optional images in every Discord ticket category. Private attachments stay in their ticket channel.
+
 ## 1.1.0
 
 ### Minor Changes
