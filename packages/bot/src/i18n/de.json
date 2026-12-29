@@ -281,11 +281,11 @@
 	"bugRemoved": "Meldung entfernt.",
 	"bugDate": "Gemeldet am",
 	"ideasBoard": "Community-Vorschläge",
-	"ideasSetup": "Vom Team verknüpfte Vorschläge hier veröffentlichen",
+	"ideasSetup": "Öffentliche Vorschlagstickets hier veröffentlichen",
 	"ideasMissing": "Führe /suggestions setup im Zielkanal aus.",
 	"ideasPhase": "Status ändern und optional öffentlich antworten",
 	"ideasReply": "Offizielle Antwort",
-	"ideasPublish": "Verknüpften Vorschlag wieder anzeigen",
+	"ideasPublish": "Ausgeblendeten Vorschlag anzeigen",
 	"ideasTop": "Rangliste nach Zustimmung",
 	"ideasEmpty": "Keine sichtbaren Vorschläge.",
 	"ideasYes": "Dafür",
@@ -305,5 +305,9 @@
 	"ideasApproval": "Zustimmung",
 	"ideasReset": "Offizielle Antwort entfernen",
 	"ideasLocked": "Die Abstimmung ist geschlossen.",
-	"ideasConflict": "Ein anderer Kanal ist bereits eingerichtet."
+	"ideasConflict": "Ein anderer Kanal ist bereits eingerichtet.",
+	"ideasTarget": "Gib entweder die Ticket- oder die Issue-Nummer an.",
+	"ideasAccept": "Vorschlag annehmen",
+	"ideasFirst": "Das Team muss den Vorschlag vor der GitHub-Verknüpfung annehmen.",
+	"ideasAcceptedHelp": "Vorschlag angenommen. Du kannst nun ein GitHub-Issue erstellen oder verknüpfen."
 }

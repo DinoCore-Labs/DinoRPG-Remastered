@@ -6,13 +6,16 @@ import { GitHubError } from '../../src/github/app.js';
 import { canPublish, issueDetails, publish } from '../../src/tickets/publish.js';
 
 const db = vi.hoisted(() => ({
+	approved: vi.fn(),
 	findUnique: vi.fn(),
 	updateMany: vi.fn(),
 	update: vi.fn(),
 	post: vi.fn(),
 	token: vi.fn()
 }));
-vi.mock('../../src/database/prisma.js', () => ({ prisma: { ticket: db, ticketGithubIssue: db } }));
+vi.mock('../../src/database/prisma.js', () => ({
+	prisma: { suggestionCard: { findFirst: db.approved }, ticket: db, ticketGithubIssue: db }
+}));
 vi.mock('../../src/github/app.js', async original => ({
 	...(await original<typeof import('../../src/github/app.js')>()),
 	issueToken: db.token,
@@ -54,6 +57,7 @@ const run = (button = 'issue:yes', roles = ['staff'], images = 0, type: Ticket['
 	);
 beforeEach(() => {
 	vi.resetAllMocks();
+	db.approved.mockResolvedValue({ id: 1 });
 	db.findUnique.mockResolvedValue(null);
 	db.token.mockResolvedValue('stub');
 	db.post.mockResolvedValue(17);
@@ -116,3 +120,11 @@ it.each(['BUG', 'SUGGESTION', 'TRANSLATION'] as const)(
 		expect(db.post.mock.calls[1][1].body).not.toContain('discord.com/channels');
 	}
 );
+
+it('requires acceptance before publishing a suggestion and checks it again at reservation', async () => {
+	db.approved.mockResolvedValueOnce(null);
+	await run('issue:yes', ['staff'], 0, 'SUGGESTION');
+	expect(db.token).not.toHaveBeenCalled();
+	await run('issue:yes', ['staff'], 0, 'SUGGESTION');
+	expect(db.updateMany.mock.calls[0][0].where.suggestionCard).toEqual({ is: { phase: 'ACCEPTED', hidden: false } });
+});

@@ -4,8 +4,14 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { labelsFor, prepareLabels } from '../../src/github/labels.js';
 import { linkIssue, linkPrefix } from '../../src/tickets/link.js';
 
-const db = vi.hoisted(() => ({ request: vi.fn(), findFirst: vi.fn(), update: vi.fn(), updateMany: vi.fn() }));
-vi.mock('../../src/database/prisma.js', () => ({ prisma: { ticket: db } }));
+const db = vi.hoisted(() => ({
+	approved: vi.fn(),
+	request: vi.fn(),
+	findFirst: vi.fn(),
+	update: vi.fn(),
+	updateMany: vi.fn()
+}));
+vi.mock('../../src/database/prisma.js', () => ({ prisma: { ticket: db, suggestionCard: { findFirst: db.approved } } }));
 vi.mock('../../src/github/app.js', async original => ({
 	...(await original<typeof import('../../src/github/app.js')>()),
 	request: db.request,
@@ -108,4 +114,14 @@ it('réserve le déblocage aux administrateurs', async () => {
 	await run('RESET', true);
 	expect(db.updateMany).toHaveBeenCalledOnce();
 	expect(db.request).not.toHaveBeenCalled();
+});
+
+it('requires acceptance before linking a suggestion to an existing issue', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, type: 'SUGGESTION' });
+	db.approved.mockResolvedValueOnce(null).mockResolvedValueOnce({ id: 1 });
+	await run();
+	expect(db.request).not.toHaveBeenCalled();
+	expect(db.update).not.toHaveBeenCalled();
+	await run();
+	expect(db.update.mock.calls[0][0].where.suggestionCard).toEqual({ is: { phase: 'ACCEPTED', hidden: false } });
 });

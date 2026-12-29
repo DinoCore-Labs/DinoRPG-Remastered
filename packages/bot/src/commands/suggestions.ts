@@ -14,6 +14,7 @@ import { language, messages, translations } from '../i18n/index.js';
 import { canProgress } from '../rules/access.js';
 import { linked, order, rebuild, totals } from '../suggestions/board.js';
 import { phases, vote } from '../suggestions/card.js';
+import { openSuggestions } from '../suggestions/tickets.js';
 
 const data = new SlashCommandBuilder()
 	.setName('suggestions')
@@ -33,16 +34,6 @@ for (const [name, key] of Object.entries({
 } as const)) {
 	data.addSubcommand(s => {
 		s.setName(name).setDescription(messages()[key]).setDescriptionLocalizations(translations(key));
-		if (['publish', 'hide', 'status', 'reply', 'clear'].includes(name))
-			s.addIntegerOption(o =>
-				o
-					.setName('issue')
-					.setDescription(messages().issue)
-					.setDescriptionLocalizations(translations('issue'))
-					.setRequired(true)
-					.setMinValue(1)
-					.setMaxValue(2147483647)
-			);
 		if (name === 'status')
 			s.addStringOption(o =>
 				o
@@ -67,6 +58,19 @@ for (const [name, key] of Object.entries({
 					.setMaxLength(900)
 					.setRequired(name === 'reply')
 			);
+		if (['publish', 'hide', 'status', 'reply', 'clear'].includes(name)) {
+			for (const option of ['ticket', 'issue']) {
+				const label = option === 'ticket' ? 'number' : 'issue';
+				s.addIntegerOption(o =>
+					o
+						.setName(option)
+						.setDescription(messages()[label])
+						.setDescriptionLocalizations(translations(label))
+						.setMinValue(1)
+						.setMaxValue(2147483647)
+				);
+			}
+		}
 		return s;
 	});
 }
@@ -75,11 +79,11 @@ async function ranking(guildId: string, channelId: string, locale: string) {
 	const counts = await totals(guildId);
 	const cards = await prisma.suggestionCard.findMany({
 		where: { guildId, hidden: false, messageId: { not: null } },
-		select: { id: true, issueNumber: true, messageId: true }
+		select: { id: true, ticketId: true, issueNumber: true, messageId: true }
 	});
 	const rows = cards
 		.map(c => ({ ...c, yes: counts.get(c.id)?.yes ?? 0, no: counts.get(c.id)?.no ?? 0 }))
-		.sort((a, b) => b.yes - a.yes || a.no - b.no || a.issueNumber - b.issueNumber)
+		.sort((a, b) => b.yes - a.yes || a.no - b.no || a.id - b.id)
 		.slice(0, 10);
 	return rows.length
 		? '🏆 **' +
@@ -90,8 +94,8 @@ async function ranking(guildId: string, channelId: string, locale: string) {
 						(c, index) =>
 							index +
 							1 +
-							'. [#' +
-							c.issueNumber +
+							'. [' +
+							(c.issueNumber ? '#' + c.issueNumber : 'Ticket #' + c.ticketId) +
 							'](https://discord.com/channels/' +
 							guildId +
 							'/' +
@@ -106,12 +110,17 @@ async function ranking(guildId: string, channelId: string, locale: string) {
 					.join('\n')
 		: ui.ideasEmpty;
 }
+async function sync(guildId: string) {
+	const count = await prisma.ticket.count({ where: openSuggestions(guildId) });
+	if (process.env.GITHUB_SYNC_ENABLED !== 'true') return count;
+	return count + (await refresh(guildId, 'SUGGESTION'));
+}
 async function manage(i: ChatInputCommandInteraction) {
 	const ui = messages(i.locale),
 		guildId = i.guildId,
 		sub = i.options.getSubcommand();
 	if (!guildId || guildId !== process.env.GUILD_ID || !i.memberPermissions?.has(P.Administrator)) return ui.admins;
-	if (process.env.GITHUB_SYNC_ENABLED !== 'true') return ui.disabled;
+
 	const board = await prisma.suggestionBoard.findUnique({ where: { guildId } });
 	if (sub === 'setup') {
 		const channel = i.channel;
@@ -125,31 +134,41 @@ async function manage(i: ChatInputCommandInteraction) {
 		await prisma.suggestionBoard.upsert({ where: { guildId }, create: { guildId, channelId: channel.id }, update: {} });
 		rebuild();
 		const threads = i.appPermissions.has([P.CreatePublicThreads, P.SendMessagesInThreads]);
-		return (
-			ui.boardOk +
-			' <#' +
-			channel.id +
-			'> · ' +
-			(await refresh(guildId, 'SUGGESTION')) +
-			(threads ? '' : '\n' + ui.ideasThread)
-		);
+		return ui.boardOk + ' <#' + channel.id + '> · ' + (await sync(guildId)) + (threads ? '' : '\n' + ui.ideasThread);
 	}
 	if (!board) return ui.ideasMissing;
 	if (sub === 'top') return ranking(guildId, board.channelId, i.locale);
-	if (sub === 'sync') return ui.boardOk + ' · ' + (await refresh(guildId, 'SUGGESTION'));
+	if (sub === 'sync') return ui.boardOk + ' · ' + (await sync(guildId));
 	if (sub === 'rebuild') {
 		rebuild();
 		return ui.boardOk;
 	}
-	const issueNumber = i.options.getInteger('issue', true);
-	const link = await prisma.ticketGithubIssue.findFirst({
-		where: { ...linked(guildId), issueNumber },
-		orderBy: order,
-		select: { issueState: true }
-	});
-	if (!link) return ui.noIssue;
+	const ticketId = i.options.getInteger('ticket');
+	let issueNumber = i.options.getInteger('issue');
+	if (!!ticketId === !!issueNumber) return ui.ideasTarget;
+	if (ticketId) {
+		const ticket = await prisma.ticket.findFirst({
+			where: { id: ticketId, guildId, type: 'SUGGESTION', publicAtCreation: true, channelId: { not: null } },
+			select: { githubIssue: { select: { issueNumber: true } }, status: true }
+		});
+		if (!ticket) return ui.invalidTicket;
+		issueNumber = ticket.githubIssue?.issueNumber ?? null;
+		if (!issueNumber && ['CLOSED', 'RESOLVED'].includes(ticket.status)) return ui.ideasLocked;
+	}
+	const link = issueNumber
+		? await prisma.ticketGithubIssue.findFirst({
+				where: { ...linked(guildId), issueNumber },
+				orderBy: order,
+				select: { issueState: true }
+			})
+		: null;
+	if (issueNumber && !link) return ui.noIssue;
 	const phase = sub === 'status' ? (i.options.getString('statut', true) as SuggestionPhase) : undefined;
-	if (phase && (!Object.hasOwn(phases, phase) || link.issueState !== 'open')) return ui.ideasLocked;
+	if (
+		phase &&
+		(!Object.hasOwn(phases, phase) || (link && link.issueState !== 'open') || (!issueNumber && phase === 'DEVELOPMENT'))
+	)
+		return ui.ideasLocked;
 	const text = i.options.getString('texte')?.trim();
 	if (text === '' || (sub === 'reply' && !text)) return ui.invalidTitle;
 	const changes = {
@@ -157,12 +176,19 @@ async function manage(i: ChatInputCommandInteraction) {
 		reply: sub === 'clear' ? null : text,
 		hidden: sub === 'hide' ? true : sub === 'publish' ? false : undefined
 	};
-	await prisma.suggestionCard.upsert({
-		where: { guildId_issueNumber: { guildId, issueNumber } },
-		create: { guildId, issueNumber, ...changes },
-		update: changes
-	});
-	if (sub === 'publish') await prisma.githubSyncJob.create({ data: { issueNumber } });
+	if (issueNumber) {
+		// Do not create a second card while the worker is adopting a local ticket.
+		const result = await prisma.suggestionCard.updateMany({ where: { guildId, issueNumber }, data: changes });
+		if (!result.count) return ui.stale;
+		if (sub === 'publish' && process.env.GITHUB_SYNC_ENABLED === 'true')
+			await prisma.githubSyncJob.create({ data: { issueNumber } });
+	} else if (ticketId) {
+		await prisma.suggestionCard.upsert({
+			where: { ticketId },
+			create: { guildId, ticketId, ...changes },
+			update: changes
+		});
+	}
 	return ui.boardOk;
 }
 export const suggestionsCommand = {
@@ -177,15 +203,7 @@ async function interact(i: ButtonInteraction) {
 	const ui = messages(i.locale);
 	const match = /^idea:(yes|no|follow|thread|top):([1-9]\d{0,9})$/.exec(i.customId);
 	const guildId = i.guildId;
-	if (
-		!match ||
-		!i.guild ||
-		!guildId ||
-		guildId !== process.env.GUILD_ID ||
-		Number(match[2]) > 2147483647 ||
-		process.env.GITHUB_SYNC_ENABLED !== 'true' ||
-		i.user.bot
-	)
+	if (!match || !i.guild || !guildId || guildId !== process.env.GUILD_ID || Number(match[2]) > 2147483647 || i.user.bot)
 		return ui.stale;
 	const cardId = Number(match[2]),
 		userId = i.user.id,
@@ -195,8 +213,11 @@ async function interact(i: ButtonInteraction) {
 	const where = { id: cardId, guildId, hidden: false, messageId: i.message.id, board: { channelId: i.channelId } };
 	const card = await prisma.suggestionCard.findFirst({ where });
 	if (!card) return ui.stale;
-	const filter = { ...linked(guildId), issueNumber: card.issueNumber };
-	if (!(await prisma.ticketGithubIssue.findFirst({ where: filter, select: { ticketId: true } }))) return ui.stale;
+	const filter = card.issueNumber ? { ...linked(guildId), issueNumber: card.issueNumber } : null;
+	const local = { ...openSuggestions(guildId), id: card.ticketId ?? -1 };
+	if (filter) {
+		if (!(await prisma.ticketGithubIssue.findFirst({ where: filter, select: { ticketId: true } }))) return ui.stale;
+	} else if (!(await prisma.ticket.findFirst({ where: local, select: { id: true } }))) return ui.stale;
 	if (action === 'top') return ranking(guildId, i.channelId, i.locale);
 	if (action === 'thread') {
 		try {
@@ -206,7 +227,10 @@ async function interact(i: ButtonInteraction) {
 				throw e;
 			});
 			const thread =
-				existing ?? (await i.message.startThread({ name: '💡 ' + ui.ideasBoard + ' #' + card.issueNumber }));
+				existing ??
+				(await i.message.startThread({
+					name: '💡 ' + ui.ideasBoard + (card.issueNumber ? ' #' + card.issueNumber : ' Ticket #' + card.ticketId)
+				}));
 			if (thread.type !== ChannelType.PublicThread || thread.parentId !== i.channelId) return ui.ideasThread;
 			if (card.threadId !== thread.id)
 				await prisma.suggestionCard.update({ where: { id: cardId }, data: { threadId: thread.id } });
@@ -222,11 +246,15 @@ async function interact(i: ButtonInteraction) {
 		const current = await tx.suggestionCard.findFirst({ where });
 		if (!current) return ui.stale;
 		if (action !== 'follow') {
-			const link = await tx.ticketGithubIssue.findFirst({
-				where: filter,
-				orderBy: order,
-				select: { issueState: true }
-			});
+			const link = filter
+				? await tx.ticketGithubIssue.findFirst({
+						where: filter,
+						orderBy: order,
+						select: { issueState: true }
+					})
+				: (await tx.ticket.findFirst({ where: local, select: { id: true } }))
+					? { issueState: 'open' }
+					: null;
 			if (current.phase !== 'VOTING' || current.state !== 'ideasVoting' || link?.issueState !== 'open')
 				return ui.ideasLocked;
 		}

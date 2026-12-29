@@ -14,6 +14,7 @@ import { createIssue, GitHubError, issueToken, repository } from '../github/app.
 import { labelsFor, prepareLabels } from '../github/labels.js';
 import { messages } from '../i18n/index.js';
 import { log } from '../log.js';
+import { accepted, approved } from '../suggestions/tickets.js';
 import { isPublicType } from './panel.js';
 
 type Candidate = Pick<Ticket, 'status'> & Partial<Pick<Ticket, 'type' | 'publicAtCreation'>>;
@@ -42,6 +43,7 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 	const existing = await prisma.ticketGithubIssue.findUnique({ where: { ticketId } });
 	if (existing) return i.editReply(ui.already + url(existing.issueNumber));
 	if (t.githubPendingAt) return i.editReply(ui.uncertain);
+	if (t.type === 'SUGGESTION' && !(await approved(ticketId, t.guildId))) return i.editReply(ui.ideasFirst);
 	const details = issueDetails(t);
 	if (t.controlsId && t.channelId && i.message.id === t.controlsId && i.message.attachments.size) {
 		details.body +=
@@ -101,7 +103,8 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 			assignedToId: t.assignedToId,
 			category: { staffRoleId: role },
 			githubPendingAt: null,
-			githubIssue: null
+			githubIssue: null,
+			...(t.type === 'SUGGESTION' ? { suggestionCard: { is: accepted } } : {})
 		},
 		data: { githubPendingAt }
 	});

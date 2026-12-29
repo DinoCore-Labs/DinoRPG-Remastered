@@ -7,6 +7,7 @@ import { linked, rebuild, tick } from '../../src/suggestions/board.js';
 import { type Link, render, status, tally, vote } from '../../src/suggestions/card.js';
 
 const db = vi.hoisted(() => ({
+	ticket: { findMany: vi.fn(), findFirst: vi.fn() },
 	canProgress: vi.fn(),
 	request: vi.fn(),
 	suggestionBoard: { findUnique: vi.fn(), upsert: vi.fn() },
@@ -33,6 +34,7 @@ vi.mock('../../src/github/app.js', () => ({
 }));
 const ui = messages('fr');
 const link: Link = {
+	ticketId: 4,
 	issueNumber: 9,
 	issueState: 'open',
 	revision: 0,
@@ -68,6 +70,8 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	vi.stubEnv('GUILD_ID', 'g');
 	vi.stubEnv('GITHUB_SYNC_ENABLED', 'true');
+	db.ticket.findMany.mockResolvedValue([]);
+	db.ticket.findFirst.mockResolvedValue({ id: 4, status: 'OPEN', githubIssue: null });
 	db.canProgress.mockResolvedValue(true);
 	db.suggestionCard.findFirst.mockResolvedValue(card);
 	db.ticketGithubIssue.findFirst.mockResolvedValue(link);
@@ -217,7 +221,7 @@ it('saves an official reply without changing visibility or voting data', async (
 		memberPermissions: { has: () => true },
 		options: {
 			getSubcommand: () => 'status',
-			getInteger: () => 9,
+			getInteger: (key: string) => (key === 'ticket' ? 4 : null),
 			getString: (key: string) => (key === 'statut' ? 'REVIEW' : 'En cours de validation')
 		},
 		deferReply: vi.fn(),
@@ -235,6 +239,63 @@ it('does not publish from a private repository', async () => {
 	const client = {
 		channels: { fetch: async () => ({ type: ChannelType.GuildText, guildId: 'g' }) }
 	} as unknown as Client;
-	await expect(tick(client, 'g')).rejects.toThrow('Public repository required');
-	expect(db.suggestionCard.findMany).not.toHaveBeenCalled();
+	db.ticketGithubIssue.findMany.mockResolvedValue([link]);
+	db.suggestionCard.findMany.mockResolvedValue([]);
+	await tick(client, 'g');
+	expect(db.request).toHaveBeenCalled();
+	expect(db.suggestionCard.upsert).not.toHaveBeenCalled();
+});
+it('opens voting without GitHub and reuses the message and card when linked', async () => {
+	const send = vi.fn(async (_payload: unknown) => ({ id: 'm' })),
+		edit = vi.fn();
+	const channel = { type: ChannelType.GuildText, guildId: 'g', send, messages: { edit, fetch: vi.fn() } };
+	const client = { channels: { fetch: async () => channel } } as unknown as Client;
+	const ticket = { id: 4, guildId: 'g', channelId: 'ticket-channel', title: 'Un classement' };
+	const row = {
+		...card,
+		ticketId: 4,
+		issueNumber: null as number | null,
+		messageId: null as string | null,
+		state: null as string | null,
+		phase: 'VOTING'
+	};
+	db.ticket.findMany.mockResolvedValue([ticket]);
+	db.ticketGithubIssue.findMany.mockResolvedValue([]);
+	db.suggestionCard.findMany.mockResolvedValueOnce([]).mockImplementation(async () => [{ ...row }]);
+	db.suggestionCard.upsert.mockResolvedValue({ ...row });
+	db.suggestionCard.update.mockImplementation(async ({ data }) => ({ ...Object.assign(row, data) }));
+	rebuild();
+	vi.stubEnv('GITHUB_SYNC_ENABLED', 'false');
+	await tick(client, 'g');
+	expect(db.ticket.findMany.mock.calls[0][0].where).toEqual({
+		guildId: 'g',
+		publicAtCreation: true,
+		type: 'SUGGESTION',
+		status: { notIn: ['RESOLVED', 'CLOSED'] },
+		channelId: { not: null },
+		githubIssue: null
+	});
+	expect(db.request).not.toHaveBeenCalled();
+	expect(row.state).toBe('ideasVoting');
+	expect(JSON.stringify(send.mock.calls)).toContain('https://discord.com/channels/g/ticket-channel');
+	db.suggestionCard.findFirst.mockImplementation(async () => ({ ...row }));
+	await click('yes');
+	expect(db.suggestionMember.upsert).toHaveBeenCalledWith(
+		expect.objectContaining({ create: expect.objectContaining({ cardId: 1, inFavor: true }) })
+	);
+	db.suggestionMember.groupBy.mockResolvedValue([{ cardId: 1, inFavor: true, _count: { _all: 1 } }]);
+	row.phase = 'ACCEPTED';
+	await tick(client, 'g');
+	await click('yes');
+	expect(editReply).toHaveBeenCalledWith(ui.ideasLocked);
+	vi.stubEnv('GITHUB_SYNC_ENABLED', 'true');
+	db.ticket.findMany.mockResolvedValue([]);
+	db.ticketGithubIssue.findMany.mockResolvedValue([link]);
+	await tick(client, 'g');
+	expect(row.issueNumber).toBe(9);
+	expect(row.messageId).toBe('m');
+	expect(send).toHaveBeenCalledOnce();
+	expect(JSON.stringify(edit.mock.calls.at(-1))).toContain('100 %');
+	expect(JSON.stringify(edit.mock.calls.at(-1))).toContain('/issues/9');
+	expect(db.suggestionMember.delete).not.toHaveBeenCalled();
 });
