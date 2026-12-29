@@ -1,0 +1,38 @@
+name: Bot Tests
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+      - develop
+
+permissions:
+  contents: read
+
+jobs:
+  bot-unit-tests:
+    name: Bot Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate the bot Prisma client
+        run: pnpm --filter @dinorpg/bot prisma:generate
+
+      - name: Run bot unit tests
+        run: pnpm --filter @dinorpg/bot test:unit
