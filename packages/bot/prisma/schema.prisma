@@ -258,3 +258,51 @@ model RulesReminder {
 
   @@id([guildId, memberId])
 }
+
+enum SuggestionPhase {
+  VOTING
+  REVIEW
+  ACCEPTED
+  DEVELOPMENT
+  DEFERRED
+  DECLINED
+}
+
+model SuggestionBoard {
+  guildId   String           @id
+  channelId String           @unique
+  cards     SuggestionCard[]
+}
+
+model SuggestionCard {
+  id          Int                @id @default(autoincrement())
+  guildId     String
+  board       SuggestionBoard    @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  issueNumber Int
+  messageId   String?            @unique
+  threadId    String?            @unique
+  hidden      Boolean            @default(false)
+  phase       SuggestionPhase    @default(VOTING)
+  reply       String?            @db.VarChar(900)
+  state       String?
+  fingerprint String?
+  members     SuggestionMember[]
+
+  @@unique([guildId, issueNumber])
+}
+
+model SuggestionMember {
+  cardId    Int
+  card      SuggestionCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  userId    String
+  locale    String
+  inFavor   Boolean?
+  following Boolean        @default(false)
+  pending   String?
+  attempts  Int            @default(0)
+  due       DateTime       @default(now()) @db.Timestamptz(3)
+
+  @@id([cardId, userId])
+  @@index([cardId, inFavor])
+  @@index([pending, due])
+}

@@ -46,6 +46,8 @@ const events = {
 	'github.webhook_accepted': 'debug',
 	'github.enqueue_failed': 'error',
 	'github.queue_failed': 'error',
+	'suggestions.refresh_failed': 'warn',
+	'suggestions.dm_failed': 'warn',
 	'bugs.refresh_failed': 'warn',
 	'bugs.dm_failed': 'warn',
 	'github.sync_retry': 'warn',

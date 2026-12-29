@@ -16,6 +16,7 @@ import { fixRolesCommand } from './commands/fixroles.js';
 import { pingCommand } from './commands/ping.js';
 import { progressionCommands } from './commands/progression.js';
 import { rulesButton, rulesCommand } from './commands/rules.js';
+import { suggestionButton, suggestionsCommand } from './commands/suggestions.js';
 import { ticketCommand } from './commands/ticket.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
@@ -25,6 +26,7 @@ import { drainXp, handleXp } from './leveling/leveling.js';
 import { log } from './log.js';
 import { loadRules } from './rules/access.js';
 import { startTransition } from './rules/transition.js';
+import { startSuggestions } from './suggestions/board.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
@@ -52,6 +54,7 @@ const commands: Command[] = [
 	fixRolesCommand,
 	ticketCommand,
 	bugsCommand,
+	suggestionsCommand,
 	rulesCommand,
 	...progressionCommands
 ];
@@ -99,6 +102,8 @@ client.on(Events.InteractionCreate, async interaction => {
 			await rulesButton(interaction);
 		} else if (interaction.isButton() && interaction.customId.startsWith('bugs:')) {
 			await bugButton(interaction);
+		} else if (interaction.isButton() && interaction.customId.startsWith('idea:')) {
+			await suggestionButton(interaction);
 		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {
 			await linkIssue(interaction);
 		} else if (
@@ -127,6 +132,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
 registerGuildMemberAddEvent(client);
 
+let stopSuggestions: ReturnType<typeof startSuggestions> | undefined;
 let stopBoard: ReturnType<typeof startBoard> | undefined;
 let stopSync: Awaited<ReturnType<typeof startSync>>;
 let stopping = false;
@@ -145,6 +151,7 @@ async function shutdown() {
 	log('bot.stopping');
 	for (const close of [
 		() => stopTransition?.(),
+		() => stopSuggestions?.(),
 		() => stopBoard?.(),
 		() => stopSync?.(),
 		drainXp,
@@ -167,7 +174,10 @@ try {
 	await loadRules(process.env.GUILD_ID!);
 	log('db.ready');
 	stopSync = await startSync(client);
-	if (stopSync) stopBoard = startBoard(client);
+	if (stopSync) {
+		stopBoard = startBoard(client);
+		stopSuggestions = startSuggestions(client);
+	}
 	await deployCommands();
 	await client.login(process.env.DISCORD_TOKEN);
 } catch (error) {

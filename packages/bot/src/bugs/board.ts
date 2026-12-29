@@ -3,35 +3,15 @@ import { createHash } from 'node:crypto';
 import { ChannelType, type Client, type TextChannel } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
-import type { BugCard, Prisma } from '../generated/prisma/client.js';
+import type { BugCard } from '../generated/prisma/client.js';
 import { issueToken, repository, request } from '../github/app.js';
+import * as boards from '../github/boards.js';
 import { messages } from '../i18n/index.js';
 import { log } from '../log.js';
 import { archiveDue, colors, type Link, render, type Stage, summarize, url } from './card.js';
 
-export function eligible(guildId: string): Prisma.TicketGithubIssueWhereInput {
-	return {
-		repository,
-		type: 'BUG',
-		linkedById: { not: null },
-		ticket: { guildId, publicAtCreation: true, type: 'BUG' }
-	};
-}
-export async function refresh(guildId: string) {
-	const links = await prisma.ticketGithubIssue.findMany({
-		where: eligible(guildId),
-		distinct: ['issueNumber'],
-		select: { issueNumber: true }
-	});
-	const pending = await prisma.githubSyncJob.findMany({
-		where: { completedAt: null },
-		select: { issueNumber: true }
-	});
-	const busy = new Set(pending.map(j => j.issueNumber));
-	const data = links.filter(l => !busy.has(l.issueNumber));
-	if (data.length) await prisma.githubSyncJob.createMany({ data });
-	return links.length;
-}
+export const eligible = (guildId: string) => boards.eligible(guildId, 'BUG');
+export const refresh = (guildId: string) => boards.refresh(guildId, 'BUG');
 const code = (e: unknown) => (e as { code?: number })?.code;
 async function remove(channel: TextChannel, card: BugCard) {
 	if (!card.messageId) return;
