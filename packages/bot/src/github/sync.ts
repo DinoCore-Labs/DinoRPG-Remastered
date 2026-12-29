@@ -79,7 +79,7 @@ export async function reconcile(job: GithubSyncJob, client: Client, guildId: str
 				data: {
 					labels,
 					issueState: issue.state,
-					...(t.type === 'BUG'
+					...(t.type === 'BUG' || t.type === 'SUGGESTION'
 						? {
 								issueTitle: issue.title,
 								issueCreatedAt: new Date(issue.created_at),
