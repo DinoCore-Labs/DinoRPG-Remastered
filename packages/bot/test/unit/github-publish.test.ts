@@ -35,7 +35,7 @@ const ticket = {
 	publicAtCreation: true
 } as Ticket;
 const send = vi.fn();
-const run = (button = 'issue:yes', roles = ['staff'], images = 0) =>
+const run = (button = 'issue:yes', roles = ['staff'], images = 0, type: Ticket['type'] = 'BUG') =>
 	publish(
 		{
 			guildId: 'g',
@@ -49,7 +49,7 @@ const run = (button = 'issue:yes', roles = ['staff'], images = 0) =>
 							awaitMessageComponent: async () => ({ customId: button, member: { roles }, deferUpdate: vi.fn() })
 						}
 		} as unknown as ButtonInteraction,
-		{ ...ticket, controlsId: 'msg' },
+		{ ...ticket, type, controlsId: 'msg' },
 		'staff'
 	);
 beforeEach(() => {
@@ -107,9 +107,12 @@ it('libère la réservation en cas de refus explicite', async () => {
 	await run();
 	expect(db.updateMany).toHaveBeenCalledTimes(2);
 });
-it('lie le message Discord uniquement en présence de captures', async () => {
-	await run('issue:yes', ['staff'], 2);
-	expect(db.post.mock.calls[0][1].body).toContain('https://discord.com/channels/g/c/msg');
-	await run();
-	expect(db.post.mock.calls[1][1].body).not.toContain('discord.com/channels');
-});
+it.each(['BUG', 'SUGGESTION', 'TRANSLATION'] as const)(
+	'lie le message Discord uniquement en présence de captures pour %s',
+	async type => {
+		await run('issue:yes', ['staff'], 2, type);
+		expect(db.post.mock.calls[0][1].body).toContain('https://discord.com/channels/g/c/msg');
+		await run('issue:yes', ['staff'], 0, type);
+		expect(db.post.mock.calls[1][1].body).not.toContain('discord.com/channels');
+	}
+);

@@ -16,6 +16,8 @@
 	"device": "Browser and device",
 	"idea": "What do you suggest?",
 	"benefit": "What problem would this solve?",
+	"translationContext": "Language and text location",
+	"translationExample": "English — Dinoz profile",
 	"language": "Affected language",
 	"location": "Where does the text appear?",
 	"original": "Current text",

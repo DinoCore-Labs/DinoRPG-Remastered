@@ -43,7 +43,7 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 	if (existing) return i.editReply(ui.already + url(existing.issueNumber));
 	if (t.githubPendingAt) return i.editReply(ui.uncertain);
 	const details = issueDetails(t);
-	if (t.type === 'BUG' && t.controlsId && t.channelId && i.message.id === t.controlsId && i.message.attachments.size) {
+	if (t.controlsId && t.channelId && i.message.id === t.controlsId && i.message.attachments.size) {
 		details.body +=
 			'\n\n[Captures sur Discord (accès au salon requis)](https://discord.com/channels/' +
 			t.guildId +

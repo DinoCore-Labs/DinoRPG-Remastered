@@ -246,26 +246,36 @@ const image = {
 	contentType: 'image/png',
 	size: png.length
 };
-it('joint plusieurs captures au résumé après vérification des droits', async () => {
-	const download = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(new Uint8Array(png)));
-	send.mockResolvedValue({ id: 'msg' });
-	await ensureChannel(guild, 42, 'fr', false, [image, image]);
-	expect(download).toHaveBeenCalledTimes(2);
-	expect(send.mock.calls[0][0].files).toEqual([
-		{ name: 'capture-1.png', attachment: png },
-		{ name: 'capture-2.png', attachment: png }
-	]);
-	expect(JSON.stringify(send.mock.calls[0][0])).not.toContain('secret');
-});
+it.each(['BUG', 'SUGGESTION', 'TRANSLATION', 'ACCOUNT', 'REPORT', 'SECURITY', 'OTHER'])(
+	'joint plusieurs captures au résumé %s après vérification des droits',
+	async type => {
+		db.findFirst.mockResolvedValue({
+			...ticket,
+			type,
+			publicAtCreation: ['BUG', 'SUGGESTION', 'TRANSLATION'].includes(type)
+		});
+		const download = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => new Response(new Uint8Array(png)));
+		send.mockResolvedValue({ id: 'msg' });
+		await ensureChannel(guild, 42, 'fr', false, [image, image]);
+		expect(download).toHaveBeenCalledTimes(2);
+		expect(send.mock.calls[0][0].files).toEqual([
+			{ name: 'capture-1.png', attachment: png },
+			{ name: 'capture-2.png', attachment: png }
+		]);
+		expect(JSON.stringify(send.mock.calls[0][0])).not.toContain('secret');
+	}
+);
 it('préserve le texte si les images sont illisibles', async () => {
 	vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('oops'));
 	expect(await ensureChannel(guild, 42, 'fr', false, [image])).toContain('Captures non jointes');
 	expect(send.mock.calls[0][0].files).toBeUndefined();
 });
-it('ne télécharge rien pour un ticket privé', async () => {
+it('ne télécharge rien si les permissions du salon privé sont incorrectes', async () => {
+	create.mockResolvedValueOnce({ id: 'unsafe', permissionOverwrites: { cache: new Map() }, delete: remove, send });
 	db.findFirst.mockResolvedValue({ ...ticket, type: 'ACCOUNT', publicAtCreation: false });
 	const download = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error());
 	await ensureChannel(guild, 42, 'fr', false, [image]);
 	expect(download).not.toHaveBeenCalled();
-	expect(send.mock.calls[0][0].files).toBeUndefined();
+	expect(send).not.toHaveBeenCalled();
+	expect(remove).toHaveBeenCalledOnce();
 });

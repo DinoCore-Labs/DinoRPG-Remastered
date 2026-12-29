@@ -29,8 +29,7 @@ const fields: Record<TicketType, Field[]> = {
 		['benefit', 'benefit', 700]
 	],
 	TRANSLATION: [
-		['language', 'language', 40],
-		['location', 'location', 150],
+		['context', 'translationContext', 200],
 		['original', 'original', 700],
 		['replacement', 'replacement', 700]
 	],
@@ -75,21 +74,20 @@ export async function openForm(i: StringSelectMenuInteraction) {
 			.setMaxLength(max)
 			.setRequired(!optional);
 		if (key === 'title') input.setPlaceholder(ui.summary);
+		if (key === 'context') input.setPlaceholder(ui.translationExample);
 		const component = new LabelBuilder().setLabel(ui[label]).setTextInputComponent(input);
 		if (key === 'title' && isPublicType(type)) component.setDescription(ui.publicWarning);
 		if (type === 'BUG' && key === 'steps') component.setDescription(ui.deviceHint);
 		modal.addLabelComponents(component);
 	}
-	if (type === 'BUG') {
-		const upload = new FileUploadBuilder()
-			.setCustomId('screenshots')
-			.setMinValues(0)
-			.setMaxValues(imageLimit)
-			.setRequired(false);
-		modal.addLabelComponents(
-			new LabelBuilder().setLabel(ui.screenshots).setDescription(ui.screenshotHint).setFileUploadComponent(upload)
-		);
-	}
+	const upload = new FileUploadBuilder()
+		.setCustomId('screenshots')
+		.setMinValues(0)
+		.setMaxValues(imageLimit)
+		.setRequired(false);
+	modal.addLabelComponents(
+		new LabelBuilder().setLabel(ui.screenshots).setDescription(ui.screenshotHint).setFileUploadComponent(upload)
+	);
 	return i.showModal(modal);
 }
 
@@ -103,7 +101,12 @@ export async function submitForm(i: ModalSubmitInteraction) {
 	const title = i.fields.getTextInputValue('title').trim();
 	if (!title || title.length > 150 || /[\r\n]/.test(title)) return ui.invalidTitle;
 	const parts: string[] = [];
-	for (const [key, label, max, optional] of fields[type]) {
+	// Older translation modals have separate language and location inputs.
+	const questions: Field[] =
+		type === 'TRANSLATION' && i.fields.fields?.has('language')
+			? [['language', 'language', 40], ['location', 'location', 150], ...fields.TRANSLATION.slice(1)]
+			: fields[type];
+	for (const [key, label, max, optional] of questions) {
 		const answer = i.fields.getTextInputValue(key).trim();
 		if ((!optional && !answer) || answer.length > max) return ui.invalidField + ui[label] + ui.reopenForm;
 		if (answer) parts.push(ui[label] + '\n' + answer);
@@ -137,7 +140,6 @@ export async function submitForm(i: ModalSubmitInteraction) {
 	});
 	if (ticket.channelId) return '🎫 Ticket #' + ticket.id + ' · <#' + ticket.channelId + '>';
 	if (!i.guild) return 'Ticket #' + ticket.id + ui.saved;
-	const uploads =
-		type === 'BUG' && i.fields.fields?.has('screenshots') ? i.fields.getUploadedFiles('screenshots') : null;
+	const uploads = i.fields.fields?.has('screenshots') ? i.fields.getUploadedFiles('screenshots') : null;
 	return ensureChannel(i.guild, ticket.id, i.locale, false, uploads ? [...uploads.values()] : []);
 }

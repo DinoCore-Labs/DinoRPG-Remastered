@@ -16,6 +16,8 @@
 	"device": "Navigateur et appareil",
 	"idea": "Que proposes-tu ?",
 	"benefit": "Quel problème cela résoudrait-il ?",
+	"translationContext": "Langue et emplacement du texte",
+	"translationExample": "Français — fiche du Dinoz",
 	"language": "Langue concernée",
 	"location": "Où apparaît le texte ?",
 	"original": "Texte actuel",
