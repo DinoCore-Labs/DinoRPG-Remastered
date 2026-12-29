@@ -12,6 +12,7 @@ import { levelFor, queueMember } from '../leveling/leveling.js';
 import { applyRole, restoreRole } from '../leveling/roles.js';
 import { XP_LEVELS } from '../leveling/xp-config.js';
 import { log } from '../log.js';
+import { canProgress } from '../rules/access.js';
 
 const admin = PermissionFlagsBits.Administrator;
 const format = (locale?: string) => (n: number) => n.toLocaleString(language(locale));
@@ -190,6 +191,7 @@ const xpCommand = {
 		const amount = i.options.getInteger('montant', true);
 		const result = await queueMember(user.id, async () => {
 			const member = await guild.members.fetch({ user: user.id, force: true });
+			if (!(await canProgress(member))) return ui.denied;
 			const id = member.id;
 			const before = await players.findUnique({ where: { id } });
 			const xp = adjustedXp(before?.xp ?? 0, op, amount);

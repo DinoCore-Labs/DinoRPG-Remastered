@@ -15,6 +15,7 @@ import { bugButton, bugsCommand } from './commands/bugs.js';
 import { fixRolesCommand } from './commands/fixroles.js';
 import { pingCommand } from './commands/ping.js';
 import { progressionCommands } from './commands/progression.js';
+import { rulesButton, rulesCommand } from './commands/rules.js';
 import { ticketCommand } from './commands/ticket.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
@@ -22,6 +23,7 @@ import { startSync } from './github/sync.js';
 import { messages } from './i18n/index.js';
 import { drainXp, handleXp } from './leveling/leveling.js';
 import { log } from './log.js';
+import { loadRules } from './rules/access.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
@@ -44,7 +46,14 @@ const client = new Client({
 });
 
 // --- Commandes ---
-const commands: Command[] = [pingCommand, fixRolesCommand, ticketCommand, bugsCommand, ...progressionCommands];
+const commands: Command[] = [
+	pingCommand,
+	fixRolesCommand,
+	ticketCommand,
+	bugsCommand,
+	rulesCommand,
+	...progressionCommands
+];
 const commandsMap = new Collection<string, Command>();
 
 for (const cmd of commands) {
@@ -82,6 +91,8 @@ client.on(Events.InteractionCreate, async interaction => {
 	try {
 		if (interaction.isChatInputCommand()) {
 			await commandsMap.get(interaction.commandName)?.execute(interaction);
+		} else if (interaction.isButton() && interaction.customId.startsWith('rules:')) {
+			await rulesButton(interaction);
 		} else if (interaction.isButton() && interaction.customId.startsWith('bugs:')) {
 			await bugButton(interaction);
 		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {
@@ -148,6 +159,7 @@ async function shutdown() {
 // Check the migration before accepting Discord messages.
 try {
 	await prisma.discordMember.findFirst({ select: { id: true } });
+	await loadRules(process.env.GUILD_ID!);
 	log('db.ready');
 	stopSync = await startSync(client);
 	if (stopSync) stopBoard = startBoard(client);

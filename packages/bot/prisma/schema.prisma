@@ -10,6 +10,7 @@ datasource db {
 }
 
 model DiscordMember {
+  rulesAcceptances ServerRulesAcceptance[]
   /// Discord user ID, kept as a string like the keys in xp.json.
   id            String    @id
   username      String?
@@ -219,4 +220,30 @@ model BugMember {
 
   @@id([cardId, userId])
   @@index([pending, due])
+}
+
+model ServerRules {
+  guildId String
+  version Int
+  channelId String
+  messageId String
+  content String @db.Text
+  publishedAt DateTime @default(now()) @db.Timestamptz(3)
+  acceptances ServerRulesAcceptance[]
+
+  @@id([guildId, version])
+}
+
+model ServerRulesAcceptance {
+  guildId String
+  version Int
+  memberId String
+  joinedAt DateTime @db.Timestamptz(3)
+  language String
+  acceptedAt DateTime @default(now()) @db.Timestamptz(3)
+  rules ServerRules @relation(fields: [guildId, version], references: [guildId, version])
+  member DiscordMember @relation(fields: [memberId], references: [id])
+
+  @@id([guildId, version, memberId, joinedAt])
+  @@index([guildId, memberId, joinedAt])
 }

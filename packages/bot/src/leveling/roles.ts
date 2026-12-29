@@ -1,10 +1,12 @@
 import type { GuildMember } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
+import { canProgress } from '../rules/access.js';
 import { levelFor, queueMember, syncLevelRole } from './leveling.js';
 import { setLevel } from './xp-data.js';
 
 export async function applyRole(member: GuildMember, xp: number, previous: number) {
+	if (!(await canProgress(member))) return false;
 	const level = levelFor(xp);
 	if (!(await syncLevelRole(member.guild, member, level))) return false;
 	return previous === level || setLevel(member.id, previous, level);

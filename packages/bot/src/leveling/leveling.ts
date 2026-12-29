@@ -2,6 +2,7 @@ import type { Guild, GuildMember, Message } from 'discord.js';
 import { TextChannel } from 'discord.js';
 
 import { log } from '../log.js';
+import { canProgress } from '../rules/access.js';
 import { LEVEL_UP_MESSAGES } from './levelup-messages.js';
 import { XP_LEVELS } from './xp-config.js';
 import { addXp, setLevel } from './xp-data.js';
@@ -39,6 +40,7 @@ async function processXp(message: Message) {
 	const userId = message.author.id;
 	const guild = message.guild;
 	if (!guild) return;
+	if (!(await canProgress(message.member))) return;
 	const xpGain = Math.floor(Math.random() * 3) + 1;
 	const user = await addXp(message, xpGain);
 	const newLevel = levelFor(user.xp);
