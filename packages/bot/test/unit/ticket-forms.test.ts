@@ -68,20 +68,17 @@ it('retrouve le ticket lors du rejeu du formulaire', async () => {
 		submissionId: context.id
 	});
 });
-it.each(types)('réserve le champ de captures au formulaire BUG (%s)', async type => {
+it.each(types)('propose les captures facultatives pour %s', async type => {
 	await open(type);
 	const modal = showModal.mock.calls[0][0].toJSON();
 	const uploads = modal.components.filter((row: { component: { type: number } }) => row.component.type === 19);
-	expect(uploads).toHaveLength(type === 'BUG' ? 1 : 0);
-	if (type === 'BUG') {
-		expect(modal.components).toHaveLength(5);
-		expect(uploads[0].component).toMatchObject({
-			custom_id: 'screenshots',
-			required: false,
-			min_values: 0,
-			max_values: 5
-		});
-	}
+	expect(uploads).toHaveLength(1);
+	expect(uploads[0].component).toMatchObject({
+		custom_id: 'screenshots',
+		required: false,
+		min_values: 0,
+		max_values: 5
+	});
 });
 it('conserve le champ appareil d’un formulaire déjà ouvert', async () => {
 	await submitForm({
@@ -94,27 +91,46 @@ it('conserve le champ appareil d’un formulaire déjà ouvert', async () => {
 	} as unknown as ModalSubmitInteraction);
 	expect(db.create.mock.calls[0][0].data.description).toContain('Firefox Linux');
 });
-it.each([0, 1, 2])('transmet %i image(s) sans stocker les URL Discord en base', async n => {
-	const items = Array.from({ length: n }, (_, k) => ({
-		url: 'https://cdn.discordapp.com/attachments/1/2/' + k + '.png?secret',
-		size: 99,
-		contentType: 'image/png'
-	}));
-	const uploads = new Map(items.map((item, k) => [String(k), item]));
-	const guild = { id: 'g' };
-	const channel = vi.spyOn(await import('../../src/tickets/channel.js'), 'ensureChannel').mockResolvedValue('ok');
-	const result = await submitForm({
+it.each(types.flatMap(type => [0, 1, 5].map(n => ({ type, n }))))(
+	'transmet $n image(s) pour $type sans stocker les URL Discord en base',
+	async ({ type, n }) => {
+		const items = Array.from({ length: n }, (_, k) => ({
+			url: 'https://cdn.discordapp.com/attachments/1/2/' + k + '.png?secret',
+			size: 99,
+			contentType: 'image/png'
+		}));
+		const uploads = new Map(items.map((item, k) => [String(k), item]));
+		const guild = { id: 'g' };
+		const channel = vi.spyOn(await import('../../src/tickets/channel.js'), 'ensureChannel').mockResolvedValue('ok');
+		const result = await submitForm({
+			...context,
+			guild,
+			locale: 'fr',
+			customId: formPrefix + type + ':' + context.id,
+			fields: {
+				fields: new Map([['screenshots', {}]]),
+				getTextInputValue: () => 'Test',
+				getUploadedFiles: () => (n ? uploads : null)
+			}
+		} as unknown as ModalSubmitInteraction);
+		expect(result).toBe('ok');
+		expect(channel).toHaveBeenCalledWith(guild, 42, 'fr', false, items);
+		expect(JSON.stringify(db.create.mock.calls)).not.toMatch(/cdn[.]discordapp[.]com|[?]secret/);
+	}
+);
+
+it('conserve les réponses des anciens formulaires de traduction', async () => {
+	await submitForm({
 		...context,
-		guild,
-		locale: 'fr',
-		customId: formPrefix + 'BUG:' + context.id,
+		customId: formPrefix + 'TRANSLATION:' + context.id,
 		fields: {
-			fields: new Map([['screenshots', {}]]),
-			getTextInputValue: () => 'Test',
-			getUploadedFiles: () => (n ? uploads : null)
+			fields: new Map([
+				['language', {}],
+				['location', {}]
+			]),
+			getTextInputValue: (key: string) => key
 		}
 	} as unknown as ModalSubmitInteraction);
-	expect(result).toBe('ok');
-	expect(channel).toHaveBeenCalledWith(guild, 42, 'fr', false, items);
-	expect(JSON.stringify(db.create.mock.calls)).not.toContain('secret');
+	const description = db.create.mock.calls[0][0].data.description;
+	for (const key of ['language', 'location', 'original', 'replacement']) expect(description).toContain('\n' + key);
 });

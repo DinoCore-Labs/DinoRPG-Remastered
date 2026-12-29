@@ -170,7 +170,7 @@ async function provision(
 	}
 	log('ticket.channel_ready', { ticketId: id });
 	try {
-		const files = visible && ticket.type === 'BUG' && uploads.length ? await screenshots(uploads).catch(() => []) : [];
+		const files = uploads.length ? await screenshots(uploads).catch(() => []) : [];
 		await postSummary(channel, ticket, visible, files);
 		if (uploads.length && !files.length) return link(channel.id) + '\n' + ui.screenshotsMissing;
 	} catch (error) {
