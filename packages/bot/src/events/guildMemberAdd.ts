@@ -1,17 +1,34 @@
-import { type Client, EmbedBuilder, Events, NewsChannel } from 'discord.js';
+import { type Client, EmbedBuilder, Events, type GuildMember, NewsChannel } from 'discord.js';
 
 import { shared } from '../i18n/index.js';
 import { restoreRole } from '../leveling/roles.js';
 import { log } from '../log.js';
+import { canProgress, currentRules, needsCheck, registerMember } from '../rules/access.js';
+
+async function greeting(member: GuildMember) {
+	if (needsCheck(member)) await registerMember(member);
+	if (!(await canProgress(member))) {
+		const rules = await currentRules(member.guild.id);
+		if (!rules) throw new Error('Missing published rules');
+		return (
+			shared.welcomeBack +
+			'\n📜 <#' +
+			rules.channelId +
+			'> • Accepte le règlement • Accept the rules • Acepta las normas • Akzeptiere die Regeln'
+		);
+	}
+	const result = await restoreRole(member);
+	return result.level === 0 ? shared.welcome : shared.welcomeBack;
+}
 
 export default function registerGuildMemberAddEvent(client: Client) {
 	client.on(Events.GuildMemberAdd, async member => {
 		if (member.guild.id !== process.env.GUILD_ID || member.user.bot) return;
-		const result = await restoreRole(member).catch(error => {
+		const welcome = await greeting(member).catch(error => {
 			log('xp.role_failed', {}, error);
-			return null;
+			return shared.welcomeBack;
 		});
-		const welcome = result?.level === 0 ? shared.welcome : shared.welcomeBack;
+
 		const welcomeChannelId = process.env.WELCOME_CHANNEL_ID!;
 
 		const channel = member.guild.channels.cache.get(welcomeChannelId);
