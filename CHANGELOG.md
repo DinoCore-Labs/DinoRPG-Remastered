@@ -794,6 +794,20 @@
 
 ## 🔹 Bot
 
+## 1.4.0
+
+### Minor Changes
+
+- 939c14b: Open voting automatically for public Discord suggestion tickets. Let staff accept proposals before creating or linking GitHub issues while preserving votes, discussions and subscriptions.
+
+## 1.3.0
+
+### Minor Changes
+
+- 403a55a: Add a multilingual Discord rules panel and require new members to accept the rules before earning XP or receiving a rank.
+
+  Give existing members seven days to accept the rules, notify them once and restore their XP rank on acceptance.
+
 ## 1.2.0
 
 ### Minor Changes
