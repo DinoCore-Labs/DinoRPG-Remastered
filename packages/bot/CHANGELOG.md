@@ -1,5 +1,11 @@
 # @dinorpg/bot
 
+## 1.4.0
+
+### Minor Changes
+
+- 939c14b: Open voting automatically for public Discord suggestion tickets. Let staff accept proposals before creating or linking GitHub issues while preserving votes, discussions and subscriptions.
+
 ## 1.3.0
 
 ### Minor Changes
