@@ -87,7 +87,30 @@ export async function assertUserOwnsOfferContent(userId: string, items: MarketIt
 	}
 }
 
-export async function assertUserCanReceiveOfferContent(
+function totals<T extends { quantity: number }>(lines: T[], key: (line: T) => number) {
+	const result = new Map<number, number>();
+	for (const line of lines) {
+		const id = key(line);
+		if (!Number.isSafeInteger(line.quantity) || line.quantity <= 0) throw new ExpectedError('invalidOffer');
+		result.set(id, (result.get(id) ?? 0) + line.quantity);
+	}
+	return [...result].sort(([a], [b]) => a - b);
+}
+
+export function groupOfferContent(items: MarketItem[], ingredients: MarketIngredient[]) {
+	return {
+		items: totals(items, line => line.itemId).map(([itemId, quantity]) => ({ itemId, quantity })),
+		ingredients: totals(ingredients, line => line.ingredientId).map(([ingredientId, quantity]) => ({
+			ingredientId,
+			quantity
+		}))
+	};
+}
+
+// Serialize market transfers for the same recipient before counting active Dinoz.
+// The conditional upserts also protect against inventory changes outside the market.
+export async function receiveOfferContentTx(
+	tx: Prisma.TransactionClient,
 	userId: string,
 	input: {
 		items: MarketItem[];
@@ -96,66 +119,42 @@ export async function assertUserCanReceiveOfferContent(
 		originalOwnerId?: string | null;
 	}
 ) {
-	const user = await prisma.user.findUniqueOrThrow({
+	await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${userId}, 0))`;
+	const user = await tx.user.findUniqueOrThrow({
 		where: { id: userId },
-		select: {
-			id: true,
-			shopKeeper: true,
-			leader: true,
-			messie: true,
-			items: {
-				select: {
-					itemId: true,
-					quantity: true
-				}
-			},
-			ingredients: {
-				select: {
-					ingredientId: true,
-					quantity: true
-				}
-			},
-			_count: {
-				select: {
-					dinoz: {
-						where: {
-							OR: [
-								{ state: null },
-								{
-									state: {
-										not: {
-											in: [DinozState.frozen, DinozState.sacrificed]
-										}
-									}
-								}
-							]
-						}
-					}
-				}
-			}
-		}
+		select: { shopKeeper: true, leader: true, messie: true }
 	});
 	if (input.dinozId) {
-		const ownSellingDinozBonus = input.originalOwnerId === userId ? 1 : 0;
-		const maxDinoz = getUserMaxDinoz(user);
-
-		if (user._count.dinoz + 1 > maxDinoz + ownSellingDinozBonus) {
-			throw new ExpectedError('tooMuchDinoz');
-		}
+		const active = await tx.dinoz.count({
+			where: { userId, OR: [{ state: null }, { state: { not: { in: [DinozState.frozen, DinozState.sacrificed] } } }] }
+		});
+		const incoming = input.originalOwnerId === userId ? 0 : 1;
+		if (active + incoming > getUserMaxDinoz(user)) throw new ExpectedError('tooMuchDinoz');
 	}
-	for (const item of input.items) {
-		const current = user.items.find(i => i.itemId === item.itemId)?.quantity ?? 0;
-		const max = getItemMaxQuantity(user.shopKeeper, item.itemId);
-		if (current + item.quantity > max) {
-			throw new ExpectedError('tooMuchItem');
-		}
+	const { items, ingredients } = groupOfferContent(input.items, input.ingredients);
+	for (const { itemId, quantity } of items) {
+		const max = getItemMaxQuantity(user.shopKeeper, itemId);
+		if (quantity > max) throw new ExpectedError('tooMuchItem');
+		const changed = await tx.$executeRaw`
+			INSERT INTO "user_items" ("userId","itemId",quantity)
+			VALUES (${userId}::uuid, ${itemId}, ${quantity})
+			ON CONFLICT ("itemId","userId") DO UPDATE
+			SET quantity = "user_items".quantity + EXCLUDED.quantity
+			WHERE "user_items".quantity <= ${max - quantity}
+		`;
+		if (changed !== 1) throw new ExpectedError('tooMuchItem');
 	}
-	for (const ingredient of input.ingredients) {
-		const current = user.ingredients.find(i => i.ingredientId === ingredient.ingredientId)?.quantity ?? 0;
-		const max = getIngredientMaxQuantity(user.shopKeeper, ingredient.ingredientId);
-		if (current + ingredient.quantity > max) {
-			throw new ExpectedError('tooMuchIngredient');
-		}
+	for (const { ingredientId, quantity } of ingredients) {
+		const max = getIngredientMaxQuantity(user.shopKeeper, ingredientId);
+		if (quantity > max) throw new ExpectedError('tooMuchIngredient');
+		const changed = await tx.$executeRaw`
+			INSERT INTO "user_ingredients" ("userId","ingredientId",quantity)
+			VALUES (${userId}::uuid, ${ingredientId}, ${quantity})
+			ON CONFLICT ("ingredientId","userId") DO UPDATE
+			SET quantity = "user_ingredients".quantity + EXCLUDED.quantity
+			WHERE "user_ingredients".quantity <= ${max - quantity}
+		`;
+		if (changed !== 1) throw new ExpectedError('tooMuchIngredient');
 	}
 }
 
@@ -214,54 +213,6 @@ export async function removeOfferContentFromInventoryTx(
 				userId,
 				ingredientId: ingredient.ingredientId,
 				quantity: 0
-			}
-		});
-	}
-}
-
-export async function addOfferContentToInventoryTx(
-	tx: Prisma.TransactionClient,
-	userId: string,
-	items: MarketItem[],
-	ingredients: MarketIngredient[]
-) {
-	for (const item of items) {
-		await tx.userItems.upsert({
-			where: {
-				itemId_userId: {
-					itemId: item.itemId,
-					userId
-				}
-			},
-			create: {
-				itemId: item.itemId,
-				userId,
-				quantity: item.quantity
-			},
-			update: {
-				quantity: {
-					increment: item.quantity
-				}
-			}
-		});
-	}
-	for (const ingredient of ingredients) {
-		await tx.userIngredients.upsert({
-			where: {
-				ingredientId_userId: {
-					ingredientId: ingredient.ingredientId,
-					userId
-				}
-			},
-			create: {
-				ingredientId: ingredient.ingredientId,
-				userId,
-				quantity: ingredient.quantity
-			},
-			update: {
-				quantity: {
-					increment: ingredient.quantity
-				}
 			}
 		});
 	}

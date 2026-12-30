@@ -3711,3 +3711,143 @@ describe('market transaction listings', () => {
 		expect(body.offers[0].bids[0].userId).toBe(buyer.id);
 	});
 });
+
+describe('market atomic capacity', () => {
+	async function recipient() {
+		const user = await createTestUser({ name: 'CapacityPlayer' });
+		await createTestDinoz({ userId: user.id, placeId: PlaceEnum.PLACE_DU_MARCHE });
+		return { user, headers: { cookie: createAuthCookie(server, user) } };
+	}
+
+	it('groups repeated lines before withdrawing them and restores the exact total', async () => {
+		const { user, headers } = await recipient();
+		const line = { itemId: MARKET_TEST_ITEM, quantity: 1 };
+		await prisma.userItems.create({ data: { userId: user.id, ...line, quantity: 2 } });
+		const res = await server.inject({
+			method: 'PUT',
+			url: '/api/market',
+			headers,
+			payload: { total: MARKET_TEST_TOTAL, items: [line, line], ingredients: [] }
+		});
+		expect(res.statusCode).toBe(200);
+		const offer = await prisma.offer.findFirstOrThrow({ where: { sellerId: user.id }, include: { items: true } });
+		expect(offer.items).toMatchObject([{ itemId: MARKET_TEST_ITEM, quantity: 2 }]);
+		expect(await prisma.userItems.count({ where: { userId: user.id } })).toBe(0);
+		const cancelled = await server.inject({ method: 'DELETE', url: `/api/market/${offer.id}`, headers });
+		expect(cancelled.statusCode).toBe(200);
+		expect(await prisma.userItems.findMany({ where: { userId: user.id } })).toMatchObject([
+			{ itemId: MARKET_TEST_ITEM, quantity: 2 }
+		]);
+	});
+
+	it('rolls back a mixed cancellation when duplicate ingredient lines exceed capacity', async () => {
+		const { user, headers } = await recipient();
+		const offer = await createListedOffer({
+			sellerId: user.id,
+			sellerName: user.name,
+			endDate: new Date(Date.now() + 60000),
+			withItem: true
+		});
+		const line = { offerId: offer.id, isIngredient: true, itemId: MARKET_TEST_INGREDIENT, quantity: 1 };
+		await prisma.offerItem.createMany({ data: [line, line] });
+		const quantity = ingredientList[MARKET_TEST_INGREDIENT].maxQuantity - 1;
+		await prisma.userIngredients.create({ data: { userId: user.id, ingredientId: MARKET_TEST_INGREDIENT, quantity } });
+		const res = await server.inject({ method: 'DELETE', url: `/api/market/${offer.id}`, headers });
+		expect(res.statusCode).toBe(400);
+		expect(res.json().code).toBe('tooMuchIngredient');
+		expect(await prisma.userItems.count({ where: { userId: user.id } })).toBe(0);
+		expect(await prisma.userIngredients.findFirstOrThrow({ where: { userId: user.id } })).toMatchObject({ quantity });
+		expect(await prisma.offer.findUniqueOrThrow({ where: { id: offer.id } })).toMatchObject({
+			status: OfferStatus.ONGOING
+		});
+	});
+
+	it('rejects oversized legacy offers even when no inventory row exists', async () => {
+		const { user, headers } = await recipient();
+		const offer = await createListedOffer({
+			sellerId: user.id,
+			sellerName: user.name,
+			endDate: new Date(),
+			status: OfferStatus.ENDED,
+			withItem: true
+		});
+		await prisma.offerItem.create({
+			data: {
+				offerId: offer.id,
+				itemId: MARKET_TEST_ITEM,
+				isIngredient: false,
+				quantity: itemList[MARKET_TEST_ITEM].maxQuantity
+			}
+		});
+		const res = await server.inject({ method: 'POST', url: `/api/market/${offer.id}/claim`, headers });
+		expect(res.statusCode).toBe(400);
+		expect(res.json().code).toBe('tooMuchItem');
+		expect(await prisma.userItems.count({ where: { userId: user.id } })).toBe(0);
+	});
+
+	it.each(['item', 'ingredient', 'dinoz'] as const)(
+		'allows only one of two different auctions to take the last %s slot',
+		async kind => {
+			const { user, headers } = await recipient();
+			const max =
+				kind === 'item'
+					? itemList[MARKET_TEST_ITEM].maxQuantity
+					: kind === 'ingredient'
+						? ingredientList[MARKET_TEST_INGREDIENT].maxQuantity
+						: gameConfig.dinoz.maxQuantity;
+			if (kind === 'item')
+				await prisma.userItems.create({ data: { userId: user.id, itemId: MARKET_TEST_ITEM, quantity: max - 1 } });
+			if (kind === 'ingredient')
+				await prisma.userIngredients.create({
+					data: { userId: user.id, ingredientId: MARKET_TEST_INGREDIENT, quantity: max - 1 }
+				});
+			if (kind === 'dinoz') {
+				for (let i = 1; i < max - 1; i++) await createTestDinoz({ userId: user.id });
+			}
+			const auctions = [];
+			for (let i = 0; i < 2; i++) {
+				const seller = await createTestUser({ name: 'CapacitySeller' + i });
+				const dinoz = kind === 'dinoz' ? await createTestDinoz({ userId: seller.id }) : null;
+				if (dinoz) await prisma.dinoz.update({ where: { id: dinoz.id }, data: { state: DinozState.selling } });
+				const offer = await createListedOffer({
+					sellerId: seller.id,
+					sellerName: seller.name,
+					status: OfferStatus.ENDED,
+					endDate: new Date(),
+					dinozId: dinoz?.id,
+					withItem: kind === 'item'
+				});
+				if (kind === 'ingredient')
+					await prisma.offerItem.create({
+						data: { offerId: offer.id, itemId: MARKET_TEST_INGREDIENT, isIngredient: true, quantity: 1 }
+					});
+				await createListedBid({
+					offerId: offer.id,
+					userId: user.id,
+					userName: user.name,
+					value: MARKET_TEST_MINIMUM_BID
+				});
+				auctions.push({ id: offer.id, sellerId: seller.id, gold: await getGold(seller.id) });
+			}
+			const responses = await Promise.all(
+				auctions.map(({ id }) => server.inject({ method: 'POST', url: `/api/market/${id}/claim`, headers }))
+			);
+			expect(responses.map(res => res.statusCode).sort()).toEqual([200, 400]);
+			expect(responses.find(res => res.statusCode === 400)?.json().code).toBe(
+				{ item: 'tooMuchItem', ingredient: 'tooMuchIngredient', dinoz: 'tooMuchDinoz' }[kind]
+			);
+			for (const [i, auction] of auctions.entries()) {
+				const success = responses[i].statusCode === 200;
+				expect(await prisma.offer.findUniqueOrThrow({ where: { id: auction.id } })).toMatchObject({
+					status: success ? OfferStatus.CLAIMED : OfferStatus.ENDED
+				});
+				expect(await getGold(auction.sellerId)).toBe(auction.gold + (success ? MARKET_TEST_MINIMUM_BID * 1000 : 0));
+			}
+			if (kind === 'item')
+				expect((await prisma.userItems.findFirstOrThrow({ where: { userId: user.id } })).quantity).toBe(max);
+			if (kind === 'ingredient')
+				expect((await prisma.userIngredients.findFirstOrThrow({ where: { userId: user.id } })).quantity).toBe(max);
+			if (kind === 'dinoz') expect(await prisma.dinoz.count({ where: { userId: user.id } })).toBe(max);
+		}
+	);
+});
