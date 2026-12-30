@@ -10,6 +10,7 @@ import { getDungeonSkin } from '@dinorpg/core/models/dungeon/dungeon.skins.js';
 import { createMtDungeonTerrainNoise } from '@dinorpg/core/models/dungeon/dungeon.terrainNoise.js';
 import { redactMtDungeonViewport } from '@dinorpg/core/models/dungeon/dungeon.viewport.js';
 
+import { guardianRoster } from './mtDungeonGuardianParty.js';
 import { getVisibleMtDungeonGuardianVisuals } from './mtDungeonGuardianVisuals.service.js';
 import { getMtDungeonArchive, mtDungeonDependencies } from './mtDungeonRuntime.service.js';
 import { MtDungeonSessionError, type MtSessionIdentity } from './mtDungeonSession.service.js';
@@ -41,11 +42,12 @@ export async function getMtDungeonCurrentView(identity: MtSessionIdentity) {
 	});
 	// Never expose monsters on tiles that have not been revealed.
 	const visibleScene = redactMtDungeonViewport(scene, cfg.map, fog);
+	const supportedKeys = guardianRoster(definition.monsters);
 	const guardianSprites = getVisibleMtDungeonGuardianVisuals(
 		visibleScene,
 		cfg.map.width,
 		cfg.map.height,
-		definition.monsters
+		supportedKeys.length ? supportedKeys : definition.monsters
 	);
 	return {
 		mapId: session.mapId,

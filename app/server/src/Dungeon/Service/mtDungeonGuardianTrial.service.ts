@@ -1,12 +1,4 @@
-/**
- * STEP 19 - Development-only guardian combat adapter.
- * This runs the REAL Remastered combat engine, but the ONE-monster team is
- * EXPERIMENTAL. MT's server-side door encounter composition is not archived.
- *
- * Off in production; separate explicit opt-in in addition to step 18 tools.
- * Durable attempt records prevent repeat payouts after partial failures.
- * Note: rewardFightVsMonsters is not transaction-aware. REVIEW is fail-closed.
- */
+/** Door guardian encounters use the displayed guardian and the normal party size. */
 import { randomUUID } from 'node:crypto';
 
 import {
@@ -32,6 +24,7 @@ import {
 import { prisma } from '../../prisma.js';
 import { detachDeadMtDungeonFollowers, mtDungeonLeaderIsDead } from './mtDungeonCasualties.service.js';
 import { isWipedMtDungeonParty } from './mtDungeonDefeat.service.js';
+import { guardianRoster, includeGuardian } from './mtDungeonGuardianParty.js';
 import { saveMtDungeonProgress } from './mtDungeonProgress.service.js';
 import { getMtDungeonArchive, mtDungeonDependencies } from './mtDungeonRuntime.service.js';
 import type { MtSessionIdentity } from './mtDungeonSession.service.js';
@@ -56,10 +49,11 @@ export class MtDungeonGuardianTrialError extends Error {
 function intentFor(session: MtDungeonSession) {
 	const archive = getMtDungeonArchive();
 	try {
+		const definition = archive.definition(session.mapId.slice(0, session.mapId.lastIndexOf('_')));
 		return createMtGuardianTrialIntent({
 			session,
 			configuration: archive.configuration(session.mapId),
-			definition: archive.definition(session.mapId.slice(0, session.mapId.lastIndexOf('_')))
+			definition: { ...definition, monsters: guardianRoster(definition.monsters) }
 		});
 	} catch {
 		throw new MtDungeonGuardianTrialError('not-ready');
@@ -151,9 +145,7 @@ export async function prepareMtGuardianTrial(identity: MtSessionIdentity, revisi
 		// The original XML can refer to monsters absent from the Remastered fight engine.
 		// Never pass unsupported identifiers into generateMonsterList or silently
 		// substitute unrelated overworld monsters.
-		const supportedKeys = definition.monsters.filter(
-			key => key !== 'any' && Object.prototype.hasOwnProperty.call(monsterByKey, key)
-		);
+		const supportedKeys = guardianRoster(definition.monsters);
 		if (!supportedKeys.length) throw new MtDungeonGuardianTrialError('unknown-monster');
 		const generated = await generateMonsterList(
 			[leader, ...party.filter(d => d.id !== leader.id)],
@@ -161,7 +153,10 @@ export async function prepareMtGuardianTrial(identity: MtSessionIdentity, revisi
 			undefined,
 			supportedKeys
 		);
-		const monsterKeys = generated.map(monster => getMonsterKeyById(monster.id));
+		const guardian = knownMonster(intent.monsterKeys[0]);
+		const monsterKeys = includeGuardian(generated, guardian).map(monster =>
+			monster.id === guardian.id ? intent.monsterKeys[0] : getMonsterKeyById(monster.id)
+		);
 		if (!monsterKeys.length || monsterKeys.some(key => !key || !definition.monsters.includes(key)))
 			throw new MtDungeonGuardianTrialError('unknown-monster');
 		const token = randomUUID();
