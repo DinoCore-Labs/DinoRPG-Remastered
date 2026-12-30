@@ -5986,7 +5986,7 @@
 				"begin": "Ich brauche Reis, um meinen magischen Umhang aufzuladen. Es gibt scheinbar welchen im Klebrigen Sumpf auf den Atlantinischen Inseln. Kannst du mir genügend davon bringen, damit ich mich wieder unsichtbar machen kann? Schnell, es ist dringend!",
 				"search": {
 					"name": "Reis suchen",
-					"text": "Nach einigem Suchen findest du einen kleinen Fleck im Sumpf, in dem der Amnesischer Reis wächst, eine sehr seltene Art mit erstaunlichen Eigenschaften. Das einzige Problem ist, dass dutzende Piranhoz den Zugang überwachen. Du musst sie zuerst aus dem Weg räumen müssen!"
+					"text": "Nach einigem Suchen findest du einen kleinen Fleck im Sumpf, in dem der Amnesischer Reis wächst, eine sehr seltene Art mit erstaunlichen Eigenschaften. Das einzige Problem ist, dass dutzende Pirhanoz den Zugang überwachen. Du musst sie zuerst aus dem Weg räumen müssen!"
 				},
 				"kill": "Piranhoz",
 				"pick": {
@@ -6004,11 +6004,11 @@
 		"baoBob": {
 			"kilpir": {
 				"name": "Das Geburtstagsgeschenk",
-				"begin": "Bald ist der Geburtstag der kleinen Sophie von der Waikiki-Insel. Ihr Lieblingsgericht ist der Piranhoz aus dem Klebrigen Sumpf. Kannst du ihr für mich welche bringen?",
+				"begin": "Bald ist der Geburtstag der kleinen Sophie von der Waikiki-Insel. Ihr Lieblingsgericht ist der Pirhanoz aus dem Klebrigen Sumpf. Kannst du ihr für mich welche bringen?",
 				"kill": "Piranhos",
 				"sophie": {
 					"name": "Die kleine Sophie",
-					"text": "Oh! Danke! Das ist sehr nett von dir, dass du mir diesen köstlichen Piranhoz zu meinem Geburtstag gebracht hast! Gib Herrn Bao einen dicken Kuss von mir!!"
+					"text": "Oh! Danke! Das ist sehr nett von dir, dass du mir diesen köstlichen Pirhanoz zu meinem Geburtstag gebracht hast! Gib Herrn Bao einen dicken Kuss von mir!!"
 				},
 				"end": "Ich mache gerne Geschenke...Hier, das ist deine Belohnung."
 			},
@@ -6502,8 +6502,8 @@
 				},
 				"piranhozBay": {
 					"name": "Piranhoz-Bucht",
-					"begin": "Kaum kommst du in der Piranhoz-Bucht an, da stürzen sich auch schon zahlreiche Piranhoz auf dich, um dich anzuknabbern... Wer hat denn Lust hier zu fischen???",
-					"win": "Nachdem du die Piranhoz besiegt hast, siehst du dich um. Falls Mouldeur hier angeln war, ist er bereits wieder weg..."
+					"begin": "Kaum kommst du in der Piranhoz-Bucht an, da stürzen sich auch schon zahlreiche Pirhanoz auf dich, um dich anzuknabbern... Wer hat denn Lust hier zu fischen???",
+					"win": "Nachdem du die Pirhanoz besiegt hast, siehst du dich um. Falls Mouldeur hier angeln war, ist er bereits wieder weg..."
 				},
 				"swampSign": {
 					"name": "Hinweisschild",
