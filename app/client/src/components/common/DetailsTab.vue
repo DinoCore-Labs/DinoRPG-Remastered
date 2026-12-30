@@ -311,6 +311,8 @@ import DZSelect from '../utils/DZSelect.vue';
 import DZTable from '../utils/DZTable.vue';
 import DZRadio from '../utils/DZRadio.vue';
 import { TIME_BASE } from '@dinorpg/core/utils/fightConstants.js';
+import { MathOperator } from '@dinorpg/core/models/enums/Parser.js';
+import { Stat } from '@dinorpg/core/models/enums/SkillStat.js';
 
 export default defineComponent({
 	name: 'DetailsTab',
@@ -351,6 +353,20 @@ export default defineComponent({
 				{ label: this.$t('dinozPage.details.sort.state'), value: 'State' }
 			]
 		};
+	},
+	computed: {
+		hasGroupElectrolyse(): boolean {
+			const current = this.dinozData;
+			const leaderId = current.leaderId ?? current.id;
+			const group = [current, ...this.dinozStore.getDinozList.filter(dinoz => dinoz.id !== current.id)];
+			return group.some(
+				dinoz =>
+					(dinoz.leaderId ?? dinoz.id) === leaderId &&
+					dinoz.life > 0 &&
+					dinoz.state === null &&
+					dinoz.skills.some(skill => skill.skillId === Skill.ELECTROLYSE && skill.state)
+			);
+		}
 	},
 	methods: {
 		async changeState(skill: SkillDetails): Promise<void> {
@@ -433,6 +449,21 @@ export default defineComponent({
 				)
 			);
 			const priest = this.userStore.isPriest;
+			// Build a display-only list of speed modifiers.
+			const speedSkills: SkillDetails[] = this.dinozSkill.filter(skill => skill.id !== Skill.ELECTROLYSE);
+			// Electrolysis affects the entire fighting party, including its owner.
+			// Multiple instances do not stack.
+			if (this.hasGroupElectrolyse) {
+				speedSkills.push({
+					...skillList[Skill.ELECTROLYSE],
+					effects: {
+						[Stat.SPEED]: {
+							operator: MathOperator.MULTIPLY,
+							value: 0.95
+						}
+					}
+				});
+			}
 			// Find global speed value to compute it with elemental speed
 			const global_speed_special = getSpecialStat(
 				this.dinozData,
@@ -455,13 +486,16 @@ export default defineComponent({
 			}
 			this.specialStats = Object.values(SpecialStat)
 				.map(stat => {
-					let special = getSpecialStat(
-						this.dinozData,
-						this.dinozData.status.map(s => s.statusId),
-						this.dinozSkill,
-						stat as SpecialStat,
-						priest
-					);
+					let special =
+						stat === SpecialStat.SPEED
+							? global_speed_special
+							: getSpecialStat(
+									this.dinozData,
+									this.dinozData.status.map(s => s.statusId),
+									this.dinozSkill,
+									stat as SpecialStat,
+									priest
+								);
 					// Add +1 to bubble for proper display
 					if (special && special.name.includes('bubble')) {
 						special.value += 1;
@@ -548,6 +582,9 @@ export default defineComponent({
 		'$route.params.id': 'loadComponent',
 		dinozData() {
 			this.loadComponent();
+		},
+		hasGroupElectrolyse() {
+			this.refreshStats();
 		}
 	},
 	unmounted() {
