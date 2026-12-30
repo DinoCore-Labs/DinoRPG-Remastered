@@ -53,6 +53,12 @@ import {
 } from '../Service/mtDungeonWorldExit.service.js';
 
 const leaderIdSchema = z.coerce.number().int().positive();
+const resolveFightSchema = z
+	.object({
+		token: z.string().uuid(),
+		autoReequip: z.boolean().default(false)
+	})
+	.strict();
 const startSchema = z.object({ leaderDinozId: z.number().int().positive() }).strict();
 const oneCommandSchema = z
 	.object({
@@ -138,11 +144,15 @@ export async function mtDungeonRoutes(app: FastifyInstance) {
 	});
 	app.post('/:leaderDinozId/guardian/fight/resolve', { preHandler: app.authenticate }, async (req, reply) => {
 		const params = leaderIdSchema.safeParse((req.params as { leaderDinozId: unknown }).leaderDinozId);
-		const body = z.object({ token: z.string().uuid() }).strict().safeParse(req.body);
+		const body = resolveFightSchema.safeParse(req.body);
 		if (!params.success || !body.success) return reply.code(400).send({ code: 'invalid-guardian-request' });
 		try {
 			return reply.send(
-				await resolveMtGuardianTrial({ userId: req.user.id, leaderDinozId: params.data }, body.data.token)
+				await resolveMtGuardianTrial(
+					{ userId: req.user.id, leaderDinozId: params.data },
+					body.data.token,
+					body.data.autoReequip
+				)
 			);
 		} catch (error) {
 			if (error instanceof MtDungeonGuardianTrialError)
@@ -324,11 +334,15 @@ export async function mtDungeonRoutes(app: FastifyInstance) {
 	});
 	app.post('/:leaderDinozId/fight/resolve', { preHandler: app.authenticate }, async (req, reply) => {
 		const params = leaderIdSchema.safeParse((req.params as { leaderDinozId: unknown }).leaderDinozId);
-		const body = z.object({ token: z.string().uuid() }).strict().safeParse(req.body);
+		const body = resolveFightSchema.safeParse(req.body);
 		if (!params.success || !body.success) return reply.code(400).send({ code: 'invalid-fight-request' });
 		try {
 			return reply.send(
-				await resolveMtDungeonFight({ userId: req.user.id, leaderDinozId: params.data }, body.data.token)
+				await resolveMtDungeonFight(
+					{ userId: req.user.id, leaderDinozId: params.data },
+					body.data.token,
+					body.data.autoReequip
+				)
 			);
 		} catch (error) {
 			const known = handleKnownError(error);
