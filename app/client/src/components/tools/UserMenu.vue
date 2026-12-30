@@ -491,6 +491,9 @@ export default defineComponent({
 						if (r.rewardType === 'treasureTicket') {
 							return `${r.value} :ticket:`;
 						}
+						if (r.rewardType === 'demonTicket') {
+							return `${r.value} :demon_ticket:`;
+						}
 						if (r.rewardType === 'item') {
 							const itemName = this.getItemName(r.value);
 							const qty = r.quantity || 1;
@@ -503,7 +506,6 @@ export default defineComponent({
 							else if (r.value === Item.MAHAMUTI_EGG) iconStr = ':mahamuti_egg:';
 							else if (r.value === Item.TRICERAGNON_BABY) iconStr = ':triceragnon_baby:';
 							else if (r.value === Item.SMOG_EGG) iconStr = ':smog_egg:';
-							else if (r.value === Item.DEMON_TICKET) iconStr = ':demon_ticket:';
 							else if (r.value === Item.FIRE_CRACKER) iconStr = ':fire_cracker:';
 							return iconStr ? `${qty} ${iconStr}` : `${qty} ${itemName}`;
 						}

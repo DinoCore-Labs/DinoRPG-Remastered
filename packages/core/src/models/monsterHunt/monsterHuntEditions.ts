@@ -182,8 +182,7 @@ export const DARK_WORLD_INVASION_MONSTER_HUNT: MonsterHuntEditionConfig = {
 			points: 4000,
 			rewards: [
 				{
-					type: 'ITEM',
-					itemId: Item.DEMON_TICKET,
+					type: 'DEMON_TICKET',
 					quantity: 200
 				}
 			]
@@ -279,8 +278,7 @@ export const DARK_WORLD_INVASION_MONSTER_HUNT: MonsterHuntEditionConfig = {
 					quantity: 250
 				},
 				{
-					type: 'ITEM',
-					itemId: Item.DEMON_TICKET,
+					type: 'DEMON_TICKET',
 					quantity: 250
 				}
 			]

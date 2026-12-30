@@ -10,6 +10,8 @@ import { MoneyType, MonsterHuntStatus, type Prisma } from '../../../../prisma/in
 import { newNotif } from '../../Notification/Service/notification.service.js';
 import { prisma } from '../../prisma.js';
 import { deferUntilCommit, joinTransaction } from '../../transaction.js';
+import { addDemonTicketTx } from '../../User/Controller/money.controller.js';
+import { parseHuntRewards } from '../Service/monsterHuntRewards.service.js';
 
 export interface ActiveMonsterHuntMonster {
 	monster: MonsterFiche;
@@ -44,29 +46,6 @@ function isSameUtcDay(left: Date, right: Date): boolean {
 
 function getUtcDayStart(date: Date): Date {
 	return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-}
-
-function parseRewardTier(value: unknown): MonsterHuntReward[] {
-	if (!Array.isArray(value)) {
-		return [];
-	}
-	return value.filter((reward): reward is MonsterHuntReward => {
-		if (!reward || typeof reward !== 'object') {
-			return false;
-		}
-		const candidate = reward as Partial<MonsterHuntReward>;
-		switch (candidate.type) {
-			case 'ITEM':
-				return typeof candidate.itemId === 'number' && typeof candidate.quantity === 'number' && candidate.quantity > 0;
-			case 'TREASURE_TICKET':
-			case 'GOLD':
-				return typeof candidate.quantity === 'number' && candidate.quantity > 0;
-			case 'EPIC':
-				return typeof candidate.rewardId === 'number';
-			default:
-				return false;
-		}
-	});
 }
 
 /**
@@ -193,6 +172,9 @@ async function applyMonsterHuntReward(
 				}
 			});
 			return;
+		case 'DEMON_TICKET':
+			await addDemonTicketTx(tx, userId, reward.quantity);
+			return;
 		case 'TREASURE_TICKET':
 			await tx.userWallet.upsert({
 				where: {
@@ -276,7 +258,7 @@ async function claimMonsterHuntRewardTiers(
 	});
 	const claimed: MonsterHuntRewardResult[] = [];
 	for (const tier of tiers) {
-		const rewards = parseRewardTier(tier.reward);
+		const rewards = parseHuntRewards(tier.reward);
 		/*
 		 * An empty reward configuration must never be marked as claimed.
 		 * This is important for the historical 2000/3000 tiers while
@@ -316,6 +298,7 @@ async function claimMonsterHuntRewardTiers(
 							quantity: reward.quantity
 						};
 					case 'TREASURE_TICKET':
+					case 'DEMON_TICKET':
 					case 'GOLD':
 						return {
 							type: reward.type,
@@ -543,6 +526,12 @@ export async function rewardMonsterHuntFight(
 					case 'ITEM':
 						return {
 							rewardType: RewardEnum.ITEM,
+							value: reward.value,
+							quantity: reward.quantity
+						};
+					case 'DEMON_TICKET':
+						return {
+							rewardType: RewardEnum.DEMON_TICKET,
 							value: reward.value,
 							quantity: reward.quantity
 						};

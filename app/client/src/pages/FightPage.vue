@@ -46,6 +46,7 @@ import { userStore } from '../store/userStore.js';
 import { Fight } from '@eternaltwin/dinorpg_animations';
 import { localStore } from '../store/localStore.js';
 import eventBus from '../events/index.js';
+import { refreshWallet } from '../utils/refreshGold.js';
 
 export default defineComponent({
 	name: 'FightPage',
@@ -149,7 +150,7 @@ export default defineComponent({
 		this.loaded = true;
 	},
 	unmounted(): void {
-		this.$refreshGold();
+		void refreshWallet();
 		// Comment this to replay fight with refresh
 		this.loaded = false;
 		const dinozList = this.dinozStore.getDinozList;
