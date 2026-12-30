@@ -112,7 +112,6 @@ export const prismaMtDungeonRunRepository: MtDungeonSessionRepository = {
 		});
 		return row === null ? null : readRow(row);
 	},
-
 	async compareAndSwap(identity: MtSessionIdentity, expectedRevision: number, session: MtDungeonSession) {
 		if (session.revision <= expectedRevision) throw new Error('MT revision must increase.');
 		const result = await prisma.mtDungeonRun.updateMany({
@@ -121,20 +120,49 @@ export const prismaMtDungeonRunRepository: MtDungeonSessionRepository = {
 		});
 		return result.count === 1;
 	},
-
 	async createIfAbsent(identity: MtSessionIdentity, session: MtDungeonSession) {
 		const owner = await prisma.dinoz.findFirst({
-			where: { id: identity.leaderDinozId, userId: identity.userId, leaderId: null },
-			select: { id: true }
+			where: {
+				id: identity.leaderDinozId,
+				userId: identity.userId,
+				leaderId: null
+			},
+			select: {
+				id: true
+			}
 		});
 		if (!owner) return false;
+		const match = /^([a-z][a-z0-9]*)_(0|[1-9][0-9]*)$/.exec(session.mapId);
+		if (!match) {
+			throw new Error('Invalid MT dungeon stage ID');
+		}
+		const dungeonId = match[1]!;
+		const activeRun = await prisma.mtDungeonRun.findFirst({
+			where: {
+				userId: identity.userId,
+				mapId: {
+					startsWith: `${dungeonId}\\_`
+				}
+			},
+			select: {
+				id: true
+			}
+		});
+		if (activeRun) return false;
 		try {
 			await prisma.mtDungeonRun.create({
-				data: { id: randomUUID(), userId: identity.userId, leaderDinozId: identity.leaderDinozId, ...data(session) }
+				data: {
+					id: randomUUID(),
+					userId: identity.userId,
+					leaderDinozId: identity.leaderDinozId,
+					...data(session)
+				}
 			});
 			return true;
 		} catch (error) {
-			if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') return false;
+			if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
+				return false;
+			}
 			throw error;
 		}
 	}
