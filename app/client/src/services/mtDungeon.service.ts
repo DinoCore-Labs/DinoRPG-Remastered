@@ -71,8 +71,11 @@ export const MtDungeonService = {
 	prepareGuardianFight(id: number, revision: number): Promise<{ token: string }> {
 		return api.post(`/dungeon/mt/${id}/guardian/fight/prepare`, { revision });
 	},
-	resolveGuardianFight(id: number, token: string): Promise<FightResult> {
-		return api.post(`/dungeon/mt/${id}/guardian/fight/resolve`, { token });
+	resolveGuardianFight(id: number, token: string, autoReequip = false): Promise<FightResult> {
+		return api.post(`/dungeon/mt/${id}/guardian/fight/resolve`, {
+			token,
+			autoReequip
+		});
 	},
 	/** Escape a session stranded by a pre-fix total defeat (server verifies all HP). */
 	evacuateDefeatedGroup(id: number, revision: number): Promise<{ evacuated: true }> {
@@ -129,7 +132,10 @@ export const MtDungeonService = {
 	prepareFight(id: number, revision: number): Promise<{ token: string }> {
 		return api.post(`/dungeon/mt/${id}/fight/prepare`, { revision });
 	},
-	resolveFight(id: number, token: string): Promise<FightResult> {
-		return api.post(`/dungeon/mt/${id}/fight/resolve`, { token });
+	resolveFight(id: number, token: string, autoReequip = false): Promise<FightResult> {
+		return api.post(`/dungeon/mt/${id}/fight/resolve`, {
+			token,
+			autoReequip
+		});
 	}
 };

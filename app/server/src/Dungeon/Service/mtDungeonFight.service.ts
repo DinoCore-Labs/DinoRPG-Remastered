@@ -146,7 +146,11 @@ export async function prepareMtDungeonFight(identity: MtSessionIdentity, revisio
  * Resolves a prepared attempt once. Completed attempts return their saved
  * FightResult. PROCESSING/REVIEW are never replayed. No public win flag exists.
  */
-export async function resolveMtDungeonFight(identity: MtSessionIdentity, token: string): Promise<FightResult> {
+export async function resolveMtDungeonFight(
+	identity: MtSessionIdentity,
+	token: string,
+	autoReequip = false
+): Promise<FightResult> {
 	return mtDungeonDependencies().withLock(identity.userId, async () => {
 		const attempt = await prisma.mtDungeonFightAttempt.findUnique({
 			where: { token },
@@ -225,6 +229,7 @@ export async function resolveMtDungeonFight(identity: MtSessionIdentity, token: 
 				leader.placeId,
 				user,
 				{
+					autoReequip,
 					disableGoldReward: true,
 					disableMonsterHuntReward: true
 				}

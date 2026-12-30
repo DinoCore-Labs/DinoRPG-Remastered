@@ -184,7 +184,11 @@ export async function prepareMtGuardianTrial(identity: MtSessionIdentity, revisi
 }
 
 /** Execute once. An uncertain reward application is never automatically retried. */
-export async function resolveMtGuardianTrial(identity: MtSessionIdentity, token: string): Promise<FightResult> {
+export async function resolveMtGuardianTrial(
+	identity: MtSessionIdentity,
+	token: string,
+	autoReequip = false
+): Promise<FightResult> {
 	if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token))
 		throw new MtDungeonGuardianTrialError('not-found');
 	const deps = mtDungeonDependencies();
@@ -271,6 +275,7 @@ export async function resolveMtGuardianTrial(identity: MtSessionIdentity, token:
 			// Trial battles have genuine effects and may award XP/loot, as in the
 			// existing engine. Disable the unsupported dungeon gold and hunt rewards.
 			const result = await rewardFightVsMonsters(squad, monsters, fight, leader.placeId, user, {
+				autoReequip,
 				disableGoldReward: true,
 				disableMonsterHuntReward: true
 			});

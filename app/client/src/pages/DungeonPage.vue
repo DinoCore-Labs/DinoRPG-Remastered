@@ -207,6 +207,8 @@ import {
 	hasSeenMtDungeonExit,
 	markMtDungeonEntrySeen
 } from '../components/dungeon/mtDungeonEntrySeen.js';
+import { itemNameList } from '@dinorpg/core/models/items/itemNameList.js';
+import { formatText } from '../utils/formatText';
 
 const { t } = useI18n();
 const toast = getCurrentInstance()?.appContext.config.globalProperties.$toast ?? useToast();
@@ -612,26 +614,15 @@ function move(direction: 'north' | 'south' | 'west' | 'east' | 'up' | 'down') {
 					: collectedKeys.map(id => mtDungeonKeyPickupMessage(leaderId, result.session.mapId, id, t)).join('\n');
 		}
 		if (await settleMtBoundary(result.session)) return;
-		if (mtDungeonCombatTrigger(result.session.pending, encounter.value) === 'guardian') {
+		const combatTrigger = mtDungeonCombatTrigger(result.session.pending, encounter.value);
+		if (combatTrigger === 'guardian') {
 			const { token } = await MtDungeonService.prepareGuardianFight(leaderId, result.session.revision);
-			const fightResult = await MtDungeonService.resolveGuardianFight(leaderId, token);
-			sessionStore().setFightResult(fightResult);
-			await router.push({
-				name: 'FightPage',
-				params: { dinozId: String(leaderId) },
-				query: { mtDungeonLeader: String(leaderId) }
-			});
+			await resolveDungeonFight(token, 'guardian');
 			return;
 		}
-		if (mtDungeonCombatTrigger(result.session.pending, encounter.value) === 'scenario') {
+		if (combatTrigger === 'scenario') {
 			const { token } = await MtDungeonService.prepareFight(leaderId, result.session.revision);
-			const fightResult = await MtDungeonService.resolveFight(leaderId, token);
-			sessionStore().setFightResult(fightResult);
-			await router.push({
-				name: 'FightPage',
-				params: { dinozId: String(leaderId) },
-				query: { mtDungeonLeader: String(leaderId) }
-			});
+			await resolveDungeonFight(token, 'scenario');
 			return;
 		}
 		if (typeof result.goldAwarded === 'number') {
@@ -691,18 +682,40 @@ function resolveScenario() {
 		await afterMutation(outcome.session);
 	});
 }
+async function resolveDungeonFight(token: string, kind: 'guardian' | 'scenario') {
+	const autoReequip = localStore().getAutoReequipItems;
+	const result =
+		kind === 'guardian'
+			? await MtDungeonService.resolveGuardianFight(leaderId, token, autoReequip)
+			: await MtDungeonService.resolveFight(leaderId, token, autoReequip);
+	sessionStore().setFightResult(result);
+	const formatItems = (items: { itemId: number; count: number }[]) =>
+		items.map(item => `${item.count}x ${t(`items.name.${itemNameList[item.itemId]}`)}`).join(', ');
+	// Notify the player about successfully re-equipped items.
+	if (result.autoReequipped?.length) {
+		const items = formatItems(result.autoReequipped);
+		toast.success(formatText(t('toast.autoReequipSuccess', { items })));
+	}
+	// Notify the player when inventory stock is insufficient.
+	if (result.missingReequip?.length) {
+		const items = formatItems(result.missingReequip);
+		toast.open({
+			message: formatText(t('toast.autoReequipMissing', { items })),
+			type: 'warning'
+		});
+	}
+	await router.push({
+		name: 'FightPage',
+		params: { dinozId: String(leaderId) },
+		query: { mtDungeonLeader: String(leaderId) }
+	});
+}
 function fight() {
 	if (encounter.value?.kind !== 'scenario-combat' || encounter.value.status !== 'ready-for-combat' || !session.value)
 		return;
 	void execute(async () => {
 		const { token } = await MtDungeonService.prepareFight(leaderId, session.value!.revision);
-		const result = await MtDungeonService.resolveFight(leaderId, token);
-		sessionStore().setFightResult(result);
-		await router.push({
-			name: 'FightPage',
-			params: { dinozId: String(leaderId) },
-			query: { mtDungeonLeader: String(leaderId) }
-		});
+		await resolveDungeonFight(token, 'scenario');
 	});
 }
 function evacuateDefeated(): void {
