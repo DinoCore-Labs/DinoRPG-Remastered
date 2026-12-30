@@ -128,12 +128,12 @@ export async function settleMtDungeonGoldArrival(
 					});
 					if (pool.initialGold !== initialGold) throw new MtDungeonGoldError('invalid-gold');
 					let amount: number;
+					let poolDebit: number;
 					try {
-						amount = mtDungeonGoldAward(item.value, pool.remainingGold, pool.initialGold);
+						({ amount, poolDebit } = mtDungeonGoldAward(item.value, pool.remainingGold, pool.initialGold));
 					} catch {
 						throw new MtDungeonGoldError('invalid-gold');
 					}
-
 					const wallet = await tx.userWallet.findUnique({
 						where: { userId_type: { userId: identity.userId, type: 'GOLD' } },
 						select: { amount: true }
@@ -147,13 +147,24 @@ export async function settleMtDungeonGoldArrival(
 						throw new MtDungeonGoldError('invalid-wallet');
 
 					if (amount === 0) return { goldAwarded: 0, walletGold: wallet.amount };
-
-					// Compare-and-swap the shared balance, never allow a negative reserve.
-					const debited = await tx.mtDungeonGoldPool.updateMany({
-						where: { dungeonId, remainingGold: pool.remainingGold },
-						data: { remainingGold: { decrement: amount } }
-					});
-					if (debited.count !== 1) throw new MtDungeonGoldError('pool-conflict');
+					// Only the discovery bonus consumes the shared reserve.
+					// The permanent base reward remains available after depletion.
+					if (poolDebit > 0) {
+						const debited = await tx.mtDungeonGoldPool.updateMany({
+							where: {
+								dungeonId,
+								remainingGold: pool.remainingGold
+							},
+							data: {
+								remainingGold: {
+									decrement: poolDebit
+								}
+							}
+						});
+						if (debited.count !== 1) {
+							throw new MtDungeonGoldError('pool-conflict');
+						}
+					}
 					const credited = await tx.userWallet.updateMany({
 						where: {
 							userId: identity.userId,
