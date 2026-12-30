@@ -16,10 +16,10 @@
 		<div class="requests-container" v-if="joinRequestsList && joinRequestsList.length > 0 && selfMember">
 			<table class="request-table">
 				<colgroup>
-					<col style="width: 20%" />
-					<col style="width: 20%" />
-					<col style="width: 30%" />
-					<col style="width: 30%" />
+					<col class="request-date" />
+					<col class="request-user" />
+					<col class="request-action" />
+					<col class="request-action" />
 				</colgroup>
 				<tbody>
 					<tr>
@@ -41,19 +41,33 @@
 						</td>
 						<td>
 							<DZButton
-								class="accept"
-								size="small"
-								@click="acceptRequest(request.id)"
 								v-if="hasAcceptAndDenyRequestsRight && clanMembersList.length < maxMembers"
+								class="accept request-button"
+								size="small"
+								:aria-label="$t('clan.members.request.accept')"
+								:title="$t('clan.members.request.accept')"
+								@click="acceptRequest(request.id)"
 							>
-								<img :src="getImgURL('icons', 'small_follow')" alt="accept_icon" />
-								{{ $t('clan.members.request.accept') }}
+								<span class="request-desktop">
+									<img :src="getImgURL('icons', 'small_follow')" alt="" />
+									{{ $t('clan.members.request.accept') }}
+								</span>
+								<span class="request-mobile" aria-hidden="true"> ✓ </span>
 							</DZButton>
 						</td>
 						<td>
-							<DZButton class="deny" @click="denyRequest(request.id)" v-if="hasAcceptAndDenyRequestsRight">
-								<img :src="getImgURL('icons', 'small_delete')" alt="deny_icon" />
-								{{ $t('clan.members.request.deny') }}
+							<DZButton
+								v-if="hasAcceptAndDenyRequestsRight"
+								class="deny request-button"
+								:aria-label="$t('clan.members.request.deny')"
+								:title="$t('clan.members.request.deny')"
+								@click="denyRequest(request.id)"
+							>
+								<span class="request-desktop">
+									<img :src="getImgURL('icons', 'small_delete')" alt="" />
+									{{ $t('clan.members.request.deny') }}
+								</span>
+								<span class="request-mobile" aria-hidden="true"> ✕ </span>
 							</DZButton>
 						</td>
 					</tr>
@@ -428,25 +442,105 @@ export default defineComponent({
 		}
 	}
 }
-
 .requests-container {
 	width: 100%;
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
-
+	container-type: inline-size;
 	.request-table {
+		.request-date,
+		.request-user {
+			width: 20%;
+		}
+		.request-action {
+			width: 30%;
+		}
+		.request-mobile {
+			display: none;
+		}
+		.request-desktop {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 4px;
+		}
 		tr {
 			td {
 				padding: 4px 8px;
 				text-align: center;
 				background-image: url('../../assets/background/table_cell_even.webp');
 				background-position: -10px 0px;
-
 				&:first-child {
 					background-position: 0px 0px;
 				}
 			}
+		}
+	}
+}
+
+// Compact controls when the available space is too narrow.
+@container (max-width: 560px) {
+	.requests-container .request-table {
+		.request-date,
+		.request-user {
+			width: auto;
+		}
+		.request-action {
+			width: 42px;
+		}
+		tr td {
+			padding: 2px 1px;
+			vertical-align: middle;
+			overflow-wrap: anywhere;
+		}
+		.request-desktop {
+			display: none;
+		}
+		.request-mobile {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			font-family: Arial, sans-serif;
+			font-size: 18px;
+			font-weight: bold;
+			line-height: 1;
+			color: #fff3ad;
+			text-shadow: 1px 1px 1px #57230d;
+		}
+		.request-button,
+		.request-button:hover {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			box-sizing: border-box;
+			width: 38px;
+			height: 38px;
+			min-width: 0;
+			margin: 0;
+			padding: 0;
+			border-radius: 5px;
+			cursor: pointer;
+			touch-action: manipulation;
+			box-shadow:
+				inset 0 1px 0 #ffffff66,
+				0 2px 2px #71300c55;
+		}
+		.request-button.accept {
+			background: linear-gradient(to bottom, #9bc943, #659622);
+			border: 2px solid #456a17;
+		}
+		.request-button.deny {
+			background: linear-gradient(to bottom, #ec7044, #b93619);
+			border: 2px solid #8e2c13;
+		}
+		.request-button:active {
+			transform: translateY(1px);
+			filter: brightness(0.9);
+		}
+		.request-button:focus-visible {
+			outline: 2px solid #71300c;
+			outline-offset: 2px;
 		}
 	}
 }
