@@ -2,21 +2,70 @@ import { describe, expect, it } from 'vitest';
 
 import { mtDungeonGoldAward } from '../../../src/models/dungeon/dungeon.gold.js';
 
-describe('MT shared gold reserve (explicit Remastered policy)', () => {
-	it('starts from XML gold and decreases payout as the global reserve is depleted', () => {
-		expect(mtDungeonGoldAward(17, 150_000, 150_000)).toBe(2550);
-		expect(mtDungeonGoldAward(17, 147_450, 150_000)).toBe(2507);
-		expect(mtDungeonGoldAward(17, 10_000, 150_000)).toBe(170);
+describe('MT dungeon gold distribution', () => {
+	it('grants the maximum bonus when the reserve is full', () => {
+		expect(mtDungeonGoldAward(50, 1_500_000, 1_500_000)).toEqual({
+			amount: 1000,
+			poolDebit: 500
+		});
 	});
-	it('never distributes more than the remaining global reserve', () => {
-		expect(mtDungeonGoldAward(255, 1, 150_000)).toBe(1);
-		expect(mtDungeonGoldAward(255, 0, 150_000)).toBe(0);
-		expect(mtDungeonGoldAward(0, 150_000, 150_000)).toBe(0);
-		expect(mtDungeonGoldAward(255, 0, 0)).toBe(0);
+
+	it('grants a proportional bonus when the reserve is half depleted', () => {
+		expect(mtDungeonGoldAward(50, 750_000, 1_500_000)).toEqual({
+			amount: 750,
+			poolDebit: 250
+		});
 	});
-	it('rejects forged or inconsistent map and reserve values', () => {
-		for (const n of [-1, 256, 5.2, NaN, Infinity]) {
-			expect(() => mtDungeonGoldAward(n, 100, 100)).toThrow(RangeError);
+
+	it('preserves the base reward when the reserve is empty', () => {
+		expect(mtDungeonGoldAward(50, 0, 1_500_000)).toEqual({
+			amount: 500,
+			poolDebit: 0
+		});
+	});
+
+	it('never debits more gold than the remaining reserve', () => {
+		expect(mtDungeonGoldAward(180, 1, 1_500_000)).toEqual({
+			amount: 1801,
+			poolDebit: 1
+		});
+	});
+
+	it('preserves a meaningful reward for the smallest Caverns pile', () => {
+		expect(mtDungeonGoldAward(6, 0, 1_500_000)).toEqual({
+			amount: 60,
+			poolDebit: 0
+		});
+	});
+
+	it('does not award gold for a zero-value pile', () => {
+		expect(mtDungeonGoldAward(0, 150_000, 150_000)).toEqual({
+			amount: 0,
+			poolDebit: 0
+		});
+	});
+
+	it('does not award gold in a dungeon with no configured budget', () => {
+		expect(mtDungeonGoldAward(255, 0, 0)).toEqual({
+			amount: 0,
+			poolDebit: 0
+		});
+	});
+
+	it('guarantees the base reward after repeated withdrawals', () => {
+		let remaining = 1_500_000;
+		for (let i = 0; i < 50_000; i++) {
+			const reward = mtDungeonGoldAward(50, remaining, 1_500_000);
+			expect(reward.amount).toBeGreaterThanOrEqual(500);
+			expect(reward.poolDebit).toBeLessThanOrEqual(remaining);
+			remaining -= reward.poolDebit;
+		}
+		expect(remaining).toBe(0);
+	});
+
+	it('rejects forged or inconsistent values', () => {
+		for (const value of [-1, 256, 5.2, NaN, Infinity]) {
+			expect(() => mtDungeonGoldAward(value, 100, 100)).toThrow(RangeError);
 		}
 		for (const [remaining, initial] of [
 			[-1, 100],
