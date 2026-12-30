@@ -14,107 +14,80 @@ on:
         required: false
         type: string
 
+permissions:
+  contents: read
+
 jobs:
   notify:
     runs-on: ubuntu-latest
     steps:
-      - name: Validate webhook secret
-        env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: |
-          set -e
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
-            echo "Missing DISCORD_WEBHOOK_URL secret"
-            exit 1
-          fi
-
-      - name: Resolve release data (published or manual tag)
-        id: rel
+      - name: Prepare Discord message
+        shell: python
         env:
           GH_TOKEN: ${{ github.token }}
-          INPUT_TAG: ${{ github.event.inputs.tag }}
         run: |
-          set -e
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+          from urllib.parse import quote
 
-          if [ -n "$INPUT_TAG" ]; then
-            echo "Manual run: fetching release for tag $INPUT_TAG"
-            DATA="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${INPUT_TAG}")"
+          # Keep release metadata out of shell scripts and workflow commands.
+          event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+          repo = os.environ["GITHUB_REPOSITORY"]
+          role = ""
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              inputs = event["inputs"]
+              role = (inputs.get("ping_role_id") or "").strip()
+              if role and not re.fullmatch(r"[1-9][0-9]{0,19}", role):
+                  raise SystemExit("Invalid Discord role ID")
+              tag = inputs["tag"]
+              if not tag.strip() or tag in (".", ".."):
+                  raise SystemExit("Missing or invalid release tag")
+              endpoint = f"repos/{repo}/releases/tags/{quote(tag, safe='')}"
+              result = subprocess.run(["gh", "api", endpoint], capture_output=True)
+              if result.returncode:
+                  raise SystemExit("Failed to fetch the requested release")
+              release = json.loads(result.stdout)
+              if release["tag_name"] != tag:
+                  raise SystemExit("Unexpected release tag")
+          else:
+              release = event["release"]
 
-            TAG="$(echo "$DATA" | jq -r '.tag_name')"
-            NAME="$(echo "$DATA" | jq -r '.name // .tag_name')"
-            URL="$(echo "$DATA" | jq -r '.html_url')"
-            BODY="$(echo "$DATA" | jq -r '.body // ""')"
+          def truncate(text, limit):
+              # Count supplementary characters as two units and keep complete characters.
+              data = text.encode("utf-16-le")
+              if len(data) <= limit * 2:
+                  return text
+              return data[: (limit - 1) * 2].decode("utf-16-le", errors="ignore") + "…"
 
-            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-            echo "name=$NAME" >> "$GITHUB_OUTPUT"
-            echo "url=$URL" >> "$GITHUB_OUTPUT"
-
-            # IMPORTANT: multiline output safe
-            echo "body<<EOF" >> "$GITHUB_OUTPUT"
-            printf "%s\n" "$BODY" >> "$GITHUB_OUTPUT"
-            echo "EOF" >> "$GITHUB_OUTPUT"
-          else
-            echo "tag=${{ github.event.release.tag_name }}" >> "$GITHUB_OUTPUT"
-            echo "name=${{ github.event.release.name }}" >> "$GITHUB_OUTPUT"
-            echo "url=${{ github.event.release.html_url }}" >> "$GITHUB_OUTPUT"
-
-            echo "body<<EOF" >> "$GITHUB_OUTPUT"
-            echo "${{ github.event.release.body }}" >> "$GITHUB_OUTPUT"
-            echo "EOF" >> "$GITHUB_OUTPUT"
-          fi
+          tag = release["tag_name"]
+          name = release.get("name") or tag
+          message = {
+              "content": f"<@&{role}>" if role else "",
+              "allowed_mentions": {"parse": [], "roles": [role] if role else []},
+              "embeds": [{
+                  "title": truncate(f"📦 Release {name} ({tag})", 256),
+                  "url": release["html_url"],
+                  "description": truncate(release.get("body") or "", 3500),
+                  "footer": {"text": repo},
+              }],
+          }
+          output = Path(os.environ["RUNNER_TEMP"]) / "discord-release.json"
+          output.write_text(json.dumps(message), encoding="utf-8")
 
       - name: Post to Discord (embed)
+        shell: bash
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          RELEASE_TAG: ${{ steps.rel.outputs.tag }}
-          RELEASE_NAME: ${{ steps.rel.outputs.name }}
-          RELEASE_URL: ${{ steps.rel.outputs.url }}
-          RELEASE_BODY: ${{ steps.rel.outputs.body }}
-          PING_ROLE_ID: ${{ github.event.inputs.ping_role_id }}
         run: |
-          set -e
-
-          if [ -z "$DISCORD_WEBHOOK_URL" ]; then
+          set -euo pipefail
+          if [[ -z "$DISCORD_WEBHOOK_URL" ]]; then
             echo "Missing DISCORD_WEBHOOK_URL secret"
             exit 1
           fi
-
-          NAME="${RELEASE_NAME:-$RELEASE_TAG}"
-
-          # Tronque la description (Discord embed description max 4096, on reste safe)
-          DESC="$(printf "%s" "$RELEASE_BODY" | head -c 3500)"
-          if [ "$(printf "%s" "$RELEASE_BODY" | wc -c | tr -d ' ')" -gt 3500 ]; then
-            DESC="${DESC}…"
-          fi
-
-          # Ping optionnel (uniquement en manual run, sinon vide)
-          if [ -n "$PING_ROLE_ID" ]; then
-            CONTENT="<@&${PING_ROLE_ID}>"
-          else
-            CONTENT=""
-          fi
-
-          # Embed + lien + footer repo
-          JSON="$(jq -n \
-            --arg content "$CONTENT" \
-            --arg title "📦 Release ${NAME} (${RELEASE_TAG})" \
-            --arg url "$RELEASE_URL" \
-            --arg desc "$DESC" \
-            --arg footer "${GITHUB_REPOSITORY}" \
-            '{
-              content: $content,
-              embeds: [
-                {
-                  title: $title,
-                  url: $url,
-                  description: $desc,
-                  footer: { text: $footer }
-                }
-              ]
-            }'
-          )"
-
-          curl -sS -X POST \
-            -H "Content-Type: application/json" \
-            -d "$JSON" \
-            "$DISCORD_WEBHOOK_URL"
+          curl --fail --silent --show-error --output /dev/null \
+            --header "Content-Type: application/json" \
+            --data-binary "@$RUNNER_TEMP/discord-release.json" \
+            --url "$DISCORD_WEBHOOK_URL"
