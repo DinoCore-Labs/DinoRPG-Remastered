@@ -1,5 +1,48 @@
 # @dinorpg/server
 
+## 0.54.1
+
+### Patch Changes
+
+- c271d4f: Fix equipment consumption and introduce experience rewards in Devourer battles.
+
+  - Prevent Golden Napodinos and Bamboo Friends from being consumed during battles.
+  - Award PvP experience to victorious attackers and defenders.
+  - Apply existing experience bonuses and level restrictions.
+  - Prevent experience rewards from uncontested captures.
+  - Fix duplicate attack point consumption when all defenders are defeated.
+  - Prevent players from attacking their own defending team.
+  - Ensure battle results, equipment consumption and rewards are committed atomically.
+
+- b3a5030: Credit newly earned Demon Tickets directly to player wallets.
+
+  - Update Monster Hunt milestone and ranking rewards.
+  - Support legacy reward configurations.
+  - Update reward notifications and refresh wallet balances after battles.
+  - Preserve existing Demon Ticket inventory items pending migration.
+
+- c2284f0: Rebalance dungeon gold distribution to ensure fair rewards for all players.
+
+  - Guarantee a permanent base reward for each gold pile.
+  - Introduce a variable bonus based on the remaining shared gold reserve.
+  - Prevent early explorers from disproportionately depleting dungeon reserves.
+  - Preserve meaningful rewards even when the shared reserve is exhausted.
+
+- 2912f6e: Remove the legacy Demon Ticket inventory item and its obsolete translations following the migration to wallet currency.
+- 843843c: Fix dungeon progression being incorrectly tied to individual Dinoz party leaders.
+
+  - Share permanent dungeon discoveries across all Dinoz belonging to the same player account.
+  - Preserve collected keys, opened doors, defeated guardians, claimed treasures and explored areas when changing party leaders.
+  - Merge existing dungeon progression records without losing previously discovered content.
+  - Prevent multiple simultaneous explorations of the same dungeon by a single account.
+  - Preserve dungeon progression when a Dinoz is deleted.
+
+- Updated dependencies [b3a5030]
+- Updated dependencies [c2284f0]
+- Updated dependencies [7f236d9]
+- Updated dependencies [2912f6e]
+  - @dinorpg/core@0.51.1
+
 ## 0.54.0
 
 ### Minor Changes
