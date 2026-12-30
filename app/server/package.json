@@ -37,7 +37,7 @@
 		"@prisma/adapter-pg": "^7.10.1",
 		"@prisma/client": "^7.10.1",
 		"bcrypt": "^6.0.0",
-		"discord.js": "^14.28.1",
+		"discord.js": "^14.29.0",
 		"fastify": "^5.12.9",
 		"fastify-type-provider-zod": "^7.0.0",
 		"nodemailer": "^10.6.7",
