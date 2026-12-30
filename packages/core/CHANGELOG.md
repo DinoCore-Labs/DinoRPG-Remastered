@@ -1,5 +1,26 @@
 # @dinorpg/core
 
+## 0.51.1
+
+### Patch Changes
+
+- b3a5030: Credit newly earned Demon Tickets directly to player wallets.
+
+  - Update Monster Hunt milestone and ranking rewards.
+  - Support legacy reward configurations.
+  - Update reward notifications and refresh wallet balances after battles.
+  - Preserve existing Demon Ticket inventory items pending migration.
+
+- c2284f0: Rebalance dungeon gold distribution to ensure fair rewards for all players.
+
+  - Guarantee a permanent base reward for each gold pile.
+  - Introduce a variable bonus based on the remaining shared gold reserve.
+  - Prevent early explorers from disproportionately depleting dungeon reserves.
+  - Preserve meaningful rewards even when the shared reserve is exhausted.
+
+- 7f236d9: Fix an identifier conflict that caused some Dinoz to incorrectly display the TID Champion status due to legacy swamp status records.
+- 2912f6e: Remove the legacy Demon Ticket inventory item and its obsolete translations following the migration to wallet currency.
+
 ## 0.51.0
 
 ### Minor Changes

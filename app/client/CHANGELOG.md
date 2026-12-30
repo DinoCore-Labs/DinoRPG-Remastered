@@ -1,5 +1,25 @@
 # @dinorpg/client
 
+## 0.52.1
+
+### Patch Changes
+
+- b3a5030: Credit newly earned Demon Tickets directly to player wallets.
+
+  - Update Monster Hunt milestone and ranking rewards.
+  - Support legacy reward configurations.
+  - Update reward notifications and refresh wallet balances after battles.
+  - Preserve existing Demon Ticket inventory items pending migration.
+
+- b3db375: Improve battle animation pacing by displaying passive skill announcements only once per Dinoz per battle.
+
+  - Prevent repeated announcements of passive skills such as Self Control and Stinky Aura.
+  - Preserve all skill effects, damage, status changes and energy updates.
+  - Keep active skill and invocation announcements unchanged.
+
+- 7f236d9: Fix an identifier conflict that caused some Dinoz to incorrectly display the TID Champion status due to legacy swamp status records.
+- 2912f6e: Remove the legacy Demon Ticket inventory item and its obsolete translations following the migration to wallet currency.
+
 ## 0.52.0
 
 ### Minor Changes
