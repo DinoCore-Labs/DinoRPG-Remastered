@@ -6008,7 +6008,7 @@
 				"kill": "Piranhos",
 				"sophie": {
 					"name": "La petite Sophie",
-					"text": "Oh ! Merci ! C'est très gentil de m'avoir apporté ces délicieux Piranhoz pour mon anniversaire ! Fait des gros bisoux à Monsieur Bao de ma part !"
+					"text": "Oh ! Merci ! C'est très gentil de m'avoir apporté ces délicieux Pirhanoz pour mon anniversaire ! Fait des gros bisoux à Monsieur Bao de ma part !"
 				},
 				"end": "J'aime bien faire des cadeaux... Tiens, voici ta récompense."
 			},
@@ -6502,8 +6502,8 @@
 				},
 				"piranhozBay": {
 					"name": "Baie aux Piranhoz",
-					"begin": "A peine vous entrez dans la baie que de nombreux Piranhoz se précipitent pour vous mordiller... Qui peut bien avoir envie de venir pêcher ici ???",
-					"win": "Une fois les Piranhoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
+					"begin": "A peine vous entrez dans la baie que de nombreux Pirhanoz se précipitent pour vous mordiller... Qui peut bien avoir envie de venir pêcher ici ???",
+					"win": "Une fois les Pirhanoz vaincus, vous regardez aux alentours. Si Mouldeur est venu pêcher ici, il est déjà reparti..."
 				},
 				"swampSign": {
 					"name": "Panneau Indicateur",

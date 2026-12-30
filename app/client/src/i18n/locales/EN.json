@@ -4994,7 +4994,7 @@
 					"deriv2": "Yes, exactly! Until just a few days ago...",
 					"ask4": "It's simple ... I didn't see the real statue crisis coming...",
 					"ask5": "Nope! it's not the same. The Dinoland real estate market is booming right now. Mainly due to all the castles that are being built during the Clan Wars! Some people are earning a fortune in a single day!",
-					"ask6": "Real statues were the future! Everybody wanted a bust of the Rockies King! But then global warming started to affect the market, Guerilla Piranhoz started to attack the people who were harvesting the clay. This eventually led to the market crashing and me filing for bankruptucy...",
+					"ask6": "Real statues were the future! Everybody wanted a bust of the Rockies King! But then global warming started to affect the market, Guerilla Pirhanoz started to attack the people who were harvesting the clay. This eventually led to the market crashing and me filing for bankruptucy...",
 					"ask7": "How much did I lose? Phew! Around 4 billion gold coins.",
 					"ask8": "Yep, 4 billion gold coins. I know it seems a lot to someone who isn't part of the elite. But believe me, 4 billions isn't that much...",
 					"ask9": "The worst of it is over. I'm going to recover, I'm sure of it! I have a fantastic business idea. It's incredible and it's never been done before, all I need is a partner ... are you interested?",
@@ -6008,7 +6008,7 @@
 				"kill": "Piranhos",
 				"sophie": {
 					"name": "Sophie",
-					"text": "Oh! You're so kind! Thank you for bringing me these delicious Piranhoz for my birthday! Give Mister Bao a kiss from me!"
+					"text": "Oh! You're so kind! Thank you for bringing me these delicious Pirhanoz for my birthday! Give Mister Bao a kiss from me!"
 				},
 				"end": "I like giving presents ... here, take this as a reward."
 			},
@@ -6497,13 +6497,13 @@
 				},
 				"fisherman": {
 					"name": "Fisherman",
-					"text": "This is a good place to fish. Fish come here to see the levitating monks... A guy named Moulder? I know him well: He went to Piranhoz Bay to go fishing. Take care man, those guys bite.",
+					"text": "This is a good place to fish. Fish come here to see the levitating monks... A guy named Moulder? I know him well: He went to Pirhanoz Bay to go fishing. Take care man, those guys bite.",
 					"text2": "Moulder? He left, he told me he was going back to wait for his wife at the Swamp. Poor guy, he hasn't seen her in years. If I were him I'd be happy about that! Ha Ha!"
 				},
 				"piranhozBay": {
-					"name": "Piranhoz Bay",
-					"begin": "After entering the bay, many Piranhoz rush to bite you. Who would want to fish here???",
-					"win": "Once you've defeated the Piranhoz, you take a look around. If Moulder was fishing here, he's certainly not here anymore."
+					"name": "Pirhanoz Bay",
+					"begin": "After entering the bay, many Pirhanoz rush to bite you. Who would want to fish here???",
+					"win": "Once you've defeated the Pirhanoz, you take a look around. If Moulder was fishing here, he's certainly not here anymore."
 				},
 				"swampSign": {
 					"name": "Sign",
