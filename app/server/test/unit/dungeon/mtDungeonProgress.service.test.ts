@@ -79,4 +79,39 @@ describe('MT progress restored on new server-authorized entry', () => {
 		await expect(openMtDungeonSession(deps, identity, 'stepp_0')).rejects.toMatchObject({ code: 'invalid-run' });
 		expect(getRun()).toBeNull();
 	});
+
+	it('restores account discoveries when another Dinoz enters the dungeon', async () => {
+		const cfg = config();
+		const previousRun = createMtDungeonSession(cfg);
+		previousRun.flags = [4, 8, 12];
+		previousRun.keys = [true, false, true];
+		previousRun.fog![3] = 255;
+		const saved = snapshotMtDungeonProgress(previousRun);
+		const { deps } = dependencies(saved);
+		const anotherLeader: MtSessionIdentity = {
+			userId: identity.userId,
+			leaderDinozId: 99
+		};
+		const resumed = await openMtDungeonSession(deps, anotherLeader, 'stepp_0');
+		expect(resumed.flags).toEqual([4, 8, 12]);
+		expect(resumed.keys).toEqual([true, false, true]);
+		expect(resumed.fog![3]).toBe(255);
+		expect(resumed.position).toEqual(cfg.map.start);
+	});
+
+	it('preserves defeated guardians when changing party leader', async () => {
+		const cfg = config();
+		const previousRun = createMtDungeonSession(cfg);
+		previousRun.flags = [12, 13, 14];
+		const saved = snapshotMtDungeonProgress(previousRun);
+		const { deps } = dependencies(saved);
+		const anotherLeader: MtSessionIdentity = {
+			userId: identity.userId,
+			leaderDinozId: 150
+		};
+		const resumed = await openMtDungeonSession(deps, anotherLeader, 'stepp_0');
+		expect(resumed.flags).toContain(12);
+		expect(resumed.flags).toContain(13);
+		expect(resumed.flags).toContain(14);
+	});
 });
