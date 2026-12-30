@@ -6,7 +6,7 @@ import { createGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
 import { prisma } from '../../prisma.js';
 import { discoverUserSkillsTx } from '../../Skill/Controller/discoveredUserSkills.controller.js';
 import { assertUserHasDinozAtMarket } from '../Helpers/market.helper.js';
-import { addOfferContentToInventoryTx, assertUserCanReceiveOfferContent } from '../Helpers/marketInventory.helper.js';
+import { receiveOfferContentTx } from '../Helpers/marketInventory.helper.js';
 import { transferDinozRankingTx } from '../Helpers/marketRanking.helper.js';
 import { offerIdParamsSchema } from '../Schema/market.schema.js';
 
@@ -69,12 +69,6 @@ export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply)
 			ingredientId: item.itemId,
 			quantity: item.quantity
 		}));
-	await assertUserCanReceiveOfferContent(targetUserId, {
-		items,
-		ingredients,
-		dinozId: offer.dinozId,
-		originalOwnerId: offer.dinoz?.userId ?? null
-	});
 	let discoveredSkills: number[] = [];
 	let rewardUnlocked: number | undefined;
 	await prisma.$transaction(async tx => {
@@ -85,6 +79,12 @@ export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply)
 		if (claimed.count !== 1) {
 			throw new ExpectedError('invalidOffer');
 		}
+		await receiveOfferContentTx(tx, targetUserId, {
+			items,
+			ingredients,
+			dinozId: offer.dinozId,
+			originalOwnerId: offer.dinoz?.userId ?? null
+		});
 		if (winnerBid && sellerId) {
 			const sellerGold = winnerBid.value * 1000;
 			await tx.userWallet.update({
@@ -146,7 +146,6 @@ export async function claimMarketOffer(req: FastifyRequest, reply: FastifyReply)
 				});
 			}
 		}
-		await addOfferContentToInventoryTx(tx, targetUserId, items, ingredients);
 	});
 	req.log.info(
 		{

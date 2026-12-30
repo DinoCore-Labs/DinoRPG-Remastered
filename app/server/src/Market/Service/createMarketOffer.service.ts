@@ -7,14 +7,19 @@ import { DinozState, GameLogType, OfferStatus } from '../../../../prisma/index.j
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
 import { prisma } from '../../prisma.js';
 import { assertUserHasDinozAtMarket } from '../Helpers/market.helper.js';
-import { assertUserOwnsOfferContent, removeOfferContentFromInventoryTx } from '../Helpers/marketInventory.helper.js';
+import {
+	assertUserOwnsOfferContent,
+	groupOfferContent,
+	removeOfferContentFromInventoryTx
+} from '../Helpers/marketInventory.helper.js';
 import { createMarketOfferBodySchema } from '../Schema/market.schema.js';
 import { scheduleNextMarketOfferExpiration } from './expireMarketOffers.service.js';
 
 export async function createMarketOffer(req: FastifyRequest, reply: FastifyReply) {
 	const userId = req.user.id;
 	await assertUserHasDinozAtMarket(userId);
-	const body = createMarketOfferBodySchema.parse(req.body);
+	const parsed = createMarketOfferBodySchema.parse(req.body);
+	const body = { ...parsed, ...groupOfferContent(parsed.items, parsed.ingredients) };
 	const dinozId = body.dinozId ?? null;
 	if (!dinozId && body.items.length === 0 && body.ingredients.length === 0) {
 		throw new ExpectedError('emptyOffer');

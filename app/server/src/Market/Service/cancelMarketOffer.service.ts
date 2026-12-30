@@ -5,7 +5,7 @@ import { GameLogType, OfferStatus } from '../../../../prisma/index.js';
 import { safeCreateGameLog } from '../../Gamelog/Controller/gamelog.controller.js';
 import { prisma } from '../../prisma.js';
 import { assertUserHasDinozAtMarket } from '../Helpers/market.helper.js';
-import { addOfferContentToInventoryTx, assertUserCanReceiveOfferContent } from '../Helpers/marketInventory.helper.js';
+import { receiveOfferContentTx } from '../Helpers/marketInventory.helper.js';
 import { offerIdParamsSchema } from '../Schema/market.schema.js';
 import { scheduleNextMarketOfferExpiration } from './expireMarketOffers.service.js';
 
@@ -57,10 +57,7 @@ export async function cancelMarketOffer(req: FastifyRequest, reply: FastifyReply
 				ingredientId: item.itemId,
 				quantity: item.quantity
 			}));
-		/*
-		 * Capacity validation is done before restoring the content.
-		 */
-		await assertUserCanReceiveOfferContent(userId, {
+		await receiveOfferContentTx(tx, userId, {
 			items,
 			ingredients,
 			dinozId: currentOffer.dinozId,
@@ -76,7 +73,6 @@ export async function cancelMarketOffer(req: FastifyRequest, reply: FastifyReply
 				}
 			});
 		}
-		await addOfferContentToInventoryTx(tx, userId, items, ingredients);
 		await safeCreateGameLog({
 			type: GameLogType.OfferCancelled,
 			userId,
