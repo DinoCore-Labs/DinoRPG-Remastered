@@ -73,7 +73,6 @@ export const itemNameList: Record<number, string> = {
 	58: 'water_sphere', // x
 	59: 'lightning_sphere', // x
 	60: 'air_sphere', // x
-	61: 'demon_ticket', // x
 	62: 'moueffe_egg',
 	63: 'moueffe_egg_rare', // x
 	64: 'pigmou_egg',

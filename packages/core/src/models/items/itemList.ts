@@ -83,7 +83,6 @@ export enum Item {
 	WATER_SPHERE = 58,
 	LIGHTNING_SPHERE = 59,
 	AIR_SPHERE = 60,
-	DEMON_TICKET = 61,
 	MOUEFFE_EGG = 62,
 	MOUEFFE_EGG_RARE = 63,
 	PIGMOU_EGG = 64,
@@ -236,7 +235,6 @@ export const itemNames = [
 	'LIGHTNING_SPHERE',
 	'AIR_SPHERE',
 	'VOID_SPHERE',
-	'DEMON_TICKET',
 	'MOUEFFE_EGG',
 	'MOUEFFE_EGG_RARE',
 	'PIGMOU_EGG',
@@ -1302,19 +1300,6 @@ export const itemList: Readonly<Record<Item, ItemFiche>> = {
 		sellable: true,
 		price: 10000, // TODO double check
 		display: 'spher5'
-	},
-	// Demon Ticket
-	[Item.DEMON_TICKET]: {
-		itemId: 61,
-		name: 'demon_ticket',
-		canBeEquipped: false,
-		canBeUsedNow: false,
-		itemType: ItemType.CLASSIC,
-		isRare: false,
-		maxQuantity: 8000,
-		sellable: false,
-		price: 0,
-		display: 'demtix'
 	},
 	// Some of those eggs may not exist, yet they should be added for consistency
 	// The order matches the order in constants/race.ts
