@@ -497,6 +497,7 @@ export default defineComponent({
 							let iconStr = '';
 							if (r.value === Item.GOLDEN_NAPODINO) iconStr = ':napo:';
 							else if (r.value === Item.CHRISTMAS_TICKET) iconStr = ':xmas_ticket:';
+							else if (r.value === Item.TICTAC_TICKET) iconStr = ':tictac_ticket:';
 							else if (r.value === Item.CHRISTMAS_EGG) iconStr = ':xmas_egg:';
 							else if (r.value === Item.FEROSS_EGG_CHRISTMAS) iconStr = ':feross_xmas_egg:';
 							else if (r.value === Item.MAHAMUTI_EGG) iconStr = ':mahamuti_egg:';
