@@ -83,6 +83,10 @@ export async function createBankSaving(userId: string, amount: number, durationD
 	const now = new Date();
 	const unlockAt = addDays(now, plan.durationDays);
 	return prisma.$transaction(async tx => {
+		// Serialize deposits for this player and plan, even when no saving exists yet.
+		const lockKey = `bank-saving:${userId.toLowerCase()}:${plan.durationDays}`;
+		await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${lockKey}, 0))`;
+
 		const activeSaving = await tx.bankSaving.findFirst({
 			where: {
 				userId,
