@@ -1,5 +1,4 @@
-import { custom } from 'zod';
-
+import { DinozState } from '../../../../prisma/index.js';
 import gameConfig from '../../config/game.config.js';
 import { prisma } from '../../prisma.js';
 import { toDinozPublicFiche } from '../../utils/dinoz/dinozFiche.mapper.js';
@@ -16,6 +15,9 @@ export async function getOwnProfileService(userId: string) {
 				}
 			},
 			dinoz: {
+				where: {
+					OR: [{ state: null }, { state: { not: DinozState.sacrificed } }]
+				},
 				select: {
 					id: true,
 					name: true,
@@ -88,6 +90,9 @@ export async function getUserProfileService(id: string) {
 				}
 			},
 			dinoz: {
+				where: {
+					OR: [{ state: null }, { state: { not: DinozState.sacrificed } }]
+				},
 				select: {
 					id: true,
 					name: true,
@@ -180,7 +185,6 @@ export async function updateProfileService(userId: string, data: UpdateUserProfi
 
 export async function updateAvatarService(userId: string, buffer: Buffer) {
 	const uint8 = new Uint8Array(buffer);
-
 	return prisma.userProfile.update({
 		where: { userId },
 		data: {
