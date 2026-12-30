@@ -25,7 +25,8 @@ export enum RewardEnum {
 	SCENARIO = 'scenario',
 	TELEPORT = 'teleport',
 	REDIRECT = 'redirect',
-	TREASURE_TICKET = 'treasureTicket'
+	TREASURE_TICKET = 'treasureTicket',
+	DEMON_TICKET = 'demonTicket'
 }
 
 export enum Operator {

@@ -100,6 +100,10 @@ export type MonsterHuntReward =
 			quantity: number;
 	  }
 	| {
+			type: 'DEMON_TICKET';
+			quantity: number;
+	  }
+	| {
 			type: 'GOLD';
 			quantity: number;
 	  }

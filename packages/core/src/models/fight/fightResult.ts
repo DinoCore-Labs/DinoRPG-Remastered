@@ -49,7 +49,7 @@ export interface MonsterHuntLootResult {
 export interface MonsterHuntRewardResult {
 	points: number;
 	rewards: {
-		type: 'ITEM' | 'TREASURE_TICKET' | 'GOLD' | 'EPIC';
+		type: 'ITEM' | 'TREASURE_TICKET' | 'GOLD' | 'DEMON_TICKET' | 'EPIC';
 		value: number;
 		quantity: number;
 	}[];

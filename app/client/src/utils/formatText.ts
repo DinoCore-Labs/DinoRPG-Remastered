@@ -62,7 +62,7 @@ export const helpers = {
 			case 'fire_cracker':
 				return `<img class="text-icon" src="${getImgURL('item', 'item_fire_cracker')}" alt="fire_cracker">`;
 			case 'demon_ticket':
-				return `<img class="text-icon" src="${getImgURL('item', 'item_demon_ticket')}" alt="demon_ticket">`;
+				return `<img class="text-icon" style="height: 15px; width: auto;" src="${getImgURL('icons', 'demon_ticket')}" alt="demon_ticket">`;
 			case 'xmas_egg':
 				return `<img class="text-icon" src="${getImgURL('item', 'item_christmas_egg')}" alt="xmas_egg">`;
 			case 'santaz_egg':

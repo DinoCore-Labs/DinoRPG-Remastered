@@ -8,6 +8,8 @@ import { MoneyType, MonsterHuntStatus, Prisma } from '../../../../prisma/index.j
 import { newsService } from '../../News/Service/news.service.js';
 import { newNotif } from '../../Notification/Service/notification.service.js';
 import { prisma } from '../../prisma.js';
+import { addDemonTicketTx } from '../../User/Controller/money.controller.js';
+import { parseHuntRewards } from '../Service/monsterHuntRewards.service.js';
 
 export const MONSTER_HUNT_LIFECYCLE_JOB_KEY = 'monster-hunt-lifecycle';
 
@@ -36,6 +38,12 @@ function getMonsterHuntNotificationRewards(rewards: readonly MonsterHuntReward[]
 				return {
 					rewardType: RewardEnum.ITEM,
 					value: reward.itemId,
+					quantity: reward.quantity
+				};
+			case 'DEMON_TICKET':
+				return {
+					rewardType: RewardEnum.DEMON_TICKET,
+					value: reward.quantity,
 					quantity: reward.quantity
 				};
 			case 'TREASURE_TICKET':
@@ -137,29 +145,6 @@ function rewardsToJson(rewards: readonly MonsterHuntReward[]): Prisma.InputJsonV
 	})) as Prisma.InputJsonValue;
 }
 
-function parseRankingRewards(value: unknown): MonsterHuntReward[] {
-	if (!Array.isArray(value)) {
-		return [];
-	}
-	return value.filter((reward): reward is MonsterHuntReward => {
-		if (!reward || typeof reward !== 'object') {
-			return false;
-		}
-		const candidate = reward as Record<string, unknown>;
-		switch (candidate.type) {
-			case 'ITEM':
-				return typeof candidate.itemId === 'number' && typeof candidate.quantity === 'number' && candidate.quantity > 0;
-			case 'TREASURE_TICKET':
-			case 'GOLD':
-				return typeof candidate.quantity === 'number' && candidate.quantity > 0;
-			case 'EPIC':
-				return typeof candidate.rewardId === 'number';
-			default:
-				return false;
-		}
-	});
-}
-
 async function applyMonsterHuntFinalReward(
 	tx: MonsterHuntTransaction,
 	userId: string,
@@ -185,6 +170,9 @@ async function applyMonsterHuntFinalReward(
 					}
 				}
 			});
+			return;
+		case 'DEMON_TICKET':
+			await addDemonTicketTx(tx, userId, reward.quantity);
 			return;
 		case 'TREASURE_TICKET':
 			await tx.userWallet.upsert({
@@ -654,7 +642,7 @@ export class MonsterHuntManager {
 				continue;
 			}
 
-			const rewards = parseRankingRewards(rankingReward.reward);
+			const rewards = parseHuntRewards(rankingReward.reward);
 
 			if (rewards.length === 0) {
 				throw new Error(`Monster Hunt ranking reward "${rankingReward.id}" has no valid rewards.`);
