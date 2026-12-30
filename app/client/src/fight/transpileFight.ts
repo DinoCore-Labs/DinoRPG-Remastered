@@ -13,6 +13,7 @@
  */
 import { ElementType } from '@dinorpg/core/models/enums/ElementType.js';
 import { GroundEnum } from '@dinorpg/core/models/enums/GroundEnum.js';
+import { SkillType } from '@dinorpg/core/models/enums/SkillType.js';
 import { SkillVisualEffect } from '@dinorpg/core/models/enums/SkillVisualEffect.js';
 import type { FightText } from '@dinorpg/core/models/fight/fightDialog.js';
 import { FighterType } from '@dinorpg/core/models/fight/fighterType.js';
@@ -257,6 +258,8 @@ export function transpileFight(
 	bothStand?: boolean
 ) {
 	const history: transpiled[] = [];
+	// Passive skills are announced only once per fighter and per combat.
+	const announcedPassives = new Set<string>();
 	// Basic tracking of active fighters, this may not cover all cases.
 	const activeFighters: FighterRecap[] = [];
 	// ID of the previous fighter that played a turn
@@ -731,19 +734,32 @@ export function transpileFight(
 				break;
 			case 'setCostume':
 				break;
-			case 'skillAnnounce':
+			case 'skillAnnounce': {
 				myFighter = activeFighters.find(f => f.id === step.fid);
 				if (!myFighter) {
 					console.warn(`Cannot find fighter ${step.fid}`);
 					return;
 				}
-				// Announce the skill
-				history.push({
-					action: DinoAction.ANNOUNCE,
-					fid: step.fid,
-					message: resolveSkillName(step.skill, t)
-				});
-				// Update the energy
+				const definition = skillList[step.skill];
+				// Permanent and non-activatable special skills are passive.
+				const passive =
+					myFighter.type === FighterType.DINOZ &&
+					definition?.activatable === false &&
+					(definition.type === SkillType.P || definition.type === SkillType.S);
+				const key = `${step.fid}:${step.skill}`;
+				// Display passive skill names only on their first activation.
+				// Active skills and invocations keep their normal announcements.
+				if (!passive || !announcedPassives.has(key)) {
+					if (passive) {
+						announcedPassives.add(key);
+					}
+					history.push({
+						action: DinoAction.ANNOUNCE,
+						fid: step.fid,
+						message: resolveSkillName(step.skill, t)
+					});
+				}
+				// Always preserve energy updates.
 				setFighterEnergy(myFighter, myFighter.energy - getSkillEnergy(step.skill));
 				history.push({
 					action: DinoAction.ENERGY,
@@ -756,6 +772,7 @@ export function transpileFight(
 				});
 				myFighter = undefined;
 				break;
+			}
 			case 'skillActivate':
 				myFighter = activeFighters.find(f => f.id === step.fid);
 				if (!myFighter) {
