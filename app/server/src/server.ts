@@ -315,43 +315,46 @@ async function buildServer(options: BuildServerOptions = {}) {
 	//------------------------------------------------------
 	// 6. Swagger
 	//------------------------------------------------------
-	await server.register(swagger, {
-		openapi: {
-			openapi: '3.1.0',
-			info: {
-				title: 'DinoRPG API',
-				description: 'API documentation',
-				version: version
+	// Only expose API documentation when development mode is explicitly enabled.
+	if (process.env.NODE_ENV === 'development') {
+		await server.register(swagger, {
+			openapi: {
+				openapi: '3.1.0',
+				info: {
+					title: 'DinoRPG API',
+					description: 'API documentation',
+					version: version
+				},
+				tags: [
+					{ name: 'Users', description: 'User account and profile' },
+					{ name: 'Inventory', description: 'Player inventory management' },
+					{ name: 'Bank', description: 'Dinoland bank' },
+					{ name: 'Dinoz', description: 'Dinoz actions and management' },
+					{ name: 'Level', description: 'Level progression and skill learning' },
+					{ name: 'Fight', description: 'Fight system' },
+					{ name: 'Gather', description: 'Resource gathering actions' },
+					{ name: 'Shop', description: 'Shops and purchases' },
+					{ name: 'Ranking', description: 'Player rankings and leaderboard' },
+					{ name: 'News', description: 'News endpoints' },
+					{ name: 'Forum', description: 'Forum topics, messages and moderation' },
+					{ name: 'Roadmap', description: 'Public roadmap endpoints' },
+					{ name: 'CEF', description: 'Fosselave training center' },
+					{ name: 'Admin', description: 'Administration endpoints' }
+				]
 			},
-			tags: [
-				{ name: 'Users', description: 'User account and profile' },
-				{ name: 'Inventory', description: 'Player inventory management' },
-				{ name: 'Bank', description: 'Dinoland bank' },
-				{ name: 'Dinoz', description: 'Dinoz actions and management' },
-				{ name: 'Level', description: 'Level progression and skill learning' },
-				{ name: 'Fight', description: 'Fight system' },
-				{ name: 'Gather', description: 'Resource gathering actions' },
-				{ name: 'Shop', description: 'Shops and purchases' },
-				{ name: 'Ranking', description: 'Player rankings and leaderboard' },
-				{ name: 'News', description: 'News endpoints' },
-				{ name: 'Forum', description: 'Forum topics, messages and moderation' },
-				{ name: 'Roadmap', description: 'Public roadmap endpoints' },
-				{ name: 'CEF', description: 'Fosselave training center' },
-				{ name: 'Admin', description: 'Administration endpoints' }
-			]
-		},
-		transform: jsonSchemaTransform,
-		transformObject: jsonSchemaTransformObject
-	});
-	await server.register(swaggerUI, {
-		routePrefix: '/docs',
-		uiConfig: {
-			docExpansion: 'full',
-			deepLinking: false
-		},
-		staticCSP: true,
-		transformStaticCSP: header => header
-	});
+			transform: jsonSchemaTransform,
+			transformObject: jsonSchemaTransformObject
+		});
+		await server.register(swaggerUI, {
+			routePrefix: '/docs',
+			uiConfig: {
+				docExpansion: 'full',
+				deepLinking: false
+			},
+			staticCSP: true,
+			transformStaticCSP: header => header
+		});
+	}
 	//------------------------------------------------------
 	// 7. Healthcheck
 	//------------------------------------------------------
@@ -441,18 +444,6 @@ async function buildServer(options: BuildServerOptions = {}) {
 			stopScheduler();
 		});
 	}
-	//------------------------------------------------------
-	// EXTRA: Tests
-	//------------------------------------------------------
-	server.post('/test-upload', async (req, reply) => {
-		const file = await req.file();
-		console.log('UPLOAD:', {
-			filename: file?.filename,
-			mimetype: file?.mimetype,
-			truncated: file?.file.truncated
-		});
-		reply.send({ ok: true });
-	});
 	//------------------------------------------------------
 	// EXTRA: Errors
 	//------------------------------------------------------
