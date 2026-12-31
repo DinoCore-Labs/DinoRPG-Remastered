@@ -309,5 +309,10 @@
 	"ideasTarget": "Indique soit le numéro du ticket, soit celui de l’issue.",
 	"ideasAccept": "Accepter la suggestion",
 	"ideasFirst": "Le staff doit d’abord accepter la suggestion avant de la relier à GitHub.",
-	"ideasAcceptedHelp": "Suggestion acceptée. Tu peux créer ou associer une issue GitHub."
+	"ideasAcceptedHelp": "Suggestion acceptée. Tu peux créer ou associer une issue GitHub.",
+	"similarTickets": "🔎 Des tickets similaires sont déjà ouverts",
+	"createAnyway": "Créer quand même",
+	"duplicateHint": "Consulte les liens ci-dessus. Tu as 5 minutes pour créer ton ticket ou annuler.",
+	"duplicateExpired": "Délai expiré. Aucun ticket créé. Rouvre le formulaire pour réessayer.",
+	"creatingTicket": "Création du ticket…"
 }

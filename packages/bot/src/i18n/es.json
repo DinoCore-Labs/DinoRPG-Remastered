@@ -309,5 +309,10 @@
 	"ideasTarget": "Indica el número del ticket o el de la issue.",
 	"ideasAccept": "Aceptar la sugerencia",
 	"ideasFirst": "El equipo debe aceptar la sugerencia antes de vincularla a GitHub.",
-	"ideasAcceptedHelp": "Sugerencia aceptada. Ya puedes crear o vincular una issue de GitHub."
+	"ideasAcceptedHelp": "Sugerencia aceptada. Ya puedes crear o vincular una issue de GitHub.",
+	"similarTickets": "🔎 Ya hay tickets similares abiertos",
+	"createAnyway": "Crear de todos modos",
+	"duplicateHint": "Consulta los enlaces. Tienes 5 minutos para crear el ticket o cancelar.",
+	"duplicateExpired": "Tiempo agotado. No se creó ningún ticket. Vuelve a abrir el formulario.",
+	"creatingTicket": "Creando ticket…"
 }
