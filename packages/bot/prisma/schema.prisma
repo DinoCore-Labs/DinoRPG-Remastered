@@ -73,6 +73,8 @@ model TicketCategory {
 }
 
 model Ticket {
+  trackStaffReply  Boolean            @default(true)
+  firstReplyAt     DateTime?          @db.Timestamptz(3)
   followUpSince    DateTime?          @db.Timestamptz(3)
   remindedAt       DateTime?          @db.Timestamptz(3)
   warnedAt         DateTime?          @db.Timestamptz(3)
@@ -104,6 +106,7 @@ model Ticket {
 
   @@unique([id, type])
   @@index([guildId, status, createdAt])
+  @@index([guildId, createdAt])
   @@index([guildId, status, followUpSince])
   @@index([guildId, authorId, status])
   @@index([guildId, assignedToId, status])
@@ -122,6 +125,7 @@ model TicketHistory {
   createdAt    DateTime        @default(now()) @db.Timestamptz(3)
 
   @@index([ticketId, createdAt, id])
+  @@index([createdAt])
 }
 
 /// One link per ticket. Duplicate reports can share an issue.

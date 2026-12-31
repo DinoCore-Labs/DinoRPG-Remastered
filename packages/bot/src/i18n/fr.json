@@ -318,5 +318,20 @@
 	"ticketReminder": "L’équipe attend ta réponse. Peux-tu nous donner les informations demandées dans ce salon ?",
 	"ticketWarning": "Dernier rappel. Sans réponse de ta part dans ce salon, ce ticket sera fermé {deadline}.",
 	"ticketTimedOut": "Ticket fermé automatiquement faute de réponse. Le salon reste consultable en lecture seule.",
-	"ticketArchived": "Ticket résolu et archivé automatiquement. Le salon reste consultable en lecture seule."
+	"ticketArchived": "Ticket résolu et archivé automatiquement. Le salon reste consultable en lecture seule.",
+	"statsTitle": "Assistance · Statistiques",
+	"statsCommand": "Consulter les statistiques des tickets de l’équipe",
+	"statsNow": "Tickets actifs maintenant",
+	"statsDays": "jours",
+	"statsCreated": "Tickets créés",
+	"statsCategory": "Par catégorie",
+	"statsStatus": "État actuel",
+	"statsTimes": "Délais moyens · nombre de mesures entre parenthèses",
+	"statsReply": "Première réponse du staff",
+	"statsResolved": "Première résolution",
+	"statsTeam": "Équipe",
+	"statsActions": "Prises en charge · résolutions · fermetures",
+	"statsRefresh": "Actualiser",
+	"statsSummary": "Vue d’ensemble",
+	"statsScope": "Catégories accessibles"
 }

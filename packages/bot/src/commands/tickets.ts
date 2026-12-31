@@ -1,0 +1,149 @@
+import {
+	ActionRowBuilder,
+	ButtonBuilder,
+	type ButtonInteraction,
+	ButtonStyle,
+	type ChatInputCommandInteraction,
+	EmbedBuilder,
+	MessageFlags,
+	PermissionFlagsBits,
+	SlashCommandBuilder
+} from 'discord.js';
+
+import { messages, translations } from '../i18n/index.js';
+import { categories } from '../tickets/panel.js';
+import { statistics, visibleTypes } from '../tickets/stats.js';
+
+const periods = [7, 30, 90];
+const pageSize = 10;
+export const statsPrefix = 'ticketstats:';
+type Stats = Awaited<ReturnType<typeof statistics>>;
+
+export function dashboard(data: Stats, locale: string, requested: number) {
+	const ui = messages(locale);
+	const { days, now, active, unassigned, opened, staff, types } = data;
+	const pages = Math.max(1, Math.ceil(staff.length / pageSize));
+	const page = Math.min(requested, pages);
+	const embed = new EmbedBuilder()
+		.setColor(0x99501f)
+		.setTitle(ui.statsTitle + ' · ' + days + ' ' + ui.statsDays)
+		.setTimestamp(now)
+		.setFooter({ text: ui.statsScope + ' · ' + types.map(t => categories[t][0]).join(' ') });
+	const status = {
+		OPEN: ui.open,
+		CLAIMED: ui.claimed,
+		IN_PROGRESS: ui.workingOn,
+		WAITING_USER: ui.waiting,
+		RESOLVED: ui.resolved,
+		CLOSED: ui.closedStatus
+	};
+	const priorities = { URGENT: ui.urgent, HIGH: ui.high, NORMAL: ui.normal, LOW: ui.low };
+	const button = (label: string, period: number, index: number, key: string, disabled = false) =>
+		new ButtonBuilder()
+			.setLabel(label)
+			.setStyle(disabled ? ButtonStyle.Primary : ButtonStyle.Secondary)
+			.setDisabled(disabled)
+			.setCustomId(statsPrefix + [period, index, key].join(':'));
+	const periodsRow = new ActionRowBuilder<ButtonBuilder>().addComponents(
+		...periods.map(p => button(p + ' ' + ui.statsDays, p, page ? 1 : 0, 'period', days === p))
+	);
+	const navigation = new ActionRowBuilder<ButtonBuilder>().addComponents(
+		button(page ? ui.statsSummary : ui.statsTeam, days, page ? 0 : 1, 'view')
+	);
+	if (page) {
+		embed.setDescription('**' + ui.statsTeam + ' · ' + page + '/' + pages + '**\n' + ui.statsActions);
+		const rows = staff.slice((page - 1) * pageSize, page * pageSize);
+		embed.addFields({
+			name: ui.statsTeam,
+			value:
+				rows.map(([id, n]) => '<@' + id + '>  ·  ' + [n.claimed, n.resolved, n.closed].join('  ·  ')).join('\n') ||
+				ui.empty
+		});
+		if (pages > 1)
+			navigation.addComponents(
+				button('◀', days, page - 1, 'prev', page === 1),
+				button('▶', days, page + 1, 'next', page === pages)
+			);
+	} else {
+		const duration = ({ minutes, count }: Stats['reply']) =>
+			minutes === null
+				? '— (0)'
+				: (minutes >= 60 ? Math.floor(minutes / 60) + ' h ' : '') + (minutes % 60) + ' min (' + count + ')';
+		const breakdown = (key: 'status' | 'priority', labels: Record<string, string>) =>
+			Object.entries(labels)
+				.map(([k, label]) => label + ' · ' + opened.filter(t => t[key] === k).length)
+				.join('\n');
+		embed.setDescription(
+			'**' +
+				ui.statsNow +
+				' · ' +
+				active.reduce((sum, row) => sum + row._count, 0) +
+				'**\n' +
+				[ui.unassigned + ' · ' + unassigned, ...active.map(row => status[row.status] + ' · ' + row._count)].join(
+					'  /  '
+				) +
+				'\n\n**' +
+				ui.statsCreated +
+				' · ' +
+				opened.length +
+				'**'
+		);
+		embed.addFields(
+			{ name: ui.statsStatus, value: breakdown('status', status), inline: true },
+			{ name: ui.priorityChange, value: breakdown('priority', priorities), inline: true },
+			{
+				name: ui.statsCategory,
+				value: types
+					.map(type => {
+						const [icon, label] = categories[type];
+						return icon + ' ' + ui[label] + ' · ' + opened.filter(t => t.type === type).length;
+					})
+					.join('\n')
+			},
+			{
+				name: ui.statsTimes,
+				value:
+					ui.statsReply + ' · ' + duration(data.reply) + '\n' + ui.statsResolved + ' · ' + duration(data.resolution)
+			}
+		);
+	}
+	navigation.addComponents(button(ui.statsRefresh, days, page, 'refresh'));
+	return { content: null, embeds: [embed], components: [periodsRow, navigation], allowedMentions: { parse: [] } };
+}
+
+async function show(i: ChatInputCommandInteraction | ButtonInteraction, days: number, page: number) {
+	const denied = { content: messages(i.locale).restricted, embeds: [], components: [] };
+	if (!i.guildId || i.guildId !== process.env.GUILD_ID) return i.editReply(denied);
+	const roles = i.member?.roles;
+	const types = await visibleTypes(
+		i.guildId,
+		!!i.memberPermissions?.has(PermissionFlagsBits.Administrator),
+		!roles ? [] : Array.isArray(roles) ? roles : [...roles.cache.keys()]
+	);
+	if (!types.length) return i.editReply(denied);
+	return i.editReply(dashboard(await statistics(i.guildId, types, days), i.locale, page));
+}
+
+export async function statsButton(i: ButtonInteraction) {
+	const match = /^ticketstats:(7|30|90):(\d{1,8}):(period|view|prev|next|refresh)$/.exec(i.customId);
+	if (!match) return i.reply({ content: messages(i.locale).invalid, flags: MessageFlags.Ephemeral });
+	await i.deferUpdate();
+	return show(i, Number(match[1]), Number(match[2]));
+}
+
+export const ticketsCommand = {
+	data: new SlashCommandBuilder()
+		.setName('tickets')
+		.setDescription(messages().statsCommand)
+		.setDescriptionLocalizations(translations('statsCommand'))
+		.addSubcommand(sub =>
+			sub
+				.setName('stats')
+				.setDescription(messages().statsCommand)
+				.setDescriptionLocalizations(translations('statsCommand'))
+		),
+	async execute(i: ChatInputCommandInteraction) {
+		await i.deferReply({ flags: MessageFlags.Ephemeral });
+		return show(i, 30, 0);
+	}
+};

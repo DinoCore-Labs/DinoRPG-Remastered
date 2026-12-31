@@ -318,5 +318,20 @@
 	"ticketReminder": "El equipo espera tu respuesta. Envía la información solicitada en este canal.",
 	"ticketWarning": "Último aviso. Si no respondes en este canal, el ticket se cerrará {deadline}.",
 	"ticketTimedOut": "Ticket cerrado automáticamente por falta de respuesta. El canal queda disponible en modo de solo lectura.",
-	"ticketArchived": "Ticket resuelto y archivado automáticamente. El canal queda disponible en modo de solo lectura."
+	"ticketArchived": "Ticket resuelto y archivado automáticamente. El canal queda disponible en modo de solo lectura.",
+	"statsTitle": "Estadísticas de asistencia",
+	"statsCommand": "Consultar las estadísticas de tickets del equipo",
+	"statsNow": "Tickets activos ahora",
+	"statsDays": "días",
+	"statsCreated": "Tickets creados",
+	"statsCategory": "Por categoría",
+	"statsStatus": "Estado actual",
+	"statsTimes": "Tiempos medios · muestras entre paréntesis",
+	"statsReply": "Primera respuesta del equipo",
+	"statsResolved": "Primera resolución",
+	"statsTeam": "Equipo",
+	"statsActions": "Asignaciones · resoluciones · cierres",
+	"statsRefresh": "Actualizar",
+	"statsSummary": "Resumen",
+	"statsScope": "Categorías accesibles"
 }

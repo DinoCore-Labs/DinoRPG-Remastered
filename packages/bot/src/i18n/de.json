@@ -318,5 +318,20 @@
 	"ticketReminder": "Das Team wartet auf deine Antwort. Bitte sende die angeforderten Informationen in diesem Kanal.",
 	"ticketWarning": "Letzte Erinnerung. Ohne deine Antwort in diesem Kanal wird das Ticket {deadline} geschlossen.",
 	"ticketTimedOut": "Ticket wegen fehlender Antwort automatisch geschlossen. Der Kanal bleibt lesbar.",
-	"ticketArchived": "Gelöstes Ticket automatisch archiviert. Der Kanal bleibt lesbar."
+	"ticketArchived": "Gelöstes Ticket automatisch archiviert. Der Kanal bleibt lesbar.",
+	"statsTitle": "Supportstatistik",
+	"statsCommand": "Ticketstatistik des Teams anzeigen",
+	"statsNow": "Aktuell aktive Tickets",
+	"statsDays": "Tage",
+	"statsCreated": "Erstellte Tickets",
+	"statsCategory": "Nach Kategorie",
+	"statsStatus": "Aktueller Status",
+	"statsTimes": "Durchschnitt · Anzahl in Klammern",
+	"statsReply": "Erste Teamantwort",
+	"statsResolved": "Erste Lösung",
+	"statsTeam": "Team",
+	"statsActions": "Übernahmen · Lösungen · Schließungen",
+	"statsRefresh": "Aktualisieren",
+	"statsSummary": "Übersicht",
+	"statsScope": "Zugängliche Kategorien"
 }
