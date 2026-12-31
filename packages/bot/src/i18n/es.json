@@ -314,5 +314,9 @@
 	"createAnyway": "Crear de todos modos",
 	"duplicateHint": "Consulta los enlaces. Tienes 5 minutos para crear el ticket o cancelar.",
 	"duplicateExpired": "Tiempo agotado. No se creó ningún ticket. Vuelve a abrir el formulario.",
-	"creatingTicket": "Creando ticket…"
+	"creatingTicket": "Creando ticket…",
+	"ticketReminder": "El equipo espera tu respuesta. Envía la información solicitada en este canal.",
+	"ticketWarning": "Último aviso. Si no respondes en este canal, el ticket se cerrará {deadline}.",
+	"ticketTimedOut": "Ticket cerrado automáticamente por falta de respuesta. El canal queda disponible en modo de solo lectura.",
+	"ticketArchived": "Ticket resuelto y archivado automáticamente. El canal queda disponible en modo de solo lectura."
 }

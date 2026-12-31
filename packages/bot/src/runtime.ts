@@ -27,6 +27,7 @@ import { log } from './log.js';
 import { loadRules } from './rules/access.js';
 import { startTransition } from './rules/transition.js';
 import { startSuggestions, suggestionOpened } from './suggestions/board.js';
+import { startFollowUps } from './tickets/followups.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
@@ -134,6 +135,7 @@ client.on(Events.InteractionCreate, async interaction => {
 
 registerGuildMemberAddEvent(client);
 
+let stopFollowUps: ReturnType<typeof startFollowUps> | undefined;
 let stopSuggestions: ReturnType<typeof startSuggestions> | undefined;
 let stopBoard: ReturnType<typeof startBoard> | undefined;
 let stopSync: Awaited<ReturnType<typeof startSync>>;
@@ -152,6 +154,7 @@ async function shutdown() {
 	stopping = true;
 	log('bot.stopping');
 	for (const close of [
+		() => stopFollowUps?.(),
 		() => stopTransition?.(),
 		() => stopSuggestions?.(),
 		() => stopBoard?.(),
@@ -178,6 +181,7 @@ try {
 	stopSync = await startSync(client);
 	if (stopSync) stopBoard = startBoard(client);
 	stopSuggestions = startSuggestions(client);
+	stopFollowUps = startFollowUps(client);
 	await deployCommands();
 	await client.login(process.env.DISCORD_TOKEN);
 } catch (error) {

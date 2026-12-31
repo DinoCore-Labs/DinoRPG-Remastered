@@ -314,5 +314,9 @@
 	"createAnyway": "Trotzdem erstellen",
 	"duplicateHint": "Prüfe die Links. Du hast 5 Minuten, um dein Ticket zu erstellen oder abzubrechen.",
 	"duplicateExpired": "Zeit abgelaufen. Kein Ticket erstellt. Öffne das Formular erneut.",
-	"creatingTicket": "Ticket wird erstellt…"
+	"creatingTicket": "Ticket wird erstellt…",
+	"ticketReminder": "Das Team wartet auf deine Antwort. Bitte sende die angeforderten Informationen in diesem Kanal.",
+	"ticketWarning": "Letzte Erinnerung. Ohne deine Antwort in diesem Kanal wird das Ticket {deadline} geschlossen.",
+	"ticketTimedOut": "Ticket wegen fehlender Antwort automatisch geschlossen. Der Kanal bleibt lesbar.",
+	"ticketArchived": "Gelöstes Ticket automatisch archiviert. Der Kanal bleibt lesbar."
 }
