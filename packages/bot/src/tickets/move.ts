@@ -94,7 +94,10 @@ export async function moveTicket(
 				actual?.type === ChannelType.GuildText &&
 				saved.status === t.status &&
 				saved.channelId === channel.id &&
-				(actual.name === name || !matches(actual, before))
+				// An unrelated update (such as a first reply) must not prevent restoration.
+				actual.parentId === parent &&
+				actual.name === name &&
+				matches(actual, next)
 			) {
 				await actual.edit({ ...previous, lockPermissions: false, reason: 'Rollback #' + t.id });
 			}

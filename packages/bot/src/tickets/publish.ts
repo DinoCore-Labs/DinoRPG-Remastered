@@ -38,6 +38,7 @@ export function issueDetails(t: Ticket) {
 
 export async function publish(i: ButtonInteraction, t: Ticket, role: string | null) {
 	const ui = messages(i.locale);
+	if (!t.controlsId || t.controlsId !== i.message.id) return i.editReply(ui.stale);
 	if (!canPublish(t)) return i.editReply(ui.cannotPublish);
 	const ticketId = t.id;
 	const existing = await prisma.ticketGithubIssue.findUnique({ where: { ticketId } });
@@ -96,6 +97,7 @@ export async function publish(i: ButtonInteraction, t: Ticket, role: string | nu
 			id: ticketId,
 			guildId: t.guildId,
 			channelId: t.channelId,
+			controlsId: t.controlsId,
 			updatedAt: t.updatedAt,
 			type: t.type,
 			publicAtCreation: true,

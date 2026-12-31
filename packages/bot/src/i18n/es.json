@@ -101,7 +101,7 @@
 	"pong": "🏓 ¡Pong!",
 	"tickets": "Gestionar tickets",
 	"setup": "Instalar o actualizar el panel en este canal",
-	"controls": "Volver a publicar los controles en el canal del ticket",
+	"controls": "Actualizar los controles del ticket o restaurarlos si se borró el mensaje",
 	"retry": "Crear el canal que falta o recuperar el resumen del ticket",
 	"number": "Número del ticket",
 	"admins": "Solo los administradores del servidor pueden usar este comando.",

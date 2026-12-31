@@ -101,7 +101,7 @@
 	"pong": "🏓 Pong!",
 	"tickets": "Tickets verwalten",
 	"setup": "Menü in diesem Kanal einrichten oder aktualisieren",
-	"controls": "Ticket-Steuerung erneut im zugehörigen Kanal anzeigen",
+	"controls": "Ticket-Steuerung aktualisieren oder gelöschte Nachricht ersetzen",
 	"retry": "Fehlenden Kanal erstellen oder Ticketübersicht wiederherstellen",
 	"number": "Ticketnummer",
 	"admins": "Nur Serveradmins dürfen diesen Befehl verwenden.",

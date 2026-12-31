@@ -101,7 +101,7 @@
 	"pong": "🏓 Pong !",
 	"tickets": "Gérer les tickets",
 	"setup": "Installer ou actualiser le panneau dans ce salon",
-	"controls": "Republier les contrôles du ticket dans son salon",
+	"controls": "Actualiser les contrôles du ticket ou les recréer si le message a été supprimé",
 	"retry": "Créer le salon manquant ou récupérer le résumé du ticket",
 	"number": "Numéro du ticket",
 	"admins": "Commande réservée aux administrateurs de ce serveur.",

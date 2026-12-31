@@ -33,6 +33,15 @@ function permitted(i: Interaction, role: string | null) {
 }
 
 export async function handleTool(i: Interaction) {
+	try {
+		return await executeTool(i);
+	} catch (error) {
+		if (i.deferred && (error as { code?: string }).code === 'P2025') return i.editReply(messages(i.locale).changed);
+		throw error;
+	}
+}
+
+async function executeTool(i: Interaction) {
 	const ui = messages(i.locale);
 	const fail = (content: string) =>
 		i.deferred ? i.editReply(content) : i.reply({ content, flags: MessageFlags.Ephemeral });
@@ -163,6 +172,8 @@ export async function handleTool(i: Interaction) {
 		if (key === 'quickReply') {
 			const reply = replies.find(k => k === value);
 			if (!reply) return fail(ui.invalid);
+			// Fetching the channel can take long enough for a transfer or a closure to finish.
+			if (!(await prisma.ticket.findFirst({ where: guard(t), select: { id: true } }))) return fail(ui.changed);
 			const sent = await channel.send({
 				content: '<@' + t.authorId + '> ' + localized[reply],
 				allowedMentions: { parse: [], users: [t.authorId] },

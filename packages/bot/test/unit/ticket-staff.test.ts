@@ -10,6 +10,7 @@ vi.mock('../../src/database/prisma.js', () => ({
 }));
 const ticket = {
 	id: 4,
+	controlsId: 'm',
 	status: 'CLAIMED' as const,
 	priority: 'NORMAL' as const,
 	assignedToId: 'staff',
@@ -110,11 +111,34 @@ it('restricts acceptance to staff in the original suggestion ticket', async () =
 	db.findUnique.mockResolvedValue({ guildId: 'g' });
 	expect(controls(suggestion).components[2].toJSON().components).toHaveLength(5);
 	await click('accept', []);
-	expect(db.upsert).not.toHaveBeenCalled();
+	expect(db.update).not.toHaveBeenCalled();
 	await click('accept');
-	expect(db.upsert).toHaveBeenCalledWith({
-		where: { ticketId: 4 },
-		create: { ticketId: 4, guildId: 'g', phase: 'ACCEPTED' },
-		update: { phase: 'ACCEPTED' }
+	expect(db.update.mock.calls[0][0]).toMatchObject({
+		where: {
+			id: 4,
+			type: 'SUGGESTION',
+			controlsId: 'm',
+			assignedToId: 'staff',
+			githubIssue: null,
+			githubPendingAt: null
+		},
+		data: { suggestionCard: { upsert: { create: { guildId: 'g', phase: 'ACCEPTED' }, update: { phase: 'ACCEPTED' } } } }
 	});
+});
+it('rejects actions on superseded panels', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, controlsId: 'replacement' });
+	for (const key of ['priority', 'work', 'close', 'accept', 'github']) await click(key);
+	expect(db.update).not.toHaveBeenCalled();
+	expect(edit).not.toHaveBeenCalled();
+});
+it('keeps recovery available while a GitHub publication is uncertain', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, githubPendingAt: new Date() });
+	for (const key of ['resolve', 'close']) expect(await click(key)).toContain('GitHub');
+	expect(db.update).not.toHaveBeenCalled();
+});
+it('does not confirm a stale suggestion acceptance', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, type: 'SUGGESTION', publicAtCreation: true });
+	db.findUnique.mockResolvedValue({ guildId: 'g' });
+	db.update.mockRejectedValue({ code: 'P2025' });
+	expect(await click('accept')).toContain('changer');
 });

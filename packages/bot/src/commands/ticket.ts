@@ -3,12 +3,14 @@ import {
 	type ChatInputCommandInteraction,
 	MessageFlags,
 	PermissionFlagsBits,
+	RESTJSONErrorCodes,
 	SlashCommandBuilder
 } from 'discord.js';
 
 import { prisma } from '../database/prisma.js';
 import { confirmDeployment, deploymentCommand } from '../github/notices.js';
 import { messages, translations } from '../i18n/index.js';
+import { log } from '../log.js';
 import { ensureChannel } from '../tickets/channel.js';
 import { configuration, configure } from '../tickets/config.js';
 import { installPanel } from '../tickets/panel.js';
@@ -61,8 +63,38 @@ export const ticketCommand = {
 				return interaction.editReply(ui.invalidChannel);
 			const ticket = await prisma.ticket.findFirst({ where: { guildId: interaction.guildId, channelId: channel.id } });
 			if (!ticket) return interaction.editReply(ui.noTicket);
+			// Edit the summary in place so the original embed and uploaded images survive.
+			if (ticket.controlsId) {
+				try {
+					await channel.messages.edit(ticket.controlsId, controls(ticket));
+					return interaction.editReply(ui.refreshed);
+				} catch (error) {
+					if ((error as { code?: number }).code !== RESTJSONErrorCodes.UnknownMessage) throw error;
+				}
+			}
 			const sent = await channel.send(controls(ticket));
-			if (sent?.id) await prisma.ticket.update({ where: { id: ticket.id }, data: { controlsId: sent.id } });
+			const saved = await prisma.ticket
+				.updateMany({
+					where: {
+						id: ticket.id,
+						guildId: interaction.guildId,
+						channelId: channel.id,
+						controlsId: ticket.controlsId,
+						updatedAt: ticket.updatedAt
+					},
+					data: { controlsId: sent.id }
+				})
+				.catch(async (error: unknown) => {
+					// A lost response does not imply the commit failed.
+					const current = await prisma.ticket.findUnique({ where: { id: ticket.id }, select: { controlsId: true } });
+					if (current?.controlsId === sent.id) return { count: 1 };
+					await sent.delete().catch(err => log('ticket.panel_cleanup_failed', { ticketId: ticket.id }, err));
+					throw error;
+				});
+			if (!saved.count) {
+				await sent.delete().catch(err => log('ticket.panel_cleanup_failed', { ticketId: ticket.id }, err));
+				return interaction.editReply(ui.changed);
+			}
 			return interaction.editReply(ui.posted);
 		}
 		if (interaction.options.getSubcommand() === 'retry') {

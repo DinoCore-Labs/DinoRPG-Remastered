@@ -142,6 +142,7 @@ export async function handleStaff(i: StaffInteraction) {
 	const where = { id, guildId: i.guildId, channelId: i.channelId };
 	const ticket = await prisma.ticket.findFirst({ where, include: { category: true, githubIssue: true } });
 	if (!ticket) return i.editReply(ui.wrong);
+	if (!ticket.controlsId || ticket.controlsId !== i.message.id) return i.editReply(ui.stale);
 	const admin = i.memberPermissions?.has(PermissionFlagsBits.Administrator);
 	const role = ticket.category.staffRoleId;
 	const roles = i.member?.roles;
@@ -155,24 +156,45 @@ export async function handleStaff(i: StaffInteraction) {
 	let action: TicketAction = 'STATUS_CHANGED';
 	if (assignedToId && assignedToId !== actorId && !admin) return i.editReply(ui.taken);
 	if (!i.isStringSelectMenu() && key === 'accept') {
-		if (
-			ticket.type !== 'SUGGESTION' ||
-			!canPublish(ticket) ||
-			ticket.githubIssue ||
-			ticket.githubPendingAt ||
-			ticket.controlsId !== i.message.id
-		)
+		if (ticket.type !== 'SUGGESTION' || !canPublish(ticket) || ticket.githubIssue || ticket.githubPendingAt)
 			return i.editReply(ui.stale);
 		if (!(await prisma.suggestionBoard.findUnique({ where: { guildId: i.guildId } })))
 			return i.editReply(ui.ideasMissing);
-		await prisma.suggestionCard.upsert({
-			where: { ticketId: id },
-			create: { ticketId: id, guildId: i.guildId, phase: 'ACCEPTED' },
-			update: { phase: 'ACCEPTED' }
-		});
+		// Guard acceptance against a concurrent close, transfer, hide or category change.
+		const accepted = await prisma.ticket
+			.update({
+				where: {
+					...where,
+					type: 'SUGGESTION',
+					controlsId: i.message.id,
+					status: ticket.status,
+					publicAtCreation: true,
+					updatedAt: ticket.updatedAt,
+					assignedToId,
+					category: { staffRoleId: role },
+					githubIssue: null,
+					githubPendingAt: null,
+					OR: [
+						{ suggestionCard: null },
+						{ suggestionCard: { is: { guildId: i.guildId, hidden: false, issueNumber: null } } }
+					]
+				},
+				data: {
+					suggestionCard: {
+						upsert: { create: { guildId: i.guildId, phase: 'ACCEPTED' }, update: { phase: 'ACCEPTED' } }
+					}
+				},
+				select: { id: true }
+			})
+			.catch((error: unknown) => {
+				if (['P2002', 'P2025'].includes((error as { code: string }).code)) return null;
+				throw error;
+			});
+		if (!accepted) return i.editReply(ui.changed);
 		return i.editReply(ui.ideasAcceptedHelp);
 	}
 	if (!i.isStringSelectMenu() && key === 'github') return publish(i, ticket, role);
+	if (ticket.githubPendingAt && (key === 'close' || key === 'resolve')) return i.editReply(ui.uncertain);
 	if (!i.isStringSelectMenu() && (key === 'close' || key === 'reopen')) {
 		if ((key === 'reopen') !== (ticket.status === 'CLOSED')) return i.editReply(ui.stale);
 		if (key === 'close') {
@@ -236,6 +258,8 @@ export async function handleStaff(i: StaffInteraction) {
 		.update({
 			where: {
 				...where,
+				controlsId: i.message.id,
+				...(key === 'resolve' ? { githubPendingAt: null } : {}),
 				status: ticket.status,
 				priority: ticket.priority,
 				assignedToId: ticket.assignedToId,

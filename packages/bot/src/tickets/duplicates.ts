@@ -70,20 +70,23 @@ async function candidates(guild: Guild, userId: string, type: Kind, title: strin
 		.filter(t => t.score > 0)
 		.sort((a, b) => b.score - a.score || b.id - a.id);
 	if (!ranked.length) return [];
-	const member = await guild.members.fetch(userId);
+	const [member, channels] = await Promise.all([
+		guild.members.fetch({ user: userId, force: true }),
+		guild.channels.fetch()
+	]);
 	const read = [P.ViewChannel, P.ReadMessageHistory];
-	return ranked
-		.filter(t => {
-			const channel = t.channelId && guild.channels.cache.get(t.channelId);
-			return (
-				channel &&
-				channel.type === ChannelType.GuildText &&
-				channel.guildId === guild.id &&
-				channel.permissionsFor(guild.roles.everyone)?.has(read) &&
-				channel.permissionsFor(member)?.has(read)
-			);
-		})
-		.slice(0, 3);
+	// A cached public channel can have become private since the last gateway event.
+	const visible: typeof ranked = [];
+	for (const candidate of ranked) {
+		if (!candidate.channelId) continue;
+		const channel = channels.get(candidate.channelId);
+		if (channel?.type !== ChannelType.GuildText || channel.guildId !== guild.id) continue;
+		if (!channel.permissionsFor(guild.roles.everyone)?.has(read) || !channel.permissionsFor(member)?.has(read))
+			continue;
+		visible.push(candidate);
+		if (visible.length === 3) break;
+	}
+	return visible;
 }
 
 export async function reviewDuplicates(i: ModalSubmitInteraction, type: Kind, title: string, submissionId: string) {

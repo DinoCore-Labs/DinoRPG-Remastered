@@ -167,5 +167,31 @@ it('restores permissions when a reply races with closure', async () => {
 	channel.messages.fetch.mockResolvedValueOnce(new Collection()).mockResolvedValueOnce(history);
 	await run();
 	expect(channel.permissionOverwrites.set.mock.calls[1][0][0].deny).toBe(0n);
+	expect(db.ticket.update.mock.calls[1][0].data).toMatchObject({ status: 'IN_PROGRESS', followUpSince: null });
+	expect(channel.send).not.toHaveBeenCalled();
+});
+
+it('pins automatic archival to the checked GitHub revision and reason', async () => {
+	const link = { revision: 3, issueState: 'closed', closeReason: 'completed' };
+	db.ticket.findMany.mockResolvedValue([
+		{
+			...ticket,
+			...resolved,
+			githubIssue: { ...link, notices: [{ revision: 3, kind: 'DEPLOYED', sentAt: new Date(1) }] }
+		}
+	]);
+	await run();
+	expect(db.ticket.update.mock.calls[0][0].where).toMatchObject({
+		githubIssue: { is: link },
+		githubPendingAt: null,
+		controlsId: 'm'
+	});
+	expect(db.ticket.update.mock.calls[0][0].data.closedAfterResolution).toBe(true);
+});
+it('leaves the channel writable if history cannot be checked', async () => {
+	db.ticket.findMany.mockResolvedValue([{ ...ticket, ...warned }]);
+	channel.messages.fetch.mockRejectedValueOnce(new Error('unavailable'));
+	await run();
+	expect(channel.permissionOverwrites.set).not.toHaveBeenCalled();
 	expect(channel.send).not.toHaveBeenCalled();
 });
