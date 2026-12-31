@@ -355,5 +355,15 @@
 	"searchTickets": "Tickets nach Nummer oder Discord-Mitglied suchen",
 	"searchPlayer": "Verfasser auf Discord",
 	"searchPage": "Ergebnisseite",
-	"searchEmpty": "Keine zugänglichen Tickets auf dieser Seite."
+	"searchEmpty": "Keine zugänglichen Tickets auf dieser Seite.",
+	"feedbackRate": "⭐ Support bewerten",
+	"feedbackScore": "Deine Bewertung von 5",
+	"feedbackComment": "Optionaler Kommentar für Admins",
+	"feedbackPrivacy": "Admins können deine Bewertung diesem Ticket zuordnen. Teile keine sensiblen Daten.",
+	"feedbackOnly": "Nur der Ersteller des Tickets kann den Support bewerten.",
+	"feedbackThanks": "Danke für deine Bewertung!",
+	"feedbackAlready": "Du hast dieses Ticket bereits bewertet.",
+	"feedbackStats": "Zufriedenheit · Schnitt von 5 (Bewertungen)",
+	"feedbackRead": "Vertrauliche Bewertung als Admin lesen",
+	"feedbackMissing": "Keine Bewertung für dieses Ticket."
 }

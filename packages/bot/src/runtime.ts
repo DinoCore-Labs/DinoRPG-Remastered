@@ -28,6 +28,7 @@ import { log } from './log.js';
 import { loadRules } from './rules/access.js';
 import { startTransition } from './rules/transition.js';
 import { startSuggestions, suggestionOpened } from './suggestions/board.js';
+import { feedbackPrefix, handleFeedback } from './tickets/feedback.js';
 import { startFollowUps } from './tickets/followups.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
@@ -111,6 +112,11 @@ client.on(Events.InteractionCreate, async interaction => {
 			await suggestionButton(interaction);
 		} else if (interaction.isButton() && interaction.customId.startsWith(statsPrefix)) {
 			await statsButton(interaction);
+		} else if (
+			(interaction.isButton() || interaction.isModalSubmit()) &&
+			interaction.customId.startsWith(feedbackPrefix)
+		) {
+			await handleFeedback(interaction);
 		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(toolPrefix)) {
 			await handleTool(interaction);
 		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {

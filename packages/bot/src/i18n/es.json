@@ -355,5 +355,15 @@
 	"searchTickets": "Buscar tickets por número o usuario de Discord",
 	"searchPlayer": "Autor del ticket en Discord",
 	"searchPage": "Página de resultados",
-	"searchEmpty": "No hay tickets accesibles en esta página."
+	"searchEmpty": "No hay tickets accesibles en esta página.",
+	"feedbackRate": "⭐ Valorar la asistencia",
+	"feedbackScore": "Tu valoración sobre 5",
+	"feedbackComment": "Comentario opcional para administradores",
+	"feedbackPrivacy": "Los administradores pueden vincular tu opinión a este ticket. No compartas datos sensibles.",
+	"feedbackOnly": "Solo el autor del ticket puede valorar la asistencia.",
+	"feedbackThanks": "¡Gracias por tu opinión!",
+	"feedbackAlready": "Ya has valorado este ticket.",
+	"feedbackStats": "Satisfacción · media sobre 5 (valoraciones)",
+	"feedbackRead": "Ver una valoración privada como administrador",
+	"feedbackMissing": "No hay valoraciones para este ticket."
 }

@@ -355,5 +355,15 @@
 	"searchTickets": "Rechercher des tickets par numéro ou par joueur Discord",
 	"searchPlayer": "Auteur du ticket sur Discord",
 	"searchPage": "Page de résultats",
-	"searchEmpty": "Aucun ticket accessible sur cette page."
+	"searchEmpty": "Aucun ticket accessible sur cette page.",
+	"feedbackRate": "⭐ Évaluer l’assistance",
+	"feedbackScore": "Ta note sur 5",
+	"feedbackComment": "Commentaire facultatif pour les admins",
+	"feedbackPrivacy": "Les administrateurs peuvent relier ton avis à ce ticket. Ne partage aucune donnée sensible.",
+	"feedbackOnly": "Seul l’auteur de ce ticket peut évaluer l’assistance.",
+	"feedbackThanks": "Merci pour ton avis !",
+	"feedbackAlready": "Tu as déjà évalué ce ticket.",
+	"feedbackStats": "Satisfaction · moyenne sur 5 (nombre d’avis)",
+	"feedbackRead": "Consulter un avis confidentiel en tant qu’administrateur",
+	"feedbackMissing": "Aucun avis pour ce ticket."
 }

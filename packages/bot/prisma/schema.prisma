@@ -75,6 +75,8 @@ model TicketCategory {
 }
 
 model Ticket {
+  closedAfterResolution Boolean @default(false)
+  feedback         TicketFeedback?
   trackStaffReply  Boolean            @default(true)
   firstReplyAt     DateTime?          @db.Timestamptz(3)
   followUpSince    DateTime?          @db.Timestamptz(3)
@@ -113,6 +115,19 @@ model Ticket {
   @@index([guildId, status, followUpSince])
   @@index([guildId, authorId, status])
   @@index([guildId, assignedToId, status])
+}
+
+/// Category and assignee at rating time survive later transfers and reclassification.
+model TicketFeedback {
+  ticketId    Int        @id
+  ticket      Ticket     @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  type        TicketType
+  moderatorId String?
+  rating      Int        @db.SmallInt
+  comment     String?    @db.VarChar(1000)
+  createdAt   DateTime   @default(now()) @db.Timestamptz(3)
+
+  @@index([type, createdAt])
 }
 
 model TicketNote {

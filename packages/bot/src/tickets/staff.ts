@@ -15,6 +15,7 @@ import { messages, shared } from '../i18n/index.js';
 import { log } from '../log.js';
 import { archiveChannel, confirmClose, history } from './archive.js';
 import { timers } from './deadlines.js';
+import { feedbackPrefix } from './feedback.js';
 import { linkPrefix } from './link.js';
 import { canPublish, publish } from './publish.js';
 
@@ -44,7 +45,7 @@ const actions = [
 
 export function controls(
 	ticket: Pick<Ticket, 'id' | 'status' | 'assignedToId' | 'priority'> &
-		Partial<Pick<Ticket, 'type' | 'publicAtCreation'>>
+		Partial<Pick<Ticket, 'type' | 'publicAtCreation' | 'closedAfterResolution' | 'locale'>>
 ) {
 	const { id, status, assignedToId, priority } = ticket;
 	const prefix = staffPrefix + id + ':';
@@ -98,6 +99,14 @@ export function controls(
 				.setLabel(shared.ideasAccept)
 				.setStyle(ButtonStyle.Success)
 		);
+	if (status === 'RESOLVED' || (status === 'CLOSED' && ticket.closedAfterResolution)) {
+		lifecycle.addComponents(
+			new ButtonBuilder()
+				.setCustomId(feedbackPrefix + id)
+				.setStyle(ButtonStyle.Success)
+				.setLabel(messages(ticket.locale).feedbackRate)
+		);
+	}
 	const tools = new ActionRowBuilder<ButtonBuilder>();
 	for (const key of ['transferTicket', 'newNote', 'staffNotes', 'quickReply', 'moveTicket'] as const) {
 		tools.addComponents(

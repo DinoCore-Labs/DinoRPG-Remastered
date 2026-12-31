@@ -355,5 +355,15 @@
 	"searchTickets": "Find tickets by number or Discord user",
 	"searchPlayer": "Ticket author on Discord",
 	"searchPage": "Results page",
-	"searchEmpty": "No accessible tickets on this page."
+	"searchEmpty": "No accessible tickets on this page.",
+	"feedbackRate": "⭐ Rate support",
+	"feedbackScore": "Your rating out of 5",
+	"feedbackComment": "Optional comment for admins",
+	"feedbackPrivacy": "Admins can link your feedback to this ticket. Do not share sensitive information.",
+	"feedbackOnly": "Only the ticket author can rate support.",
+	"feedbackThanks": "Thanks for your feedback!",
+	"feedbackAlready": "You have already rated this ticket.",
+	"feedbackStats": "Satisfaction · average out of 5 (ratings)",
+	"feedbackRead": "Read private feedback as an administrator",
+	"feedbackMissing": "No feedback for this ticket."
 }
