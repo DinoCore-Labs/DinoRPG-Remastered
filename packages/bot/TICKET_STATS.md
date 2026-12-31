@@ -8,7 +8,7 @@ Les administrateurs voient toutes les catégories du serveur. Les autres membres
 
 - **Tickets actifs maintenant** regroupe les tickets ouverts, pris en charge, en traitement ou en attente du joueur, quelle que soit leur ancienneté. Les tickets sans attribution font partie de ce total.
 - **Tickets créés** regroupe les tickets ouverts pendant la période sélectionnée. L’état et la priorité sont ceux du jour de consultation. Les tickets résolus puis archivés apparaissent comme fermés.
-- **Première réponse** mesure le temps entre la création et le premier message observé dans le salon, envoyé par un administrateur ou un membre du staff de la catégorie. Une prise en charge par bouton ne compte pas. L’auteur du ticket, les bots, les événements système et les webhooks sont exclus.
+- **Première réponse** mesure le temps entre la création et le premier message observé dans le salon, envoyé par un administrateur ou un membre du staff de la catégorie. Une réponse rapide envoyée par le staff compte aussi. Une prise en charge par bouton ne compte pas. L’auteur du ticket, les bots, les événements système et les webhooks sont exclus.
 - **Première résolution** mesure le temps entre la création et le premier passage au statut résolu, y compris via GitHub. Les réouvertures ne remettent pas ce compteur à zéro. Une fermeture seule ne constitue pas une résolution.
 - **Équipe** compte les actions manuelles effectuées pendant la période, même sur des tickets plus anciens. Chaque ligne affiche dans l’ordre les prises en charge, les résolutions et les fermetures. Les actions automatiques sont exclues. Dix personnes sont affichées par page.
 

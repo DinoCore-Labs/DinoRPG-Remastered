@@ -16,7 +16,7 @@ import { categories, isPublicType } from './panel.js';
 import { type Screenshot, screenshots } from './screenshots.js';
 import { controls } from './staff.js';
 
-const prefixes: Record<TicketType, string> = {
+export const prefixes: Record<TicketType, string> = {
 	BUG: 'bug',
 	SUGGESTION: 'suggestion',
 	TRANSLATION: 'traduction',
@@ -26,7 +26,7 @@ const prefixes: Record<TicketType, string> = {
 	OTHER: 'autre'
 };
 
-function permissions(guild: Guild, authorId: string, staff: string | null, visible: boolean) {
+export function permissions(guild: Guild, authorId: string, staff: string | null, visible: boolean) {
 	const access = [P.ViewChannel, P.SendMessages, P.ReadMessageHistory, P.AttachFiles];
 	const everyone = visible
 		? {
@@ -42,7 +42,7 @@ function permissions(guild: Guild, authorId: string, staff: string | null, visib
 	];
 }
 
-function matches(channel: TextChannel, rules: ReturnType<typeof permissions>) {
+export function matches(channel: TextChannel, rules: ReturnType<typeof permissions>) {
 	const actual = channel.permissionOverwrites.cache;
 	return (
 		actual.size === rules.length &&

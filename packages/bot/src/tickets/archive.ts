@@ -101,6 +101,8 @@ export async function transition(
 }
 
 const actions = (ui: ReturnType<typeof messages>): Record<TicketAction, string> => ({
+	TRANSFERRED: ui.transferTicket,
+	RECLASSIFIED: ui.moveTicket,
 	CREATED: ui.creation,
 	CLAIMED: ui.assignment,
 	UNASSIGNED: ui.released,
@@ -119,7 +121,13 @@ export async function history(i: MessageComponentInteraction, id: number) {
 	});
 	const lines = rows.map(row => {
 		const change =
-			row.action === 'PRIORITY_CHANGED' ? [row.fromPriority, row.toPriority] : [row.fromStatus, row.toStatus];
+			row.action === 'TRANSFERRED'
+				? [row.targetId]
+				: row.action === 'RECLASSIFIED'
+					? [row.fromType, row.toType]
+					: row.action === 'PRIORITY_CHANGED'
+						? [row.fromPriority, row.toPriority]
+						: [row.fromStatus, row.toStatus];
 		return [
 			row.createdAt.toISOString(),
 			row.actorId ?? 'Bot',
