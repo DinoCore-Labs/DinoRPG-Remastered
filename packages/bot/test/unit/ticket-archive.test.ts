@@ -56,12 +56,13 @@ it.each(['CLOSED', 'RESOLVED'] as const)('propose la bonne action pour %s', stat
 	});
 });
 it.each([false, true])('historique réservé au staff, autorisation=%s', async allowed => {
-	db.findFirst.mockResolvedValue({ category: { staffRoleId: 'staff' } });
+	db.findFirst.mockResolvedValue({ controlsId: 'm', category: { staffRoleId: 'staff' } });
 	db.findMany.mockReset().mockResolvedValue([{ action: 'CLOSED', actorId: 'staff', createdAt: new Date() }]);
 	const editReply = vi.fn();
 	await handleStaff({
 		guildId: 'g',
 		channelId: 'c',
+		message: { id: 'm' },
 		customId: staffPrefix + '42:history',
 		member: { roles: allowed ? ['staff'] : [] },
 		deferReply: vi.fn(),

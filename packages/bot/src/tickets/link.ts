@@ -37,15 +37,26 @@ function permitted(i: Interaction, role: string | null, assigned: string | null)
 }
 export async function linkIssue(i: Interaction) {
 	const ui = messages(i.locale);
-	const id = Number(i.customId.slice(linkPrefix.length));
+	const [rawId, stamp, ...extra] = i.customId.slice(linkPrefix.length).split(':');
+	const id = Number(rawId);
 	const fail = (content: string) =>
 		i.deferred ? i.editReply(content) : i.reply({ content, flags: MessageFlags.Ephemeral });
-	if (!i.guildId || !i.channelId || !Number.isInteger(id) || id < 1 || id > 2147483647) return fail(ui.invalidTicket);
+	if (
+		extra.length ||
+		!i.guildId ||
+		!i.channelId ||
+		!i.message?.id ||
+		!Number.isInteger(id) ||
+		id < 1 ||
+		id > 2147483647
+	)
+		return fail(ui.invalidTicket);
 	if (i.isModalSubmit()) await i.deferReply({ flags: MessageFlags.Ephemeral });
-	const where = { id, guildId: i.guildId, channelId: i.channelId };
+	const where = { id, guildId: i.guildId, channelId: i.channelId, controlsId: i.message.id };
 	const ticket = await prisma.ticket.findFirst({ where, include: { category: true, githubIssue: true } });
 	if (!ticket || !canPublish(ticket) || !permitted(i, ticket.category.staffRoleId, ticket.assignedToId))
 		return fail(ui.forbidden);
+	if (i.isModalSubmit() && stamp !== String(ticket.updatedAt.getTime())) return fail(ui.stale);
 	const base = 'https://github.com/' + repository + '/issues/';
 	if (ticket.githubIssue) return fail(ui.already + base + ticket.githubIssue.issueNumber);
 	const pending = ticket.githubPendingAt;
@@ -61,7 +72,7 @@ export async function linkIssue(i: Interaction) {
 		if (pending && i.memberPermissions?.has(P.Administrator)) label.setDescription(ui.unlockHelp);
 		return i.showModal(
 			new ModalBuilder()
-				.setCustomId(i.customId)
+				.setCustomId(i.customId + ':' + ticket.updatedAt.getTime())
 				.setTitle(ui.linkTicket + id)
 				.addLabelComponents(label)
 		);

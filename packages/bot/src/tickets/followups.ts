@@ -113,6 +113,8 @@ async function remind(channel: TextChannel, ticket: Ticket, warning: boolean, co
 					channelId: channel.id,
 					guildId: channel.guildId,
 					status: 'WAITING_USER',
+					githubPendingAt: null,
+					controlsId: ticket.controlsId,
 					updatedAt: ticket.updatedAt,
 					followUpSince: ticket.followUpSince,
 					remindedAt: ticket.remindedAt,
@@ -176,9 +178,16 @@ export async function sweep(client: Client, guildId: string, config: Policy) {
 				continue;
 			}
 			// Recheck after writes are locked. A concurrent reply rolls back the archive and restores permissions.
+			const concurrentReply = new Error('Concurrent reply');
 			const changed = await transition(channel, ticket, null, ticket.category.staffRoleId, async () => {
-				if (await hasReply(channel, ticket)) throw new Error('Concurrent reply');
+				if (await hasReply(channel, ticket)) throw concurrentReply;
+			}).catch(async error => {
+				if (error !== concurrentReply) throw error;
+				// Permissions and transaction have rolled back. The live listener may already have won.
+				await answered(channel, ticket);
+				return null;
 			});
+			if (!changed) continue;
 			log('ticket.auto_closed', { ticketId: ticket.id });
 			await refresh(channel, changed);
 			const ui = messages(ticket.locale);

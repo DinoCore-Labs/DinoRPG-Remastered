@@ -36,6 +36,6 @@ pnpm --filter @dinorpg/bot db:deploy
 pnpm --filter @dinorpg/bot build
 ```
 
-Les commandes sont enregistrées au démarrage. Sur un ancien ticket, un administrateur peut republier le panneau avec `/ticket controles`. Pour les tickets déjà fermés, la migration vérifie que la dernière fermeture a eu lieu depuis le statut résolu. Aucun nouveau paramètre d’environnement n’est nécessaire.
+Les commandes sont enregistrées au démarrage. Sur un ancien ticket, un administrateur peut actualiser le panneau avec `/ticket controles`. Pour les tickets déjà fermés, la migration vérifie que la dernière fermeture a eu lieu depuis le statut résolu. Aucun nouveau paramètre d’environnement n’est nécessaire.
 
 Le suivi de la première réponse commence avec les tickets créés après la migration. Seul l’horodatage du premier message admissible est enregistré pour cette mesure. Aucun contenu de message n’est collecté. Un message manqué pendant une indisponibilité du bot peut allonger le délai mesuré. Les erreurs d’enregistrement produisent l’événement `ticket.reply_tracking_failed`.

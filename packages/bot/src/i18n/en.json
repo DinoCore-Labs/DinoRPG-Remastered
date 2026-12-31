@@ -101,7 +101,7 @@
 	"pong": "🏓 Pong!",
 	"tickets": "Manage tickets",
 	"setup": "Install or refresh the panel in this channel",
-	"controls": "Repost ticket controls in its channel",
+	"controls": "Refresh ticket controls or recreate them if the message was deleted",
 	"retry": "Create a missing channel or recover the ticket summary",
 	"number": "Ticket number",
 	"admins": "Only server administrators can use this command.",

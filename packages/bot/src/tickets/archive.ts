@@ -40,7 +40,7 @@ export function archivePermissions(channel: TextChannel, snapshot: string | null
 
 export async function transition(
 	channel: TextChannel,
-	ticket: Ticket,
+	ticket: Ticket & { githubIssue?: { revision: number; issueState: string | null; closeReason: string | null } | null },
 	actorId: string | null,
 	role: string | null,
 	afterLock?: () => Promise<void>
@@ -58,10 +58,24 @@ export async function transition(
 						id: ticket.id,
 						guildId: channel.guild.id,
 						channelId: channel.id,
+						controlsId: ticket.controlsId,
+						...(closing ? { githubPendingAt: null } : {}),
 						status: ticket.status,
 						updatedAt: ticket.updatedAt,
 						...(actorId === null
-							? { followUpSince: ticket.followUpSince, githubPendingAt: null, warnedAt: ticket.warnedAt }
+							? {
+									followUpSince: ticket.followUpSince,
+									warnedAt: ticket.warnedAt,
+									githubIssue: ticket.githubIssue
+										? {
+												is: {
+													revision: ticket.githubIssue.revision,
+													issueState: ticket.githubIssue.issueState,
+													closeReason: ticket.githubIssue.closeReason
+												}
+											}
+										: null
+								}
 							: {}),
 						category: { staffRoleId: role }
 					},

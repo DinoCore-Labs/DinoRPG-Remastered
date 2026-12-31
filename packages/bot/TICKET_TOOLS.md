@@ -35,4 +35,14 @@ pnpm --filter @dinorpg/bot db:deploy
 pnpm --filter @dinorpg/bot build
 ```
 
-Redémarrer le service. Pour un ancien ticket, un administrateur peut publier les nouveaux boutons avec `/ticket controles` dans le salon concerné. Le bot doit pouvoir gérer les salons et leurs permissions pour les reclasser.
+Redémarrer le service. Pour un ancien ticket, un administrateur peut actualiser le panneau avec `/ticket controles` dans le salon concerné. Le bot modifie le message existant en conservant le résumé et les captures. Si le message manque, il recrée uniquement les contrôles. Les boutons d’un ancien panneau remplacé ne sont plus utilisables. Le bot doit pouvoir gérer les salons et leurs permissions pour les reclasser.
+
+## Vérifications avant la mise en production
+
+Utiliser un serveur et un jeton de test séparés. Vérifier les scénarios suivants avec un compte joueur et un compte du staff.
+
+1. Joindre une image à un bug, puis actualiser deux fois les contrôles. Vérifier que le résumé et la capture restent sur un seul message et que l’aperçu GitHub contient le lien vers ce message. Annuler la publication.
+2. Restreindre l’accès à un salon auparavant public. Vérifier que son titre ne figure plus dans les propositions de doublons du joueur.
+3. Transférer un ticket pendant qu’un autre modérateur remplit un formulaire. Vérifier que le formulaire périmé est refusé. Si la publication GitHub reste incertaine, vérifier le dépôt puis associer l’issue existante ou suivre la procédure de déblocage avant de résoudre ou de fermer.
+4. Répondre à un ticket en attente avant sa fermeture. Vérifier les droits d’écriture et le retour en traitement. Sur un autre ticket résolu, contrôler l’archivage puis la réouverture.
+5. Envoyer un avis en tant qu’auteur. Vérifier que la confirmation est privée, qu’un deuxième envoi est refusé, que les statistiques sont limitées aux catégories autorisées et que seul un administrateur peut lire le commentaire.

@@ -26,7 +26,12 @@ const update = vi.fn(),
 	wait = vi.fn(),
 	editReply = vi.fn();
 const everyone = { id: 'g' };
-const guild = { id: 'g', roles: { everyone }, members: { fetch: async () => user }, channels: { cache: new Map() } };
+const guild = {
+	id: 'g',
+	roles: { everyone },
+	members: { fetch: async () => user },
+	channels: { cache: new Map(), fetch: vi.fn() }
+};
 function submit(type = 'BUG') {
 	return submitForm({
 		guildId: 'g',
@@ -54,6 +59,7 @@ function channel(visible = true, publicRead = true) {
 beforeEach(() => {
 	vi.resetAllMocks();
 	guild.channels.cache.clear();
+	guild.channels.fetch.mockResolvedValue(guild.channels.cache);
 	guild.channels.cache.set('c', channel());
 	db.findMany.mockResolvedValue([{ id: 12, title, channelId: 'c' }]);
 	db.findUnique.mockResolvedValue({ guildId: 'g', messageId: 'm' });
@@ -126,4 +132,26 @@ it('checks the panel again after confirmation', async () => {
 	db.findUnique.mockResolvedValueOnce({ guildId: 'g', messageId: 'm' }).mockResolvedValueOnce(null);
 	expect(await submit()).toBe(ui.unavailable);
 	expect(db.create).not.toHaveBeenCalled();
+});
+
+it('checks current permissions before displaying a cached public title', async () => {
+	guild.channels.fetch.mockResolvedValueOnce(new Map([['c', channel(true, false)]]));
+	expect(await submit()).toBe('created');
+	expect(guild.channels.fetch).toHaveBeenCalledOnce();
+	expect(editReply).not.toHaveBeenCalled();
+});
+it('omits candidates when Discord cannot confirm access', async () => {
+	guild.channels.fetch.mockRejectedValueOnce(new Error('offline'));
+	expect(await submit()).toBe('created');
+	expect(editReply).not.toHaveBeenCalled();
+});
+
+it('checks all ranked matches with one channel list, including matches behind hidden tickets', async () => {
+	db.findMany.mockResolvedValue(
+		Array.from({ length: 10 }, (_, i) => ({ id: i + 1, title, channelId: i === 0 ? 'c' : 'hidden' }))
+	);
+	await submit();
+	expect(guild.channels.fetch).toHaveBeenCalledOnce();
+	expect(editReply.mock.calls[0][0].content).toContain('[#1]');
+	expect(editReply.mock.calls[0][0].content).not.toContain('hidden');
 });

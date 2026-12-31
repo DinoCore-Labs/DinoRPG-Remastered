@@ -19,6 +19,7 @@ vi.mock('../../src/github/app.js', async original => ({
 }));
 const ticket = {
 	id: 1,
+	updatedAt: new Date(100),
 	type: 'BUG',
 	status: 'OPEN',
 	publicAtCreation: true,
@@ -30,7 +31,8 @@ const run = (raw = '17', admin = false, roles = ['staff']) => {
 	return linkIssue({
 		...auth,
 		user: { id: 's' },
-		customId: linkPrefix + '1',
+		message: { id: 'm' },
+		customId: linkPrefix + '1:100',
 		guildId: 'g',
 		channelId: 'c',
 		isButton: () => false,
@@ -124,4 +126,12 @@ it('requires acceptance before linking a suggestion to an existing issue', async
 	expect(db.update).not.toHaveBeenCalled();
 	await run();
 	expect(db.update.mock.calls[0][0].where.suggestionCard).toEqual({ is: { phase: 'ACCEPTED', hidden: false } });
+});
+
+it('checks the originating panel and rejects a form opened before a transfer', async () => {
+	db.findFirst.mockResolvedValue({ ...ticket, updatedAt: new Date(101) });
+	await run();
+	expect(db.findFirst.mock.calls[0][0].where.controlsId).toBe('m');
+	expect(db.request).not.toHaveBeenCalled();
+	expect(db.update).not.toHaveBeenCalled();
 });

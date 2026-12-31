@@ -217,6 +217,7 @@ it('rebuilds private permissions and clears assignment on a category change', as
 	});
 });
 it('restores previous permissions if the database commit fails', async () => {
+	db.ticket.findUniqueOrThrow.mockResolvedValue({ ...t, updatedAt: new Date(2) });
 	const moved = { ...channel, name: 'signalement-0004', permissionOverwrites: { cache: rules('reports') } };
 	channel.edit.mockResolvedValue(moved);
 	guild.channels.fetch.mockResolvedValueOnce(channel).mockResolvedValueOnce(moved);
@@ -229,4 +230,35 @@ it('restores previous permissions if the database commit fails', async () => {
 		name: 'compte-0004',
 		permissionOverwrites: permissions(guild as unknown as Guild, 'u', 'staff', false)
 	});
+});
+
+it('does not send a quick reply if the ticket changed while fetching Discord', async () => {
+	db.ticket.findFirst.mockResolvedValueOnce(t).mockResolvedValueOnce(null);
+	await run(interaction('quickReply', true, 'replyReview'));
+	expect(db.ticket.findFirst.mock.calls[1][0].where).toMatchObject({
+		controlsId: 'm',
+		updatedAt: t.updatedAt,
+		assignedToId: 'mod'
+	});
+	expect(channel.send).not.toHaveBeenCalled();
+});
+it('reports a competing staff action without editing the summary', async () => {
+	db.ticket.update.mockRejectedValueOnce({ code: 'P2025' });
+	const i = interaction('newNote', true, 'private');
+	await run(i);
+	expect(i.editReply).toHaveBeenCalledWith(messages('fr').changed);
+	expect(i.message.edit).not.toHaveBeenCalled();
+});
+it('does not overwrite later manual permissions after a failed move', async () => {
+	const moved = { ...channel, name: 'signalement-0004', permissionOverwrites: { cache: rules('reports') } };
+	channel.edit.mockResolvedValue(moved);
+	guild.channels.fetch
+		.mockResolvedValueOnce(channel)
+		.mockResolvedValueOnce({ ...moved, permissionOverwrites: { cache: rules('custom') } });
+	db.$transaction.mockImplementation(async fn => {
+		await fn(db);
+		throw new Error('rollback');
+	});
+	await run(interaction('moveTicket', true));
+	expect(channel.edit).toHaveBeenCalledOnce();
 });
