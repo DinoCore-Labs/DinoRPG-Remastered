@@ -73,6 +73,9 @@ model TicketCategory {
 }
 
 model Ticket {
+  followUpSince    DateTime?          @db.Timestamptz(3)
+  remindedAt       DateTime?          @db.Timestamptz(3)
+  warnedAt         DateTime?          @db.Timestamptz(3)
   locale           String             @default("fr")
   controlsId       String?
   syncJobs         GithubSyncJob[]
@@ -101,6 +104,7 @@ model Ticket {
 
   @@unique([id, type])
   @@index([guildId, status, createdAt])
+  @@index([guildId, status, followUpSince])
   @@index([guildId, authorId, status])
   @@index([guildId, assignedToId, status])
 }

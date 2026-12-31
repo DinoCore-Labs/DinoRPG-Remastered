@@ -314,5 +314,9 @@
 	"createAnyway": "Créer quand même",
 	"duplicateHint": "Consulte les liens ci-dessus. Tu as 5 minutes pour créer ton ticket ou annuler.",
 	"duplicateExpired": "Délai expiré. Aucun ticket créé. Rouvre le formulaire pour réessayer.",
-	"creatingTicket": "Création du ticket…"
+	"creatingTicket": "Création du ticket…",
+	"ticketReminder": "L’équipe attend ta réponse. Peux-tu nous donner les informations demandées dans ce salon ?",
+	"ticketWarning": "Dernier rappel. Sans réponse de ta part dans ce salon, ce ticket sera fermé {deadline}.",
+	"ticketTimedOut": "Ticket fermé automatiquement faute de réponse. Le salon reste consultable en lecture seule.",
+	"ticketArchived": "Ticket résolu et archivé automatiquement. Le salon reste consultable en lecture seule."
 }

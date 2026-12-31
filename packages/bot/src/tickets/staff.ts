@@ -14,6 +14,7 @@ import type { Ticket, TicketAction, TicketPriority, TicketStatus } from '../gene
 import { messages, shared } from '../i18n/index.js';
 import { log } from '../log.js';
 import { archiveChannel, confirmClose, history } from './archive.js';
+import { timers } from './deadlines.js';
 import { linkPrefix } from './link.js';
 import { canPublish, publish } from './publish.js';
 
@@ -222,6 +223,7 @@ export async function handleStaff(i: StaffInteraction) {
 				category: { staffRoleId: role }
 			},
 			data: {
+				...timers(ticket.status, status),
 				...(process.env.GITHUB_SYNC_ENABLED === 'true' &&
 				ticket.githubIssue &&
 				ticket.publicAtCreation &&

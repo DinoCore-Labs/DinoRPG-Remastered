@@ -13,6 +13,7 @@ import {
 import { prisma } from '../database/prisma.js';
 import type { Ticket, TicketAction } from '../generated/prisma/client.js';
 import { messages } from '../i18n/index.js';
+import { timers } from './deadlines.js';
 
 const write = P.SendMessages | P.AttachFiles | P.CreatePublicThreads | P.CreatePrivateThreads | P.SendMessagesInThreads;
 type Saved = { id: string; allow: string; deny: string };
@@ -37,7 +38,13 @@ export function archivePermissions(channel: TextChannel, snapshot: string | null
 	return { previous, next, backup };
 }
 
-export async function transition(channel: TextChannel, ticket: Ticket, actorId: string, role: string | null) {
+export async function transition(
+	channel: TextChannel,
+	ticket: Ticket,
+	actorId: string | null,
+	role: string | null,
+	afterLock?: () => Promise<void>
+) {
 	const closing = ticket.status !== 'CLOSED';
 	if (!closing && !ticket.archivedWrites) throw new Error('Missing archive permissions');
 	const { previous, next, backup } = archivePermissions(channel, closing ? null : ticket.archivedWrites);
@@ -53,10 +60,14 @@ export async function transition(channel: TextChannel, ticket: Ticket, actorId: 
 						channelId: channel.id,
 						status: ticket.status,
 						updatedAt: ticket.updatedAt,
+						...(actorId === null
+							? { followUpSince: ticket.followUpSince, githubPendingAt: null, warnedAt: ticket.warnedAt }
+							: {}),
 						category: { staffRoleId: role }
 					},
 					data: {
 						status,
+						...timers(ticket.status, status),
 						closedAt: closing ? new Date() : null,
 						archivedWrites: closing ? backup : null,
 						assignedToId: closing ? ticket.assignedToId : null,
@@ -67,6 +78,13 @@ export async function transition(channel: TextChannel, ticket: Ticket, actorId: 
 				});
 				await channel.permissionOverwrites.set(next, 'Ticket #' + ticket.id + ' · ' + status);
 				applied = true;
+				try {
+					await afterLock?.();
+				} catch (error) {
+					await channel.permissionOverwrites.set(previous, 'Annulation de la transition');
+					applied = false;
+					throw error;
+				}
 				return result;
 			},
 			{ timeout: 15000 }

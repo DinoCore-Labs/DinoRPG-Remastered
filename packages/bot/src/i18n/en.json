@@ -314,5 +314,9 @@
 	"createAnyway": "Create anyway",
 	"duplicateHint": "Check the links above. You have 5 minutes to create your ticket or cancel.",
 	"duplicateExpired": "Time expired. No ticket was created. Reopen the form to try again.",
-	"creatingTicket": "Creating ticket…"
+	"creatingTicket": "Creating ticket…",
+	"ticketReminder": "The team is waiting for your reply. Please send the requested information in this channel.",
+	"ticketWarning": "Final reminder. Without a reply from you in this channel, this ticket will close {deadline}.",
+	"ticketTimedOut": "Ticket automatically closed due to no reply. This channel remains available in read-only mode.",
+	"ticketArchived": "Resolved ticket automatically archived. This channel remains available in read-only mode."
 }

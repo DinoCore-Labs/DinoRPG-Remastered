@@ -3,6 +3,7 @@ import type { Client } from 'discord.js';
 import { prisma } from '../database/prisma.js';
 import type { GithubSyncJob, Prisma, TicketPriority, TicketStatus } from '../generated/prisma/client.js';
 import { log } from '../log.js';
+import { timers } from '../tickets/deadlines.js';
 import { controls } from '../tickets/staff.js';
 import { issueToken, repository, request } from './app.js';
 import { prepareLabels } from './labels.js';
@@ -94,7 +95,7 @@ export async function reconcile(job: GithubSyncJob, client: Client, guildId: str
 			if (!events.length) return t;
 			return tx.ticket.update({
 				where: { id: t.id, updatedAt: t.updatedAt, status: t.status, priority: t.priority },
-				data: { status, priority: next, history: { create: events } }
+				data: { ...timers(t.status, status), status, priority: next, history: { create: events } }
 			});
 		});
 		if (current.channelId && current.controlsId && current.status !== 'CLOSED') {
