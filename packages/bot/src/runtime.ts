@@ -32,8 +32,9 @@ import { startFollowUps } from './tickets/followups.js';
 import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
-import { handleStaff, staffPrefix } from './tickets/staff.js';
+import { handleStaff, staffPrefix, toolPrefix } from './tickets/staff.js';
 import { recordReply } from './tickets/stats.js';
+import { handleTool } from './tickets/tools.js';
 
 // --- Types ---
 type Command = {
@@ -110,6 +111,8 @@ client.on(Events.InteractionCreate, async interaction => {
 			await suggestionButton(interaction);
 		} else if (interaction.isButton() && interaction.customId.startsWith(statsPrefix)) {
 			await statsButton(interaction);
+		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(toolPrefix)) {
+			await handleTool(interaction);
 		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {
 			await linkIssue(interaction);
 		} else if (

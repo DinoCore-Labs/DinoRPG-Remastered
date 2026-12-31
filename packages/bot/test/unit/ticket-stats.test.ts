@@ -18,6 +18,8 @@ const db = vi.hoisted(() => ({
 }));
 vi.mock('../../src/database/prisma.js', () => ({ prisma: db }));
 const interaction = () => ({
+	isChatInputCommand: () => true,
+	options: { getSubcommand: () => 'stats' },
 	guildId: 'g',
 	locale: 'fr',
 	memberPermissions: { has: () => false },
@@ -41,7 +43,10 @@ afterEach(() => {
 	vi.unstubAllEnvs();
 });
 it('registers a separate ephemeral staff command scoped to the authorized types', async () => {
-	expect(ticketsCommand.data.toJSON()).toMatchObject({ name: 'tickets', options: [{ name: 'stats' }] });
+	expect(ticketsCommand.data.toJSON()).toMatchObject({
+		name: 'tickets',
+		options: [{ name: 'stats' }, { name: 'search' }]
+	});
 	const i = interaction();
 	await ticketsCommand.execute(i as unknown as ChatInputCommandInteraction);
 	expect(i.deferReply).toHaveBeenCalledWith({ flags: MessageFlags.Ephemeral });
@@ -147,4 +152,26 @@ it('records only the timestamp of an eligible first staff reply', async () => {
 		},
 		data: { firstReplyAt: new Date(123) }
 	});
+});
+
+it('scopes ticket search to staff categories and combines player and number filters', async () => {
+	const i = {
+		...interaction(),
+		options: {
+			getSubcommand: () => 'search',
+			getInteger: (k: string) => (k === 'numero' ? 42 : 1),
+			getUser: () => ({ id: 'u' })
+		}
+	};
+	db.ticket.findMany.mockResolvedValue([
+		{ id: 42, type: 'BUG', status: 'OPEN', channelId: 'ch', createdAt: new Date() }
+	]);
+	await ticketsCommand.execute(i as unknown as ChatInputCommandInteraction);
+	expect(db.ticket.findMany.mock.calls[0][0]).toMatchObject({
+		where: { guildId: 'g', type: { in: ['BUG'] }, authorId: 'u', id: 42 },
+		take: 11,
+		skip: 0
+	});
+	expect(i.editReply.mock.calls[0][0].content).toContain('<#ch>');
+	expect(db.$transaction).not.toHaveBeenCalled();
 });

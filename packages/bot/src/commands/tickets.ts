@@ -10,6 +10,7 @@ import {
 	SlashCommandBuilder
 } from 'discord.js';
 
+import { prisma } from '../database/prisma.js';
 import { messages, translations } from '../i18n/index.js';
 import { categories } from '../tickets/panel.js';
 import { statistics, visibleTypes } from '../tickets/stats.js';
@@ -121,6 +122,47 @@ async function show(i: ChatInputCommandInteraction | ButtonInteraction, days: nu
 		!roles ? [] : Array.isArray(roles) ? roles : [...roles.cache.keys()]
 	);
 	if (!types.length) return i.editReply(denied);
+	if (i.isChatInputCommand() && i.options.getSubcommand() === 'search') {
+		const ui = messages(i.locale);
+		const id = i.options.getInteger('numero');
+		const authorId = i.options.getUser('joueur')?.id;
+		const page = i.options.getInteger('page') ?? 1;
+		if (!id && !authorId) return i.editReply(ui.searchTickets);
+		const rows = await prisma.ticket.findMany({
+			where: { guildId: i.guildId, type: { in: types }, ...(id ? { id } : {}), ...(authorId ? { authorId } : {}) },
+			orderBy: { id: 'desc' },
+			skip: (page - 1) * 10,
+			take: 11,
+			select: { id: true, type: true, channelId: true, status: true, createdAt: true }
+		});
+		if (!rows.length) return i.editReply(ui.searchEmpty);
+		const labels = {
+			OPEN: ui.open,
+			CLAIMED: ui.claimed,
+			IN_PROGRESS: ui.workingOn,
+			WAITING_USER: ui.waiting,
+			RESOLVED: ui.resolved,
+			CLOSED: ui.closedStatus
+		};
+		const lines = rows
+			.slice(0, 10)
+			.map(
+				row =>
+					categories[row.type][0] +
+					' **#' +
+					row.id +
+					'** · ' +
+					labels[row.status] +
+					' · <t:' +
+					Math.floor(+row.createdAt / 1000) +
+					':d> · ' +
+					(row.channelId ? '<#' + row.channelId + '>' : '—')
+			);
+		return i.editReply({
+			content: lines.join('\n') + '\n' + ui.searchPage + ' · ' + page + (rows.length > 10 ? ' → ' + (page + 1) : ''),
+			allowedMentions: { parse: [] }
+		});
+	}
 	return i.editReply(dashboard(await statistics(i.guildId, types, days), i.locale, page));
 }
 
@@ -141,6 +183,34 @@ export const ticketsCommand = {
 				.setName('stats')
 				.setDescription(messages().statsCommand)
 				.setDescriptionLocalizations(translations('statsCommand'))
+		)
+		.addSubcommand(sub =>
+			sub
+				.setName('search')
+				.setDescription(messages().searchTickets)
+				.setDescriptionLocalizations(translations('searchTickets'))
+				.addIntegerOption(o =>
+					o
+						.setName('numero')
+						.setDescription(messages().number)
+						.setDescriptionLocalizations(translations('number'))
+						.setMinValue(1)
+						.setMaxValue(2147483647)
+				)
+				.addUserOption(o =>
+					o
+						.setName('joueur')
+						.setDescription(messages().searchPlayer)
+						.setDescriptionLocalizations(translations('searchPlayer'))
+				)
+				.addIntegerOption(o =>
+					o
+						.setName('page')
+						.setDescription(messages().searchPage)
+						.setDescriptionLocalizations(translations('searchPage'))
+						.setMinValue(1)
+						.setMaxValue(214748364)
+				)
 		),
 	async execute(i: ChatInputCommandInteraction) {
 		await i.deferReply({ flags: MessageFlags.Ephemeral });

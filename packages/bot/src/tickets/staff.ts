@@ -18,6 +18,7 @@ import { timers } from './deadlines.js';
 import { linkPrefix } from './link.js';
 import { canPublish, publish } from './publish.js';
 
+export const toolPrefix = 'dinorpg:tools:';
 export const staffPrefix = 'dinorpg:staff:';
 const statuses: Record<TicketStatus, string> = {
 	OPEN: shared.open,
@@ -97,6 +98,16 @@ export function controls(
 				.setLabel(shared.ideasAccept)
 				.setStyle(ButtonStyle.Success)
 		);
+	const tools = new ActionRowBuilder<ButtonBuilder>();
+	for (const key of ['transferTicket', 'newNote', 'staffNotes', 'quickReply', 'moveTicket'] as const) {
+		tools.addComponents(
+			new ButtonBuilder()
+				.setCustomId(toolPrefix + id + ':' + key)
+				.setStyle(ButtonStyle.Secondary)
+				.setLabel(shared[key])
+				.setDisabled(finished && key !== 'staffNotes')
+		);
+	}
 	return {
 		content:
 			'**' +
@@ -105,7 +116,7 @@ export function controls(
 			priorities[priority] +
 			' · ' +
 			(assignedToId ? '<@' + assignedToId + '>' : shared.unassigned),
-		components: [buttons, new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu), lifecycle],
+		components: [buttons, new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu), lifecycle, tools],
 		allowedMentions: { parse: [] as never[] }
 	};
 }
