@@ -18,6 +18,7 @@ import { progressionCommands } from './commands/progression.js';
 import { rulesButton, rulesCommand } from './commands/rules.js';
 import { suggestionButton, suggestionsCommand } from './commands/suggestions.js';
 import { ticketCommand } from './commands/ticket.js';
+import { statsButton, statsPrefix, ticketsCommand } from './commands/tickets.js';
 import { prisma } from './database/prisma.js';
 import registerGuildMemberAddEvent from './events/guildMemberAdd.js';
 import { startSync } from './github/sync.js';
@@ -32,6 +33,7 @@ import { formPrefix, openForm, submitForm } from './tickets/forms.js';
 import { linkIssue, linkPrefix } from './tickets/link.js';
 import { panelId } from './tickets/panel.js';
 import { handleStaff, staffPrefix } from './tickets/staff.js';
+import { recordReply } from './tickets/stats.js';
 
 // --- Types ---
 type Command = {
@@ -54,6 +56,7 @@ const commands: Command[] = [
 	pingCommand,
 	fixRolesCommand,
 	ticketCommand,
+	ticketsCommand,
 	bugsCommand,
 	suggestionsCommand,
 	rulesCommand,
@@ -105,6 +108,8 @@ client.on(Events.InteractionCreate, async interaction => {
 			await bugButton(interaction);
 		} else if (interaction.isButton() && interaction.customId.startsWith('idea:')) {
 			await suggestionButton(interaction);
+		} else if (interaction.isButton() && interaction.customId.startsWith(statsPrefix)) {
+			await statsButton(interaction);
 		} else if ((interaction.isButton() || interaction.isModalSubmit()) && interaction.customId.startsWith(linkPrefix)) {
 			await linkIssue(interaction);
 		} else if (
@@ -142,11 +147,13 @@ let stopSync: Awaited<ReturnType<typeof startSync>>;
 let stopping = false;
 client.on(Events.MessageCreate, async message => {
 	if (stopping) return;
+	const reply = recordReply(message).catch(error => log('ticket.reply_tracking_failed', {}, error));
 	try {
 		await handleXp(message);
 	} catch (error) {
 		log('xp.processing_failed', {}, error);
 	}
+	await reply;
 });
 
 async function shutdown() {

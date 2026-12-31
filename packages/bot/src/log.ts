@@ -25,6 +25,7 @@ const events = {
 	'xp.role_failed': 'warn',
 	'xp.member_failed': 'warn',
 	'xp.processing_failed': 'error',
+	'ticket.reply_tracking_failed': 'warn',
 	'ticket.followup_failed': 'warn',
 	'ticket.followup_disabled': 'warn',
 	'ticket.followup_sent': 'info',

@@ -318,5 +318,20 @@
 	"ticketReminder": "The team is waiting for your reply. Please send the requested information in this channel.",
 	"ticketWarning": "Final reminder. Without a reply from you in this channel, this ticket will close {deadline}.",
 	"ticketTimedOut": "Ticket automatically closed due to no reply. This channel remains available in read-only mode.",
-	"ticketArchived": "Resolved ticket automatically archived. This channel remains available in read-only mode."
+	"ticketArchived": "Resolved ticket automatically archived. This channel remains available in read-only mode.",
+	"statsTitle": "Support statistics",
+	"statsCommand": "View staff ticket statistics",
+	"statsNow": "Active tickets now",
+	"statsDays": "days",
+	"statsCreated": "Tickets created",
+	"statsCategory": "By category",
+	"statsStatus": "Current status",
+	"statsTimes": "Average times · sample size in parentheses",
+	"statsReply": "First staff reply",
+	"statsResolved": "First resolution",
+	"statsTeam": "Team",
+	"statsActions": "Claims · resolutions · closures",
+	"statsRefresh": "Refresh",
+	"statsSummary": "Overview",
+	"statsScope": "Accessible categories"
 }
