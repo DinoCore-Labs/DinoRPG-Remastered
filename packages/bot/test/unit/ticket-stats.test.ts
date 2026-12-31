@@ -14,6 +14,7 @@ const db = vi.hoisted(() => ({
 	ticketCategory: { findMany: vi.fn() },
 	ticket: { count: vi.fn(), groupBy: vi.fn(), findMany: vi.fn(), updateMany: vi.fn() },
 	ticketHistory: { groupBy: vi.fn() },
+	ticketFeedback: { groupBy: vi.fn() },
 	$transaction: vi.fn()
 }));
 vi.mock('../../src/database/prisma.js', () => ({ prisma: db }));
@@ -38,6 +39,7 @@ beforeEach(() => {
 	db.ticket.count.mockResolvedValue(1);
 	db.ticket.findMany.mockResolvedValue([]);
 	db.ticketHistory.groupBy.mockResolvedValue([]);
+	db.ticketFeedback.groupBy.mockResolvedValue([]);
 });
 afterEach(() => {
 	vi.unstubAllEnvs();
@@ -45,7 +47,7 @@ afterEach(() => {
 it('registers a separate ephemeral staff command scoped to the authorized types', async () => {
 	expect(ticketsCommand.data.toJSON()).toMatchObject({
 		name: 'tickets',
-		options: [{ name: 'stats' }, { name: 'search' }]
+		options: [{ name: 'stats' }, { name: 'search' }, { name: 'avis' }]
 	});
 	const i = interaction();
 	await ticketsCommand.execute(i as unknown as ChatInputCommandInteraction);
@@ -174,4 +176,25 @@ it('scopes ticket search to staff categories and combines player and number filt
 	});
 	expect(i.editReply.mock.calls[0][0].content).toContain('<#ch>');
 	expect(db.$transaction).not.toHaveBeenCalled();
+});
+
+it('weights scores by review count, retaining unassigned tickets only in category and overall averages', async () => {
+	const now = new Date();
+	db.ticketFeedback.groupBy.mockResolvedValue([
+		{ type: 'BUG', moderatorId: 'mod', _sum: { rating: 9 }, _count: 2 },
+		{ type: 'BUG', moderatorId: null, _sum: { rating: 2 }, _count: 1 },
+		{ type: 'OTHER', moderatorId: 'mod', _sum: { rating: 1 }, _count: 1 }
+	]);
+	const data = await statistics('g', ['BUG', 'OTHER'], 7, now);
+	expect(db.ticketFeedback.groupBy.mock.calls[0][0].where).toEqual({
+		ticket: { guildId: 'g' },
+		type: { in: ['BUG', 'OTHER'] },
+		createdAt: { gte: new Date(+now - 7 * 86400000), lte: now }
+	});
+	expect(data.feedback.overall).toEqual({ total: 12, count: 4 });
+	expect(data.feedback.byType.get('BUG')).toEqual({ total: 11, count: 3 });
+	expect(data.feedback.byModerator.get('mod')).toEqual({ total: 10, count: 3 });
+	expect(data.staff).toHaveLength(1);
+	expect(dashboard(data, 'fr', 0).embeds[0].toJSON().fields?.[4].name).toContain('3/5 (4)');
+	expect(dashboard(data, 'fr', 1).embeds[0].toJSON().fields?.[0].value).toContain('3,33/5 (3)');
 });

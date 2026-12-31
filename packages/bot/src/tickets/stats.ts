@@ -44,10 +44,16 @@ export async function recordReply(message: Message) {
 	});
 }
 
+type Score = { total: number; count: number };
+function addScore(score: Score, total: number, count: number) {
+	score.total += total;
+	score.count += count;
+}
+
 export async function statistics(guildId: string, types: TicketType[], days: number, now = new Date()) {
 	const scope = { guildId, type: { in: types } };
 	const period = { gte: new Date(now.getTime() - days * 86400000), lte: now };
-	const [active, unassigned, opened, events] = await prisma.$transaction(
+	const [active, unassigned, opened, events, ratings] = await prisma.$transaction(
 		[
 			prisma.ticket.groupBy({
 				by: ['status'],
@@ -80,6 +86,12 @@ export async function statistics(guildId: string, types: TicketType[], days: num
 					OR: [{ action: { in: ['CLAIMED', 'CLOSED'] } }, { action: 'STATUS_CHANGED', toStatus: 'RESOLVED' }]
 				},
 				_count: true
+			}),
+			prisma.ticketFeedback.groupBy({
+				by: ['type', 'moderatorId'],
+				where: { type: { in: types }, ticket: { guildId }, createdAt: period },
+				_sum: { rating: true },
+				_count: true
 			})
 		],
 		{ isolationLevel: 'RepeatableRead' }
@@ -92,6 +104,21 @@ export async function statistics(guildId: string, types: TicketType[], days: num
 		else if (event.action === 'CLOSED') counts.closed = event._count;
 		else counts.resolved = event._count;
 		staff.set(event.actorId, counts);
+	}
+	const overall = { total: 0, count: 0 };
+	const byType = new Map<TicketType, Score>();
+	const byModerator = new Map<string, Score>();
+	for (const row of ratings) {
+		const total = row._sum.rating ?? 0;
+		addScore(overall, total, row._count);
+		const category = byType.get(row.type) ?? { total: 0, count: 0 };
+		addScore(category, total, row._count);
+		byType.set(row.type, category);
+		if (!row.moderatorId) continue;
+		const moderator = byModerator.get(row.moderatorId) ?? { total: 0, count: 0 };
+		addScore(moderator, total, row._count);
+		byModerator.set(row.moderatorId, moderator);
+		if (!staff.has(row.moderatorId)) staff.set(row.moderatorId, { claimed: 0, resolved: 0, closed: 0 });
 	}
 	const average = (end: (row: (typeof opened)[number]) => Date | null | undefined) => {
 		let total = 0,
@@ -113,6 +140,7 @@ export async function statistics(guildId: string, types: TicketType[], days: num
 		opened,
 		reply: average(t => t.firstReplyAt),
 		resolution: average(t => t.history[0]?.createdAt),
+		feedback: { overall, byType, byModerator },
 		staff: [...staff].sort(([a], [b]) => a.localeCompare(b))
 	};
 }

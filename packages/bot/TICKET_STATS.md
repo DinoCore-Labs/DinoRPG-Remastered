@@ -12,7 +12,20 @@ Les administrateurs voient toutes les catégories du serveur. Les autres membres
 - **Première résolution** mesure le temps entre la création et le premier passage au statut résolu, y compris via GitHub. Les réouvertures ne remettent pas ce compteur à zéro. Une fermeture seule ne constitue pas une résolution.
 - **Équipe** compte les actions manuelles effectuées pendant la période, même sur des tickets plus anciens. Chaque ligne affiche dans l’ordre les prises en charge, les résolutions et les fermetures. Les actions automatiques sont exclues. Dix personnes sont affichées par page.
 
-Les moyennes portent sur les tickets créés pendant la période et disposant de la mesure. Le nombre de mesures figure entre parenthèses. Un tiret indique une absence de données.
+Les délais moyens portent sur les tickets créés pendant la période et disposant de la mesure. Le nombre de mesures figure entre parenthèses. Un tiret indique une absence de données.
+
+## Satisfaction des joueurs
+
+Le bouton **⭐ Évaluer l’assistance** apparaît dans le panneau du ticket après résolution manuelle ou via GitHub. Seul l’auteur peut envoyer une note de 1 à 5 étoiles et un commentaire facultatif de 1 000 caractères maximum. Le formulaire et la confirmation sont privés. Les avis sont liés au ticket et ne sont donc pas anonymes.
+
+L’évaluation reste possible après l’archivage d’un ticket résolu. Une fermeture sans résolution ne donne pas accès au formulaire. En cas de réouverture, l’auteur doit attendre une nouvelle résolution pour envoyer son premier avis. Un avis déjà envoyé reste définitif, même après réouverture.
+
+- **Vue d’ensemble** affiche la moyenne sur 5 et le nombre d’avis pour les catégories accessibles, puis le détail par catégorie. Chaque avis a le même poids. Un seul avis dans un groupe suffit à afficher sa note.
+- **Équipe** indique la moyenne et le nombre d’avis par responsable. Les tickets sans responsable comptent uniquement dans les moyennes globale et par catégorie.
+- La période de 7, 30 ou 90 jours porte sur la date d’envoi de l’avis. La catégorie et le responsable sont ceux du ticket au moment de cet envoi. Un transfert ultérieur ne modifie pas les chiffres passés.
+- Seuls les administrateurs peuvent consulter un avis individuel avec `/tickets avis numero:42`. La réponse éphémère indique la note et la date. Le commentaire éventuel est fourni dans un fichier texte. Il n’apparaît ni dans le tableau de bord, ni dans l’historique, ni dans GitHub.
+
+La suppression du ticket en base supprime aussi son avis. L’archivage conserve les deux.
 
 ## Mise en service
 
@@ -23,6 +36,6 @@ pnpm --filter @dinorpg/bot db:deploy
 pnpm --filter @dinorpg/bot build
 ```
 
-La commande est enregistrée au démarrage. Aucun nouveau paramètre d’environnement n’est nécessaire.
+Les commandes sont enregistrées au démarrage. Sur un ancien ticket, un administrateur peut republier le panneau avec `/ticket controles`. Pour les tickets déjà fermés, la migration vérifie que la dernière fermeture a eu lieu depuis le statut résolu. Aucun nouveau paramètre d’environnement n’est nécessaire.
 
 Le suivi de la première réponse commence avec les tickets créés après la migration. Seul l’horodatage du premier message admissible est enregistré pour cette mesure. Aucun contenu de message n’est collecté. Un message manqué pendant une indisponibilité du bot peut allonger le délai mesuré. Les erreurs d’enregistrement produisent l’événement `ticket.reply_tracking_failed`.

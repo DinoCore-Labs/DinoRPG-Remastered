@@ -68,6 +68,7 @@ export async function transition(
 					data: {
 						status,
 						...timers(ticket.status, status),
+						closedAfterResolution: closing && ticket.status === 'RESOLVED',
 						closedAt: closing ? new Date() : null,
 						archivedWrites: closing ? backup : null,
 						assignedToId: closing ? ticket.assignedToId : null,

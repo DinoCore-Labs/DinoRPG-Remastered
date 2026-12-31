@@ -12,6 +12,7 @@ import {
 
 import { prisma } from '../database/prisma.js';
 import { messages, translations } from '../i18n/index.js';
+import { readFeedback } from '../tickets/feedback.js';
 import { categories } from '../tickets/panel.js';
 import { statistics, visibleTypes } from '../tickets/stats.js';
 
@@ -23,6 +24,10 @@ type Stats = Awaited<ReturnType<typeof statistics>>;
 export function dashboard(data: Stats, locale: string, requested: number) {
 	const ui = messages(locale);
 	const { days, now, active, unassigned, opened, staff, types } = data;
+	const score = (s?: Stats['feedback']['overall']) =>
+		s?.count
+			? (s.total / s.count).toLocaleString(locale, { maximumFractionDigits: 2 }) + '/5 (' + s.count + ')'
+			: '— (0)';
 	const pages = Math.max(1, Math.ceil(staff.length / pageSize));
 	const page = Math.min(requested, pages);
 	const embed = new EmbedBuilder()
@@ -52,13 +57,22 @@ export function dashboard(data: Stats, locale: string, requested: number) {
 		button(page ? ui.statsSummary : ui.statsTeam, days, page ? 0 : 1, 'view')
 	);
 	if (page) {
-		embed.setDescription('**' + ui.statsTeam + ' · ' + page + '/' + pages + '**\n' + ui.statsActions);
+		embed.setDescription(
+			'**' + ui.statsTeam + ' · ' + page + '/' + pages + '**\n' + ui.statsActions + ' · ' + ui.feedbackStats
+		);
 		const rows = staff.slice((page - 1) * pageSize, page * pageSize);
 		embed.addFields({
 			name: ui.statsTeam,
 			value:
-				rows.map(([id, n]) => '<@' + id + '>  ·  ' + [n.claimed, n.resolved, n.closed].join('  ·  ')).join('\n') ||
-				ui.empty
+				rows
+					.map(
+						([id, n]) =>
+							'<@' +
+							id +
+							'>  ·  ' +
+							[n.claimed, n.resolved, n.closed, score(data.feedback.byModerator.get(id))].join('  ·  ')
+					)
+					.join('\n') || ui.empty
 		});
 		if (pages > 1)
 			navigation.addComponents(
@@ -105,6 +119,14 @@ export function dashboard(data: Stats, locale: string, requested: number) {
 				name: ui.statsTimes,
 				value:
 					ui.statsReply + ' · ' + duration(data.reply) + '\n' + ui.statsResolved + ' · ' + duration(data.resolution)
+			},
+			{
+				name: '⭐ ' + ui.feedbackStats + ' · ' + score(data.feedback.overall),
+				value: types
+					.map(
+						type => categories[type][0] + ' ' + ui[categories[type][1]] + ' · ' + score(data.feedback.byType.get(type))
+					)
+					.join('\n')
 			}
 		);
 	}
@@ -211,9 +233,25 @@ export const ticketsCommand = {
 						.setMinValue(1)
 						.setMaxValue(214748364)
 				)
+		)
+		.addSubcommand(sub =>
+			sub
+				.setName('avis')
+				.setDescription(messages().feedbackRead)
+				.setDescriptionLocalizations(translations('feedbackRead'))
+				.addIntegerOption(o =>
+					o
+						.setName('numero')
+						.setDescription(messages().number)
+						.setDescriptionLocalizations(translations('number'))
+						.setMinValue(1)
+						.setMaxValue(2147483647)
+						.setRequired(true)
+				)
 		),
 	async execute(i: ChatInputCommandInteraction) {
 		await i.deferReply({ flags: MessageFlags.Ephemeral });
+		if (i.options.getSubcommand() === 'avis') return readFeedback(i);
 		return show(i, 30, 0);
 	}
 };
