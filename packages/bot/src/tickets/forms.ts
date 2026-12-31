@@ -13,6 +13,7 @@ import { prisma } from '../database/prisma.js';
 import type { TicketType } from '../generated/prisma/client.js';
 import { language, messages } from '../i18n/index.js';
 import { ensureChannel } from './channel.js';
+import { reviewDuplicates } from './duplicates.js';
 import { categories, enabledTypes, isPublicType } from './panel.js';
 import { imageLimit } from './screenshots.js';
 
@@ -119,6 +120,13 @@ export async function submitForm(i: ModalSubmitInteraction) {
 	}
 	const authorId = i.user.id;
 	const guildId = i.guildId;
+	if (type === 'BUG' || type === 'SUGGESTION') {
+		const decision = await reviewDuplicates(i, type, title, submissionId);
+		if (decision === 'cancel') return ui.cancelled;
+		if (decision === 'expired') return ui.duplicateExpired;
+		if (decision === 'create' && (await activeType(guildId, i.channelId, i.message?.id, value)) !== type)
+			return ui.unavailable;
+	}
 	const data = {
 		submissionId,
 		locale: language(i.locale),

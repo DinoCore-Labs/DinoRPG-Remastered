@@ -309,5 +309,10 @@
 	"ideasTarget": "Specify either the ticket number or the issue number.",
 	"ideasAccept": "Accept suggestion",
 	"ideasFirst": "Staff must accept the suggestion before linking it to GitHub.",
-	"ideasAcceptedHelp": "Suggestion accepted. You can now create or link a GitHub issue."
+	"ideasAcceptedHelp": "Suggestion accepted. You can now create or link a GitHub issue.",
+	"similarTickets": "🔎 Similar tickets are already open",
+	"createAnyway": "Create anyway",
+	"duplicateHint": "Check the links above. You have 5 minutes to create your ticket or cancel.",
+	"duplicateExpired": "Time expired. No ticket was created. Reopen the form to try again.",
+	"creatingTicket": "Creating ticket…"
 }

@@ -309,5 +309,10 @@
 	"ideasTarget": "Gib entweder die Ticket- oder die Issue-Nummer an.",
 	"ideasAccept": "Vorschlag annehmen",
 	"ideasFirst": "Das Team muss den Vorschlag vor der GitHub-Verknüpfung annehmen.",
-	"ideasAcceptedHelp": "Vorschlag angenommen. Du kannst nun ein GitHub-Issue erstellen oder verknüpfen."
+	"ideasAcceptedHelp": "Vorschlag angenommen. Du kannst nun ein GitHub-Issue erstellen oder verknüpfen.",
+	"similarTickets": "🔎 Ähnliche Tickets sind bereits offen",
+	"createAnyway": "Trotzdem erstellen",
+	"duplicateHint": "Prüfe die Links. Du hast 5 Minuten, um dein Ticket zu erstellen oder abzubrechen.",
+	"duplicateExpired": "Zeit abgelaufen. Kein Ticket erstellt. Öffne das Formular erneut.",
+	"creatingTicket": "Ticket wird erstellt…"
 }

@@ -4,7 +4,9 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { formPrefix, openForm, submitForm } from '../../src/tickets/forms.js';
 
 const db = vi.hoisted(() => ({ findMany: vi.fn(), findUnique: vi.fn(), create: vi.fn(), findFirst: vi.fn() }));
-vi.mock('../../src/database/prisma.js', () => ({ prisma: { ticketPanel: db, ticketCategory: db, ticket: db } }));
+vi.mock('../../src/database/prisma.js', () => ({
+	prisma: { ticketPanel: db, ticketCategory: db, ticket: { ...db, findMany: async () => [] } }
+}));
 const types = ['BUG', 'SUGGESTION', 'TRANSLATION', 'ACCOUNT', 'REPORT', 'SECURITY', 'OTHER'];
 const context = { guildId: 'g', channelId: 'c', message: { id: 'm' }, id: '1234567890123456789', user: { id: 'u' } };
 const showModal = vi.fn(),
